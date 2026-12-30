@@ -1,0 +1,4708 @@
+# Turbo Pascal DGROUP global variable registry
+
+[[global]]
+offset = 0x06C1
+name = "ColorSele"
+type = "Word"
+size = 2
+unit = "DPMI"
+
+[[global]]
+offset = 0x06C3
+name = "MonoSele"
+type = "Word"
+size = 2
+unit = "DPMI"
+
+[[global]]
+offset = 0x06C5
+name = "BiosDataSele"
+type = "Word"
+size = 2
+unit = "DPMI"
+
+[[global]]
+offset = 0x06C7
+name = "BiosSele"
+type = "Word"
+size = 2
+unit = "DPMI"
+
+[[global]]
+offset = 0x06CA
+name = "Threshold2000"
+type = ""
+size = 2
+unit = "APMISC"
+
+[[global]]
+offset = 0x1674
+name = "WindowCounter"
+type = ""
+size = 1
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x1675
+name = "ScreenCounter"
+type = ""
+size = 1
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x1676
+name = "ActiveVScreen"
+type = ""
+size = 2
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x18C4
+name = "OvrResult"
+type = "Integer"
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18C6
+name = "OvrEmsPages"
+type = "Word"
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18C8
+name = "OvrTrapCount"
+type = "Word"
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18CA
+name = "OvrLoadCount"
+type = "Word"
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18CC
+name = "OvrFileMode"
+type = "Byte"
+size = 8
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18D4
+name = "OvrCodeList"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18D6
+name = "OvrHeapSize"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18D8
+name = "OvrDebugPtr"
+type = ""
+size = 4
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18DC
+name = "OvrHeapOrg"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18DE
+name = "OvrHeapPtr"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18E0
+name = "OvrHeapEnd"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18E2
+name = "OvrLoadList"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18E4
+name = "OvrDosHandle"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18E6
+name = "OvrEmsHandle"
+type = ""
+size = 2
+unit = "OVERLAY"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18E8
+name = "HeapOrg"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18EC
+name = "HeapPtr"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18F0
+name = "HeapEnd"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18F4
+name = "FreeList"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18F8
+name = "FreeZero"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x18FC
+name = "HeapError"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1900
+name = "ExitProc"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1904
+name = "ExitCode"
+type = "Integer"
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1906
+name = "ErrorAddr"
+type = "Pointer"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x190A
+name = "PrefixSeg"
+type = "Word"
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x190C
+name = "StackLimit"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x190E
+name = "InOutRes"
+type = "Integer"
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1910
+name = "RandSeed"
+type = "LongInt"
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1914
+name = "SelectorInc"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1916
+name = "Seg0040"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1918
+name = "SegA000"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x191A
+name = "SegB000"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x191C
+name = "SegB800"
+type = ""
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x191E
+name = "Test8086"
+type = "Byte"
+size = 1
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x191F
+name = "Test8087"
+type = "Byte"
+size = 1
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x1920
+name = "FileMode"
+type = "Byte"
+size = 2
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x19AE
+name = "Ovl00Flag1"
+type = "Word"
+size = 1
+unit = "FLAGINIT"
+
+[[global]]
+offset = 0x19AF
+name = "Ovl00Flag2"
+type = "Word"
+size = 1
+unit = "FLAGINIT"
+
+[[global]]
+offset = 0x19EC
+name = "Nest_UserHook"
+type = ""
+size = 4
+unit = "NESTTTT5"
+
+[[global]]
+offset = 0x19F0
+name = "Nest_Despatcher"
+type = ""
+size = 4
+unit = "NESTTTT5"
+
+[[global]]
+offset = 0x19F4
+name = "N_fatal"
+type = ""
+size = 2
+unit = "NESTTTT5"
+
+[[global]]
+offset = 0x19F8
+name = "NTTT"
+type = ""
+size = 18
+unit = "NESTTTT5"
+
+[[global]]
+offset = 0x1A0A
+name = "PTTT"
+type = ""
+size = 16
+unit = "PULLTTT5"
+
+[[global]]
+offset = 0x1A1A
+name = "PM_UserHook"
+type = ""
+size = 4
+unit = "PULLTTT5"
+
+[[global]]
+offset = 0x1A1E
+name = "Ovl04Flag"
+type = "Word"
+size = 1
+unit = "FILEFND"
+
+[[global]]
+offset = 0x1A1F
+name = "Ovl04Char"
+type = "Word"
+size = 1
+unit = "FILEFND"
+
+[[global]]
+offset = 0x1A20
+name = "Ovl04Byte1"
+type = "Word"
+size = 1
+unit = "FILEFND"
+
+[[global]]
+offset = 0x1A21
+name = "Ovl04Byte2"
+type = "Word"
+size = 1
+unit = "FILEFND"
+
+[[global]]
+offset = 0x1A22
+name = "Ovl04Byte3"
+type = "Word"
+size = 1
+unit = "FILEFND"
+
+[[global]]
+offset = 0x1FB6
+name = "Ovl17Epoch"
+type = "Word"
+size = 2
+unit = "EPOCHINI"
+
+[[global]]
+offset = 0x1FB8
+name = "Ovl17Count"
+type = "Word"
+size = 4
+unit = "EPOCHINI"
+
+[[global]]
+offset = 0x2EDC
+name = "RTTT"
+type = ""
+size = 55
+unit = "READTTT5"
+
+[[global]]
+offset = 0x2F13
+name = "R_Char"
+type = ""
+size = 1
+unit = "READTTT5"
+
+[[global]]
+offset = 0x2F14
+name = "R_Null"
+type = ""
+size = 6
+unit = "READTTT5"
+
+[[global]]
+offset = 0x2F1A
+name = "M_UserHook"
+type = ""
+size = 4
+unit = "MENUTTT5"
+
+[[global]]
+offset = 0x4B86
+name = "CountsPerMs"
+type = ""
+size = 10
+unit = "APTIMER"
+
+[[global]]
+offset = 0x4DD0
+name = "Crc32TableOfs"
+type = ""
+size = 2
+unit = "APMISC"
+
+[[global]]
+offset = 0x4DF4
+name = "__keep"
+type = "Pointer"
+size = 4
+unit = "MATCHDRV"
+comment = "matcher alias: MATCHDRV.__keep immediately precedes WINTTT5.Shadcolor in the candidate DS, so Screen[Page] (base Screen-4 = DS:4DF6) resolves as __keep+2. Not a real Celerity global."
+
+[[global]]
+offset = 0x4DF8
+name = "Shadcolor"
+type = ""
+size = 1
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x4DF9
+name = "DisplayLines"
+type = ""
+size = 1
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x4DFA
+name = "Screen"
+type = ""
+size = 40
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x4E4A
+name = "W_error"
+type = ""
+size = 2
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x4E4C
+name = "W_fatal"
+type = ""
+size = 6
+unit = "WINTTT5"
+
+[[global]]
+offset = 0x4E52
+name = "Moused"
+type = ""
+size = 2
+unit = "KEYTTT5"
+
+[[global]]
+offset = 0x4E54
+name = "Horiz_Sensitivity"
+type = ""
+size = 2
+unit = "KEYTTT5"
+
+[[global]]
+offset = 0x4E56
+name = "KTTT"
+type = ""
+size = 2
+unit = "KEYTTT5"
+
+[[global]]
+offset = 0x4E58
+name = "Idle_Hook"
+type = ""
+size = 4
+unit = "KEYTTT5"
+
+[[global]]
+offset = 0x4E5C
+name = "Pressed_Hook"
+type = ""
+size = 4
+unit = "KEYTTT5"
+
+[[global]]
+offset = 0x4E60
+name = "BaseOfScreen"
+type = ""
+size = 2
+unit = "FASTTTT5"
+
+[[global]]
+offset = 0x4E62
+name = "VSeg"
+type = ""
+size = 2
+unit = "FASTTTT5"
+
+[[global]]
+offset = 0x4E64
+name = "VOfs"
+type = ""
+size = 2
+unit = "FASTTTT5"
+
+[[global]]
+offset = 0x4E66
+name = "SnowProne"
+type = ""
+size = 2
+unit = "FASTTTT5"
+
+[[global]]
+offset = 0x4E68
+name = "Speed"
+type = ""
+size = 4
+unit = "FASTTTT5"
+
+[[global]]
+offset = 0x5DA8
+name = "BiosTicks"
+type = "Word"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5DB3
+name = "ScreenOut"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5E57
+name = "LineNoise"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5E5B
+name = "ShowKludges"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5E71
+name = "IgnoreNotes"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x7032
+name = "Ovl16Flag"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0xB68C
+name = "DebugText"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0xB6A0
+name = "CurrentConferenceItem"
+type = "String[30]"
+size = 31
+unit = "VARS"
+comment = "Conference item name. BIOSINIT clears its length byte."
+
+[[global]]
+offset = 0xC851
+name = "PersonalOnly"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0xC852
+name = "UploadArea"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0xC854
+name = "Stealth"
+type = "Word"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0xCAF2
+name = "Setup"
+type = "Word"
+size = 8074
+unit = "VARS"
+
+[[global]]
+offset = 0xEA8C
+name = "Lst"
+type = "Text"
+size = 256
+unit = "PRINTER"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB8C
+name = "DosError"
+type = "Integer"
+size = 6
+unit = "DOS"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB92
+name = "CheckBreak"
+type = "Boolean"
+size = 1
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB93
+name = "CheckEOF"
+type = "Boolean"
+size = 1
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB94
+name = "DirectVideo"
+type = "Boolean"
+size = 1
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB95
+name = "CheckSnow"
+type = "Boolean"
+size = 1
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB96
+name = "LastMode"
+type = "Word"
+size = 2
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB98
+name = "TextAttr"
+type = "Byte"
+size = 2
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB9A
+name = "WindMin"
+type = "Word"
+size = 2
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEB9C
+name = "WindMax"
+type = "Word"
+size = 10
+unit = "CRT"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEBA6
+name = "OvrFlag1"
+type = "Word"
+size = 1
+unit = "INITOVR"
+
+[[global]]
+offset = 0xEBA7
+name = "OvrFlag2"
+type = "Word"
+size = 1
+unit = "INITOVR"
+
+[[global]]
+offset = 0xEBA8
+name = "OvrStartSize"
+type = "Word"
+size = 4
+unit = "INITOVR"
+
+[[global]]
+offset = 0xEBAC
+name = "OvrFinalSize"
+type = "Word"
+size = 4
+unit = "INITOVR"
+
+[[global]]
+offset = 0xEBB6
+name = "Input"
+type = "Text"
+size = 256
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xECB6
+name = "Output"
+type = "Text"
+size = 256
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDB6
+name = "SaveInt00"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDBA
+name = "SaveInt02"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDBE
+name = "SaveInt1B"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDC2
+name = "SaveInt21"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDC6
+name = "SaveInt23"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDCA
+name = "SaveInt24"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDCE
+name = "SaveInt34"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDD2
+name = "SaveInt35"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDD6
+name = "SaveInt36"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDDA
+name = "SaveInt37"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDDE
+name = "SaveInt38"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDE2
+name = "SaveInt39"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDE6
+name = "SaveInt3A"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDEA
+name = "SaveInt3B"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDEE
+name = "SaveInt3C"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDF2
+name = "SaveInt3D"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDF6
+name = "SaveInt3E"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDFA
+name = "SaveInt3F"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0xEDFE
+name = "SaveInt75"
+type = ""
+size = 4
+unit = "SYSTEM"
+comment = "Borland RTL"
+
+[[global]]
+offset = 0x06CC
+name = "Crc32Table"
+type = "array[0..255] of LongInt"
+size = 1024
+unit = "APMISC"
+
+[[global]]
+offset = 0x4B82
+name = "ErrorProc"
+type = "AsyncErrorProc"
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x0694
+name = "BadPortOptions"
+type = "Word"
+size = 2
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D50
+name = "InitPort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D54
+name = "InitPortKeep"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D58
+name = "DonePort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D5C
+name = "SetLine"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D60
+name = "GetLine"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D64
+name = "SetModem"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D68
+name = "GetModem"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D6C
+name = "GetChar"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D70
+name = "PeekChar"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D74
+name = "PutChar"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D78
+name = "StartTransmitter"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D7C
+name = "CharReady"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D80
+name = "TransReady"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D84
+name = "SendBreak"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D88
+name = "ActivatePort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D8C
+name = "DeactivatePort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D90
+name = "SavePort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D94
+name = "RestorePort"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D98
+name = "GotError"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4D9C
+name = "UpdateLineStatus"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DA0
+name = "UpdateModemStatus"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DA4
+name = "HWFlowSet"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DA8
+name = "HWFlowGet"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DAC
+name = "SWFlowSet"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DB0
+name = "SWFlowGet"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DB4
+name = "SWFlowCtl"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DB8
+name = "BufferStatus"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DBC
+name = "BufferFlush"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DC0
+name = "SetUart"
+type = ""
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4CC0
+name = "ActiveComPort"
+type = "array[1..36] of PortRecPtr"
+size = 144
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DC4
+name = "AnsiOutput"
+type = "PutCharProc"
+size = 4
+unit = "APPORT"
+
+[[global]]
+offset = 0x4DC8
+name = "PortExitSave"
+type = "Pointer"
+size = 4
+unit = "APPORT2"
+
+[[global]]
+offset = 0x4DCC
+name = "I"
+type = "Integer"
+size = 2
+unit = "APPORT2"
+
+[[global]]
+offset = 0x4DCE
+name = "AsyncStatus"
+type = "Word"
+size = 2
+unit = "APMISC"
+
+[[global]]
+offset = 0x4CBC
+name = "EndCritical"
+type = "procedure"
+size = 4
+unit = "TASKER"
+
+[[global]]
+offset = 0x060C
+name = "Ticks"
+type = "LongInt"
+size = 4
+unit = "TASKER"
+
+[[global]]
+offset = 0x0616
+name = "LastSlice"
+type = "LongInt"
+size = 4
+unit = "TASKER"
+
+[[global]]
+offset = 0x061A
+name = "DvPauseRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x062E
+name = "DvBeginRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x0642
+name = "DvEndRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x0656
+name = "WinPauseRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x066A
+name = "WinBeginRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x067E
+name = "WinEndRegs"
+type = "Registers"
+size = 20
+unit = "TASKER"
+
+[[global]]
+offset = 0x16A4
+name = "YieldInterval"
+type = "Byte"
+size = 1
+unit = "TASKER"
+
+[[global]]
+offset = 0x4BAA
+name = "systype"
+type = "Byte"
+size = 1
+unit = "TASKER"
+
+[[global]]
+offset = 0x4BAC
+name = "OSVersion"
+type = "Word"
+size = 2
+unit = "TASKER"
+
+[[global]]
+offset = 0x4BAE
+name = "OSName"
+type = "String"
+size = 256
+unit = "TASKER"
+
+[[global]]
+offset = 0x4CAE
+name = "MultiTasking"
+type = "Boolean"
+size = 1
+unit = "TASKER"
+
+[[global]]
+offset = 0x4CB0
+name = "InDosOfs"
+type = "Word"
+size = 2
+unit = "TASKER"
+
+[[global]]
+offset = 0x4CB2
+name = "InDosSeg"
+type = "Word"
+size = 2
+unit = "TASKER"
+
+[[global]]
+offset = 0x4CB4
+name = "TaskYield"
+type = "procedure"
+size = 4
+unit = "TASKER"
+
+[[global]]
+offset = 0x4CB8
+name = "BeginCritical"
+type = "procedure"
+size = 4
+unit = "TASKER"
+
+[[global]]
+offset = 0x0488
+name = "TAccess"
+type = ""
+size = 0
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x0494
+name = "TAccessCollection"
+type = ""
+size = 0
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x04BC
+name = "RAccess"
+type = "TStreamRec"
+size = 14
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x04CA
+name = "RAccessCollection"
+type = "TStreamRec"
+size = 14
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x04D8
+name = "TQVal"
+type = ""
+size = 0
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x04E4
+name = "TQValCollection"
+type = ""
+size = 0
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x050C
+name = "RQVal"
+type = "TStreamRec"
+size = 14
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x051A
+name = "RQValCollection"
+type = "TStreamRec"
+size = 14
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x188E
+name = "TBufStream"
+type = ""
+size = 40
+unit = "OBJECTS"
+comment = "Virtual method table header and first eight method pointers."
+
+[[global]]
+offset = 0x2C22
+name = "AccessRegistered"
+type = "Boolean"
+size = 1
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x2C24
+name = "AccessCollection"
+type = "PAccessCollection"
+size = 4
+unit = "TVSTRM1"
+
+[[global]]
+offset = 0x2C28
+name = "QValRegistered"
+type = "Boolean"
+size = 1
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x2C2A
+name = "QValCollection"
+type = "PQValCollection"
+size = 4
+unit = "TVSTRM2"
+
+[[global]]
+offset = 0x4B72
+name = "P"
+type = "PortRecPtr"
+size = 4
+unit = "MODEM"
+
+[[global]]
+offset = 0x4B76
+name = "ModemExitSave"
+type = "Pointer"
+size = 4
+unit = "MODEM"
+
+[[global]]
+offset = 0x4B7A
+name = "ReceivedBytes"
+type = "LongInt"
+size = 4
+unit = "MODEM"
+
+[[global]]
+offset = 0x4B7E
+name = "SentBytes"
+type = "LongInt"
+size = 4
+unit = "MODEM"
+
+[[global]]
+offset = 0x0692
+name = "DefPortOptions"
+type = "Word"
+size = 2
+unit = "APPORT"
+
+[[global]]
+offset = 0x06B6
+name = "PS2DetectMode"
+type = "PS2Mode"
+size = 1
+unit = "APPORT"
+
+[[global]]
+offset = 0x05FE
+name = "FifoWriteMask"
+type = "Byte"
+size = 1
+unit = "APUART"
+
+[[global]]
+offset = 0x0600
+name = "FifoOffMask"
+type = "Byte"
+size = 1
+unit = "APUART"
+
+[[global]]
+offset = 0x4DF6
+name = "TitleMode"
+type = "Byte"
+size = 1
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x4ED8
+name = "Usr"
+type = "Text"
+size = 256
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x5752
+name = "SysopName"
+type = "String[80]"
+size = 81
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x5939
+name = "Calls"
+type = "Integer"
+size = 2
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x593B
+name = "Users"
+type = "Integer"
+size = 2
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x593F
+name = "TotalCalls"
+type = "LongInt"
+size = 4
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x5D97
+name = "TitleHeight"
+type = "Byte"
+size = 1
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x5DAC
+name = "AllowedTime"
+type = "Integer"
+size = 2
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x5DAE
+name = "LogonTime"
+type = "LongInt"
+size = 4
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x0ACC
+name = "TitleScreen1"
+type = "array[1..743] of Byte"
+size = 743
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x0DB4
+name = "TitleScreen2"
+type = "array[1..694] of Byte"
+size = 694
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x106A
+name = "TitleScreen3"
+type = "array[1..845] of Byte"
+size = 845
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x13B8
+name = "TitleScreen4"
+type = "array[1..699] of Byte"
+size = 699
+unit = "TITLEPG"
+
+[[global]]
+offset = 0x16AA
+name = "ButtonCount"
+type = "Byte"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16AB
+name = "MouseEvents"
+type = "Boolean"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16B2
+name = "SaveInt09"
+type = "Pointer"
+size = 4
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16B6
+name = "SysErrorFunc"
+type = "TSysErrorFunc"
+size = 4
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16BA
+name = "SysColorAttr"
+type = "Word"
+size = 2
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16BC
+name = "SysMonoAttr"
+type = "Word"
+size = 2
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16BE
+name = "CtrlBreakHit"
+type = "Boolean"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16BF
+name = "SaveCtrlBreak"
+type = "Boolean"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16C0
+name = "SysErrActive"
+type = "Boolean"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x16C1
+name = "FailSysErrors"
+type = "Boolean"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x1852
+name = "SRetryOrCancel"
+type = "String[27]"
+size = 28
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x186E
+name = "ErrorString"
+type = "array[0..15] of Word"
+size = 32
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA7C
+name = "ScreenMode"
+type = "Word"
+size = 2
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA7E
+name = "ScreenWidth"
+type = "Byte"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA7F
+name = "ScreenHeight"
+type = "Byte"
+size = 1
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA82
+name = "ScreenBuffer"
+type = "Pointer"
+size = 4
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA86
+name = "CursorLines"
+type = "Word"
+size = 2
+unit = "DRIVERS"
+
+[[global]]
+offset = 0xEA88
+name = "SaveExit"
+type = "Pointer"
+size = 4
+unit = "DRIVERS"
+
+[[global]]
+offset = 0x574E
+name = "CurrentUser"
+type = "UserRec"
+size = 896
+unit = "VARS"
+
+[[global]]
+offset = 0x572E
+name = "OnlineName"
+type = "String[30]"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x5771
+name = "OnlineRealName"
+type = "String[30]"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x5618
+name = "LocalCall"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5619
+name = "ChatMode"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x561C
+name = "StatusBaud"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5A7C
+name = "UploadBytes"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5A84
+name = "DownloadBytes"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5ADB
+name = "TimeLock"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5ADC
+name = "SubLock"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5ADD
+name = "TempSysop"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5ADE
+name = "SplitMode"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE6
+name = "SysopNext"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5B02
+name = "LockedTime"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5B04
+name = "SubLockedTime"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5BB0
+name = "ChatPartner"
+type = "String[30]"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x5C54
+name = "StatusView"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5C55
+name = "RestoreMainWindow"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CE6
+name = "ModemInLock"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CE7
+name = "ModemOutLock"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6C9C
+name = "TextTrap"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6C9D
+name = "Snoop"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6C9F
+name = "PrinterEcho"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x4DD2
+name = "Winds"
+type = "array[0..3] of WindowRec"
+size = 28
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4DEE
+name = "SavedMode"
+type = "Word"
+size = 2
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4DF0
+name = "Split"
+type = "Integer"
+size = 2
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4DF2
+name = "InUse"
+type = "Integer"
+size = 2
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4DF4
+name = "TopActive"
+type = "Boolean"
+size = 1
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4ED4
+name = "ScreenRows"
+type = "Integer"
+size = 2
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x4ED6
+name = "ScreenColumns"
+type = "Integer"
+size = 2
+unit = "WINDOWS"
+
+[[global]]
+offset = 0x5CE4
+name = "ForceHangup"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CE5
+name = "Online"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6296
+name = "PendingScroll"
+type = "array[1..1024] of Char"
+size = 1024
+unit = "VARS"
+
+[[global]]
+offset = 0x6696
+name = "PendingScrollChars"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0xB695
+name = "ScrollKeys"
+type = "array[0..50] of ScrollKeyRec"
+size = 4539
+unit = "VARS"
+
+[[global]]
+offset = 0xC850
+name = "ScrollKeyCount"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x3EDC
+name = "InScrollback"
+type = "Boolean"
+size = 1
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x3EDE
+name = "ScrollOffset"
+type = "LongInt"
+size = 4
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x3E42
+name = "ScreenLines"
+type = "array[0..20] of ScreenLine"
+size = 3360
+comment = "Index zero models the biased array base. The first live entry is 0x3EE2."
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x4B62
+name = "PendingLines"
+type = "Byte"
+size = 1
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x4B64
+name = "SavedX"
+type = "Byte"
+size = 1
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x4B65
+name = "SavedY"
+type = "Byte"
+size = 1
+unit = "BACKSCRL"
+
+[[global]]
+offset = 0x5A6C
+name = "PreviousPosts"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A6E
+name = "TotalPosts"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A70
+name = "PreviousUploads"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A72
+name = "TotalUploads"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A74
+name = "PreviousDownloads"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A76
+name = "TotalDownloads"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5A78
+name = "PreviousUploadBytes"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5A80
+name = "PreviousDownloadBytes"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x3C96
+name = "UFile"
+type = "File of UserRec"
+size = 128
+unit = "USERRET"
+
+[[global]]
+offset = 0x3D16
+name = "CachedHandles"
+type = "array[1..10] of UserHandle"
+size = 310
+unit = "USERRET"
+
+[[global]]
+offset = 0x3E4C
+name = "CachedIDs"
+type = "array[1..10] of LongInt"
+size = 40
+unit = "USERRET"
+
+[[global]]
+offset = 0x51D8
+name = "UNum"
+type = "Integer"
+size = 2
+unit = "USERRET"
+
+[[global]]
+offset = 0x000A
+name = "UnknownError"
+type = "String[13]"
+size = 14
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0018
+name = "Error1"
+type = "String[25]"
+size = 26
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0032
+name = "Error2"
+type = "String[14]"
+size = 15
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0041
+name = "Error3"
+type = "String[14]"
+size = 15
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0050
+name = "Error4"
+type = "String[19]"
+size = 20
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0064
+name = "Error5"
+type = "String[18]"
+size = 19
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0077
+name = "Error6"
+type = "String[19]"
+size = 20
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x008B
+name = "Error8"
+type = "String[17]"
+size = 18
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x009D
+name = "Error10"
+type = "String[19]"
+size = 20
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x00B1
+name = "Error11"
+type = "String[14]"
+size = 15
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x00C0
+name = "Error12"
+type = "String[24]"
+size = 25
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x00D9
+name = "Error15"
+type = "String[20]"
+size = 21
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x00EE
+name = "Error16"
+type = "String[31]"
+size = 32
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x010E
+name = "Error17"
+type = "String[27]"
+size = 28
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x012A
+name = "Error18"
+type = "String[13]"
+size = 14
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0138
+name = "Error48"
+type = "String[15]"
+size = 16
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0148
+name = "Error100"
+type = "String[15]"
+size = 16
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0158
+name = "Error101"
+type = "String[16]"
+size = 17
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0169
+name = "Error102"
+type = "String[17]"
+size = 18
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x017B
+name = "Error103"
+type = "String[13]"
+size = 14
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0189
+name = "Error104"
+type = "String[23]"
+size = 24
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x01A1
+name = "Error105"
+type = "String[24]"
+size = 25
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x01BA
+name = "Error106"
+type = "String[22]"
+size = 23
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x01D1
+name = "Error150"
+type = "String[20]"
+size = 21
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x01E6
+name = "Error151"
+type = "String[12]"
+size = 13
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x01F3
+name = "Error152"
+type = "String[15]"
+size = 16
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0203
+name = "Error153"
+type = "String[15]"
+size = 16
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0213
+name = "Error154"
+type = "String[14]"
+size = 15
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0222
+name = "Error155"
+type = "String[24]"
+size = 25
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x023B
+name = "Error156"
+type = "String[15]"
+size = 16
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x024B
+name = "Error157"
+type = "String[18]"
+size = 19
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x025E
+name = "Error158"
+type = "String[16]"
+size = 17
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x026F
+name = "Error159"
+type = "String[20]"
+size = 21
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0284
+name = "Error160"
+type = "String[18]"
+size = 19
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0297
+name = "Error161"
+type = "String[17]"
+size = 18
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02A9
+name = "Error162"
+type = "String[16]"
+size = 17
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02BA
+name = "Error200"
+type = "String[16]"
+size = 17
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02CB
+name = "Error201"
+type = "String[17]"
+size = 18
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02DD
+name = "Error202"
+type = "String[14]"
+size = 15
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02EC
+name = "Error203"
+type = "String[13]"
+size = 14
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x02FA
+name = "Error204"
+type = "String[25]"
+size = 26
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0314
+name = "Error205"
+type = "String[23]"
+size = 24
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x032C
+name = "Error206"
+type = "String[24]"
+size = 25
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0345
+name = "Error207"
+type = "String[32]"
+size = 33
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0366
+name = "Error208"
+type = "String[29]"
+size = 30
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0384
+name = "Error209"
+type = "String[23]"
+size = 24
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x039C
+name = "Meridiem"
+type = "array[Boolean] of String[2]"
+size = 6
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x1E14
+name = "SavedExit"
+type = "Pointer"
+size = 4
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x1E18
+name = "ErrorMessage"
+type = "Pointer"
+size = 4
+unit = "ERRMSGS"
+
+[[global]]
+offset = 0x0002
+name = "UseEmsIfAvailable"
+type = "Boolean"
+size = 1
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x0004
+name = "BytesSwapped"
+type = "LongInt"
+size = 4
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x0008
+name = "EmsAllocated"
+type = "Boolean"
+size = 1
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x0009
+name = "FileAllocated"
+type = "Boolean"
+size = 1
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x1952
+name = "EmsHandle"
+type = "Word"
+size = 2
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x1954
+name = "FrameSeg"
+type = "Word"
+size = 2
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x1956
+name = "FileHandle"
+type = "Word"
+size = 2
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x1958
+name = "SwapName"
+type = "String[80]"
+size = 81
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x19AA
+name = "ExecSwapSavedExit"
+type = "Pointer"
+size = 4
+unit = "EXECSWAP"
+
+[[global]]
+offset = 0x4B66
+name = "SwapExec"
+type = "SwapExecFunc"
+size = 4
+unit = "SUBS1"
+
+[[global]]
+offset = 0x4B6A
+name = "SwapInit"
+type = "SwapInitFunc"
+size = 4
+unit = "SUBS1"
+
+[[global]]
+offset = 0x4B6E
+name = "SwapDone"
+type = "SwapDoneProc"
+size = 4
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5DB4
+name = "LanguagePath"
+type = "String[80]"
+size = 81
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x5E06
+name = "MenuPath"
+type = "String[80]"
+size = 81
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x5B0C
+name = "LastInput"
+type = "String[80]"
+size = 81
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AFA
+name = "RegularLevel"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5AFC
+name = "RegularXferLevel"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x232E
+name = "TransferScore"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x52DA
+name = "Params"
+type = "MessageParameters"
+size = 810
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x5CE8
+name = "PreviousLogon"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5E5C
+name = "LoginStat1"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5E60
+name = "LoginStat2"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5E64
+name = "LoginStat3"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5E68
+name = "LoginStat4"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5E6C
+name = "LoginStat5"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x2334
+name = "DTTT"
+type = "DirDisplay"
+size = 28
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x5E58
+name = "TerminalEmulation"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CE2
+name = "SavedNodeActivity"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CDC
+name = "NodeActivity"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x23F2
+name = "CurrentConfEntry"
+type = "ConferenceRec"
+size = 491
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x25DE
+name = "CurrentAreaPath"
+type = "String[79]"
+size = 80
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x262E
+name = "CurrentBase"
+type = "MsgBaseRec"
+size = 772
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x2932
+name = "QscanRecNo"
+type = "LongInt"
+size = 4
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x26BD
+name = "MessageDataPath"
+type = "EditorPath"
+size = 80
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x270D
+name = "MessageIndexPath"
+type = "EditorPath"
+size = 80
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x5620
+name = "ConnectBaud"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5725
+name = "ErrorCorrectingConnection"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6CC2
+name = "RegisteredSysop"
+type = "String[67]"
+size = 68
+unit = "VARS"
+
+[[global]]
+offset = 0x5624
+name = "ConnectText"
+type = "String"
+size = 256
+unit = "VARS"
+
+[[global]]
+offset = 0x5B06
+name = "IOCode"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0xC9F2
+name = "SystemLogFile"
+type = "File of LogRec"
+size = 128
+unit = "CALLOG"
+
+[[global]]
+offset = 0x6D06
+name = "RegistrationNumber"
+type = "String[7]"
+size = 8
+unit = "VARS"
+
+[[global]]
+offset = 0x6DEE
+name = "UseBuffer"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6DEA
+name = "CheckDupes"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6DF1
+name = "ConfUpload"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6E44
+name = "CurrentFileConference"
+type = "ConferenceRec"
+size = 491
+unit = "VARS"
+[[global]]
+offset = 0x6D0E
+name = "AreaTitle"
+type = "String[80]"
+size = 81
+unit = "VARS"
+
+[[global]]
+offset = 0x5D9E
+name = "RegistrationChecksum"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x5C5D
+name = "IsAuthor"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5D98
+name = "SysopFlagsEnabled"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5B08
+name = "InputLimit"
+type = "Integer"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE3
+name = "AbortOutput"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AFE
+name = "OutputLineCount"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0xB69C
+name = "ChatOutputMarker"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5AD4
+name = "UseSplitChat"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AD2
+name = "UserBreak"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AD3
+name = "xpressed"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE2
+name = "dontstop"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE7
+name = "InGetStr"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x50D8
+name = "DirectIn"
+type = "Text"
+size = 256
+unit = "VARS"
+
+[[global]]
+offset = 0x5604
+name = "AccessInputs"
+type = "array[0..9] of Integer"
+size = 20
+unit = "VARS"
+
+[[global]]
+offset = 0x2C2E
+name = "MenuHead"
+type = "MenuPointer"
+size = 4
+unit = "CELMENU"
+
+[[global]]
+offset = 0x05C2
+name = "DefBaseAddr"
+type = "array[Com1..Com8] of Word"
+size = 16
+unit = "APUART"
+
+[[global]]
+offset = 0x05D2
+name = "DefIrqNumber"
+type = "array[Com1..Com8] of Byte"
+size = 8
+unit = "APUART"
+
+[[global]]
+offset = 0x05DA
+name = "DefComVector"
+type = "array[Com1..Com8] of Byte"
+size = 8
+unit = "APUART"
+
+[[global]]
+offset = 0x05E2
+name = "DefPS2Addr"
+type = "array[Com3..Com4] of Word"
+size = 4
+unit = "APUART"
+
+[[global]]
+offset = 0x05E6
+name = "DefPS2Irq"
+type = "array[Com3..Com4] of Byte"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x05E8
+name = "DefPS2Vector"
+type = "array[Com3..Com4] of Byte"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x05EA
+name = "DefStdAddr"
+type = "array[Com3..Com4] of Word"
+size = 4
+unit = "APUART"
+
+[[global]]
+offset = 0x05EE
+name = "DefStdIrq"
+type = "array[Com3..Com4] of Byte"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x05F0
+name = "DefStdVector"
+type = "array[Com3..Com4] of Byte"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x05F2
+name = "ParityMask"
+type = "array[ParityType] of Byte"
+size = 5
+unit = "APUART"
+
+[[global]]
+offset = 0x05F8
+name = "DataBitMask"
+type = "array[DataBitType] of Byte"
+size = 4
+unit = "APUART"
+
+[[global]]
+offset = 0x05FC
+name = "StopBitMask"
+type = "array[StopBitType] of Byte"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x05FF
+name = "FifoOnMask"
+type = "Byte"
+size = 1
+unit = "APUART"
+
+[[global]]
+offset = 0x4B90
+name = "UartExitSave"
+type = "Pointer"
+size = 4
+unit = "APUART"
+
+[[global]]
+offset = 0x4B94
+name = "CommIntAddr"
+type = "array[1..4] of Pointer"
+size = 16
+unit = "APUART"
+
+[[global]]
+offset = 0x4BA4
+name = "ISRInUse"
+type = "array[1..4] of Boolean"
+size = 4
+unit = "APUART"
+
+[[global]]
+offset = 0x4BA8
+name = "ApUartI"
+type = "Word"
+size = 2
+unit = "APUART"
+
+[[global]]
+offset = 0x06B4
+name = "DefaultXonChar"
+type = "Char"
+size = 1
+unit = "APPORT"
+
+[[global]]
+offset = 0x06B5
+name = "DefaultXoffChar"
+type = "Char"
+size = 1
+unit = "APPORT"
+
+[[global]]
+offset = 0x2C32
+name = "ChatScriptFile"
+type = "Text"
+size = 256
+unit = "SCRCHAT"
+
+[[global]]
+offset = 0x2D32
+name = "ChatScriptPath"
+type = "String[80]"
+size = 81
+unit = "SCRCHAT"
+
+[[global]]
+offset = 0x1FCC
+name = "ConferenceMenu"
+type = "ConferenceMenuLink"
+size = 4
+unit = "CONFMENU"
+
+[[global]]
+offset = 0x5AE8
+name = "PipeSeen"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5AF0
+name = "InPipe"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5AEA
+name = "PipePrefix"
+type = "String[5]"
+size = 6
+unit = "VARS"
+
+[[global]]
+offset = 0x5AF1
+name = "RepeatOn"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5DA4
+name = "ShowTitle"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5DB2
+name = "InstantLogon"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5DA6
+name = "NewDay"
+type = "Boolean"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x3E9B
+name = "TerminalState"
+type = "packed record"
+size = 60
+unit = "TERMIO"
+
+[[global]]
+offset = 0x5AE4
+name = "LineEditorInput"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5CF0
+name = "PadWithDots"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x0528
+name = "UppercaseLetters"
+type = "set of Char"
+size = 32
+unit = "SCRCHAT"
+
+[[global]]
+offset = 0x0548
+name = "LowercaseLetters"
+type = "array['A'..'Z'] of Char"
+size = 26
+unit = "SCRCHAT"
+
+[[global]]
+offset = 0x1FC8
+name = "ConferenceMenuCursor"
+type = "ConferenceMenuLink"
+size = 4
+unit = "CONFMENU"
+
+[[global]]
+offset = 0x5C62
+name = "PostCallRatio"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5C64
+name = "UploadDownloadRatio"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5C66
+name = "GeneralRatio"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5E6E
+name = "DailyDownloadLimit"
+type = "Word"
+size = 2
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE5
+name = "PreserveLeadingSpaces"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5B5E
+name = "ChainedInput"
+type = "String[80]"
+size = 81
+unit = "VARS"
+
+[[global]]
+offset = 0x2855
+name = "QuoteFormats"
+type = "array[0..3] of QuoteFormat"
+size = 972
+unit = "VARS"
+
+[[global]]
+offset = 0x5C5A
+name = "NodeTimeout"
+type = "Integer"
+size = 2
+unit = "SUBS1"
+
+[[global]]
+offset = 0x16A6
+name = "ExpiryYear"
+type = "Byte"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x16A7
+name = "ExpiryDay"
+type = "Byte"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x16A8
+name = "ExpiryMonth"
+type = "Byte"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x5CBA
+name = "NodeStatus"
+type = "NodeIDRec"
+size = 40
+unit = "SUBS1"
+
+[[global]]
+offset = 0x3E95
+name = "ScreenMode"
+type = "Char"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x3E96
+name = "RepeatCount"
+type = "Integer"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x3E98
+name = "RepeatChar"
+type = "Char"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x3E9A
+name = "HoldRepeat"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x3ED8
+name = "TerminalBell"
+type = "procedure"
+size = 4
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6698
+name = "TrapBuffer"
+type = "array[1..1024] of Char"
+size = 1024
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6A98
+name = "TrappedChars"
+type = "Integer"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6A9A
+name = "PrinterBuffer"
+type = "array[1..512] of Char"
+size = 512
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6C9A
+name = "PrinterChars"
+type = "Integer"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6C9E
+name = "ScrollCapture"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x5B00
+name = "LastRemoteColor"
+type = "Word"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x169E
+name = "InitialLineCount"
+type = "Word"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x5AE0
+name = "RemoteLineFeeds"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x5E94
+name = "SnoopBuffer"
+type = "array[1..1024] of Char"
+size = 1024
+unit = "TERMIO"
+
+[[global]]
+offset = 0x6294
+name = "SnoopedChars"
+type = "Integer"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x057E
+name = "AnsiPalette"
+type = "array[0..7] of Byte"
+size = 8
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0576
+name = "ForegroundPalette"
+type = "array[0..7] of Byte"
+size = 8
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0564
+name = "AnsiColumns"
+type = "Word"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0566
+name = "AnsiRows"
+type = "Word"
+size = 2
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0562
+name = "IgnoreAnsiMode"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0568
+name = "InverseVideo"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x0569
+name = "Highlight"
+type = "Boolean"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x056A
+name = "SavedCursorX"
+type = "Byte"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x056B
+name = "SavedCursorY"
+type = "Byte"
+size = 1
+unit = "TERMIO"
+
+[[global]]
+offset = 0x056E
+name = "RenditionPalette"
+type = "array[0..7] of Byte"
+size = 8
+unit = "TERMIO"
+
+[[global]]
+offset = 0x561A
+name = "SessionEnded"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x0586
+name = "UartTypeString"
+type = "array[UartType] of String[11]"
+size = 60
+unit = "APUART"
+
+[[global]]
+unit = "VARS"
+name = "FileAreaData"
+offset = 0xC972
+size = 128
+
+[[global]]
+unit = "VARS"
+name = "UploadData"
+offset = 0xC872
+size = 128
+
+[[global]]
+unit = "VARS"
+name = "ScanCount"
+offset = 0x5C58
+size = 1
+
+[[global]]
+unit = "VARS"
+name = "CurArea"
+offset = 0x7030
+size = 2
+
+[[global]]
+unit = "VARS"
+name = "SysopScan"
+offset = 0x5C59
+size = 1
+
+[[global]]
+unit = "VARS"
+name = "TransferDirectory"
+offset = 0x6D5F
+size = 128
+
+[[global]]
+offset = 0x4E68
+name = "ExitStack"
+type = "array[0..25] of Pointer"
+size = 104
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x4ED0
+name = "ExitStackDepth"
+type = "Integer"
+size = 2
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x1678
+name = "TimeSuffix"
+type = "array[Boolean] of String[2]"
+size = 6
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x167E
+name = "InvalidFileChars"
+type = "set of Char"
+size = 32
+unit = "GENSUBS"
+
+[[global]]
+offset = 0x293E
+name = "IndexPathStack"
+type = "PathLinkPtr"
+size = 4
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x2942
+name = "DataPathStack"
+type = "PathLinkPtr"
+size = 4
+unit = "MSGBASE"
+
+[[global]]
+offset = 0xDD49
+name = "UseSound"
+type = "Boolean"
+size = 1
+unit = "MSGBASE"
+
+[[global]]
+offset = 0x5A0A
+name = "ScanConfig"
+type = "Byte"
+size = 1
+unit = "MSGBASE"
+
+[[global]]
+offset = 0xB6C0
+name = "CurAreaName"
+type = "MStr"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x4FD8
+name = "SpareText"
+type = "Text"
+size = 256
+comment = "Direct terminal output stream referenced by the ANSI editor."
+
+[[global]]
+offset = 0x1E12
+name = "InitIndex"
+type = "Integer"
+size = 2
+unit = "INIT"
+
+[[global]]
+offset = 0x52DA
+name = "NumberStrings"
+type = "array[0..9] of String[80]"
+size = 810
+unit = "INIT"
+
+[[global]]
+offset = 0x5B0A
+name = "StartupVideoSegment"
+type = "Word"
+size = 2
+unit = "INIT"
+
+[[global]]
+offset = 0x5C68
+name = "DszLogPath"
+type = "String[80]"
+size = 81
+unit = "VARS"
+
+[[global]]
+offset = 0x5ACE
+name = "StartupUserNumber"
+type = "Integer"
+size = 2
+unit = "INIT"
+
+[[global]]
+offset = 0x5CE3
+name = "InitSpare1"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5D46
+name = "InitSpare2"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5CEC
+name = "InitSpare3"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5AD1
+name = "InitSpare4"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5AD0
+name = "CheckSysopPw"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AE1
+name = "LogonReset"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x574D
+name = "ArqConnect"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5AD8
+name = "InitSpare5"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5CED
+name = "InitSpare6"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5CF2
+name = "InitSpare7"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5CEF
+name = "InitSpare8"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5E72
+name = "QuietXfer"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x5E73
+name = "SkipNewscan"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x2C21
+name = "InitSpare9"
+type = "Boolean"
+size = 1
+unit = "INIT"
+
+[[global]]
+offset = 0x4FD8
+name = "Direct"
+type = "Text"
+size = 256
+unit = "INIT"
+
+[[global]]
+offset = 0xC872
+name = "StartupFiles"
+type = "array[1..10] of File"
+size = 1280
+unit = "VARS"
+
+[[global]]
+offset = 0x4FD8
+name = "DirectOut"
+type = "Text"
+size = 256
+unit = "VARS"
+comment = "Direct terminal output stream referenced by the ANSI editor."
+
+[[global]]
+offset = 0x5C5C
+name = "LiteralInput"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5D46
+name = "FullScreen"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5AD1
+name = "nochain"
+type = "Boolean"
+size = 1
+unit = "VARS"
+comment = "Preserves semicolons in chained keyboard input when set."
+
+[[global]]
+offset = 0x2324
+name = "FileLookupFailed"
+type = "Boolean"
+size = 1
+unit = "XFERUTIL"
+
+[[global]]
+offset = 0x2326
+name = "FailedDownloadTail"
+type = "PFailedDownload"
+size = 4
+unit = "XFERUTIL"
+
+[[global]]
+offset = 0x232A
+name = "FailedDownloadHead"
+type = "PFailedDownload"
+size = 4
+unit = "XFERUTIL"
+
+[[global]]
+offset = 0x6DEC
+name = "NoCharge"
+type = "Boolean"
+size = 1
+unit = "XFERUTIL"
+comment = "Suppresses the file-point check. Producer is unconfirmed."
+
+[[global]]
+offset = 0xB6E0
+name = "CurrentConferenceName"
+type = "String[80]"
+size = 81
+unit = "XFERUTIL"
+comment = "Compared with CAE.CNF. Overlaps the baseline ScrollKeys range in the registry. Original ownership and bound are unconfirmed."
+
+[[global]]
+offset = 0x6DF3
+name = "CurrentDirectoryBase"
+type = "String[80]"
+size = 81
+unit = "XFERUTIL"
+
+[[global]]
+offset = 0x2D84
+name = "LTTT"
+type = "L_Display"
+size = 82
+unit = "LISTTTT5"
+comment = "TechnoJock list display options initialized by Default_Settings."
+
+[[global]]
+offset = 0x2ED8
+name = "L_UserHook"
+type = "Pointer"
+size = 4
+unit = "LISTTTT5"
+
+[[global]]
+offset = 0x4ED2
+name = "FirstVariable"
+type = "Byte"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0xC855
+name = "LastVariable"
+type = "Byte"
+size = 1
+unit = "SUBS1"
+
+[[global]]
+offset = 0x1FBE
+name = "QwkFlag"
+type = "Boolean"
+size = 1
+unit = "QWKMAIL"
+
+[[global]]
+offset = 0x1FC0
+name = "QwkMessageCount"
+type = "Word"
+size = 2
+unit = "QWKMAIL"
+
+[[global]]
+offset = 0x1FC2
+name = "QwkScanMode"
+type = "Char"
+size = 1
+unit = "QWKMAIL"
+
+[[global]]
+offset = 0x1FC4
+name = "QwkCutoff"
+type = "LongInt"
+size = 4
+unit = "QWKMAIL"
+
+[[global]]
+offset = 0x5C5E
+name = "QwkPending"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x03A2
+name = "QwkSpaces"
+type = "array[1..12] of Char"
+size = 12
+unit = "QWKMAIL"
+
+[[global]]
+offset = 0x5C02
+name = "NodeChatPrompt"
+type = "String[80]"
+size = 81
+unit = "VARS"
+
+[[global]]
+offset = 0x5E74
+name = "ConnectParams"
+type = "String[30]"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x5E70
+name = "LocalLogin"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x6CA2
+name = "SysopLoginName"
+type = "String[30]"
+size = 31
+unit = "VARS"
+
+[[global]]
+offset = 0x5724
+name = "ConnHST"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x5726
+name = "ConnV32"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x5727
+name = "ConnV42"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x5728
+name = "ConnV32bis"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x5729
+name = "ConnV42bis"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x572A
+name = "ConnREL"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x572B
+name = "ConnMNP5"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x572C
+name = "ConnLAPM"
+type = "Boolean"
+size = 1
+unit = "WAITCALL"
+
+[[global]]
+offset = 0x1FD2
+name = "SysopApplication"
+type = "Boolean"
+size = 1
+unit = "NEWUSER"
+
+[[global]]
+offset = 0x042A
+name = "MasterSearchFlag"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x1FD0
+name = "SearchMatches"
+type = "Word"
+size = 2
+unit = "FILELIST"
+
+[[global]]
+offset = 0x6F8A
+name = "CurrentTransferList"
+type = "String[80]"
+size = 81
+unit = "VARS"
+
+[[global]]
+offset = 0xC856
+name = "IncomingHead"
+type = "MailLinkPtr"
+size = 4
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC85A
+name = "OutgoingHead"
+type = "MailLinkPtr"
+size = 4
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC866
+name = "MessageOffset"
+type = "LongInt"
+size = 4
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC86A
+name = "MessageSize"
+type = "LongInt"
+size = 4
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC85E
+name = "IncomingCount"
+type = "Word"
+size = 2
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC860
+name = "OutgoingCount"
+type = "Word"
+size = 2
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC862
+name = "UnreadCount"
+type = "Word"
+size = 2
+unit = "EMAIL"
+
+[[global]]
+offset = 0xC864
+name = "FirstUnread"
+type = "Word"
+size = 2
+unit = "EMAIL"
+
+[[global]]
+offset = 0x23A2
+name = "CurrentConferenceFile"
+type = "String[79]"
+size = 80
+unit = "CONFEDIT"
+
+[[global]]
+offset = 0x1FD4
+name = "ScriptFiles"
+type = "ScriptNames"
+size = 52
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2008
+name = "ReturnPositions"
+type = "ScriptPositions"
+size = 16
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2018
+name = "ReturnLabels"
+type = "array[1..6] of String[20]"
+size = 126
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2096
+name = "IncludeDepth"
+type = "Byte"
+size = 1
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2097
+name = "ReturnDepth"
+type = "Byte"
+size = 1
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2098
+name = "LoopDepth"
+type = "Byte"
+size = 1
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x209A
+name = "ScriptFile"
+type = "File"
+size = 128
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x211A
+name = "ScriptError"
+type = "Boolean"
+size = 1
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x211C
+name = "ScriptBuffer"
+type = "array[1..512] of Char"
+size = 512
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x231C
+name = "BufferCount"
+type = "Integer"
+size = 2
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x231E
+name = "BufferIndex"
+type = "Integer"
+size = 2
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2320
+name = "NextPosition"
+type = "LongInt"
+size = 4
+unit = "INFOSCR"
+
+[[global]]
+offset = 0x2F1E
+name = "CachedEntries"
+type = "array[1..100] of TextCacheEntry"
+size = 1000
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x3306
+name = "CachedText"
+type = "array[1..2048] of Char"
+size = 2048
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x3B06
+name = "CachedTextLocations"
+type = "array[1..100] of TextCacheLocation"
+size = 400
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0xB69E
+name = "LastMessageID"
+type = "Integer"
+size = 2
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0x532B
+name = "Params"
+type = "MessageParameters"
+size = 810
+unit = "LANGTEXT"
+
+[[global]]
+offset = 0xCA72
+name = "SpecsFile"
+type = "File of UserSpecsRec"
+size = 128
+unit = "USEREDIT"
+
+[[global]]
+offset = 0x03F6
+name = "DefaultSpecs"
+type = "UserSpecsRec"
+size = 51
+unit = "USEREDIT"
+
+[[global]]
+offset = 0x5C57
+name = "NextMenu"
+type = "Byte"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x1930
+name = "Timer"
+type = "^LongInt"
+size = 4
+unit = "CELERITY"
+
+[[global]]
+offset = 0x1934
+name = "StartLogin"
+type = "Boolean"
+size = 1
+unit = "CELERITY"
+
+[[global]]
+offset = 0x1936
+name = "I"
+type = "Word"
+size = 2
+unit = "CELERITY"
+
+[[global]]
+offset = 0x1938
+name = "ParamIndex"
+type = "Integer"
+size = 2
+unit = "CELERITY"
+
+[[global]]
+offset = 0x193A
+name = "StartupMode"
+type = "Word"
+size = 2
+unit = "CELERITY"
+
+[[global]]
+offset = 0x193C
+name = "Command"
+type = "String[15]"
+size = 16
+unit = "CELERITY"
+
+[[global]]
+offset = 0x194C
+name = "KeyField"
+type = "String[4]"
+size = 5
+unit = "CELERITY"
+
+[[global]]
+offset = 0x51DA
+name = "KeyBuffer"
+type = "ByteBlock"
+size = 256
+unit = "CELERITY"
+
+[[global]]
+offset = 0xB68E
+name = "DateLicensed"
+type = "LongInt"
+size = 4
+unit = "CELERITY"
+
+[[global]]
+offset = 0xB692
+name = "DateValidTo"
+type = "LongInt"
+size = 4
+unit = "CELERITY"
+
+[[global]]
+offset = 0xB696
+name = "DateExpires"
+type = "LongInt"
+size = 4
+unit = "CELERITY"
+
+[[global]]
+offset = 0xB69A
+name = "EvaluationKey"
+type = "Boolean"
+size = 1
+unit = "CELERITY"
+
+[[global]]
+offset = 0x5DA2
+name = "KeyFailure"
+type = "Boolean"
+size = 1
+unit = "CELERITY"
+
+[[global]]
+offset = 0x5ADF
+name = "LocalCommand"
+type = "Boolean"
+size = 1
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x5DA5
+name = "StartupFlag"
+type = "Boolean"
+size = 1
+unit = "CELERITY"
+
+[[global]]
+offset = 0x5CB9
+name = "ActivityFlag"
+type = "Boolean"
+size = 1
+unit = "CELERITY"
+[[global]]
+offset = 0x2350
+name = "NoMemory"
+type = "Boolean"
+size = 1
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x042C
+name = "DHelpStr"
+type = "String[2]"
+size = 3
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0430
+name = "DToggleStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0436
+name = "DZoomStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x043C
+name = "DJumpParentStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0442
+name = "DChangeDirStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0448
+name = "DSortOrderStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x044E
+name = "DSortSizeStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0454
+name = "DSortNameStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x045A
+name = "DSortExtStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0460
+name = "DSortTimeStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x0466
+name = "DSortDOSStr"
+type = "String[5]"
+size = 6
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x046C
+name = "ShowValidationProfileAction"
+type = "TQValAction"
+size = 4
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5E59
+name = "SessionNaplps"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x5E5A
+name = "SessionRIP"
+type = "Boolean"
+size = 1
+unit = "VARS"
+
+[[global]]
+offset = 0x03AE
+name = "ColorNames"
+type = "array[0..8] of String[7]"
+size = 72
+unit = "CONFIGUR"
+
+[[global]]
+offset = 0x2332
+name = "DTTT"
+type = "DirDisplay"
+size = 28
+unit = "DIRTTT5"
+
+[[global]]
+offset = 0x6F2E
+name = "FileValidationAccess"
+type = "String[80]"
+size = 81
+unit = "FILEAREA"
+comment = "ACS expression checked before showing or downloading unvalidated files."
+
+[[global]]
+offset = 0x0470
+name = "DisplayExtensions"
+type = "array[1..6] of String[3]"
+size = 24
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xE0AA
+name = "lastprompt"
+type = "String"
+size = 256
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5A9E
+name = "FancyYN"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AD5
+name = "SplitPending"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AD6
+name = "ChatType3"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5ADA
+name = "HotkeyFlag"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xE7B3
+name = "KeysLocked"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AD7
+name = "UnusedFlagA"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AD9
+name = "UnusedFlagB"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AE9
+name = "BangCodes"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AF2
+name = "InAtCode"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AF4
+name = "AtCode"
+type = "String[5]"
+size = 6
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x59AD
+name = "InputColor"
+type = "Byte"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x59B3
+name = "DateInput"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5CF1
+name = "SlashSeen"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5A52
+name = "EstCps"
+type = "Word"
+size = 2
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AA3
+name = "CheckMsgs"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5C60
+name = "LastMinute"
+type = "Integer"
+size = 2
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xD21B
+name = "ForceCheck"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5A9F
+name = "StatusLine"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xDE5E
+name = "MasterPw"
+type = "String"
+size = 256
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xB688
+name = "FileScanSince"
+type = "LongInt"
+size = 4
+unit = "VARS"
+
+[[global]]
+offset = 0x1A26
+name = "AnsiDetect"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1A27
+name = "AvtDetect"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1A28
+name = "TermDetect"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1A29
+name = "RipDetect"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1A2A
+name = "NaplpsDetect"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1DAC
+name = "ShellDone"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1DAD
+name = "ShellApply"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1DAE
+name = "ShellUsed"
+type = "array[1..5] of Boolean"
+size = 5
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1DB3
+name = "LoggedIn"
+type = "Boolean"
+size = 1
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1DB4
+name = "ShellPasswords"
+type = "array[1..3] of String[30]"
+size = 93
+unit = "GETLOGIN"
+
+[[global]]
+offset = 0x1A2C
+name = "SavedUser"
+type = "UserRec"
+size = 896
+unit = "GETLOGIN"
+[[global]]
+offset = 0x1E1C
+name = "VoteFile"
+type = "String[80]"
+size = 81
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x1E6E
+name = "BbsListFile"
+type = "String[80]"
+size = 81
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x1EC0
+name = "ArtFile"
+type = "String[80]"
+size = 81
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x1F12
+name = "DoorFile"
+type = "String[80]"
+size = 81
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x1F64
+name = "NewsFile"
+type = "String[80]"
+size = 81
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x2936
+name = "ScanPrevMsg"
+type = "LongInt"
+size = 4
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x293A
+name = "ScanCurrentMsg"
+type = "LongInt"
+size = 4
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x2946
+name = "MessageMenuActive"
+type = "Boolean"
+size = 1
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x5C56
+name = "MainLevelActive"
+type = "Boolean"
+size = 1
+unit = "MENUCMD"
+
+[[global]]
+offset = 0x5A54
+name = "CpsSampleCount"
+type = "Word"
+size = 2
+unit = "PROTOCOL"
+[[global]]
+offset = 0x7034
+name = "BatchFiles"
+type = "FileNetBatch"
+size = 18003
+unit = "PROTOCOL"
+
+[[global]]
+offset = 0x2C21
+name = "BackDoor"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5CB9
+name = "PageCount"
+type = "Byte"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x4ED4
+name = "ScrollLine"
+type = "Integer"
+size = 2
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x16A2
+name = "PageSlack"
+type = "Integer"
+size = 2
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x16A0
+name = "PageOffset"
+type = "Integer"
+size = 2
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AD0
+name = "SplitEcho"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5CEC
+name = "DateMode"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5AE1
+name = "ChatFlag"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0x5DA2
+name = "Tampered"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"
+
+[[global]]
+offset = 0xB69A
+name = "NoNodes"
+type = "Boolean"
+size = 1
+unit = "MAINCORE"

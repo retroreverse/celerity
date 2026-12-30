@@ -1,0 +1,6225 @@
+{
+  "exe": "<workspace>/celerity204-decomp/original/CELERITY.EXE",
+  "ovr": "<workspace>/celerity204-decomp/original/CELERITY.OVR",
+  "dgroup_para": 6775,
+  "donors": {
+    "777": "<bbs-lineage>/srcx2/777__777.zip",
+    "faq": "<bbs-lineage>/srcx2/FAQ__faq-s.zip",
+    "cyanide": "<bbs-lineage>/srcx2/CYANIDE__cyanide.zip",
+    "tcs": "<bbs-lineage>/srcx2/TCS__tcs150.zip",
+    "vis2orig": "<bbs-archive>/vis2orig",
+    "pipeline": "<bbs-lineage>/srcx2/PIPELINE__pipe05bs.zip"
+  },
+  "donor_file_count": 587,
+  "directive_summary": {
+    "777": [
+      [
+        "S-,R-,V-,D-",
+        11
+      ],
+      [
+        "I-",
+        3
+      ],
+      [
+        "V-",
+        2
+      ],
+      [
+        "F+",
+        2
+      ],
+      [
+        "I+",
+        2
+      ],
+      [
+        "R-,S-,I-,D-,V-,B-",
+        2
+      ],
+      [
+        "F-",
+        1
+      ],
+      [
+        "R-,S-,F-,O-,I-,B-",
+        1
+      ]
+    ],
+    "faq": [
+      [
+        "R-,S+,I+,D+,F-,V-,B-,N-,L-",
+        1
+      ],
+      [
+        "R-,S-,F-,O-,I-,B-",
+        1
+      ],
+      [
+        "I+,N-,V-,B-,S-,R-,D-,L-",
+        1
+      ],
+      [
+        "R-,S-,I-,D-,F+,V-,B-,L+",
+        1
+      ],
+      [
+        "R-,S-,I-,D-,F+,V-,B-,N-,L+",
+        1
+      ],
+      [
+        "R-,S-,I-,D-,V-,B-,L+",
+        1
+      ],
+      [
+        "F+",
+        1
+      ],
+      [
+        "R-,S-,I-,D-,V-,B-",
+        1
+      ]
+    ],
+    "cyanide": [
+      [
+        "I-",
+        3
+      ],
+      [
+        "I+",
+        3
+      ],
+      [
+        "R-,S-,I-,D-,V-,B-",
+        2
+      ],
+      [
+        "O+",
+        2
+      ],
+      [
+        "R-,S-,F-,O-,I-,B-",
+        1
+      ],
+      [
+        "R-,S-,I-,D+,V-,B-",
+        1
+      ],
+      [
+        "F+",
+        1
+      ],
+      [
+        "I+,N-,V-,B-,S-,R-,D-,L-",
+        1
+      ]
+    ],
+    "tcs": [
+      [
+        "R-,S-,I-,D-,V-,B-",
+        2
+      ],
+      [
+        "R-,S-,I-,D+,V-,B-",
+        1
+      ],
+      [
+        "F+",
+        1
+      ]
+    ],
+    "vis2orig": [
+      [
+        "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+",
+        24
+      ],
+      [
+        "I-",
+        10
+      ],
+      [
+        "S-,R-,V-",
+        6
+      ],
+      [
+        "D-",
+        6
+      ],
+      [
+        "R-,S-,I-,D-,F+,V-,B-,N-,L+,O+",
+        5
+      ],
+      [
+        "B-",
+        5
+      ],
+      [
+        "F+",
+        4
+      ],
+      [
+        "R-,S-,I-,D-,F-,V-,B-,N-,L+",
+        4
+      ]
+    ],
+    "pipeline": [
+      [
+        "A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+,Y-",
+        1
+      ],
+      [
+        "O-",
+        1
+      ]
+    ]
+  },
+  "units": [
+    {
+      "id": "CELERITY",
+      "kind": "program",
+      "segment": 0,
+      "overlay_index": null,
+      "size": 5424,
+      "entries": 0,
+      "literal_count": 33,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES00",
+      "kind": "resident",
+      "segment": 339,
+      "overlay_index": null,
+      "size": 1952,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES01",
+      "kind": "resident",
+      "segment": 724,
+      "overlay_index": null,
+      "size": 29280,
+      "entries": 0,
+      "literal_count": 59,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "score": 8.63,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Cannot find"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "score": 8.63,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Cannot find"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAIN.PAS",
+          "unit_name": "MAIN",
+          "score": 7.52,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "[ Break ]"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NETSTUFF.PAS",
+          "unit_name": "NETSTUFF",
+          "score": 5.85,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "[Enter]"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "name": "Uploadmsg",
+          "signature": "function Uploadmsg(Txt,Mail : Sstr) : Longint;",
+          "start_line": 67,
+          "end_line": 140,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Cannot find"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "name": "UploadMsg",
+          "signature": "function UploadMsg(Txt, Mail : SStr) : Longint;",
+          "start_line": 104,
+          "end_line": 154,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Cannot find"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAIN.PAS",
+          "unit_name": "MAIN",
+          "name": "breakout",
+          "signature": "procedure breakout;",
+          "start_line": 46,
+          "end_line": 69,
+          "score": 10.8,
+          "hits": 1,
+          "sample_literals": [
+            "[ Break ]"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NETSTUFF.PAS",
+          "unit_name": "NETSTUFF",
+          "name": "Connected",
+          "signature": "function Connected: Boolean;",
+          "start_line": 449,
+          "end_line": 469,
+          "score": 8.4,
+          "hits": 1,
+          "sample_literals": [
+            "[Enter]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RES02",
+      "kind": "resident",
+      "segment": 2600,
+      "overlay_index": null,
+      "size": 18096,
+      "entries": 0,
+      "literal_count": 93,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "score": 6.28,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "USERNOTE"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/PIPETOSS.PAS",
+          "unit_name": "PIPETOSS",
+          "score": 6.28,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "USERNOTE"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 163,
+          "end_line": 393,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "USERNOTE"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/PIPETOSS.PAS",
+          "unit_name": "PIPETOSS",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 165,
+          "end_line": 395,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "USERNOTE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RES03",
+      "kind": "resident",
+      "segment": 3750,
+      "overlay_index": null,
+      "size": 7936,
+      "entries": 0,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES04",
+      "kind": "resident",
+      "segment": 4264,
+      "overlay_index": null,
+      "size": 1632,
+      "entries": 0,
+      "literal_count": 3,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES05",
+      "kind": "resident",
+      "segment": 4369,
+      "overlay_index": null,
+      "size": 336,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES06",
+      "kind": "resident",
+      "segment": 4393,
+      "overlay_index": null,
+      "size": 8304,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES07",
+      "kind": "resident",
+      "segment": 4997,
+      "overlay_index": null,
+      "size": 80,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES08",
+      "kind": "resident",
+      "segment": 5002,
+      "overlay_index": null,
+      "size": 96,
+      "entries": 0,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES09",
+      "kind": "resident",
+      "segment": 5008,
+      "overlay_index": null,
+      "size": 16,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES10",
+      "kind": "resident",
+      "segment": 5009,
+      "overlay_index": null,
+      "size": 1584,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES11",
+      "kind": "resident",
+      "segment": 5108,
+      "overlay_index": null,
+      "size": 2528,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES12",
+      "kind": "resident",
+      "segment": 5266,
+      "overlay_index": null,
+      "size": 64,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES13",
+      "kind": "resident",
+      "segment": 5270,
+      "overlay_index": null,
+      "size": 1232,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES14",
+      "kind": "resident",
+      "segment": 5347,
+      "overlay_index": null,
+      "size": 1568,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES15",
+      "kind": "resident",
+      "segment": 5445,
+      "overlay_index": null,
+      "size": 272,
+      "entries": 0,
+      "literal_count": 3,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "RES16",
+      "kind": "resident",
+      "segment": 5462,
+      "overlay_index": null,
+      "size": 1376,
+      "entries": 0,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL00",
+      "kind": "overlay",
+      "segment": 461,
+      "overlay_index": 0,
+      "size": 15,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL01",
+      "kind": "overlay",
+      "segment": 464,
+      "overlay_index": 1,
+      "size": 165,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL02",
+      "kind": "overlay",
+      "segment": 467,
+      "overlay_index": 2,
+      "size": 153,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL03",
+      "kind": "overlay",
+      "segment": 470,
+      "overlay_index": 3,
+      "size": 5,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL04",
+      "kind": "overlay",
+      "segment": 473,
+      "overlay_index": 4,
+      "size": 96,
+      "entries": 2,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL05",
+      "kind": "overlay",
+      "segment": 476,
+      "overlay_index": 5,
+      "size": 29154,
+      "entries": 4,
+      "literal_count": 121,
+      "suggested_name": "WAITCALL",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "score": 53.19,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Executing timed event:",
+            "User connected at",
+            "Carrier On",
+            "Door.bat",
+            "CONNECT"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "score": 49.85,
+          "hits": 5,
+          "directives": [],
+          "sample_literals": [
+            "Executing timed event:",
+            "Waiting for Call",
+            "Answering Call",
+            "Door.bat",
+            "CONNECT"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "score": 24.79,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat",
+            "CONNECT"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAITCALL.PAS",
+          "unit_name": "MAITCALL",
+          "score": 24.79,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat",
+            "CONNECT"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 472,
+          "end_line": 488,
+          "score": 31.07,
+          "hits": 2,
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 670,
+          "end_line": 687,
+          "score": 31.07,
+          "hits": 2,
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 511,
+          "end_line": 527,
+          "score": 31.07,
+          "hits": 2,
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAITCALL.PAS",
+          "unit_name": "MAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 327,
+          "end_line": 342,
+          "score": 31.07,
+          "hits": 2,
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 323,
+          "end_line": 338,
+          "score": 31.07,
+          "hits": 2,
+          "sample_literals": [
+            "Executing timed event:",
+            "Door.bat"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "dotimedevent",
+          "signature": "procedure dotimedevent;",
+          "start_line": 369,
+          "end_line": 386,
+          "score": 22.58,
+          "hits": 1,
+          "sample_literals": [
+            "Executing timed event:"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "DoTimedEvent",
+          "signature": "procedure DoTimedEvent;",
+          "start_line": 236,
+          "end_line": 245,
+          "score": 22.58,
+          "hits": 1,
+          "sample_literals": [
+            "Executing timed event:"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/WAITCALL.PAS",
+          "unit_name": "WAITCALL",
+          "name": "connectcode",
+          "signature": "procedure connectcode(k:char);",
+          "start_line": 661,
+          "end_line": 945,
+          "score": 20.39,
+          "hits": 2,
+          "sample_literals": [
+            "Carrier On",
+            "Exiting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL06",
+      "kind": "overlay",
+      "segment": 482,
+      "overlay_index": 6,
+      "size": 34280,
+      "entries": 4,
+      "literal_count": 122,
+      "suggested_name": "GETLOGIN",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 91.72,
+          "hits": 10,
+          "directives": [],
+          "sample_literals": [
+            "Directory of  C:\\BBS",
+            "Apply for Access",
+            "Terminal: ANSI",
+            "Leave Feedback",
+            "New Net Buddy!"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 85.75,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Directory of  C:\\BBS",
+            "Volume in drive C is",
+            "Apply for Access",
+            "Leave Feedback",
+            "Prelogon.BBS"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "score": 53.34,
+          "hits": 7,
+          "directives": [],
+          "sample_literals": [
+            "Apply for Access",
+            "Leave Feedback",
+            "Prelogon.BBS",
+            "COMMAND.COM",
+            "System.Not"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 43.25,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Apply for Access",
+            "Prelogon.BBS",
+            "COMMAND.COM",
+            "System.Not",
+            "COMMAND"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixhelp",
+          "signature": "procedure matrixhelp;",
+          "start_line": 553,
+          "end_line": 619,
+          "score": 78.58,
+          "hits": 4,
+          "sample_literals": [
+            "Directory of  C:\\BBS",
+            "Volume in drive C is",
+            "Apply for Access",
+            "Leave Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixhelp",
+          "signature": "procedure matrixhelp;",
+          "start_line": 672,
+          "end_line": 799,
+          "score": 54.59,
+          "hits": 3,
+          "sample_literals": [
+            "Directory of  C:\\BBS",
+            "Apply for Access",
+            "Leave Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "waitfor",
+          "signature": "function waitfor(what:lstr):boolean;",
+          "start_line": 1710,
+          "end_line": 1862,
+          "score": 44.73,
+          "hits": 3,
+          "sample_literals": [
+            "Terminal: ANSI",
+            "New Net Buddy!",
+            "Prelogon.BBS"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "pop_box",
+          "signature": "procedure pop_box;",
+          "start_line": 1114,
+          "end_line": 1391,
+          "score": 34.1,
+          "hits": 3,
+          "sample_literals": [
+            "New Net Buddy!",
+            "COMMAND.COM",
+            "COMMAND"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "name": "matrixhelp",
+          "signature": "procedure matrixhelp;",
+          "start_line": 495,
+          "end_line": 561,
+          "score": 31.61,
+          "hits": 2,
+          "sample_literals": [
+            "Apply for Access",
+            "Leave Feedback"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixhelp",
+          "signature": "procedure matrixhelp;",
+          "start_line": 354,
+          "end_line": 378,
+          "score": 31.61,
+          "hits": 2,
+          "sample_literals": [
+            "Apply for Access",
+            "Leave Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "reg",
+          "signature": "procedure reg;",
+          "start_line": 1187,
+          "end_line": 1374,
+          "score": 29.72,
+          "hits": 3,
+          "sample_literals": [
+            "Prelogon.BBS",
+            "System.Not",
+            "[Local]"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "name": "reg",
+          "signature": "procedure reg;",
+          "start_line": 1037,
+          "end_line": 1300,
+          "score": 29.72,
+          "hits": 3,
+          "sample_literals": [
+            "Prelogon.BBS",
+            "System.Not",
+            "[Local]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL07",
+      "kind": "overlay",
+      "segment": 486,
+      "overlay_index": 7,
+      "size": 13251,
+      "entries": 9,
+      "literal_count": 127,
+      "suggested_name": "INIT",
+      "file_matches": [
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 105.75,
+          "hits": 10,
+          "directives": [],
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ...",
+            "Time per day has non-positive entries",
+            "Configuration Errors:",
+            "Co-Sysop Level",
+            "input time out"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 101.86,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ...",
+            "Time per day has non-positive entries",
+            "Configuration Errors:",
+            "Co-Sysop Level",
+            "input time out"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 101.86,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ...",
+            "Time per day has non-positive entries",
+            "Configuration Errors:",
+            "Co-Sysop Level",
+            "input time out"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "INIT.PAS",
+          "unit_name": "INIT",
+          "score": 56.74,
+          "hits": 5,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Configuration Errors:",
+            "Co-Sysop Level",
+            "DIRECT-IN",
+            "DIRECT"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "isinteger",
+          "signature": "procedure isinteger(n,r1,r2:longint;",
+          "start_line": 70,
+          "end_line": 96,
+          "score": 73.56,
+          "hits": 4,
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Co-Sysop Level",
+            "input time out",
+            "COM: port"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "isinteger",
+          "signature": "procedure isinteger(n,r1,r2:integer;",
+          "start_line": 59,
+          "end_line": 83,
+          "score": 73.56,
+          "hits": 4,
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Co-Sysop Level",
+            "input time out",
+            "COM: port"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "isinteger",
+          "signature": "procedure isinteger(n,r1,r2:integer;",
+          "start_line": 54,
+          "end_line": 80,
+          "score": 73.56,
+          "hits": 4,
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Co-Sysop Level",
+            "input time out",
+            "COM: port"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "dothat",
+          "signature": "procedure dothat(name:lstr);",
+          "start_line": 67,
+          "end_line": 112,
+          "score": 63.55,
+          "hits": 3,
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Co-Sysop Level",
+            "input time out"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "INIT.PAS",
+          "unit_name": "INIT",
+          "name": "isword",
+          "signature": "procedure isword(n,r1,r2:word;",
+          "start_line": 179,
+          "end_line": 219,
+          "score": 48.36,
+          "hits": 2,
+          "sample_literals": [
+            "Time per day has non-positive entries",
+            "Co-Sysop Level"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "autodeletesyslog",
+          "signature": "procedure autodeletesyslog;",
+          "start_line": 264,
+          "end_line": 296,
+          "score": 35.61,
+          "hits": 1,
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ..."
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "autodeletesyslog",
+          "signature": "procedure autodeletesyslog;",
+          "start_line": 250,
+          "end_line": 281,
+          "score": 35.61,
+          "hits": 1,
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ..."
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "autodeletesyslog",
+          "signature": "procedure autodeletesyslog;",
+          "start_line": 252,
+          "end_line": 283,
+          "score": 35.61,
+          "hits": 1,
+          "sample_literals": [
+            "Auto-deleting System Log - please stand by ..."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL08",
+      "kind": "overlay",
+      "segment": 491,
+      "overlay_index": 8,
+      "size": 5,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL09",
+      "kind": "overlay",
+      "segment": 494,
+      "overlay_index": 9,
+      "size": 12313,
+      "entries": 3,
+      "literal_count": 44,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/CHRIS.PAS",
+          "unit_name": "CHRIS",
+          "score": 16.12,
+          "hits": 2,
+          "directives": [
+            "V-"
+          ],
+          "sample_literals": [
+            "NO DIALTONE",
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/CIBC.PAS",
+          "unit_name": "CIBC",
+          "score": 16.12,
+          "hits": 2,
+          "directives": [
+            "V-"
+          ],
+          "sample_literals": [
+            "NO DIALTONE",
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NETSTUFF.PAS",
+          "unit_name": "NETSTUFF",
+          "score": 7.49,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/CHRIS.PAS",
+          "unit_name": "CHRIS",
+          "name": "Dialit",
+          "signature": "procedure Dialit;",
+          "start_line": 150,
+          "end_line": 179,
+          "score": 24.68,
+          "hits": 2,
+          "sample_literals": [
+            "NO DIALTONE",
+            "NO CARRIER"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NETSTUFF.PAS",
+          "unit_name": "NETSTUFF",
+          "name": "Busy",
+          "signature": "function Busy:Boolean;",
+          "start_line": 580,
+          "end_line": 661,
+          "score": 11.49,
+          "hits": 1,
+          "sample_literals": [
+            "NO CARRIER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL10",
+      "kind": "overlay",
+      "segment": 497,
+      "overlay_index": 10,
+      "size": 5,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL11",
+      "kind": "overlay",
+      "segment": 500,
+      "overlay_index": 11,
+      "size": 2066,
+      "entries": 2,
+      "literal_count": 4,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL12",
+      "kind": "overlay",
+      "segment": 503,
+      "overlay_index": 12,
+      "size": 31983,
+      "entries": 7,
+      "literal_count": 95,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "score": 21.32,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "Electronic Mail",
+            "Sysop Commands"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEBAK.PAS",
+          "unit_name": "FILEBAK",
+          "score": 17.03,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "File Newscan",
+            "File Sponsor"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "score": 17.03,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "File Newscan",
+            "File Sponsor"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "score": 17.03,
+          "hits": 2,
+          "directives": [],
+          "sample_literals": [
+            "File Newscan",
+            "File Sponsor"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "name": "mainmenuproc",
+          "signature": "procedure mainmenuproc;",
+          "start_line": 82,
+          "end_line": 209,
+          "score": 31.88,
+          "hits": 2,
+          "sample_literals": [
+            "Electronic Mail",
+            "Sysop Commands"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "EMAIL.PAS",
+          "unit_name": "EMAIL",
+          "name": "CreateAnnouncement",
+          "signature": "procedure CreateAnnouncement;",
+          "start_line": 815,
+          "end_line": 893,
+          "score": 16.69,
+          "hits": 1,
+          "sample_literals": [
+            "Electronic Mail"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/EMAIL.PAS",
+          "unit_name": "EMAIL",
+          "name": "CreateAnnouncement",
+          "signature": "procedure CreateAnnouncement;",
+          "start_line": 820,
+          "end_line": 898,
+          "score": 16.69,
+          "hits": 1,
+          "sample_literals": [
+            "Electronic Mail"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/NUV.PAS",
+          "unit_name": "NUV",
+          "name": "showuser",
+          "signature": "procedure showuser;",
+          "start_line": 51,
+          "end_line": 230,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_misc",
+          "signature": "procedure process_misc(func:edit_functions);",
+          "start_line": 693,
+          "end_line": 824,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_entry",
+          "signature": "procedure process_entry(func:edit_functions);",
+          "start_line": 830,
+          "end_line": 850,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_misc",
+          "signature": "procedure process_misc(func:edit_functions);",
+          "start_line": 807,
+          "end_line": 946,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_entry",
+          "signature": "procedure process_entry(func:edit_functions);",
+          "start_line": 952,
+          "end_line": 973,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL13",
+      "kind": "overlay",
+      "segment": 508,
+      "overlay_index": 13,
+      "size": 14140,
+      "entries": 12,
+      "literal_count": 28,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "score": 11.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "score": 11.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/PULLCHAT.PAS",
+          "unit_name": "PULLCHAT",
+          "score": 11.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "score": 11.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "name": "getsysopaccess",
+          "signature": "procedure getsysopaccess;",
+          "start_line": 471,
+          "end_line": 517,
+          "score": 17.36,
+          "hits": 1,
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "name": "getsysopaccess",
+          "signature": "procedure getsysopaccess;",
+          "start_line": 513,
+          "end_line": 562,
+          "score": 17.36,
+          "hits": 1,
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/PULLCHAT.PAS",
+          "unit_name": "PULLCHAT",
+          "name": "getsysopaccess",
+          "signature": "procedure getsysopaccess;",
+          "start_line": 494,
+          "end_line": 542,
+          "score": 17.36,
+          "hits": 1,
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/CHATSTUF.PAS",
+          "unit_name": "CHATSTUF",
+          "name": "getsysopaccess",
+          "signature": "procedure getsysopaccess;",
+          "start_line": 354,
+          "end_line": 398,
+          "score": 17.36,
+          "hits": 1,
+          "sample_literals": [
+            "Bulletin Section"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEBAK.PAS",
+          "unit_name": "FILEBAK",
+          "name": "yourudstatus",
+          "signature": "procedure yourudstatus;",
+          "start_line": 1901,
+          "end_line": 1945,
+          "score": 14.93,
+          "hits": 1,
+          "sample_literals": [
+            "Transfer Area"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/FILE2.PAS",
+          "unit_name": "FILE2",
+          "name": "yourudstatus",
+          "signature": "procedure yourudstatus;",
+          "start_line": 524,
+          "end_line": 613,
+          "score": 14.93,
+          "hits": 1,
+          "sample_literals": [
+            "Transfer Area"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "listbbs",
+          "signature": "procedure listbbs;",
+          "start_line": 1437,
+          "end_line": 1476,
+          "score": 8.68,
+          "hits": 1,
+          "sample_literals": [
+            "BBS List"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "bbslistsysop",
+          "signature": "procedure bbslistsysop;",
+          "start_line": 1747,
+          "end_line": 1814,
+          "score": 8.68,
+          "hits": 1,
+          "sample_literals": [
+            "BBS List"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL14",
+      "kind": "overlay",
+      "segment": 514,
+      "overlay_index": 14,
+      "size": 8854,
+      "entries": 15,
+      "literal_count": 10,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL15",
+      "kind": "overlay",
+      "segment": 521,
+      "overlay_index": 15,
+      "size": 2588,
+      "entries": 4,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILE3.PAS",
+          "unit_name": "FILE3",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "_DoFiles",
+          "signature": "procedure _DoFiles;",
+          "start_line": 244,
+          "end_line": 344,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 370,
+          "end_line": 522,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "EditUpload",
+          "signature": "procedure EditUpload;",
+          "start_line": 1583,
+          "end_line": 1653,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "name": "SortIt",
+          "signature": "procedure SortIt(Var ArofIt:Tp;",
+          "start_line": 64,
+          "end_line": 206,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 495,
+          "end_line": 692,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE4.PAS",
+          "unit_name": "FILE4",
+          "name": "EditUpload",
+          "signature": "procedure EditUpload;",
+          "start_line": 103,
+          "end_line": 174,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "name": "SortIt",
+          "signature": "procedure SortIt(Var ArofIt:Tp;",
+          "start_line": 63,
+          "end_line": 211,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL16",
+      "kind": "overlay",
+      "segment": 525,
+      "overlay_index": 16,
+      "size": 10,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL17",
+      "kind": "overlay",
+      "segment": 538,
+      "overlay_index": 17,
+      "size": 28,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL18",
+      "kind": "overlay",
+      "segment": 541,
+      "overlay_index": 18,
+      "size": 9987,
+      "entries": 3,
+      "literal_count": 29,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "INIT.PAS",
+          "unit_name": "INIT",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "Error!"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NODESTUF.PAS",
+          "unit_name": "NODESTUF",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "Error!"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Error!"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "INIT.PAS",
+          "unit_name": "INIT",
+          "name": "ispath",
+          "signature": "procedure ispath(var x:lstr;",
+          "start_line": 130,
+          "end_line": 159,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "Error!"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NODESTUF.PAS",
+          "unit_name": "NODESTUF",
+          "name": "IsPath",
+          "signature": "procedure IsPath(Var X : Lstr;",
+          "start_line": 53,
+          "end_line": 77,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "Error!"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "ispath",
+          "signature": "procedure ispath(VAR X : lstr;",
+          "start_line": 27,
+          "end_line": 42,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "Error!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL19",
+      "kind": "overlay",
+      "segment": 544,
+      "overlay_index": 19,
+      "size": 22400,
+      "entries": 5,
+      "literal_count": 165,
+      "suggested_name": "CONFIGUR",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "score": 76.19,
+          "hits": 10,
+          "directives": [],
+          "sample_literals": [
+            "Invalid color!  Valid colors are:",
+            "User Configuration",
+            "Background",
+            "Foreground",
+            "Linefeeds"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "score": 68.67,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Invalid color!  Valid colors are:",
+            "User Configuration",
+            "Background",
+            "Foreground",
+            "Invalid!"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "score": 68.67,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Invalid color!  Valid colors are:",
+            "User Configuration",
+            "Background",
+            "Foreground",
+            "Invalid!"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "score": 68.67,
+          "hits": 9,
+          "directives": [],
+          "sample_literals": [
+            "Invalid color!  Valid colors are:",
+            "User Configuration",
+            "Background",
+            "Foreground",
+            "Invalid!"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "getdisplaylen",
+          "signature": "procedure getdisplaylen;",
+          "start_line": 230,
+          "end_line": 241,
+          "score": 36.53,
+          "hits": 2,
+          "sample_literals": [
+            "Enter new display length:",
+            "Invalid!"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "getdisplaylen",
+          "signature": "procedure getdisplaylen;",
+          "start_line": 230,
+          "end_line": 241,
+          "score": 36.53,
+          "hits": 2,
+          "sample_literals": [
+            "Enter new display length:",
+            "Invalid!"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "badcolor",
+          "signature": "procedure badcolor;",
+          "start_line": 102,
+          "end_line": 118,
+          "score": 33.99,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid color!  Valid colors are:"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "badcolor",
+          "signature": "procedure badcolor;",
+          "start_line": 247,
+          "end_line": 263,
+          "score": 33.99,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid color!  Valid colors are:"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "badcolor",
+          "signature": "procedure badcolor;",
+          "start_line": 102,
+          "end_line": 118,
+          "score": 33.99,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid color!  Valid colors are:"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/NEWKFG.PAS",
+          "unit_name": "NEWKFG",
+          "name": "badcolor",
+          "signature": "procedure badcolor;",
+          "start_line": 102,
+          "end_line": 118,
+          "score": 33.99,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid color!  Valid colors are:"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "badcolor",
+          "signature": "procedure badcolor;",
+          "start_line": 102,
+          "end_line": 118,
+          "score": 33.99,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid color!  Valid colors are:"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/CONFIGUR.PAS",
+          "unit_name": "CONFIGUR",
+          "name": "getacolor",
+          "signature": "procedure getacolor(var q:integer;",
+          "start_line": 121,
+          "end_line": 153,
+          "score": 33.28,
+          "hits": 4,
+          "sample_literals": [
+            "Background",
+            "Foreground",
+            "Current",
+            "Color:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL20",
+      "kind": "overlay",
+      "segment": 548,
+      "overlay_index": 20,
+      "size": 6387,
+      "entries": 6,
+      "literal_count": 7,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "score": 13.37,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Transfer Section"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "name": "mainmenuproc",
+          "signature": "procedure mainmenuproc;",
+          "start_line": 82,
+          "end_line": 209,
+          "score": 19.19,
+          "hits": 1,
+          "sample_literals": [
+            "Transfer Section"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL21",
+      "kind": "overlay",
+      "segment": 552,
+      "overlay_index": 21,
+      "size": 2026,
+      "entries": 1,
+      "literal_count": 9,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL22",
+      "kind": "overlay",
+      "segment": 555,
+      "overlay_index": 22,
+      "size": 10525,
+      "entries": 15,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F+,V-,B-,N-,L+"
+          ],
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2219,
+          "end_line": 2422,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "GetSystem",
+          "signature": "function GetSystem: string;",
+          "start_line": 364,
+          "end_line": 376,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 1872,
+          "end_line": 2073,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "runext",
+          "signature": "procedure runext(var ret_code:integer;",
+          "start_line": 766,
+          "end_line": 786,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MSGBASE.PAS",
+          "unit_name": "MSGBASE",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2043,
+          "end_line": 2244,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 163,
+          "end_line": 393,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "StripSpaces",
+          "signature": "procedure StripSpaces(Str : String);",
+          "start_line": 78,
+          "end_line": 202,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/PIPETOSS.PAS",
+          "unit_name": "PIPETOSS",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 165,
+          "end_line": 395,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL23",
+      "kind": "overlay",
+      "segment": 562,
+      "overlay_index": 23,
+      "size": 5216,
+      "entries": 8,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL24",
+      "kind": "overlay",
+      "segment": 567,
+      "overlay_index": 24,
+      "size": 10390,
+      "entries": 3,
+      "literal_count": 15,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL25",
+      "kind": "overlay",
+      "segment": 570,
+      "overlay_index": 25,
+      "size": 18571,
+      "entries": 23,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL26",
+      "kind": "overlay",
+      "segment": 580,
+      "overlay_index": 26,
+      "size": 975,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL27",
+      "kind": "overlay",
+      "segment": 583,
+      "overlay_index": 27,
+      "size": 9658,
+      "entries": 2,
+      "literal_count": 11,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILE3.PAS",
+          "unit_name": "FILE3",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "_DoFiles",
+          "signature": "procedure _DoFiles;",
+          "start_line": 244,
+          "end_line": 344,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 370,
+          "end_line": 522,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "EditUpload",
+          "signature": "procedure EditUpload;",
+          "start_line": 1583,
+          "end_line": 1653,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "name": "SortIt",
+          "signature": "procedure SortIt(Var ArofIt:Tp;",
+          "start_line": 64,
+          "end_line": 206,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 495,
+          "end_line": 692,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE4.PAS",
+          "unit_name": "FILE4",
+          "name": "EditUpload",
+          "signature": "procedure EditUpload;",
+          "start_line": 103,
+          "end_line": 174,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "name": "SortIt",
+          "signature": "procedure SortIt(Var ArofIt:Tp;",
+          "start_line": 63,
+          "end_line": 211,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL28",
+      "kind": "overlay",
+      "segment": 586,
+      "overlay_index": 28,
+      "size": 4263,
+      "entries": 8,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL29",
+      "kind": "overlay",
+      "segment": 591,
+      "overlay_index": 29,
+      "size": 17538,
+      "entries": 7,
+      "literal_count": 4,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "DOORS.PAS",
+          "unit_name": "DOORS",
+          "score": 6.28,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "12/31/99"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/DOORS.PAS",
+          "unit_name": "DOORS",
+          "score": 6.28,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "12/31/99"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "write_door_sys",
+          "signature": "procedure write_door_sys(rname:boolean);",
+          "start_line": 107,
+          "end_line": 151,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "12/31/99"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "MakeDoorSys",
+          "signature": "procedure MakeDoorSys;",
+          "start_line": 105,
+          "end_line": 161,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "12/31/99"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL30",
+      "kind": "overlay",
+      "segment": 596,
+      "overlay_index": 30,
+      "size": 6433,
+      "entries": 6,
+      "literal_count": 8,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/NUV.PAS",
+          "unit_name": "NUV",
+          "score": 11.23,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 11.23,
+          "hits": 1,
+          "directives": [
+            "V-,I-,B-,R-",
+            "R-,S+,I-,F-,V-,B-"
+          ],
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 11.23,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "New User Voting"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/NUV.PAS",
+          "unit_name": "NUV",
+          "name": "showuser",
+          "signature": "procedure showuser;",
+          "start_line": 51,
+          "end_line": 230,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_misc",
+          "signature": "procedure process_misc(func:edit_functions);",
+          "start_line": 693,
+          "end_line": 824,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_entry",
+          "signature": "procedure process_entry(func:edit_functions);",
+          "start_line": 830,
+          "end_line": 850,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_misc",
+          "signature": "procedure process_misc(func:edit_functions);",
+          "start_line": 807,
+          "end_line": 946,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "process_entry",
+          "signature": "procedure process_entry(func:edit_functions);",
+          "start_line": 952,
+          "end_line": 973,
+          "score": 15.93,
+          "hits": 1,
+          "sample_literals": [
+            "New User Voting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL31",
+      "kind": "overlay",
+      "segment": 600,
+      "overlay_index": 31,
+      "size": 7941,
+      "entries": 16,
+      "literal_count": 10,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "score": 5.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "score": 5.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "score": 5.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "score": 5.05,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "GoodBye"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "offtcs",
+          "signature": "procedure offtcs;",
+          "start_line": 245,
+          "end_line": 273,
+          "score": 7.44,
+          "hits": 1,
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "summonsysop",
+          "signature": "procedure summonsysop;",
+          "start_line": 227,
+          "end_line": 324,
+          "score": 7.44,
+          "hits": 1,
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "offfaq",
+          "signature": "procedure offfaq;",
+          "start_line": 325,
+          "end_line": 354,
+          "score": 7.44,
+          "hits": 1,
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "logoff",
+          "signature": "procedure logoff;",
+          "start_line": 236,
+          "end_line": 265,
+          "score": 7.44,
+          "hits": 1,
+          "sample_literals": [
+            "GoodBye"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "offtcs",
+          "signature": "procedure offtcs;",
+          "start_line": 514,
+          "end_line": 541,
+          "score": 7.44,
+          "hits": 1,
+          "sample_literals": [
+            "GoodBye"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL32",
+      "kind": "overlay",
+      "segment": 607,
+      "overlay_index": 32,
+      "size": 15116,
+      "entries": 6,
+      "literal_count": 90,
+      "suggested_name": "OVERRET1",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "score": 158.81,
+          "hits": 14,
+          "directives": [],
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio",
+            "User Specification Sets"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "score": 158.81,
+          "hits": 14,
+          "directives": [],
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio",
+            "User Specification Sets"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "score": 158.81,
+          "hits": 14,
+          "directives": [],
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio",
+            "User Specification Sets"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "score": 152.82,
+          "hits": 13,
+          "directives": [],
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio",
+            "User Specification Sets"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "getreal",
+          "signature": "procedure getreal(tex:string;",
+          "start_line": 684,
+          "end_line": 717,
+          "score": 148.18,
+          "hits": 7,
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "getreal",
+          "signature": "procedure getreal(tex:string;",
+          "start_line": 810,
+          "end_line": 843,
+          "score": 148.18,
+          "hits": 7,
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "getreal",
+          "signature": "procedure getreal(tex:string;",
+          "start_line": 655,
+          "end_line": 688,
+          "score": 148.18,
+          "hits": 7,
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "getreal",
+          "signature": "procedure getreal(tex:string;",
+          "start_line": 662,
+          "end_line": 695,
+          "score": 148.18,
+          "hits": 7,
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "getreal",
+          "signature": "procedure getreal(tex:string;",
+          "start_line": 1330,
+          "end_line": 1365,
+          "score": 148.18,
+          "hits": 7,
+          "sample_literals": [
+            "Highest #days since last call",
+            "Lowest #days since last call",
+            "Highest post to call ratio",
+            "Lowest post to call ratio"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "writevalreal",
+          "signature": "procedure writevalreal(n:real);",
+          "start_line": 765,
+          "end_line": 792,
+          "score": 49.21,
+          "hits": 3,
+          "sample_literals": [
+            "User Specification Sets",
+            "Post/Call Ratio",
+            "Last Call"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "writevalreal",
+          "signature": "procedure writevalreal(n:real);",
+          "start_line": 891,
+          "end_line": 918,
+          "score": 49.21,
+          "hits": 3,
+          "sample_literals": [
+            "User Specification Sets",
+            "Post/Call Ratio",
+            "Last Call"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/OVERRET1.PAS",
+          "unit_name": "OVERRET1",
+          "name": "writevalreal",
+          "signature": "procedure writevalreal(n:real);",
+          "start_line": 736,
+          "end_line": 763,
+          "score": 49.21,
+          "hits": 3,
+          "sample_literals": [
+            "User Specification Sets",
+            "Post/Call Ratio",
+            "Last Call"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL33",
+      "kind": "overlay",
+      "segment": 611,
+      "overlay_index": 33,
+      "size": 3726,
+      "entries": 7,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL34",
+      "kind": "overlay",
+      "segment": 616,
+      "overlay_index": 34,
+      "size": 3752,
+      "entries": 9,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL35",
+      "kind": "overlay",
+      "segment": 621,
+      "overlay_index": 35,
+      "size": 7567,
+      "entries": 6,
+      "literal_count": 14,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL36",
+      "kind": "overlay",
+      "segment": 625,
+      "overlay_index": 36,
+      "size": 12242,
+      "entries": 15,
+      "literal_count": 16,
+      "suggested_name": "GETLOGIN",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 38.68,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS",
+            "New User",
+            "Blacklst"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "score": 38.68,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS",
+            "New User",
+            "Blacklst"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 38.68,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS",
+            "New User",
+            "Blacklst"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 38.68,
+          "hits": 6,
+          "directives": [],
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS",
+            "New User",
+            "Blacklst"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixnewuser",
+          "signature": "procedure matrixnewuser;",
+          "start_line": 711,
+          "end_line": 762,
+          "score": 35.28,
+          "hits": 3,
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "name": "matrixnewuser",
+          "signature": "procedure matrixnewuser;",
+          "start_line": 650,
+          "end_line": 701,
+          "score": 35.28,
+          "hits": 3,
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixnewuser",
+          "signature": "procedure matrixnewuser;",
+          "start_line": 890,
+          "end_line": 944,
+          "score": 35.28,
+          "hits": 3,
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixnewuser",
+          "signature": "procedure matrixnewuser;",
+          "start_line": 698,
+          "end_line": 749,
+          "score": 35.28,
+          "hits": 3,
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "matrixnewuser",
+          "signature": "procedure matrixnewuser;",
+          "start_line": 440,
+          "end_line": 484,
+          "score": 35.28,
+          "hits": 3,
+          "sample_literals": [
+            "Feedback.BBS",
+            "Newuser.Bye",
+            "Private.BBS"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GL.PAS",
+          "unit_name": "GL",
+          "name": "validusername",
+          "signature": "function validusername(m:mstr):boolean;",
+          "start_line": 279,
+          "end_line": 482,
+          "score": 25.94,
+          "hits": 3,
+          "sample_literals": [
+            "Private.BBS",
+            "New User",
+            "Newuser"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "validusername",
+          "signature": "function validusername(m:mstr):boolean;",
+          "start_line": 291,
+          "end_line": 537,
+          "score": 25.94,
+          "hits": 3,
+          "sample_literals": [
+            "Private.BBS",
+            "New User",
+            "Newuser"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "validusername",
+          "signature": "function validusername(m:mstr):boolean;",
+          "start_line": 279,
+          "end_line": 477,
+          "score": 25.94,
+          "hits": 3,
+          "sample_literals": [
+            "Private.BBS",
+            "New User",
+            "Newuser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL37",
+      "kind": "overlay",
+      "segment": 632,
+      "overlay_index": 37,
+      "size": 14787,
+      "entries": 1,
+      "literal_count": 31,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 8.63,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Aborting..."
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/INIT.PAS",
+          "unit_name": "INIT",
+          "score": 8.63,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Aborting..."
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/VOTING.PAS",
+          "unit_name": "VOTING",
+          "score": 6.68,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Question"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEBAK.PAS",
+          "unit_name": "FILEBAK",
+          "score": 5.18,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "readsysopmacros",
+          "signature": "procedure readsysopmacros;",
+          "start_line": 359,
+          "end_line": 523,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Aborting..."
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/INIT.PAS",
+          "unit_name": "INIT",
+          "name": "readsysopmacros",
+          "signature": "procedure readsysopmacros;",
+          "start_line": 367,
+          "end_line": 502,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Aborting..."
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/VOTING.PAS",
+          "unit_name": "VOTING",
+          "name": "deltopic",
+          "signature": "procedure deltopic;",
+          "start_line": 272,
+          "end_line": 312,
+          "score": 9.6,
+          "hits": 1,
+          "sample_literals": [
+            "Question"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEBAK.PAS",
+          "unit_name": "FILEBAK",
+          "name": "download",
+          "signature": "procedure download(autoselect:integer);",
+          "start_line": 383,
+          "end_line": 526,
+          "score": 8.09,
+          "hits": 1,
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "download",
+          "signature": "procedure download(autoselect:integer);",
+          "start_line": 386,
+          "end_line": 528,
+          "score": 8.09,
+          "hits": 1,
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "download",
+          "signature": "procedure download(autoselect:integer;",
+          "start_line": 396,
+          "end_line": 572,
+          "score": 8.09,
+          "hits": 1,
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "download",
+          "signature": "procedure download(autoselect:integer);",
+          "start_line": 383,
+          "end_line": 526,
+          "score": 8.09,
+          "hits": 1,
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "download",
+          "signature": "procedure download(autoselect:integer);",
+          "start_line": 750,
+          "end_line": 960,
+          "score": 8.09,
+          "hits": 1,
+          "sample_literals": [
+            "DOWNLOAD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL38",
+      "kind": "overlay",
+      "segment": 635,
+      "overlay_index": 38,
+      "size": 12575,
+      "entries": 15,
+      "literal_count": 12,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "score": 4.67,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINR1.PAS",
+          "unit_name": "MAINR1",
+          "score": 4.67,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "score": 4.67,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "score": 4.67,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Feedback"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "feedback",
+          "signature": "procedure feedback;",
+          "start_line": 645,
+          "end_line": 661,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "listfeedback",
+          "signature": "procedure listfeedback;",
+          "start_line": 1917,
+          "end_line": 1968,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINR1.PAS",
+          "unit_name": "MAINR1",
+          "name": "numfeedback",
+          "signature": "function numfeedback:integer;",
+          "start_line": 166,
+          "end_line": 177,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/MAINR2.PAS",
+          "unit_name": "MAINR2",
+          "name": "addfeedback",
+          "signature": "procedure addfeedback(var m:mailrec);",
+          "start_line": 236,
+          "end_line": 250,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAIN.PAS",
+          "unit_name": "MAIN",
+          "name": "mainmenuproc",
+          "signature": "procedure mainmenuproc;",
+          "start_line": 82,
+          "end_line": 209,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "feedback",
+          "signature": "procedure feedback;",
+          "start_line": 759,
+          "end_line": 776,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "listfeedback",
+          "signature": "procedure listfeedback;",
+          "start_line": 2395,
+          "end_line": 2464,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MAINMENU.PAS",
+          "unit_name": "MAINMENU",
+          "name": "feedback",
+          "signature": "procedure feedback;",
+          "start_line": 640,
+          "end_line": 657,
+          "score": 7.29,
+          "hits": 1,
+          "sample_literals": [
+            "Feedback"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL39",
+      "kind": "overlay",
+      "segment": 642,
+      "overlay_index": 39,
+      "size": 2582,
+      "entries": 4,
+      "literal_count": 7,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL40",
+      "kind": "overlay",
+      "segment": 646,
+      "overlay_index": 40,
+      "size": 3191,
+      "entries": 4,
+      "literal_count": 8,
+      "suggested_name": "DOORS",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "DOORS.PAS",
+          "unit_name": "DOORS",
+          "score": 20.91,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "BAUD,N,8,1",
+            "12/31/99",
+            "DOOR.SYS"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/DOORS.PAS",
+          "unit_name": "DOORS",
+          "score": 19.24,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "12/31/99",
+            "DOOR.SYS",
+            "00/00/00"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "MakeDoorSys",
+          "signature": "procedure MakeDoorSys;",
+          "start_line": 105,
+          "end_line": 161,
+          "score": 27.98,
+          "hits": 3,
+          "sample_literals": [
+            "12/31/99",
+            "DOOR.SYS",
+            "00/00/00"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "write_door_sys",
+          "signature": "procedure write_door_sys(rname:boolean);",
+          "start_line": 107,
+          "end_line": 151,
+          "score": 18.38,
+          "hits": 2,
+          "sample_literals": [
+            "12/31/99",
+            "DOOR.SYS"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "DOORS.PAS",
+          "unit_name": "DOORS",
+          "name": "write_dorinfo1_def",
+          "signature": "procedure write_dorinfo1_def(rname:boolean);",
+          "start_line": 60,
+          "end_line": 106,
+          "score": 12.0,
+          "hits": 1,
+          "sample_literals": [
+            "BAUD,N,8,1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL41",
+      "kind": "overlay",
+      "segment": 650,
+      "overlay_index": 41,
+      "size": 3424,
+      "entries": 7,
+      "literal_count": 3,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL42",
+      "kind": "overlay",
+      "segment": 655,
+      "overlay_index": 42,
+      "size": 27388,
+      "entries": 25,
+      "literal_count": 25,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "DECRYPT.PAS",
+          "unit_name": "DECRYPT",
+          "score": 7.21,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NEWMAIN.PAS",
+          "unit_name": "NEWMAIN",
+          "score": 7.21,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 7.21,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/NEWMAIN.PAS",
+          "unit_name": "NEWMAIN",
+          "score": 7.21,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "not found."
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "vis2orig",
+          "rel_path": "DECRYPT.PAS",
+          "unit_name": "DECRYPT",
+          "name": "decrypt_file",
+          "signature": "procedure decrypt_file;",
+          "start_line": 18,
+          "end_line": 95,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "NEWMAIN.PAS",
+          "unit_name": "NEWMAIN",
+          "name": "Load_Menu",
+          "signature": "function Load_Menu: Boolean;",
+          "start_line": 101,
+          "end_line": 125,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "LoadMenu",
+          "signature": "function LoadMenu: Boolean;",
+          "start_line": 46,
+          "end_line": 81,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "not found."
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/NEWMAIN.PAS",
+          "unit_name": "NEWMAIN",
+          "name": "Load_Menu",
+          "signature": "function Load_Menu: Boolean;",
+          "start_line": 103,
+          "end_line": 136,
+          "score": 10.85,
+          "hits": 1,
+          "sample_literals": [
+            "not found."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL43",
+      "kind": "overlay",
+      "segment": 665,
+      "overlay_index": 43,
+      "size": 19298,
+      "entries": 30,
+      "literal_count": 14,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL44",
+      "kind": "overlay",
+      "segment": 677,
+      "overlay_index": 44,
+      "size": 9941,
+      "entries": 23,
+      "literal_count": 19,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "score": 13.16,
+          "hits": 2,
+          "directives": [
+            "R-,S-,I-,D-,F+,V-,B-,N-,L+"
+          ],
+          "sample_literals": [
+            "Adding file",
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "score": 8.63,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F+,V-,B-,N-,L+"
+          ],
+          "sample_literals": [
+            "Adding file"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "addtobatch",
+          "signature": "procedure addtobatch(auto:integer);",
+          "start_line": 763,
+          "end_line": 823,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Adding file"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "addtobatch",
+          "signature": "procedure addtobatch(auto:integer);",
+          "start_line": 1676,
+          "end_line": 1735,
+          "score": 12.64,
+          "hits": 1,
+          "sample_literals": [
+            "Adding file"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2219,
+          "end_line": 2422,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "GetSystem",
+          "signature": "function GetSystem: string;",
+          "start_line": 364,
+          "end_line": 376,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 1872,
+          "end_line": 2073,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "runext",
+          "signature": "procedure runext(var ret_code:integer;",
+          "start_line": 766,
+          "end_line": 786,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MSGBASE.PAS",
+          "unit_name": "MSGBASE",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2043,
+          "end_line": 2244,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 163,
+          "end_line": 393,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL45",
+      "kind": "overlay",
+      "segment": 687,
+      "overlay_index": 45,
+      "size": 4437,
+      "entries": 16,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL46",
+      "kind": "overlay",
+      "segment": 694,
+      "overlay_index": 46,
+      "size": 1099,
+      "entries": 6,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL47",
+      "kind": "overlay",
+      "segment": 698,
+      "overlay_index": 47,
+      "size": 6060,
+      "entries": 2,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "score": 8.83,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "score": 8.83,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "score": 8.83,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "score": 8.83,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "insert before"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 174,
+          "end_line": 179,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 174,
+          "end_line": 179,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 174,
+          "end_line": 179,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 174,
+          "end_line": 179,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 173,
+          "end_line": 178,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/LINEEDIT.PAS",
+          "unit_name": "LINEEDIT",
+          "name": "insertlines",
+          "signature": "procedure insertlines;",
+          "start_line": 173,
+          "end_line": 178,
+          "score": 13.56,
+          "hits": 1,
+          "sample_literals": [
+            "insert before"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL48",
+      "kind": "overlay",
+      "segment": 701,
+      "overlay_index": 48,
+      "size": 2548,
+      "entries": 8,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL49",
+      "kind": "overlay",
+      "segment": 706,
+      "overlay_index": 49,
+      "size": 16624,
+      "entries": 2,
+      "literal_count": 27,
+      "suggested_name": "DIRTTT5",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "score": 386.74,
+          "hits": 26,
+          "directives": [
+            "S-,R-,V-,D-"
+          ],
+          "sample_literals": [
+            "sort in ascending or descending Order",
+            "sort alphabetically by file Extension",
+            "sort alphabetically by file Name",
+            "change to new drive/directory",
+            "toggle long/short box size"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 5.77,
+          "hits": 1,
+          "directives": [
+            "V-,I-,B-,R-",
+            "R-,S+,I-,F-,V-,B-"
+          ],
+          "sample_literals": [
+            "Current:"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "PROTEDIT.PAS",
+          "unit_name": "PROTEDIT",
+          "score": 5.77,
+          "hits": 1,
+          "directives": [
+            "I-,V-,B-,S-,R-"
+          ],
+          "sample_literals": [
+            "Current:"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 5.77,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Current:"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "name": "ShowHelpScreen",
+          "signature": "procedure ShowHelpScreen;",
+          "start_line": 937,
+          "end_line": 1034,
+          "score": 376.93,
+          "hits": 15,
+          "sample_literals": [
+            "sort in ascending or descending Order",
+            "sort alphabetically by file Extension",
+            "sort alphabetically by file Name",
+            "change to new drive/directory"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "name": "PromptForFilename",
+          "signature": "function PromptForFilename(C:char):string;",
+          "start_line": 1078,
+          "end_line": 1121,
+          "score": 58.78,
+          "hits": 2,
+          "sample_literals": [
+            "No files  - enter filename",
+            "Enter filename (or Esc)"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "name": "FillInfo",
+          "signature": "procedure FillInfo;",
+          "start_line": 610,
+          "end_line": 663,
+          "score": 53.15,
+          "hits": 5,
+          "sample_literals": [
+            "Matching files:",
+            "Total bytes:",
+            "Files:",
+            "Toggle"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "name": "Display_Directory",
+          "signature": "function Display_Directory( DIRFULLFilename: StrScreen;",
+          "start_line": 162,
+          "end_line": 233,
+          "score": 45.58,
+          "hits": 3,
+          "sample_literals": [
+            "Sorting files",
+            "Reading files",
+            "No files ..."
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/DIRTTT5.PAS",
+          "unit_name": "DIRTTT5",
+          "name": "PromptForDirectory",
+          "signature": "procedure PromptForDirectory;",
+          "start_line": 1035,
+          "end_line": 1077,
+          "score": 21.59,
+          "hits": 1,
+          "sample_literals": [
+            "Directory of Files"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "WhichProt",
+          "signature": "procedure WhichProt;",
+          "start_line": 974,
+          "end_line": 985,
+          "score": 8.68,
+          "hits": 1,
+          "sample_literals": [
+            "Current:"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "PROTEDIT.PAS",
+          "unit_name": "PROTEDIT",
+          "name": "WhichProt",
+          "signature": "procedure WhichProt;",
+          "start_line": 143,
+          "end_line": 154,
+          "score": 8.68,
+          "hits": 1,
+          "sample_literals": [
+            "Current:"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "WhichProt",
+          "signature": "procedure WhichProt;",
+          "start_line": 1098,
+          "end_line": 1109,
+          "score": 8.68,
+          "hits": 1,
+          "sample_literals": [
+            "Current:"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL50",
+      "kind": "overlay",
+      "segment": 709,
+      "overlay_index": 50,
+      "size": 12686,
+      "entries": 1,
+      "literal_count": 4,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL51",
+      "kind": "overlay",
+      "segment": 712,
+      "overlay_index": 51,
+      "size": 13682,
+      "entries": 30,
+      "literal_count": 12,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F+,V-,B-,N-,L+"
+          ],
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2219,
+          "end_line": 2422,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "GetSystem",
+          "signature": "function GetSystem: string;",
+          "start_line": 364,
+          "end_line": 376,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 1872,
+          "end_line": 2073,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "runext",
+          "signature": "procedure runext(var ret_code:integer;",
+          "start_line": 766,
+          "end_line": 786,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MSGBASE.PAS",
+          "unit_name": "MSGBASE",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2043,
+          "end_line": 2244,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 163,
+          "end_line": 393,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "StripSpaces",
+          "signature": "procedure StripSpaces(Str : String);",
+          "start_line": 78,
+          "end_line": 202,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/PIPETOSS.PAS",
+          "unit_name": "PIPETOSS",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 165,
+          "end_line": 395,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL52",
+      "kind": "overlay",
+      "segment": 2554,
+      "overlay_index": 52,
+      "size": 823,
+      "entries": 3,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL53",
+      "kind": "overlay",
+      "segment": 2557,
+      "overlay_index": 53,
+      "size": 1257,
+      "entries": 5,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL54",
+      "kind": "overlay",
+      "segment": 2561,
+      "overlay_index": 54,
+      "size": 90,
+      "entries": 2,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL55",
+      "kind": "overlay",
+      "segment": 2566,
+      "overlay_index": 55,
+      "size": 4354,
+      "entries": 6,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL56",
+      "kind": "overlay",
+      "segment": 2570,
+      "overlay_index": 56,
+      "size": 5776,
+      "entries": 2,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL57",
+      "kind": "overlay",
+      "segment": 2573,
+      "overlay_index": 57,
+      "size": 2998,
+      "entries": 2,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL58",
+      "kind": "overlay",
+      "segment": 2576,
+      "overlay_index": 58,
+      "size": 3255,
+      "entries": 2,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL59",
+      "kind": "overlay",
+      "segment": 2579,
+      "overlay_index": 59,
+      "size": 2814,
+      "entries": 3,
+      "literal_count": 7,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL60",
+      "kind": "overlay",
+      "segment": 2582,
+      "overlay_index": 60,
+      "size": 232,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL61",
+      "kind": "overlay",
+      "segment": 2585,
+      "overlay_index": 61,
+      "size": 3186,
+      "entries": 3,
+      "literal_count": 2,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL62",
+      "kind": "overlay",
+      "segment": 2588,
+      "overlay_index": 62,
+      "size": 7290,
+      "entries": 3,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MENUTTT5.PAS",
+          "unit_name": "MENUTTT5",
+          "score": 21.72,
+          "hits": 1,
+          "directives": [
+            "S-,R-,V-,D-"
+          ],
+          "sample_literals": [
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/MENUTTT5.PAS",
+          "unit_name": "MENUTTT5",
+          "name": "DisplayMenu",
+          "signature": "procedure DisplayMenu(MenuDef: Menu_record;",
+          "start_line": 129,
+          "end_line": 139,
+          "score": 31.19,
+          "hits": 1,
+          "sample_literals": [
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL63",
+      "kind": "overlay",
+      "segment": 2591,
+      "overlay_index": 63,
+      "size": 733,
+      "entries": 8,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL64",
+      "kind": "overlay",
+      "segment": 2596,
+      "overlay_index": 64,
+      "size": 3324,
+      "entries": 5,
+      "literal_count": 21,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL65",
+      "kind": "overlay",
+      "segment": 3731,
+      "overlay_index": 65,
+      "size": 4679,
+      "entries": 11,
+      "literal_count": 20,
+      "suggested_name": "SUBS1",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "score": 42.37,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Someone was logging in on",
+            "%I accessing %1 in %P",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "score": 42.37,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Someone was logging in on",
+            "%I accessing %1 in %P",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "score": 42.37,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Someone was logging in on",
+            "%I accessing %1 in %P",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "score": 42.37,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "Someone was logging in on",
+            "%I accessing %1 in %P",
+            "was On-Line on"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "error",
+          "signature": "procedure error(errorstr,proc,param:lstr);",
+          "start_line": 208,
+          "end_line": 248,
+          "score": 42.31,
+          "hits": 2,
+          "sample_literals": [
+            "Someone was logging in on",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "error",
+          "signature": "procedure error(errorstr,proc,param:lstr);",
+          "start_line": 444,
+          "end_line": 484,
+          "score": 42.31,
+          "hits": 2,
+          "sample_literals": [
+            "Someone was logging in on",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "error",
+          "signature": "procedure error(errorstr,proc,param:lstr);",
+          "start_line": 206,
+          "end_line": 247,
+          "score": 42.31,
+          "hits": 2,
+          "sample_literals": [
+            "Someone was logging in on",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "error",
+          "signature": "procedure error(errorstr,proc,param:lstr);",
+          "start_line": 165,
+          "end_line": 205,
+          "score": 42.31,
+          "hits": 2,
+          "sample_literals": [
+            "Someone was logging in on",
+            "was On-Line on"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "fileerror",
+          "signature": "procedure fileerror(procname,filename:mstr);",
+          "start_line": 249,
+          "end_line": 253,
+          "score": 21.9,
+          "hits": 1,
+          "sample_literals": [
+            "%I accessing %1 in %P"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "fileerror",
+          "signature": "procedure fileerror(procname,filename:lstr);",
+          "start_line": 485,
+          "end_line": 489,
+          "score": 21.9,
+          "hits": 1,
+          "sample_literals": [
+            "%I accessing %1 in %P"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "fileerror",
+          "signature": "procedure fileerror(procname,filename:mstr);",
+          "start_line": 248,
+          "end_line": 252,
+          "score": 21.9,
+          "hits": 1,
+          "sample_literals": [
+            "%I accessing %1 in %P"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "fileerror",
+          "signature": "procedure fileerror(procname,filename:mstr);",
+          "start_line": 206,
+          "end_line": 210,
+          "score": 21.9,
+          "hits": 1,
+          "sample_literals": [
+            "%I accessing %1 in %P"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL66",
+      "kind": "overlay",
+      "segment": 3737,
+      "overlay_index": 66,
+      "size": 2670,
+      "entries": 14,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL67",
+      "kind": "overlay",
+      "segment": 3744,
+      "overlay_index": 67,
+      "size": 715,
+      "entries": 3,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL68",
+      "kind": "overlay",
+      "segment": 3747,
+      "overlay_index": 68,
+      "size": 9967,
+      "entries": 2,
+      "literal_count": 196,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SETUP.PAS",
+          "unit_name": "SETUP",
+          "score": 13.96,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 13.96,
+          "hits": 1,
+          "directives": [
+            "V-,I-,B-,R-",
+            "R-,S+,I-,F-,V-,B-"
+          ],
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "score": 13.96,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F-,V-,B-,N-,L+,O+"
+          ],
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "score": 13.96,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "New User Application"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SETUP.PAS",
+          "unit_name": "SETUP",
+          "name": "formatconfig",
+          "signature": "procedure formatconfig;",
+          "start_line": 101,
+          "end_line": 311,
+          "score": 21.24,
+          "hits": 1,
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "formatconfig",
+          "signature": "procedure formatconfig;",
+          "start_line": 22,
+          "end_line": 169,
+          "score": 21.24,
+          "hits": 1,
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "getoption",
+          "signature": "procedure getoption(c:configtype;",
+          "start_line": 437,
+          "end_line": 659,
+          "score": 21.24,
+          "hits": 1,
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/CONFIG.PAS",
+          "unit_name": "CONFIG",
+          "name": "FormatConfig",
+          "signature": "procedure FormatConfig;",
+          "start_line": 17,
+          "end_line": 162,
+          "score": 21.24,
+          "hits": 1,
+          "sample_literals": [
+            "New User Application"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "getoption",
+          "signature": "procedure getoption(c:configtype;",
+          "start_line": 761,
+          "end_line": 981,
+          "score": 21.24,
+          "hits": 1,
+          "sample_literals": [
+            "New User Application"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL69",
+      "kind": "overlay",
+      "segment": 4246,
+      "overlay_index": 69,
+      "size": 2096,
+      "entries": 7,
+      "literal_count": 5,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL70",
+      "kind": "overlay",
+      "segment": 4251,
+      "overlay_index": 70,
+      "size": 6981,
+      "entries": 34,
+      "literal_count": 18,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "score": 4.49,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 3.97,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "name": "unsigned",
+          "signature": "function unsigned(i:integer):real;",
+          "start_line": 701,
+          "end_line": 728,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "name": "unsigned",
+          "signature": "function unsigned(i:integer):real;",
+          "start_line": 716,
+          "end_line": 743,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/SUBS3.PAS",
+          "unit_name": "SUBS3",
+          "name": "unsigned",
+          "signature": "function unsigned(i:integer):real;",
+          "start_line": 697,
+          "end_line": 724,
+          "score": 6.68,
+          "hits": 1,
+          "sample_literals": [
+            "out of"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "_DoFiles",
+          "signature": "procedure _DoFiles;",
+          "start_line": 244,
+          "end_line": 344,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 370,
+          "end_line": 522,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "FILEXFER.PAS",
+          "unit_name": "FILEXFER",
+          "name": "EditUpload",
+          "signature": "procedure EditUpload;",
+          "start_line": 1583,
+          "end_line": 1653,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "TOPTEN.PAS",
+          "unit_name": "TOPTEN",
+          "name": "SortIt",
+          "signature": "procedure SortIt(Var ArofIt:Tp;",
+          "start_line": 64,
+          "end_line": 206,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "Get_Upload",
+          "signature": "function Get_Upload: Byte;",
+          "start_line": 495,
+          "end_line": 692,
+          "score": 6.16,
+          "hits": 1,
+          "sample_literals": [
+            "Nobody"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL71",
+      "kind": "overlay",
+      "segment": 4366,
+      "overlay_index": 71,
+      "size": 7453,
+      "entries": 1,
+      "literal_count": 111,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GFILES.PAS",
+          "unit_name": "GFILES",
+          "score": 9.08,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GFILES.PAS",
+          "unit_name": "GFILES",
+          "score": 9.08,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GFILES.PAS",
+          "unit_name": "GFILES",
+          "score": 9.08,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GFILES.PAS",
+          "unit_name": "GFILES",
+          "score": 9.08,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GFILES.PAS",
+          "unit_name": "GFILES",
+          "name": "writefreespace",
+          "signature": "procedure writefreespace(path:lstr);",
+          "start_line": 1213,
+          "end_line": 1232,
+          "score": 13.81,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GFILES.PAS",
+          "unit_name": "GFILES",
+          "name": "writefreespace",
+          "signature": "procedure writefreespace(path:lstr);",
+          "start_line": 1236,
+          "end_line": 1255,
+          "score": 13.81,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GFILES.PAS",
+          "unit_name": "GFILES",
+          "name": "writefreespace",
+          "signature": "procedure writefreespace(path:lstr);",
+          "start_line": 1221,
+          "end_line": 1240,
+          "score": 13.81,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GFILES.PAS",
+          "unit_name": "GFILES",
+          "name": "writefreespace",
+          "signature": "procedure writefreespace(path:lstr);",
+          "start_line": 1222,
+          "end_line": 1241,
+          "score": 13.81,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "SUBS1.PAS",
+          "unit_name": "SUBS1",
+          "name": "unsigned",
+          "signature": "function unsigned(i:Integer):Real;",
+          "start_line": 298,
+          "end_line": 318,
+          "score": 13.81,
+          "hits": 1,
+          "sample_literals": [
+            "Invalid drive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL72",
+      "kind": "overlay",
+      "segment": 4390,
+      "overlay_index": 72,
+      "size": 165,
+      "entries": 1,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL73",
+      "kind": "overlay",
+      "segment": 4912,
+      "overlay_index": 73,
+      "size": 1418,
+      "entries": 10,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL74",
+      "kind": "overlay",
+      "segment": 4918,
+      "overlay_index": 74,
+      "size": 1121,
+      "entries": 33,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL75",
+      "kind": "overlay",
+      "segment": 4931,
+      "overlay_index": 75,
+      "size": 680,
+      "entries": 6,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL76",
+      "kind": "overlay",
+      "segment": 4935,
+      "overlay_index": 76,
+      "size": 2529,
+      "entries": 8,
+      "literal_count": 17,
+      "suggested_name": "WINDOWS",
+      "file_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "score": 27.33,
+          "hits": 5,
+          "directives": [],
+          "sample_literals": [
+            "Sysop Next",
+            "TimeLock",
+            "OutLock",
+            "[Local]",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "score": 27.33,
+          "hits": 5,
+          "directives": [],
+          "sample_literals": [
+            "Sysop Next",
+            "TimeLock",
+            "OutLock",
+            "[Local]",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "score": 14.84,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "TimeLock",
+            "OutLock",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "score": 14.84,
+          "hits": 3,
+          "directives": [],
+          "sample_literals": [
+            "TimeLock",
+            "OutLock",
+            "InLock"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "name": "flash",
+          "signature": "procedure flash(q:mstr);",
+          "start_line": 161,
+          "end_line": 219,
+          "score": 40.97,
+          "hits": 5,
+          "sample_literals": [
+            "Sysop Next",
+            "TimeLock",
+            "OutLock",
+            "[Local]"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "name": "flash",
+          "signature": "procedure flash(q:mstr);",
+          "start_line": 161,
+          "end_line": 212,
+          "score": 40.97,
+          "hits": 5,
+          "sample_literals": [
+            "Sysop Next",
+            "TimeLock",
+            "OutLock",
+            "[Local]"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "name": "Yes",
+          "signature": "procedure Yes(X,Y:Byte;",
+          "start_line": 197,
+          "end_line": 332,
+          "score": 22.49,
+          "hits": 3,
+          "sample_literals": [
+            "TimeLock",
+            "OutLock",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "name": "Yes",
+          "signature": "procedure Yes(X, Y : Byte;",
+          "start_line": 70,
+          "end_line": 233,
+          "score": 22.49,
+          "hits": 3,
+          "sample_literals": [
+            "TimeLock",
+            "OutLock",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/WINDOWS.PAS",
+          "unit_name": "WINDOWS",
+          "name": "flash",
+          "signature": "procedure flash(q:mstr);",
+          "start_line": 161,
+          "end_line": 212,
+          "score": 13.81,
+          "hits": 2,
+          "sample_literals": [
+            "OutLock",
+            "InLock"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/FILE2.PAS",
+          "unit_name": "FILE2",
+          "name": "topfileline",
+          "signature": "procedure topfileline;",
+          "start_line": 461,
+          "end_line": 504,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "Uploaded"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "topfileline",
+          "signature": "procedure topfileline;",
+          "start_line": 1280,
+          "end_line": 1310,
+          "score": 9.19,
+          "hits": 1,
+          "sample_literals": [
+            "Uploaded"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GETLOGIN.PAS",
+          "unit_name": "GETLOGIN",
+          "name": "ChangeUserConfigs",
+          "signature": "function ChangeUserConfigs: boolean;",
+          "start_line": 359,
+          "end_line": 540,
+          "score": 6.99,
+          "hits": 1,
+          "sample_literals": [
+            "[Local]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL77",
+      "kind": "overlay",
+      "segment": 4940,
+      "overlay_index": 77,
+      "size": 1998,
+      "entries": 10,
+      "literal_count": 6,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "score": 4.53,
+          "hits": 1,
+          "directives": [
+            "R-,S-,I-,D-,F+,V-,B-,N-,L+"
+          ],
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/BULLETIN.PAS",
+          "unit_name": "BULLETIN",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2219,
+          "end_line": 2422,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/SPACE.PAS",
+          "unit_name": "SPACE",
+          "name": "GetSystem",
+          "signature": "function GetSystem: string;",
+          "start_line": 364,
+          "end_line": 376,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/MSG.PAS",
+          "unit_name": "MSG",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 1872,
+          "end_line": 2073,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/PROTOCOL.PAS",
+          "unit_name": "PROTOCOL",
+          "name": "runext",
+          "signature": "procedure runext(var ret_code:integer;",
+          "start_line": 766,
+          "end_line": 786,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/MSGBASE.PAS",
+          "unit_name": "MSGBASE",
+          "name": "shownewfiles",
+          "signature": "procedure shownewfiles;",
+          "start_line": 2043,
+          "end_line": 2244,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "V2MAIL.PAS",
+          "unit_name": "V2MAIL",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 163,
+          "end_line": 393,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/FILE3.PAS",
+          "unit_name": "FILE3",
+          "name": "StripSpaces",
+          "signature": "procedure StripSpaces(Str : String);",
+          "start_line": 78,
+          "end_line": 202,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        },
+        {
+          "donor": "pipeline",
+          "rel_path": "PIPELINE__pipe05bs/PIPETOSS.PAS",
+          "unit_name": "PIPETOSS",
+          "name": "Get_Next_Line",
+          "signature": "function Get_Next_Line: String;",
+          "start_line": 165,
+          "end_line": 395,
+          "score": 7.08,
+          "hits": 1,
+          "sample_literals": [
+            "Unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL78",
+      "kind": "overlay",
+      "segment": 4946,
+      "overlay_index": 78,
+      "size": 619,
+      "entries": 2,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL79",
+      "kind": "overlay",
+      "segment": 4949,
+      "overlay_index": 79,
+      "size": 180,
+      "entries": 3,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL80",
+      "kind": "overlay",
+      "segment": 4952,
+      "overlay_index": 80,
+      "size": 4273,
+      "entries": 18,
+      "literal_count": 14,
+      "suggested_name": "WINTTT5",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/WINTTT5.PAS",
+          "unit_name": "WINTTT5",
+          "score": 316.25,
+          "hits": 14,
+          "directives": [
+            "S-,R-,V-,D-"
+          ],
+          "sample_literals": [
+            "Can only save 25 screen lines - check CONST SavedLines",
+            "Visible screen must be active for Message operations",
+            "Visible screen must be active for Window operations",
+            "Screen has not been created - cannot activate",
+            "Screen has not been created - cannot restore"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "WINTTT5.PAS",
+          "unit_name": "WINTTT5",
+          "score": 316.25,
+          "hits": 14,
+          "directives": [
+            "S-,R-,V-",
+            "D-"
+          ],
+          "sample_literals": [
+            "Can only save 25 screen lines - check CONST SavedLines",
+            "Visible screen must be active for Message operations",
+            "Visible screen must be active for Window operations",
+            "Screen has not been created - cannot activate",
+            "Screen has not been created - cannot restore"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/NESTTTT5.PAS",
+          "unit_name": "NESTTTT5",
+          "score": 16.47,
+          "hits": 1,
+          "directives": [
+            "S-,R-,V-,D-"
+          ],
+          "sample_literals": [
+            "?) -- Utterly confused"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/WINTTT5.PAS",
+          "unit_name": "WINTTT5",
+          "name": "WinTTT_Error",
+          "signature": "procedure WinTTT_Error(No : byte);",
+          "start_line": 127,
+          "end_line": 161,
+          "score": 463.34,
+          "hits": 14,
+          "sample_literals": [
+            "Can only save 25 screen lines - check CONST SavedLines",
+            "Visible screen must be active for Message operations",
+            "Visible screen must be active for Window operations",
+            "Screen has not been created - cannot activate"
+          ]
+        },
+        {
+          "donor": "vis2orig",
+          "rel_path": "WINTTT5.PAS",
+          "unit_name": "WINTTT5",
+          "name": "WinTTT_Error",
+          "signature": "procedure WinTTT_Error(No : byte);",
+          "start_line": 131,
+          "end_line": 165,
+          "score": 463.34,
+          "hits": 14,
+          "sample_literals": [
+            "Can only save 25 screen lines - check CONST SavedLines",
+            "Visible screen must be active for Message operations",
+            "Visible screen must be active for Window operations",
+            "Screen has not been created - cannot activate"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/NESTTTT5.PAS",
+          "unit_name": "NESTTTT5",
+          "name": "NestTTT_Error",
+          "signature": "procedure NestTTT_Error(No : byte);",
+          "start_line": 154,
+          "end_line": 178,
+          "score": 24.48,
+          "hits": 1,
+          "sample_literals": [
+            "?) -- Utterly confused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OVL81",
+      "kind": "overlay",
+      "segment": 4960,
+      "overlay_index": 81,
+      "size": 971,
+      "entries": 5,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL82",
+      "kind": "overlay",
+      "segment": 4964,
+      "overlay_index": 82,
+      "size": 1838,
+      "entries": 14,
+      "literal_count": 0,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL83",
+      "kind": "overlay",
+      "segment": 4971,
+      "overlay_index": 83,
+      "size": 4350,
+      "entries": 1,
+      "literal_count": 1,
+      "suggested_name": "",
+      "file_matches": [],
+      "routine_matches": []
+    },
+    {
+      "id": "OVL84",
+      "kind": "overlay",
+      "segment": 4974,
+      "overlay_index": 84,
+      "size": 14802,
+      "entries": 65,
+      "literal_count": 24,
+      "suggested_name": "",
+      "file_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "score": 14.94,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "score": 14.94,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "score": 14.94,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "score": 14.94,
+          "hits": 1,
+          "directives": [],
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        }
+      ],
+      "routine_matches": [
+        {
+          "donor": "777",
+          "rel_path": "777__777/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 264,
+          "end_line": 275,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "777",
+          "rel_path": "777__777/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 277,
+          "end_line": 288,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 278,
+          "end_line": 289,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "faq",
+          "rel_path": "FAQ__faq-s/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 301,
+          "end_line": 312,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 264,
+          "end_line": 275,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "cyanide",
+          "rel_path": "CYANIDE__cyanide/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 277,
+          "end_line": 288,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GENERAL.PAS",
+          "unit_name": "GENERAL",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 270,
+          "end_line": 281,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        },
+        {
+          "donor": "tcs",
+          "rel_path": "TCS__tcs150/GENSUBS.PAS",
+          "unit_name": "GENSUBS",
+          "name": "addexitproc",
+          "signature": "procedure addexitproc(p:pointer);",
+          "start_line": 272,
+          "end_line": 283,
+          "score": 23.67,
+          "hits": 1,
+          "sample_literals": [
+            "Too many exit procedures"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Exhume project configuration for Celerity v2.04r (1996-05-10).
+
+[project]
+name = "celerity204"
+root = "."
+src = "src"
+matched = "matched.txt"
+build = "build"
+
+[binary]
+exe = "original/CELERITY.EXE"
+ovr = "original/CELERITY.OVR"
+dgroup_para = 0x1a77
+
+[toolchain]
+profile = "turbo-pascal"
+home = "<toolchains>/tp700"
+dos = "emu2"
+opts = "/B /GS /GP"
+
+[pascal]
+program = "CELERITY"
+globals_unit = "VARS"
+units_file = "re/units.toml"
+symbols_file = "re/symbols.toml"
+dseg_file = "re/dseg.toml"
+rtl_units = ["SYSTEM", "CRT", "DOS", "OVERLAY", "PRINTER"]
+data_pad = 64
+code_pad_procs = 1
+
+[pascal.gate]
+exact_rebuild = false

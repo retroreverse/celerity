@@ -1,0 +1,158 @@
+{$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
+unit STATMENU;
+{System status and caller displays evolved from the Forum status menu.
+ Uses Celerity's packaged history, caller log, user and language records.}
+
+interface
+
+uses Records, Vars, CALLOG, MAILRET, SUBS1, SYSAVAIL, GENSUBS,
+     MAINCORE, LANGTEXT, TERMIO;
+
+procedure ShowLoginStatistics;
+procedure ShowTransferStatistics;
+procedure ShowDefaultUserStats;
+procedure ShowTransferPolicy;
+procedure ShowStatFile(FileName: DisplayPath);
+procedure ShowUserStatistics;
+procedure ApplyUserNotices(var U: UserRec);
+
+const
+  MasterSearchFlag: Boolean = False; { DS:042A }
+
+var
+  TransferScore: LongInt;
+  StatReserved: Word;
+
+implementation
+
+procedure ShowLoginStatistics;
+var
+  PreviousCaller: String;
+  Total: LongInt;
+  ReadOK: Boolean;
+  Status: SystemCallsRec;
+  History: SystemHistoryRec;
+begin
+  ReadOK:=ReadStatus(Status,0);
+  ReadHistory(History);
+  Write(Txt10(3750,StrInt(Integer(LoginStat1)),StrInt(Integer(LoginStat2)),
+    StrInt(Integer(LoginStat3)),strlong(LoginStat4),StrInt(CountUnvotedUsers),
+    StrInt(GetNumMail(CurrentUser.Handle)),datestr(PreviousLogon),
+    timestr(PreviousLogon),StrInt(LoginStat5),getlastcaller(1)))
+end;
+
+procedure ShowTransferStatistics;
+var
+  SavedUserStats: array[1..264] of Byte;
+begin
+  TransferScore:=Integer(CurrentUser.Uploads_All);
+  TransferScore:=TransferScore*100;
+  CurrentUser.Uploads_All:=Abs(Integer(CurrentUser.Uploads_All));
+  CurrentUser.UpBytes_All:=Abs(CurrentUser.UpBytes_All);
+  CurrentUser.Dnloads_all:=Abs(Integer(CurrentUser.Dnloads_all));
+  CurrentUser.DnBytes_All:=Abs(CurrentUser.DnBytes_All);
+  Write(Txt(3755))
+end;
+
+procedure ShowDefaultUserStats;
+var
+  SavedUserStats: array[1..260] of Byte;
+begin
+  Write(Txt(3765))
+end;
+
+procedure ShowTransferPolicy;
+begin
+  if Setup.UseFPS and (Setup.Commission>0) then
+    Write(Txt5(3770,StrInt(Setup.PointVal),StrInt(Setup.UploadFactor),
+      StrInt(Setup.Commission),'',''))
+  else if Setup.UseFPS then
+    Write(Txt2(3775,StrInt(Setup.PointVal),StrInt(Setup.UploadFactor)))
+  else Write(Txt(3780))
+end;
+
+procedure ShowStatFile(FileName: DisplayPath);
+begin
+  showfile(FileName)
+end;
+
+procedure ShowUserStatistics;
+var
+  SavedCursor: array[1..8] of Byte;
+begin
+  ansicls;
+  if exist(Setup.Display_Dir+'yourstat') then ShowStatFile('yourstat')
+  else ShowDefaultUserStats;
+  movexy(1,19)
+end;
+
+procedure ApplyUserNotices(var U: UserRec);
+var
+  FileName, Line: String;
+  F: Text;
+  Amount: LongInt;
+begin
+  FileName:=Setup.Mail_Dir+strlong(U.UserID)+'.not';
+  if not exist(FileName) then Exit;
+  if U.ScanNet then Write(Txt(3518));
+  Assign(F,FileName);
+  Reset(F);
+  repeat
+    Readln(F,Line);
+    case Line[1] of
+      #1: begin
+        Amount:=longvalu(Copy(Line,2,Length(Line)-1));
+        Inc(U.Uploads_All);
+        U.UpBytes_All:=Amount div 1024+U.UpBytes_All;
+        U.SpareLongs[16]:=Amount div 1024+U.SpareLongs[16];
+        if U.ScanNet then Write(Txt1(3250,strlong(Amount)))
+      end;
+      #2: begin
+        Amount:=longvalu(Copy(Line,2,Length(Line)-1));
+        U.UpBytes_All:=U.UpBytes_All-Amount div 1024;
+        U.SpareLongs[16]:=U.SpareLongs[16]-Amount div 1024;
+        if U.ScanNet then Write(Txt1(3251,strlong(Amount)))
+      end;
+      #3: begin
+        Amount:=longvalu(Copy(Line,2,Length(Line)-1));
+        U.UDPoints:=U.UDPoints+Amount;
+        if Setup.UseFPS and U.ScanNet then
+          Write(Txt1(3252,strlong(Amount)))
+      end;
+      #4: begin
+        Amount:=longvalu(Copy(Line,2,Length(Line)-1));
+        U.UDPoints:=U.UDPoints-Amount;
+        if Setup.UseFPS and U.ScanNet then
+          Write(Txt1(3253,strlong(Amount)))
+      end;
+      #5: begin
+        Amount:=longvalu(Copy(Line,2,Length(Line)-1));
+        U.UDPoints:=U.UDPoints+Amount;
+        if Setup.UseFPS and U.ScanNet then
+          Write(Txt1(3254,strlong(Amount)))
+      end;
+      #6: begin
+        Params[1]:=Copy(Line,2,Pos(';',Line)-2);
+        Delete(Line,1,Pos(';',Line));
+        Params[2]:=Copy(Line,1,Pos(';',Line)-1);
+        Delete(Line,1,Pos(';',Line));
+        Params[3]:=Line;
+        if U.ScanNet then Write(Txt(3255))
+      end;
+      #7: if U.ScanNet then Write(Txt1(3256,Copy(Line,2,Length(Line)-1)));
+      #8: if U.ScanNet then Write(Txt1(3257,Copy(Line,2,Length(Line)-1)));
+      #9: if U.ScanNet then Write(Txt1(3258,Copy(Line,2,Length(Line)-1)));
+      #10: if U.ScanNet then Write(Txt1(3259,Copy(Line,2,Length(Line)-1)));
+      else if U.ScanNet then Writeln(Line)
+    end
+  until Eof(F);
+  TextClose(F);
+  close(F);
+  Erase(F);
+  killfile(FileName);
+  if U.ScanNet then Write(Txt(3520));
+  writeprompt
+end;
+
+begin
+end.
