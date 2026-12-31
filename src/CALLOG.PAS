@@ -28,13 +28,14 @@ implementation
 
 uses Vars, USERRET, SYSLOG, SUBS1, SYSAVAIL;
 
+{ Log caller using Caller.log and caller.lst. }
 procedure LogCaller(Name: MStr);
 var
-  F: File of CallerLogRec;
-  Caller: CallerLogRec;
-  Reserved: array[1..140] of Byte;
-  Count, I, Error: Word;
-  ListFile: Text;
+  F: File of CallerLogRec;  { File opened using Setup.Data_Dir }
+  Caller: CallerLogRec;  { Data read from F }
+  Reserved: array[1..140] of Byte;  { Reserved storage }
+  Count, I, Error: Word;  { Count, i and error for LogCaller }
+  ListFile: Text;  { File opened using Setup.Node_Dir }
 begin
   Assign(F,Setup.Data_Dir+'Caller.log');
   repeat
@@ -80,12 +81,13 @@ begin
   close(ListFile)
 end;
 
+{ Retrieve lastcaller using Caller.log. }
 function getlastcaller(Position: Byte): CallerLine;
 var
-  F: File of CallerLogRec;
-  Caller: CallerLogRec;
-  Reserved: array[1..144] of Byte;
-  Error: Word;
+  F: File of CallerLogRec;  { File opened using Setup.Data_Dir }
+  Caller: CallerLogRec;  { Data read from F }
+  Reserved: array[1..144] of Byte;  { Reserved storage }
+  Error: Word;  { Error from ResetFile }
 begin
   Assign(F,Setup.Data_Dir+'Caller.log');
   Error:=ResetFile(File(F),SizeOf(Caller),2);
@@ -101,8 +103,9 @@ begin
   close(F)
 end;
 
+{ Call Append from NotifyUserID. }
 procedure NotifyUserID(MessageText: String; UserID: LongInt);
-var F: Text;
+var F: Text;  { File opened using Setup.Mail_Dir }
 begin
   Assign(F,Setup.Mail_Dir+strlong(UserID)+'.not');
   Append(F);
@@ -112,8 +115,9 @@ begin
   close(F)
 end;
 
+{ Call Append from NotifyUser. }
 procedure NotifyUser(MessageText, UserName: String);
-var F: Text;
+var F: Text;  { File opened using Setup.Mail_Dir }
 begin
   Assign(F,Setup.Mail_Dir+strlong(FindUserID(UserName))+'.not');
   Append(F);
@@ -123,13 +127,14 @@ begin
   close(F)
 end;
 
+{ Log transfer using xferlist.upl and xferlist.dnl. }
 procedure LogTransfer(FileName, OtherUser: MStr; Bytes: LongInt;
   CPS: Word; Upload: Boolean);
 var
-  F: File of XferListRec;
-  Count, I: Integer;
-  Entry: XferListRec;
-  Error: Word;
+  F: File of XferListRec;  { File opened using Setup.Data_Dir }
+  Count, I: Integer;  { Count and i for LogTransfer }
+  Entry: XferListRec;  { Data read from F }
+  Error: Word;  { Error from ResetFile }
 begin
   if Upload then Assign(F,Setup.Data_Dir+'xferlist.upl')
   else Assign(F,Setup.Data_Dir+'xferlist.dnl');
@@ -161,21 +166,23 @@ begin
   close(F)
 end;
 
+{ Update Line and Position during EchoLog. }
 procedure EchoLog(Menu, Subcommand: Integer; Parameter: UpStr);
 type
   PrintLogSetup = packed record
-    Prefix: array[1..1148] of Byte;
-    Target: String[30];
-    Tail: array[1..SizeOf(SetupType)-1148-31] of Byte;
+    Prefix: array[1..1148] of Byte;  { +0x00 Prefix entries in PrintLogSetup }
+    Target: String[30];  { +0x47C Target in PrintLogSetup }
+    Tail: array[1..SizeOf(SetupType)-1148-31] of Byte;  { +0x49B Tail entries in PrintLogSetup }
   end;
 var
-  Position: Integer;
-  Line: String;
+  Position: Integer;  { Position for EchoLog }
+  Line: String;  { Line from LogText }
 
+  { Print log line and update Target. }
   procedure PrintLogLine(Line: String);
   var
-    Target: String;
-    F: Text;
+    Target: String;  { Target from UpString }
+    F: Text;  { File opened using PrintLogSetup }
   begin
     {2.04 stores the configured printer or file name in an old setup field.}
     Target:=UpString(PrintLogSetup(Setup).Target);
@@ -206,10 +213,11 @@ begin
   end
 end;
 
+{ Write system log and update Entry.Menu. }
 procedure WriteSystemLog(Menu, Subcommand: Integer; Parameter: UpStr);
 var
-  Error: Word;
-  Entry: LogRec;
+  Error: Word;  { Error from ResetFile }
+  Entry: LogRec;  { Data written to SystemLogFile }
 begin
   Entry.Menu:=Menu;
   Entry.Subcommand:=Subcommand;
@@ -226,8 +234,9 @@ begin
   EchoLog(Menu,Subcommand,Parameter)
 end;
 
+{ Translate an I/O error code into text. }
 function IOErrorText(Code: Integer): CallerLine;
-var Reserved: array[1..424] of Byte;
+var Reserved: array[1..424] of Byte;  { Reserved storage }
 begin
   case Code of
     0: IOErrorText:='';
@@ -243,11 +252,12 @@ begin
   end
 end;
 
+{ Log error using Error.Log. }
 procedure LogError(ErrorText, ProcName, Parameter: CallerLine);
 var
-  Position, Error: Integer;
-  Placeholder: Char;
-  F: Text;
+  Position, Error: Integer;  { Position and error for LogError }
+  Placeholder: Char;  { Placeholder for LogError }
+  F: Text;  { File opened using Setup.Data_Dir }
 begin
   Error:=IOResult;
   repeat
@@ -286,13 +296,15 @@ begin
   Write(ErrorText)
 end;
 
+{ Log file error using LogError. }
 procedure LogFileError(ProcName, FileName: MStr);
 begin
   LogError('%I accessing %1 in %P',ProcName,FileName)
 end;
 
+{ Append error log using error.log. }
 procedure AppendErrorLog(MessageText: String);
-var F: Text;
+var F: Text;  { File opened using Setup.Data_Dir }
 begin
   Assign(F,Setup.Data_Dir+'error.log');
   Append(F);
@@ -302,16 +314,17 @@ begin
   close(F)
 end;
 
+{ Log new user using newuser.dat. }
 procedure LogNewUser(User: UserRec);
 type
   NewUserLogRec = record
-    Stamp: LongInt;
-    User: UserRec;
+    Stamp: LongInt;  { +0x00 Stamp in NewUserLogRec }
+    User: UserRec;  { User in NewUserLogRec }
   end;
 var
-  Entry: NewUserLogRec;
-  F: File of NewUserLogRec;
-  Error: Word;
+  Entry: NewUserLogRec;  { Data written to F }
+  F: File of NewUserLogRec;  { File opened using Setup.Data_Dir }
+  Error: Word;  { Error from ResetFile }
 begin
   Entry.Stamp:=now;
   Entry.User:=User;

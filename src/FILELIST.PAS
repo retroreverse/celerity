@@ -1,3 +1,4 @@
+{ Master file list generation. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILELIST;
 
@@ -8,7 +9,7 @@ type
   ConferencePath = String[79];
 
 var
-  SearchMatches: Word;
+  SearchMatches: Word;  { Search matches in FILELIST }
 
 procedure MasterList;
 procedure SearchArea(Path, Term: String; Mode: Char);
@@ -22,35 +23,37 @@ uses Dos, Records, Vars, MAINCORE, LANGTEXT, GENSUBS, SUBS1, FILEAREA, MSGBASE, 
      CALLOG, StatMenu;
 
 
+{ Access CAE.CNF and cae.cnf. }
 procedure MasterList;
 var
-  ArchiveName, ListName, DatePart: String[15];
-  UnusedDate: array[1..6] of Byte;
-  Day, Month, Year, DayOfWeek: Word;
-  Sent: Boolean;
-  Area: AreaRec;
-  Entry: FileRec;
-  ListingStarted: Word;
-  SpareWords: array[1..2] of Word;
-  Listing: Text;
-  FileCount: Integer;
-  SpareMode: Word;
-  Mode: Char;
+  ArchiveName, ListName, DatePart: String[15];  { Archive name, list name and date part for MasterList }
+  UnusedDate: array[1..6] of Byte;  { Reserved storage }
+  Day, Month, Year, DayOfWeek: Word;  { Day, month, year and day of week for MasterList }
+  Sent: Boolean;  { Sent from DownloadFile }
+  Area: AreaRec;  { Working AreaRec record }
+  Entry: FileRec;  { Working FileRec record }
+  ListingStarted: Word;  { Listing started for MasterList }
+  SpareWords: array[1..2] of Word;  { Spare words table for MasterList }
+  Listing: Text;  { File opened using Setup.Temp_Dir }
+  FileCount: Integer;  { File count for MasterList }
+  SpareMode: Word;  { Spare mode for MasterList }
+  Mode: Char;  { Mode for MasterList }
 
+  { Write description and update Error. }
   procedure WriteDescription(Indent: Word);
   type
     DescriptionHeader = packed record
-      Reserved: array[1..4] of Byte;
-      Bytes: LongInt;
-      Flags: Byte
+      Reserved: array[1..4] of Byte;  { +0x00 Reserved space in DescriptionHeader }
+      Bytes: LongInt;  { +0x04 Bytes in DescriptionHeader }
+      Flags: Byte  { +0x08 Flags in DescriptionHeader }
     end;
   var
-    I, J, Unused, Count: Word;
-    Buffer: array[1..512] of Char;
-    F: File;
-    Header: DescriptionHeader;
-    Error: Byte;
-    Remaining, Requested: LongInt;
+    I, J, Unused, Count: Word;  { I, j, unused and count for WriteDescription }
+    Buffer: array[1..512] of Char;  { Data read from F }
+    F: File;  { File opened using Area.DataName }
+    Header: DescriptionHeader;  { Data read from F }
+    Error: Byte;  { Error from ResetFile }
+    Remaining, Requested: LongInt;  { Remaining and requested for WriteDescription }
   begin
     I:=0;
     Unused:=0;
@@ -91,14 +94,15 @@ var
     end
   end;
 
+  { Write entry. }
   procedure WriteEntry(Item: FileRec; Number: Integer);
   var
-    Dot: Byte;
-    Value: String[15];
-    Available: Boolean;
-    KBytes: LongInt;
-    Spare: Word;
-    Indent: Word;
+    Dot: Byte;  { Dot for WriteEntry }
+    Value: String[15];  { Data written to Listing }
+    Available: Boolean;  { Available flag for WriteEntry }
+    KBytes: LongInt;  { K bytes for WriteEntry }
+    Spare: Word;  { Spare for WriteEntry }
+    Indent: Word;  { Indent for WriteEntry }
   begin
     Write(Listing,Copy(StrInt(Number)+'   ',1,4));
     Dot:=Pos('.',Item.FileName);
@@ -171,13 +175,14 @@ var
     Inc(FileCount)
   end;
 
+  { Write area using BlockRead. }
   procedure WriteArea(Item: AreaRec);
   var
-    Error: Word;
-    F: File;
-    Entries: array[1..15] of FileRec;
-    Bytes: Word;
-    I, BlockNumber, Backspaces, Processed: Integer;
+    Error: Word;  { Error from ResetFile }
+    F: File;  { File opened using Item.DataName }
+    Entries: array[1..15] of FileRec;  { Data read from F }
+    Bytes: Word;  { Bytes for WriteArea }
+    I, BlockNumber, Backspaces, Processed: Integer;  { I, block number, backspaces and processed for WriteArea }
   begin
     Area:=Item;
     Write(Txt1(1894,Item.Name));
@@ -213,13 +218,14 @@ var
     close(F)
   end;
 
+  { Write section and update Error. }
   procedure WriteSection(Path: String);
   var
     I: Integer;
-    F: File of AreaRec;
-    Item: AreaRec;
-    Error: Word;
-    Spare: array[1..4172] of Byte;
+    F: File of AreaRec;  { File opened using Path }
+    Item: AreaRec;  { Data read from F }
+    Error: Word;  { Error from ResetFile }
+    Spare: array[1..4172] of Byte;  { Spare table for WriteSection }
   begin
     I:=0;
     Assign(F,Path);
@@ -238,11 +244,12 @@ var
     close(F)
   end;
 
+  { Write conference and update Interrupted. }
   procedure WriteConference(Path: String);
   var
-    Item: ConferenceRec;
-    Count, I, Error, Spare: Integer;
-    Interrupted: Boolean;
+    Item: ConferenceRec;  { Working ConferenceRec record }
+    Count, I, Error, Spare: Integer;  { Count, i, error and spare for WriteConference }
+    Interrupted: Boolean;  { Interrupted flag for WriteConference }
   begin
     if hungupon then Exit;
     Interrupted:=False;
@@ -331,19 +338,20 @@ begin
   WriteSystemLog(15,8,FileConfName)
 end;
 
+{ Search area and update Stop. }
 procedure SearchArea(Path, Term: String; Mode: Char);
 var
-  AreaIndex: Integer;
-  F: File of AreaRec;
-  Error: Word;
-  Entry: FileRec;
-  Index: File;
-  Entries: array[1..15] of FileRec;
-  Count: Word;
-  Stop: Boolean;
-  I, Position: Integer;
-  Found, Lines: Word;
-  EntryMatches: Boolean;
+  AreaIndex: Integer;  { Record position for F }
+  F: File of AreaRec;  { File opened using Path }
+  Error: Word;  { Error from ResetFile }
+  Entry: FileRec;  { Working FileRec record }
+  Index: File;  { File opened using ActiveArea.DataName }
+  Entries: array[1..15] of FileRec;  { Data read from Index }
+  Count: Word;  { Count for SearchArea }
+  Stop: Boolean;  { Stop flag for SearchArea }
+  I, Position: Integer;  { I and position for SearchArea }
+  Found, Lines: Word;  { Found and lines for SearchArea }
+  EntryMatches: Boolean;  { Entry matches from FindInText }
 begin
   Stop:=False;
   AreaIndex:=0;
@@ -421,14 +429,15 @@ begin
   close(F)
 end;
 
+{ Search conference and update Interrupted. }
 procedure SearchConference(Path: ConferencePath; Term: String; Mode: Char);
 var
-  OriginalEntry, Entry: ConferenceRec;
-  Count, I, Error, SpareWord: Integer;
-  Interrupted: Boolean;
-  Spare: array[1..830] of Byte;
-  SavedEntry: ConferenceRec;
-  SpareTail: array[1..6] of Byte;
+  OriginalEntry, Entry: ConferenceRec;  { Working ConferenceRec record }
+  Count, I, Error, SpareWord: Integer;  { Count, i, error and spare word for SearchConference }
+  Interrupted: Boolean;  { Interrupted flag for SearchConference }
+  Spare: array[1..830] of Byte;  { Spare table for SearchConference }
+  SavedEntry: ConferenceRec;  { Working ConferenceRec record }
+  SpareTail: array[1..6] of Byte;  { Spare tail table for SearchConference }
 begin
   Interrupted:=False;
   OriginalEntry:=SavedEntry;
@@ -453,11 +462,12 @@ begin
   SavedEntry:=OriginalEntry
 end;
 
+{ Search all and update Term. }
 procedure SearchAll(Term: SearchText; Mode: Char; AllConferences: Boolean);
 var
-  Start: LongInt;
-  SavedArea: AreaRec;
-  OldArea: Integer;
+  Start: LongInt;  { Start for SearchAll }
+  SavedArea: AreaRec;  { Working AreaRec record }
+  OldArea: Integer;  { Old area for SearchAll }
 begin
   Term:=UpString(trim(Term));
   Start:=now;
@@ -481,26 +491,28 @@ begin
   assignud
 end;
 
+{ Update SearchMatches and OldArea during FileSearch. }
 procedure FileSearch;
 var
-  Spare: Integer;
-  SearchConferences: Boolean;
-  UnusedBuffer: array[1..326] of Byte;
-  Term: String[128];
-  Mode: Char;
-  AllConferences: Boolean;
-  OldArea: Integer;
+  Spare: Integer;  { Spare for FileSearch }
+  SearchConferences: Boolean;  { Search conferences from GetYN }
+  UnusedBuffer: array[1..326] of Byte;  { Reserved storage }
+  Term: String[128];  { Term for FileSearch }
+  Mode: Char;  { Mode for FileSearch }
+  AllConferences: Boolean;  { All conferences from GetYN }
+  OldArea: Integer;  { Old area for FileSearch }
 
+  { Search master and update UpperTerm. }
   procedure SearchMaster(UpperTerm: String; SearchMode: Char);
   var
-    I, Position, Error, Found: Word;
-    Entry: FileRec;
-    UnusedFlag: Boolean;
-    Entries: array[1..15] of FileRec;
-    EntryMatches, Spare: Boolean;
-    F: File;
-    Count, Lines: Word;
-    SpareTail: array[1..4] of Byte;
+    I, Position, Error, Found: Word;  { I, position, error and found for SearchMaster }
+    Entry: FileRec;  { Working FileRec record }
+    UnusedFlag: Boolean;  { Reserved storage }
+    Entries: array[1..15] of FileRec;  { Data read from F }
+    EntryMatches, Spare: Boolean;  { Entry matches and spare flag for SearchMaster }
+    F: File;  { File opened using ActiveArea.dataname }
+    Count, Lines: Word;  { Count and lines for SearchMaster }
+    SpareTail: array[1..4] of Byte;  { Spare tail table for SearchMaster }
   begin
     UpperTerm:=UpString(UpperTerm);
     Lines:=0;

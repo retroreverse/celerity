@@ -49,15 +49,15 @@ type
 
   {For saving the state of a ComPort}
   PortSaveRec = record
-    PicMask : Byte;
-    IER     : Byte;
-    MCR     : Byte;
-    LCR     : Byte;
-    BRLR    : Byte;
-    BRHR    : Byte;
-    FIFO    : Byte;
-    Trigger : Byte;
-    Vector  : Pointer;
+    PicMask : Byte;  { +0x00 Pic mask in PortSaveRec }
+    IER     : Byte;  { Ier in PortSaveRec }
+    MCR     : Byte;  { Mcr in PortSaveRec }
+    LCR     : Byte;  { Lcr in PortSaveRec }
+    BRLR    : Byte;  { Brlr in PortSaveRec }
+    BRHR    : Byte;  { Brhr in PortSaveRec }
+    FIFO    : Byte;  { Fifo in PortSaveRec }
+    Trigger : Byte;  { Trigger in PortSaveRec }
+    Vector  : Pointer;  { Vector in PortSaveRec }
   end;
 
   {For PS/2 detection}
@@ -186,12 +186,12 @@ type
 
   {Line options record}
   LineOptionRecord = record
-    Parity        : ParityType;
-    DataBits      : DataBitType;
-    StopBits      : StopBitType;
-    Options       : Word;
-    InSize        : Word;
-    OutSize       : Word;
+    Parity        : ParityType;  { +0x00 Parity in LineOptionRecord }
+    DataBits      : DataBitType;  { Data bits in LineOptionRecord }
+    StopBits      : StopBitType;  { Stop bits in LineOptionRecord }
+    Options       : Word;  { Options in LineOptionRecord }
+    InSize        : Word;  { In size in LineOptionRecord }
+    OutSize       : Word;  { Out size in LineOptionRecord }
   end;
 
   {For sets of delimiter chars}
@@ -342,7 +342,7 @@ const
   DefSWFOpt        = sfReceiveFlow + sfTransmitFlow;                   {!!.12}
 
 var
-  ErrorProc : AsyncErrorProc;
+  ErrorProc : AsyncErrorProc;  { Error proc in APPORT }
 
 Procedure ChangeBaud (P : PortRecPtr; NewBaud : LongInt);
 Procedure FlushInBuffer (P : PortRecPtr);
@@ -358,9 +358,12 @@ implementation
 
 uses APPORT2, TASKER, APUART, APTIMER;
 
+{ Save the processor flags and disable interrupts. }
 Procedure IntOff; Inline ($9C / $FA);      {PUSHF/CLI}
+{ Restore the saved processor flags. }
 Procedure IntOn; Inline ($9D);             {POPF}
 
+{ Change baud using SetLine. }
 Procedure ChangeBaud (P : PortRecPtr; NewBaud : LongInt);
     {-Changes baud rate of P to NewBaud}
   Begin
@@ -368,12 +371,14 @@ Procedure ChangeBaud (P : PortRecPtr; NewBaud : LongInt);
       SetLine (P, NewBaud, CurParity, CurDataBits, CurStopBits);
   End;
 
+{ Discard pending serial input. }
 Procedure FlushInBuffer (P : PortRecPtr);
     {-Flush the input buffer}
   Begin
     BufferFlush (P, True, False);
   End;
 
+{ Call HWFlowSet from HWFlowEnable. }
 Procedure HWFlowEnable (P : PortRecPtr;
                          BufferFull, BufferResume : Word;
                          Options : Word);
@@ -382,6 +387,7 @@ Procedure HWFlowEnable (P : PortRecPtr;
     HWFlowSet (P, True, BufferFull, BufferResume, Options);
   End;
 
+{ Set DTR using SetModem. }
 Procedure SetDTR (P : PortRecPtr; State : Boolean);
     {-Raise/lower DTR}
   Begin
@@ -389,6 +395,7 @@ Procedure SetDTR (P : PortRecPtr; State : Boolean);
       SetModem (P, State, ( (ModemControl And RTSMask) = RTSMask) );
   End;
 
+{ Set rts using SetModem. }
 Procedure SetRTS (P : PortRecPtr; State : Boolean);
     {-Raise/lower CTS}
   Begin
@@ -396,6 +403,7 @@ Procedure SetRTS (P : PortRecPtr; State : Boolean);
       SetModem (P, ( (ModemControl And DTRMask) = DTRMask), State);
   End;
 
+{ Return ModemStatus after calling IntOff. }
 Function GetModemStatusPrim (P : PortRecPtr; ClearMask : Byte) : Byte;
     {-Primitive to return modem status and clear selected bits}
   Begin
@@ -414,13 +422,14 @@ Function GetModemStatusPrim (P : PortRecPtr; ClearMask : Byte) : Byte;
     End;
   End;
 
+{ Check dcd. }
 Function CheckDCD (P : PortRecPtr) : Boolean;
     {-Returns True if DCD is high}
 
   {$IFDEF OS2}
   Var
-    Error               : Byte;
-    InLen, OutLen       : LongInt;
+    Error               : Byte;  { Error status }
+    InLen, OutLen       : LongInt;  { In length and out length for CheckDCD }
   {$ENDIF}
 
   Begin
@@ -430,6 +439,7 @@ Function CheckDCD (P : PortRecPtr) : Boolean;
     {$ENDIF}
   End;
 
+{ Update Flags during ptOptionsOff. }
 Procedure ptOptionsOff (P : PortRecPtr; OptionFlags : Word);
     {-Deactivate multiple options}
   Begin
@@ -437,6 +447,7 @@ Procedure ptOptionsOff (P : PortRecPtr; OptionFlags : Word);
       Flags := Flags And Not (OptionFlags And Not BadPortOptions);
   End;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure NoErrorProc(P : Pointer; StatusCode : Word);
   {-Dummy error procedure}
 begin

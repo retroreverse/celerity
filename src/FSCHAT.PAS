@@ -10,20 +10,22 @@ implementation
 
 uses Crt, Vars, CALLOG, USERRET, SUBS1, WINDOWS, GENSUBS, LANGTEXT, TERMIO, MODEM;
 
+{ Update SavedOutputMarker and SavedParam during FullScreenChat. }
 procedure FullScreenChat;
 var
   K: Char;
-  SavedMinutes: LongInt;
-  SavedParam: String;
-  Reserved: Word;
-  Width: Integer;
-  Quit, CarrierLost, FromKeyboard: Boolean;
-  SysopColumn, SysopRow, CallerColumn, CallerRow: Byte;
-  CurrentColor, NextColor: Byte;
-  Initializing: Boolean;
-  SysopLine, CallerLine: String[80];
-  SavedOutputMarker: LongInt;
+  SavedMinutes: LongInt;  { Saved minutes for FullScreenChat }
+  SavedParam: String;  { Saved param for FullScreenChat }
+  Reserved: Word;  { Reserved storage }
+  Width: Integer;  { Horizontal extent }
+  Quit, CarrierLost, FromKeyboard: Boolean;  { Quit, carrier lost and from keyboard flag for FullScreenChat }
+  SysopColumn, SysopRow, CallerColumn, CallerRow: Byte;  { Sysop column, sysop row, caller column and caller row for FullScreenChat }
+  CurrentColor, NextColor: Byte;  { Current color and next color for FullScreenChat }
+  Initializing: Boolean;  { Initializing flag for FullScreenChat }
+  SysopLine, CallerLine: String[80];  { Sysop line and caller line for FullScreenChat }
+  SavedOutputMarker: LongInt;  { Saved output marker for FullScreenChat }
 
+  { Initialize panes and update SysopColumn. }
   procedure InitPanes;
   begin
     SysopColumn:=1;
@@ -37,11 +39,13 @@ var
     CallerLine:=''
   end;
 
+  { Move cursor using ansigotoxy. }
   procedure MoveCursor(X,Y: Byte);
   begin
     ansigotoxy(X,Y)
   end;
 
+  { Clear panes using MoveCursor. }
   procedure ClearPanes;
   var I: Byte;
   begin
@@ -51,6 +55,7 @@ var
     end
   end;
 
+  { Set color and update NextColor. }
   procedure SetColor;
   begin
     if FromKeyboard then NextColor:=CurrentUser.Color[2]
@@ -58,16 +63,18 @@ var
     if CurrentColor<>NextColor then CurrentColor:=NextColor
   end;
 
+  { Draw divider using MoveCursor. }
   procedure DrawDivider;
-  var Reserved: array[1..256] of Byte;
+  var Reserved: array[1..256] of Byte;  { Reserved storage }
   begin
     MoveCursor(1,13);
     Write(Txt5(1442,systemname,'2.04',
       timestr(now),OnlineName,RegisteredSysop))
   end;
 
+  { Clear pane and update First. }
   procedure ClearPane(Side: Byte);
-  var I, First, Last: Byte;
+  var I, First, Last: Byte;  { I, first and last for ClearPane }
   begin
     First:=4;
     Last:=12;
@@ -83,12 +90,13 @@ var
     DrawDivider
   end;
 
+  { Update Cut and Wrapped for FullScreenChat. }
   procedure WordWrap(Side: Byte);
   var
-    I, Reserved1, Reserved2, Reserved3, Reserved4: Byte;
-    Wrapped: String[80];
-    Cut: Byte;
-    Done: Boolean;
+    I, Reserved1, Reserved2, Reserved3, Reserved4: Byte;  { I, reserved1, reserved2, reserved3 and reserved4 for WordWrap }
+    Wrapped: String[80];  { Wrapped for WordWrap }
+    Cut: Byte;  { Cut for WordWrap }
+    Done: Boolean;  { Signals completion of the loop }
   begin
     Done:=False;
     Cut:=0;
@@ -156,6 +164,7 @@ var
     end
   end;
 
+  { Update SysopRow and SysopColumn for FullScreenChat. }
   procedure AdvanceCursor;
   begin
     if FromKeyboard then begin
@@ -200,6 +209,7 @@ var
     end
   end;
 
+  { Update SysopLine and CallerLine for FullScreenChat. }
   procedure TypedChar(C: Char);
   begin
     if UseSplitChat then AdvanceCursor;

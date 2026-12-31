@@ -47,54 +47,54 @@ procedure PortExitProc;
 
 var
   {Array of active ports}
-  ActiveComPort : array[1..MaxActivePort] of PortRecPtr;
+  ActiveComPort : array[1..MaxActivePort] of PortRecPtr;  { Active serial port table }
 
   {$IFNDEF UseOOP}
   {Low-level procedure ptrs}
-  InitPort         : InitPortProc;
-  InitPortKeep     : InitPortKeepProc;
-  DonePort         : DonePortProc;
-  SetLine          : SetLineProc;
-  GetLine          : GetLineProc;
-  SetModem         : SetModemProc;
-  GetModem         : GetModemProc;
-  GetChar          : GetCharProc;
-  PeekChar         : PeekCharProc;
-  PutChar          : PutCharProc;
-  StartTransmitter : StartTransmitterProc;
-  CharReady        : CharReadyFunc;
-  TransReady       : TransReadyFunc;
-  SendBreak        : SendBreakProc;
-  ActivatePort     : ActivatePortProc;
-  DeactivatePort   : ActivatePortProc;
-  SavePort         : SavePortProc;
-  RestorePort      : SavePortProc;
-  GotError         : GotErrorProc;
+  InitPort         : InitPortProc;  { Init port in APPORT2 }
+  InitPortKeep     : InitPortKeepProc;  { Init port keep in APPORT2 }
+  DonePort         : DonePortProc;  { Done port in APPORT2 }
+  SetLine          : SetLineProc;  { Set line in APPORT2 }
+  GetLine          : GetLineProc;  { Get line in APPORT2 }
+  SetModem         : SetModemProc;  { Set modem in APPORT2 }
+  GetModem         : GetModemProc;  { Get modem in APPORT2 }
+  GetChar          : GetCharProc;  { Get character in APPORT2 }
+  PeekChar         : PeekCharProc;  { Peek character in APPORT2 }
+  PutChar          : PutCharProc;  { Put character in APPORT2 }
+  StartTransmitter : StartTransmitterProc;  { Start transmitter in APPORT2 }
+  CharReady        : CharReadyFunc;  { Character ready in APPORT2 }
+  TransReady       : TransReadyFunc;  { Trans ready in APPORT2 }
+  SendBreak        : SendBreakProc;  { Send break in APPORT2 }
+  ActivatePort     : ActivatePortProc;  { Activate port in APPORT2 }
+  DeactivatePort   : ActivatePortProc;  { Deactivate port in APPORT2 }
+  SavePort         : SavePortProc;  { Save port in APPORT2 }
+  RestorePort      : SavePortProc;  { Restore port in APPORT2 }
+  GotError         : GotErrorProc;  { Got error in APPORT2 }
 
   {!!.11 new}
   {Procedure pointers needed by alternate device layers}
-  UpdateLineStatus  : UpdateLineStatusFunc;
-  UpdateModemStatus : UpdateModemStatusFunc;
+  UpdateLineStatus  : UpdateLineStatusFunc;  { Update line status in APPORT2 }
+  UpdateModemStatus : UpdateModemStatusFunc;  { Update modem status in APPORT2 }
   {$IFDEF UseHWFlow}
-  HWFlowSet         : FlowSetProc;
-  HWFlowGet         : FlowGetFunc;
+  HWFlowSet         : FlowSetProc;  { Hw flow set in APPORT2 }
+  HWFlowGet         : FlowGetFunc;  { Hw flow get in APPORT2 }
   {$ENDIF}
   {$IFDEF UseSWFlow}
-  SWFlowSet         : FlowSetProc;
-  SWFlowGet         : FlowGetFunc;
-  SWFlowCtl         : FlowCtlProc;
+  SWFlowSet         : FlowSetProc;  { Sw flow set in APPORT2 }
+  SWFlowGet         : FlowGetFunc;  { Sw flow get in APPORT2 }
+  SWFlowCtl         : FlowCtlProc;  { Sw flow ctl in APPORT2 }
   {$ENDIF}
-  BufferStatus      : BufferStatusProc;
-  BufferFlush       : BufferFlushProc;
+  BufferStatus      : BufferStatusProc;  { Buffer status in APPORT2 }
+  BufferFlush       : BufferFlushProc;  { Buffer flush in APPORT2 }
 
   {$ENDIF}
-  SetUart          : SetUartProc;
+  SetUart          : SetUartProc;  { Set uart in APPORT2 }
 
   {Special procedure pointer for handling required ANSI responses}     {!!.02}
   AnsiOutput       : PutCharProc;                                      {!!.02}
 
-  PortExitSave : Pointer;
-  I : Integer;
+  PortExitSave : Pointer;  { Pointer to port exit save storage }
+  I : Integer;  { I in APPORT2 }
 
 const
   DefPortOptions : Word = DefPortOptionsSimple;
@@ -114,25 +114,26 @@ const
 
 implementation
 
+{ Check IsPS2 for the caller and update Model. }
 function IsPS2 : Boolean;
   {-Returns True if the current machine is a PS/2}
 type
   OS = record
-    O : Word;
-    S : Word;
+    O : Word;  { +0x00 O in OS }
+    S : Word;  { S in OS }
   end;
   MachineID = record
-    Length   : Word;
-    Model    : Byte;
-    SubModel : Byte;
+    Length   : Word;  { +0x00 Length in MachineID }
+    Model    : Byte;  { Model in MachineID }
+    SubModel : Byte;  { Sub model in MachineID }
   end;
 var
-  ID : ^MachineID;
-  Regs : Registers;
+  ID : ^MachineID;  { Pointer to ID storage }
+  Regs : Registers;  { Regs for IsPS2 }
   Model : ^Byte; {absolute $FFFF:$E;}                                  {!!.10}
   {$IFDEF DPMI}
-  DRegs : DPMIRegisters;
-  IDSel : Word;
+  DRegs : DPMIRegisters;  { D regs for IsPS2 }
+  IDSel : Word;  { ID sel for IsPS2 }
   {$ENDIF}
 begin
   IsPS2 := False;
@@ -194,11 +195,13 @@ begin
   {$ENDIF}                                                            {!!.10}
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure eGotError(P : PortRecPtr; var StatusCode : Word);
   {-Error stub}
 begin
 end;
 
+{ Update AsyncStatus during eInitPort. }
 procedure eInitPort(var P : PortRecPtr; ComName : ComNameType;
                     Baud : LongInt;
                     Parity : ParityType; DataBits : DataBitType;
@@ -210,6 +213,7 @@ begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eInitPortKeep. }
 procedure eInitPortKeep(var P : PortRecPtr; ComName : ComNameType;
                         InSize, OutSize : Word);
   {-Error stub}
@@ -217,6 +221,7 @@ begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eDonePort. }
 procedure eDonePort(var P : PortRecPtr);
   {-Error stub}
 begin
@@ -224,6 +229,7 @@ begin
 end;
 
 
+{ Update AsyncStatus during eSetLine. }
 procedure eSetLine(P : PortRecPtr; Baud : LongInt; Parity : ParityType;
                   DataBits : DataBitType; StopBits : StopBitType);
   {-Error stub}
@@ -231,6 +237,7 @@ begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eGetLine. }
 procedure eGetLine(P : PortRecPtr; var Baud : LongInt;
                   var Parity : ParityType;
                   var DataBits : DataBitType;
@@ -241,42 +248,49 @@ begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eSetModem. }
 procedure eSetModem(P : PortRecPtr; SetDTR, SetRTS : Boolean);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eGetModem. }
 procedure eGetModem(P : PortRecPtr; var DTR, RTS : Boolean);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eGetChar. }
 procedure eGetChar(P : PortRecPtr; var C : Char);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during ePeekChar. }
 procedure ePeekChar(P : PortRecPtr; var C : Char; PeekAhead : Word);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during ePutChar. }
 procedure ePutChar(P : PortRecPtr; C : Char);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eStartTransmitter. }
 procedure eStartTransmitter(P : PortRecPtr);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eCharReady. }
 function eCharReady(P : PortRecPtr) : Boolean;
   {-Error stub}
 begin
@@ -284,6 +298,7 @@ begin
   eCharReady := False;
 end;
 
+{ Update AsyncStatus during eTransReady. }
 function eTransReady(P : PortRecPtr) : Boolean;
   {-Error stub}
 begin
@@ -291,30 +306,35 @@ begin
   eTransReady := False;
 end;
 
+{ Update AsyncStatus during eSendBreak. }
 procedure eSendBreak(P : PortRecPtr);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eActivatePort. }
 procedure eActivatePort(P : PortRecPtr; Restore : Boolean);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eDeactivatePort. }
 procedure eDeactivatePort(P : PortRecPtr; Restore : Boolean);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eSavePort. }
 procedure eSavePort(P : PortRecPtr; var PSR);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eRestorePort. }
 procedure eRestorePort(P : PortRecPtr; var PSR);
   {-Error stub}
 begin
@@ -322,6 +342,7 @@ begin
 end;
 
 {!!.11 new}
+{ Update AsyncStatus during eUpdateLineStatus. }
 function eUpdateLineStatus(P : PortRecPtr) : Byte;
   {-Error stub}
 begin
@@ -330,6 +351,7 @@ begin
 end;
 
 {!!.11 new}
+{ Update AsyncStatus during eUpdateModemStatus. }
 function eUpdateModemStatus(P : PortRecPtr) : Byte;
   {-Error stub}
 begin
@@ -339,6 +361,7 @@ end;
 
 {!!.11 new}
 {$IFDEF UseHWFlow}
+{ Update AsyncStatus during eHWFlowSet. }
 procedure eHWFlowSet(P : PortRecPtr; Enable : Boolean;
                      BufferFull, BufferResume : Word;
                      Options : Word);
@@ -347,6 +370,7 @@ begin
 end;
 
 {!!.11 new}
+{ Return fsOff. }
 function eHWFlowGet(P : PortRecPtr) : FlowState;
   {-Error stub}
 begin
@@ -357,6 +381,7 @@ end;
 
 {!!.11 new}
 {$IFDEF UseSWFlow}
+{ Update AsyncStatus during eSWFlowSet. }
 procedure eSWFlowSet(P : PortRecPtr; Enable : Boolean;
                      BufferFull, BufferResume : Word;
                      Options : Word);
@@ -365,6 +390,7 @@ begin
 end;
 
 {!!.11 new}
+{ Return fsOff. }
 function eSWFlowGet(P : PortRecPtr) : FlowState;
   {-Error stub}
 begin
@@ -373,6 +399,7 @@ begin
 end;
 
 {!!.11 new}
+{ Update AsyncStatus during eSWFlowCtl. }
 procedure eSWFlowCtl(P : PortRecPtr; OnChar, OffChar : Char;
                      Resume : Boolean);
   {-Error stub}
@@ -382,6 +409,7 @@ end;
 {$ENDIF}
 
 {!!.11 new}
+{ Update AsyncStatus during eBufferStatus. }
 procedure eBufferStatus(P : PortRecPtr;
                         var InFree, OutFree, InUsed, OutUsed : Word);
   {-Error stub}
@@ -390,12 +418,14 @@ begin
 end;
 
 {!!.11 new}
+{ Update AsyncStatus during eBufferFlush. }
 procedure eBufferFlush(P : PortRecPtr; FlushIn, FlushOut: Boolean);
   {-Error stub}
 begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update AsyncStatus during eSetUart. }
 procedure eSetUart(ComName : ComNameType; NewBase : Word;
                    NewIrq, NewVector : Byte);
   {-Error stub}
@@ -403,6 +433,7 @@ begin
   AsyncStatus := ecNoDevice;
 end;
 
+{ Update InitPort and InitPortKeep during ActivateErrorStubs. }
 procedure ActivateErrorStubs;
   {-Activate the non-OOP error stubs}
 begin
@@ -445,12 +476,14 @@ begin
   SetUart := eSetUart;
 end;
 
+{ Evaluate NoAbortProc for APPORT2. }
 function NoAbortProc : Boolean;
   {-Empty abort function}
 begin
   NoAbortProc := False;
 end;
 
+{ Update ExitProc during PortExitProc. }
 procedure PortExitProc;
   {-Exit procedure to close any open com ports}
 var

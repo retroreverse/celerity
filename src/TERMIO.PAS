@@ -51,21 +51,21 @@ function colorok: Boolean;
 procedure ansifore(Foreground: Byte);
 
 var
-  TermReserved: array[1..33] of Byte;
-  ScreenMode: Char;
-  RepeatCount: Integer;
-  RepeatChar: Char;
-  TermPad1: Byte;
-  HoldRepeat: Boolean;
+  TermReserved: array[1..33] of Byte;  { Term reserved table }
+  ScreenMode: Char;  { Screen mode in TERMIO }
+  RepeatCount: Integer;  { Repeat count in TERMIO }
+  RepeatChar: Char;  { Repeat character in TERMIO }
+  TermPad1: Byte;  { Term pad1 in TERMIO }
+  HoldRepeat: Boolean;  { Hold repeat flag }
   TerminalState: packed record
-    Keys: array[1..10] of Char;
-    KeyCount: Byte;
-    ReservedAfterKeys: Byte;
-    CaptureNames: array[1..5] of String[5];
-    CaptureValues: array[1..5] of Integer;
-    CaptureFlags: array[1..5] of Boolean;
-    CaptureSlot: Byte;
-    CaptureActive: Byte;
+    Keys: array[1..10] of Char;  { +0x00 Keys entries in TERMIO }
+    KeyCount: Byte;  { +0x0A Key count in TERMIO }
+    ReservedAfterKeys: Byte;  { +0x0B Reserved space in TERMIO }
+    CaptureNames: array[1..5] of String[5];  { +0x0C Capture names entries in TERMIO }
+    CaptureValues: array[1..5] of Integer;  { +0x2A Capture values entries in TERMIO }
+    CaptureFlags: array[1..5] of Boolean;  { +0x34 Capture flags entries in TERMIO }
+    CaptureSlot: Byte;  { +0x39 Capture slot in TERMIO }
+    CaptureActive: Byte;  { +0x3A Capture active in TERMIO }
   end;
   TerminalBell: procedure;
 
@@ -87,9 +87,10 @@ implementation
 uses Cursor, FastTTT5, Subs1, Printer, GenSubs, TitlePg;
 
 
+{ Update TrappedChars during flushtrap. }
 procedure flushtrap;
-var F: file;
-    Result: Word;
+var F: file;  { File opened using Setup.Multi_Dir }
+    Result: Word;  { Result from ResetFile }
 begin
   if TrappedChars=0 then Exit;
   Assign(F,Setup.Multi_Dir+'node'+StrInt(Setup.BbsNode)+'.CAP');
@@ -105,6 +106,7 @@ begin
   TrappedChars:=0
 end;
 
+{ Update PrinterChars during flushprinter. }
 procedure flushprinter;
 var I: Integer;
 begin
@@ -113,9 +115,10 @@ begin
   PrinterChars:=0
 end;
 
+{ Update SnoopedChars during flushsnoop. }
 procedure flushsnoop;
-var F: file;
-    Result: Word;
+var F: file;  { File opened using Setup.Multi_Dir }
+    Result: Word;  { Result from ResetFile }
 begin
   if SnoopedChars=0 then Exit;
   Assign(F,Setup.Multi_Dir+'snoop.'+StrInt(Setup.BbsNode));
@@ -131,6 +134,7 @@ begin
   SnoopedChars:=0
 end;
 
+{ Write user and update TrappedChars. }
 procedure writeusr(Ch: Char);
 begin
   Write(Usr,Ch);
@@ -153,18 +157,21 @@ begin
   end
 end;
 
+{ Write usrstr. }
 procedure writeusrstr(S: String);
 var I: Word;
 begin
   for I:=1 to Length(S) do writeusr(S[I])
 end;
 
+{ Output one terminal character. }
 procedure emitchar(Ch: Char);
 begin
   if ScreenOut then writeusr(Ch);
   if Online and not ModemOutLock then SendChar(Ch)
 end;
 
+{ Send modemseq. }
 procedure sendmodemseq(S: String);
 var I: Word;
 begin
@@ -173,28 +180,33 @@ begin
       if (S[I]<>#10) or RemoteLineFeeds then SendChar(S[I])
 end;
 
+{ Test whether TerminalEmulation = 4. }
 function IsAnsi: Boolean;
 begin
   IsAnsi:=TerminalEmulation=4
 end;
 
+{ Test whether TerminalEmulation = 5. }
 function IsAvatar: Boolean;
 begin
   IsAvatar:=TerminalEmulation=5
 end;
 
+{ Test whether TerminalEmulation = 3. }
 function IsVT100: Boolean;
 begin
   IsVT100:=TerminalEmulation=3
 end;
 
+{ Test whether TerminalEmulation = 1. }
 function IsVT52: Boolean;
 begin
   IsVT52:=TerminalEmulation=1
 end;
 
+{ Update Sequence during conceal. }
 procedure conceal(Visible: Boolean);
-var Sequence: String;
+var Sequence: String;  { Sequence for conceal }
     I: Byte;
 begin
   if IsAnsi or IsAvatar or IsVT100 or IsVT52 then begin
@@ -207,6 +219,7 @@ begin
   if Visible then CursorOn(ScreenMode) else CursorOff(ScreenMode)
 end;
 
+{ Set blink using ansicolor. }
 procedure setblink(Blinking: Boolean);
 begin
   if Blinking then TextAttr:=TextAttr or $80
@@ -214,8 +227,9 @@ begin
   ansicolor(TextAttr)
 end;
 
+{ Update Sequence and OutputLineCount during ansigotoxy. }
 procedure ansigotoxy(X, Y: Byte);
-var Sequence: String;
+var Sequence: String;  { Sequence for ansigotoxy }
     I: Byte;
 begin
   flushrepeat;
@@ -241,8 +255,9 @@ begin
   OutputLineCount:=Y
 end;
 
+{ Update Sequence during gotox. }
 procedure gotox(X: Byte);
-var Sequence: String;
+var Sequence: String;  { Sequence for gotox }
     I: Byte;
     Y: Byte;
 begin
@@ -263,8 +278,9 @@ begin
   end
 end;
 
+{ Update Sequence during gotoy. }
 procedure gotoy(Y: Byte);
-var Sequence: String;
+var Sequence: String;  { Sequence for gotoy }
     I: Byte;
     X: Byte;
 begin
@@ -285,11 +301,13 @@ begin
   end
 end;
 
+{ Position the terminal cursor. }
 procedure movexy(X, Y: Byte);
 begin
   ansigotoxy(X,Y)
 end;
 
+{ Send ANSI. }
 procedure sendansi(Sequence: TerminalSequence);
 var I: Integer;
 begin
@@ -299,6 +317,7 @@ begin
     for I:=1 to Length(Sequence) do SendAnsiChar(Sequence[I])
 end;
 
+{ Clear to the end of the line using ANSI. }
 procedure ansiclreol;
 begin
   flushrepeat;
@@ -325,8 +344,9 @@ begin
   if ScreenOut then ClrEol
 end;
 
+{ Clear the terminal with an ANSI escape sequence. }
 procedure ansicls;
-var SavedColor: Byte;
+var SavedColor: Byte;  { Saved color for ansicls }
 begin
   flushrepeat;
   CaptureFullScreen;
@@ -347,6 +367,7 @@ begin
   end
 end;
 
+{ Send repeat and update RepeatChar. }
 procedure sendrepeat(Ch: Char; Count: Byte);
 var I: Byte;
 begin
@@ -362,6 +383,7 @@ begin
       for I:=1 to Count do Write(Ch)
 end;
 
+{ Update RepeatChar and RepeatCount during flushrepeat. }
 procedure flushrepeat;
 var I: Integer;
 begin
@@ -386,6 +408,7 @@ begin
   end
 end;
 
+{ Reset capture and update TerminalState.KeyCount. }
 procedure resetcapture;
 var I: Byte;
 begin
@@ -398,6 +421,7 @@ begin
   TerminalState.CaptureActive:=0
 end;
 
+{ Advance the counter for pushkey. }
 procedure pushkey(Ch: Char);
 begin
   if TerminalState.KeyCount<10 then begin
@@ -406,6 +430,7 @@ begin
   end
 end;
 
+{ Decrease the counter for popkey. }
 function popkey(var Ch: Char): Boolean;
 begin
   if TerminalState.KeyCount>0 then begin
@@ -416,13 +441,15 @@ begin
   end else popkey:=False
 end;
 
+{ Add capture. }
 procedure addcapture(Ch: Char);
 begin
   TerminalState.CaptureNames[TerminalState.CaptureSlot]:=TerminalState.CaptureNames[TerminalState.CaptureSlot]+Ch
 end;
 
+{ Use Val for parsecapture. }
 procedure parsecapture;
-var I, Code: Integer;
+var I, Code: Integer;  { I and code for parsecapture }
 begin
   for I:=1 to 5 do begin
     Val(TerminalState.CaptureNames[I],TerminalState.CaptureValues[I],Code);
@@ -433,9 +460,11 @@ begin
   end
 end;
 
+{ Clear region and update SavedX. }
 procedure clearregion(FirstX, FirstY, LastX, LastY: Integer);
-var Row, Reserved, SavedX, SavedY: Integer;
+var Row, Reserved, SavedX, SavedY: Integer;  { Row, reserved, saved x and saved y for clearregion }
 
+  { Clear row using ansigotoxy. }
   procedure ClearRow(First, Last: Integer);
   var I: Integer;
   begin
@@ -462,10 +491,12 @@ begin
   ansigotoxy(SavedX,SavedY)
 end;
 
+{ Update HoldRepeat and Step during ansicommand. }
 procedure ansicommand(Command: Char);
-var I, Foreground, Background, Step: Byte;
-    Sequence: String;
+var I, Foreground, Background, Step: Byte;  { I, foreground, background and step for ansicommand }
+    Sequence: String;  { Sequence for ansicommand }
 
+  { Call SendChar for ansicommand. }
   procedure ForwardSequence;
   begin
     if Online and not ModemOutLock then begin
@@ -628,6 +659,7 @@ begin
   HoldRepeat:=False
 end;
 
+{ Update TerminalState.CaptureActive and TerminalState.KeyCount during ansiparse. }
 procedure ansiparse(Ch: Char);
 label FlushSequence;
 begin
@@ -667,6 +699,7 @@ FlushSequence:
   resetcapture
 end;
 
+{ Sound two terminal bells. }
 procedure beepbeep;
 begin
   if Setup.SoundEffects then Sound(200);
@@ -675,8 +708,9 @@ begin
   NoSound
 end;
 
+{ Write con using Intr. }
 procedure writecon(Ch: Char);
-var R: Registers;
+var R: Registers;  { R for writecon }
 begin
   if Ch=#10 then writeusr(Ch)
   else begin
@@ -687,8 +721,9 @@ begin
   SendChar(Ch)
 end;
 
+{ Write one character directly to the output device. }
 procedure directoutchar(Ch: Char);
-var SavedChar: Char;
+var SavedChar: Char;  { Saved character for directoutchar }
 begin
   if TerminalEmulation=5 then begin
     if Ch=RepeatChar then Inc(RepeatCount)
@@ -702,9 +737,10 @@ begin
   else writecon(Ch)
 end;
 
+{ Update Stream.BufEnd and Stream.BufPos during directoutchars. }
 function directoutchars(var Stream: TextRec): Integer;
 var I: Word;
-    Work: array[1..6] of Byte;
+    Work: array[1..6] of Byte;  { Work table for directoutchars }
 begin
   for I:=Stream.BufEnd to Stream.BufPos-1 do directoutchar(Stream.BufPtr^[I]);
   directoutchars:=0;
@@ -712,17 +748,19 @@ begin
   Stream.BufPos:=0
 end;
 
+{ Evaluate colorok using CurrentUser and UseColor. }
 function colorok: Boolean;
 begin
   colorok:=CurrentUser.UseColor and
     ((TerminalEmulation=2) or (TerminalEmulation=5) or (TerminalEmulation=4))
 end;
 
+{ Update Color and LastRemoteColor during ansifore. }
 procedure ansifore(Foreground: Byte);
-var Index: Integer;
+var Index: Integer;  { Index into ForegroundPalette }
     I: Byte;
-    Color: Byte;
-    Sequence: String[15];
+    Color: Byte;  { Color for ansifore }
+    Sequence: String[15];  { Sequence for ansifore }
 begin
   if not colorok then TextColor(7)
   else begin
@@ -755,11 +793,12 @@ begin
   end
 end;
 
+{ Update LastRemoteColor and Sequence during ansicolor. }
 procedure ansicolor(Color: Word);
-var Index: Integer;
+var Index: Integer;  { Index into AnsiPalette }
     I: Byte;
-    Reserved: Byte;
-    Sequence: String[15];
+    Reserved: Byte;  { Reserved storage }
+    Sequence: String[15];  { Sequence for ansicolor }
 begin
   if not colorok then TextColor(7)
   else begin

@@ -10,12 +10,12 @@ type
   ScreenLine = array[1..160] of Byte;
 
 var
-  InScrollback: Boolean;
-  ScrollOffset: LongInt;
-  ScreenLines: array[1..20] of ScreenLine;
-  PendingLines: Byte;
-  BackScrlPad: Byte;
-  SavedX, SavedY: Byte;
+  InScrollback: Boolean;  { In scrollback flag }
+  ScrollOffset: LongInt;  { Scroll offset in BACKSCRL }
+  ScreenLines: array[1..20] of ScreenLine;  { Screen lines table }
+  PendingLines: Byte;  { Pending lines in BACKSCRL }
+  BackScrlPad: Byte;  { Back scrl pad in BACKSCRL }
+  SavedX, SavedY: Byte;  { Saved x and saved y }
 
 procedure CaptureScrollLine;
 procedure CaptureFullScreen;
@@ -28,13 +28,14 @@ procedure ScrollForward;
 
 implementation
 
+{ Update VideoLine and PendingLines during CaptureScrollLine. }
 procedure CaptureScrollLine;
 var
-  VideoLine: ^ScreenLine;
-  Line: ScreenLine;
-  Row: Byte;
-  F: File;
-  Unused, Written: Word;
+  VideoLine: ^ScreenLine;  { Pointer to video line storage }
+  Line: ScreenLine;  { Line for CaptureScrollLine }
+  Row: Byte;  { Row for CaptureScrollLine }
+  F: File;  { File opened using Setup.Multi_Dir }
+  Unused, Written: Word;  { Reserved storage }
 begin
   Exit;
   VideoLine:=Ptr($B800,0);
@@ -52,13 +53,14 @@ begin
   end
 end;
 
+{ Update Row and VideoLine during CaptureFullScreen. }
 procedure CaptureFullScreen;
 var
-  VideoLine: ^ScreenLine;
-  Line: ScreenLine;
+  VideoLine: ^ScreenLine;  { Pointer to video line storage }
+  Line: ScreenLine;  { Line for CaptureFullScreen }
   Row: Byte;
-  F: File;
-  Written: Word;
+  F: File;  { File opened using Setup.Multi_Dir }
+  Written: Word;  { Written for CaptureFullScreen }
 begin
   Exit;
   for Row:=0 to Hi(WindMax) do begin
@@ -78,10 +80,11 @@ begin
   end
 end;
 
+{ Update Err and PendingScrollChars during FlushScrollback. }
 procedure FlushScrollback;
 var
-  F: File;
-  Err: Word;
+  F: File;  { File opened using Setup.Multi_Dir }
+  Err: Word;  { Error from ResetFile }
 begin
   if PendingScrollChars=0 then Exit;
   Assign(F,Setup.Multi_Dir+'scroll.'+strint(Setup.BBSNode));
@@ -97,10 +100,11 @@ begin
   PendingScrollChars:=0
 end;
 
+{ Start scrollback and update ScreenOut. }
 procedure StartScrollback;
 var
-  F: File;
-  Err: Word;
+  F: File;  { File opened using Setup.Multi_Dir }
+  Err: Word;  { Error from ResetFile }
 begin
   FlushScrollback;
   ScreenOut:=False;
@@ -118,13 +122,14 @@ begin
   close(F)
 end;
 
+{ Draw scrollback and update ScrollOffset. }
 procedure DrawScrollback;
 var
-  F: File;
-  Count, I: Integer;
-  Buffer: array[1..256] of Char;
-  SavedAttr: Word;
-  HotKeys: String;
+  F: File;  { File opened using Setup.Multi_Dir }
+  Count, I: Integer;  { Count and i for DrawScrollback }
+  Buffer: array[1..256] of Char;  { Data read from F }
+  SavedAttr: Word;  { Text attributes to restore }
+  HotKeys: String;  { Hot keys for DrawScrollback }
 begin
   if ScreenOut then StartScrollback;
   TextColor(7);
@@ -171,6 +176,7 @@ begin
   ClrEol
 end;
 
+{ Update InScrollback and ScreenOut during EndScrollback. }
 procedure EndScrollback;
 begin
   if not InScrollback then Exit;
@@ -180,6 +186,7 @@ begin
   DisposeScreen(2)
 end;
 
+{ Scroll backward and update ScrollOffset. }
 procedure ScrollBackward;
 begin
   ScrollOffset:=ScrollOffset-256;
@@ -187,11 +194,12 @@ begin
   DrawScrollback
 end;
 
+{ Scroll forward and update ScrollOffset. }
 procedure ScrollForward;
 var
-  F: File;
-  Count, Err: Word;
-  Filename: String;
+  F: File;  { Binary file handle for ScrollForward }
+  Count, Err: Word;  { Count and error for ScrollForward }
+  Filename: String;  { Filename for ScrollForward }
 begin
   ScrollOffset:=ScrollOffset+256;
   DrawScrollback

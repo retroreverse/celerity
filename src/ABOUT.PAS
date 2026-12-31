@@ -22,10 +22,11 @@ implementation
 
 uses Records, USERRET, SUBS1, GENSUBS, TERMIO;
 
+{ Count local area codes as a percentage of named accounts. }
 function LocalUserPercent: Byte;
 var
-  I, Total, Local, Immediate: Integer;
-  User: UserRec;
+  I, Total, Local, Immediate: Integer;  { I, total, local and immediate for LocalUserPercent }
+  User: UserRec;  { Data read from UFile }
 begin
   Total:=0;
   Local:=0;
@@ -45,10 +46,11 @@ begin
   else LocalUserPercent:=0
 end;
 
+{ Compute the mean age across user records. }
 function AverageUserAge: AgeText;
 var
-  I, Total, Count: Integer;
-  User: UserRec;
+  I, Total, Count: Integer;  { I, total and count for AverageUserAge }
+  User: UserRec;  { Data read from UFile }
 begin
   Total:=0;
   Count:=0;
@@ -66,10 +68,11 @@ begin
   close(UFile)
 end;
 
+{ Tally named accounts, local callers and callers in the BBS area code. }
 procedure CountUsers(var Immediate, Local, Total, LocalPercent: Integer);
 var
   I: Integer;
-  User: UserRec;
+  User: UserRec;  { Data read from UFile }
 begin
   Total:=0;
   Immediate:=0;
@@ -89,14 +92,16 @@ begin
   close(UFile)
 end;
 
+{ Present board information and caller statistics. }
 procedure AboutThisBBS;
 type PanelLine = String[80];
 var
-  I, Immediate, Local, Total, LocalPercent: Integer;
-  RegistrationLine, NamePart: PanelLine;
-  Prefix, Name: String[15];
-  Stats: PanelLine;
+  I, Immediate, Local, Total, LocalPercent: Integer;  { I, immediate, local, total and local percent for AboutThisBBS }
+  RegistrationLine, NamePart: PanelLine;  { Registration line and name part for AboutThisBBS }
+  Prefix, Name: String[15];  { Prefix and name for AboutThisBBS }
+  Stats: PanelLine;  { Stats for AboutThisBBS }
 
+  { Call sendrepeat for AboutThisBBS. }
   procedure BorderLine(Line: PanelLine);
   begin
     Write(#23'  ³ '#16);
@@ -151,6 +156,7 @@ begin
   if CurrentUser.Handle='The Byter' then IsAuthor:=True
 end;
 
+{ Set or clear the selected bit without changing its neighbors. }
 function SetBit(Value, Bit: Byte; Enabled: Boolean): Byte;
 begin
   if Enabled then Value:=Value or (1 shl Bit)
@@ -158,16 +164,18 @@ begin
   SetBit:=Value
 end;
 
+{ Test whether the selected bit is set. }
 function TestBit(Value, Bit: Byte): Boolean;
 begin
   Bit:=1 shl Bit;
   TestBit:=((Bit and Value) and Value)=Bit
 end;
 
+{ Unpack characters starting at the requested bit position. }
 function DecodeBitStream(Buffer: ByteBlock; Position, Bit, Count: Byte): String;
 var
   S: String;
-  ReadPosition, ReadBit, Value, LengthRead, OutputBit: Byte;
+  ReadPosition, ReadBit, Value, LengthRead, OutputBit: Byte;  { Read position, read bit, value, length read and output bit for DecodeBitStream }
 begin
   S:='';
   ReadBit:=Bit;

@@ -13,18 +13,18 @@ type
   ConferencePath = String[79];
   ConferenceMenuLink = ^ConferenceMenuNode;
   ConferenceMenuNode = packed record
-    Name: String[30];
-    MenuIndex: Word;
-    AreaPath: ConferencePath;
-    UserAreaPosition: LongInt;
-    LastReadPosition: LongInt;
-    TrackingMode: Byte;
-    Accessible: Boolean;
-    Next: ConferenceMenuLink;
+    Name: String[30];  { +0x00 Name in ConferenceMenuNode }
+    MenuIndex: Word;  { +0x1F Menu index in ConferenceMenuNode }
+    AreaPath: ConferencePath;  { +0x21 Area path in ConferenceMenuNode }
+    UserAreaPosition: LongInt;  { User area position in ConferenceMenuNode }
+    LastReadPosition: LongInt;  { Last read position in ConferenceMenuNode }
+    TrackingMode: Byte;  { Tracking mode in ConferenceMenuNode }
+    Accessible: Boolean;  { Accessible flag in ConferenceMenuNode }
+    Next: ConferenceMenuLink;  { Next in ConferenceMenuNode }
   end;
 
 var
-  ConferenceMenuCursor, ConferenceMenu: ConferenceMenuLink;
+  ConferenceMenuCursor, ConferenceMenu: ConferenceMenuLink;  { Conference menu cursor and conference menu }
 
 procedure LoadConfMenu(Path: ConferencePath; var Count: Integer; var Tail: ConferenceMenuLink);
 procedure FreeConfMenu;
@@ -41,20 +41,21 @@ procedure ConfigQwkScan;
 
 implementation
 
+{ Load conference menu and update Total. }
 procedure LoadConfMenu(Path: ConferencePath; var Count: Integer; var Tail: ConferenceMenuLink);
 var
-  Saved: ConferenceRec;
-  Item: ConferenceRec;
-  Total: Integer;
+  Saved: ConferenceRec;  { Working ConferenceRec record }
+  Item: ConferenceRec;  { Working ConferenceRec record }
+  Total: Integer;  { Total from NumConfItems }
   I: Integer;
-  Status: Integer;
+  Status: Integer;  { Status from ReadConfItem }
   Unused: Integer;
-  Done: Boolean;
-  Scan: QscanSlots;
-  Base: MsgBaseRec;
-  Entry: ConferenceRec;
-  Node: ConferenceMenuLink;
-  Position: LongInt;
+  Done: Boolean;  { Signals completion of the loop }
+  Scan: QscanSlots;  { Scan for LoadConfMenu }
+  Base: MsgBaseRec;  { Working MsgBaseRec record }
+  Entry: ConferenceRec;  { Working ConferenceRec record }
+  Node: ConferenceMenuLink;  { Node for LoadConfMenu }
+  Position: LongInt;  { Position from FindScanRec }
 begin
   Done:=False;
   Saved:=Entry;
@@ -111,10 +112,11 @@ begin
   Entry:=Saved
 end;
 
+{ Update newscan and update ConferenceMenuCursor. }
 procedure UpdateNewscan;
 var
-  Scan: QscanSlots;
-  Position: LongInt;
+  Scan: QscanSlots;  { Scan for UpdateNewscan }
+  Position: LongInt;  { Position from FindScanRec }
 begin
   Write(Txt(3472));
   if GetYN(True) then begin
@@ -132,8 +134,9 @@ begin
   end
 end;
 
+{ Free conference menu and update Node. }
 procedure FreeConfMenu;
-var Node, Next: ConferenceMenuLink;
+var Node, Next: ConferenceMenuLink;  { Node and next for FreeConfMenu }
 begin
   Node:=ConferenceMenu;
   while Node<>nil do begin
@@ -143,11 +146,12 @@ begin
   end
 end;
 
+{ Update CurrentAreaPath and Scan.UserID during MsgScanFlag. }
 function MsgScanFlag(Path: ConferencePath): Char;
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Base: MsgBaseRec;
+  Scan: QscanSlots;  { Scan for MsgScanFlag }
+  Position: LongInt;  { Position from FindScanRec }
+  Base: MsgBaseRec;  { Working MsgBaseRec record }
 begin
   MsgScanFlag:='?';
   FillChar(Scan,SizeOf(Scan),0);
@@ -169,11 +173,12 @@ begin
   end
 end;
 
+{ Update CurrentAreaPath and Scan.UserID during XferScanFlag. }
 function XferScanFlag(Path: ConferencePath): Char;
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Dir, Name, Ext: String;
+  Scan: QscanSlots;  { Scan for XferScanFlag }
+  Position: LongInt;  { Position from FindScanRec }
+  Dir, Name, Ext: String;  { Directory, name and extension for XferScanFlag }
 begin
   XferScanFlag:='?';
   FSplit(Path,Dir,Name,Ext);
@@ -194,11 +199,12 @@ begin
   end
 end;
 
+{ Update CurrentAreaPath and Scan.UserID during GfileScanFlag. }
 function GfileScanFlag(Path: ConferencePath): Char;
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Dir, Name, Ext: String;
+  Scan: QscanSlots;  { Scan for GfileScanFlag }
+  Position: LongInt;  { Position from FindScanRec }
+  Dir, Name, Ext: String;  { Directory, name and extension for GfileScanFlag }
 begin
   GfileScanFlag:='?';
   FSplit(Path,Dir,Name,Ext);
@@ -219,10 +225,11 @@ begin
   end
 end;
 
+{ Set message scan and update CurrentAreaPath. }
 procedure SetMsgScan(Path: ConferencePath; Mode: Integer);
 var
-  Scan: QscanSlots;
-  Position: LongInt;
+  Scan: QscanSlots;  { Scan for SetMsgScan }
+  Position: LongInt;  { Position from FindScanRec }
 begin
   FillChar(Scan,SizeOf(Scan),0);
   CurrentAreaPath:=Path;
@@ -236,11 +243,12 @@ begin
   end
 end;
 
+{ Set transfer scan and update CurrentAreaPath. }
 procedure SetXferScan(Path: ConferencePath; Mode: Integer);
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Dir, Name, Ext: String;
+  Scan: QscanSlots;  { Scan for SetXferScan }
+  Position: LongInt;  { Position from FindScanRec }
+  Dir, Name, Ext: String;  { Directory, name and extension for SetXferScan }
 begin
   FSplit(Path,Dir,Name,Ext);
   FillChar(Scan,SizeOf(Scan),0);
@@ -253,11 +261,12 @@ begin
   WriteScanRec(Scan,QscanRecNo,Dir+Name+'.QSX')
 end;
 
+{ Set gfile scan and update CurrentAreaPath. }
 procedure SetGfileScan(Path: ConferencePath; Mode: Integer);
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Dir, Name, Ext: String;
+  Scan: QscanSlots;  { Scan for SetGfileScan }
+  Position: LongInt;  { Position from FindScanRec }
+  Dir, Name, Ext: String;  { Directory, name and extension for SetGfileScan }
 begin
   FSplit(Path,Dir,Name,Ext);
   FillChar(Scan,SizeOf(Scan),0);
@@ -270,30 +279,32 @@ begin
   WriteScanRec(Scan,QscanRecNo,Dir+Name+'.QSC')
 end;
 
+{ Update PageSize and CurrentAreaPath during GlobalNewscan. }
 function GlobalNewscan(Path: ConferencePath): Integer;
 var
-  PageSize: Integer;
+  PageSize: Integer;  { Page size for GlobalNewscan }
   I: Integer;
-  Top: Integer;
-  Choice: Integer;
+  Top: Integer;  { Top for GlobalNewscan }
+  Choice: Integer;  { Choice from valu }
   Unused: Integer;
-  Scan: QscanSlots;
-  Visited: Boolean;
-  Changed: Boolean;
-  Position: LongInt;
-  NewPosition: LongInt;
-  Dir, Name, Ext: String;
-  Saved: ConferenceRec;
-  Item: ConferenceRec;
-  Count: Integer;
-  Status: Integer;
-  Unused2: Integer;
-  Dash: Integer;
-  First: Integer;
-  Last: Integer;
+  Scan: QscanSlots;  { Scan for GlobalNewscan }
+  Visited: Boolean;  { Visited flag for GlobalNewscan }
+  Changed: Boolean;  { Tracks pending edits }
+  Position: LongInt;  { Position from FindScanRec }
+  NewPosition: LongInt;  { New position from NewScanRec }
+  Dir, Name, Ext: String;  { Directory, name and extension for GlobalNewscan }
+  Saved: ConferenceRec;  { Working ConferenceRec record }
+  Item: ConferenceRec;  { Working ConferenceRec record }
+  Count: Integer;  { Count from NumConfItems }
+  Status: Integer;  { Status for GlobalNewscan }
+  Unused2: Integer;  { Reserved storage }
+  Dash: Integer;  { Dash for GlobalNewscan }
+  First: Integer;  { First from valu }
+  Last: Integer;  { Last from valu }
 
+  { Show item and update Status. }
   procedure ShowItem(Index: Integer);
-  var Status: Integer;
+  var Status: Integer;  { Status from ReadConfItem }
   begin
     Status:=ReadConfItem(Item,Index,Path);
     ansigotoxy(1,Index mod (PageSize+1)+5);
@@ -315,8 +326,9 @@ var
       end
   end;
 
+  { Show page and update LastItem. }
   procedure ShowPage(Start: Integer);
-  var I, LastItem, Stop: Integer;
+  var I, LastItem, Stop: Integer;  { I, last item and stop for ShowPage }
   begin
     Write(Txt(1577));
     LastItem:=NumConfItems(Path)-1;
@@ -327,8 +339,9 @@ var
     Write(Txt(1584))
   end;
 
+  { Select item and update Status. }
   procedure SelectItem(Index, Mode: Integer);
-  var Status: Integer;
+  var Status: Integer;  { Status from ReadConfItem }
   begin
     Status:=ReadConfItem(Item,Index,Path);
     if Item.Password<>'' then writestr(Txt(1586)+'*')
@@ -435,18 +448,20 @@ begin
   CurrentConfEntry:=Saved
 end;
 
+{ Edit newscan using WriteSystemLog. }
 procedure EditNewscan(Path: ConferencePath);
-var Result, Unused: Integer;
+var Result, Unused: Integer;  { Result and unused for EditNewscan }
 begin
   WriteSystemLog(17,29,'');
   Result:=GlobalNewscan(Path)
 end;
 
+{ Update ConferenceMenu and ConferenceMenuCursor during ConfigQwkScan. }
 procedure ConfigQwkScan;
 var
-  Scan: QscanSlots;
-  Position: LongInt;
-  Count: Integer;
+  Scan: QscanSlots;  { Scan for ConfigQwkScan }
+  Position: LongInt;  { Position from FindScanRec }
+  Count: Integer;  { Count for ConfigQwkScan }
 begin
   Write(Txt(3472));
   if GetYN(True) then begin

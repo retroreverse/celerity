@@ -100,20 +100,20 @@ type
 
   PEvent = ^TEvent;
   TEvent = record
-    What: Word;
+    What: Word;  { +0x00 What in TEvent }
     case Word of
       evNothing: ();
       evMouse: (
-        Buttons: Byte;
-        Double: Boolean;
-        Where: TPoint);
+        Buttons: Byte;  { Buttons in TEvent }
+        Double: Boolean;  { Double flag in TEvent }
+        Where: TPoint);  { Where in TEvent }
       evKeyDown: (
         case Integer of
 	  0: (KeyCode: Word);
           1: (CharCode: Char;
-              ScanCode: Byte));
+              ScanCode: Byte));  { Scan code in TEvent }
       evMessage: (
-        Command: Word;
+        Command: Word;  { Command being processed }
         case Word of
           0: (InfoPtr: Pointer);
           1: (InfoLong: Longint);
@@ -137,9 +137,9 @@ var
 
 { Uninitialized variables }
 
-  MouseIntFlag: Byte;
-  MouseButtons: Byte;
-  MouseWhere: TPoint;
+  MouseIntFlag: Byte;  { Mouse int flag in DRIVERS }
+  MouseButtons: Byte;  { Mouse buttons in DRIVERS }
+  MouseWhere: TPoint;  { Mouse where in DRIVERS }
 
 { Event manager routines }
 
@@ -172,13 +172,13 @@ var
 
 { Uninitialized variables }
 
-  ScreenMode: Word;
-  ScreenWidth: Byte;
-  ScreenHeight: Byte;
-  HiResScreen: Boolean;
-  CheckSnow: Boolean;
-  ScreenBuffer: Pointer;
-  CursorLines: Word;
+  ScreenMode: Word;  { Screen mode in DRIVERS }
+  ScreenWidth: Byte;  { Screen width in DRIVERS }
+  ScreenHeight: Byte;  { Screen height in DRIVERS }
+  HiResScreen: Boolean;  { Hi res screen flag }
+  CheckSnow: Boolean;  { Check snow flag }
+  ScreenBuffer: Pointer;  { Pointer to screen buffer storage }
+  CursorLines: Word;  { Cursor lines in DRIVERS }
 
 { Screen manager routines }
 
@@ -281,7 +281,7 @@ const
     Ofs(SInsertDisk));
 
 var
-  SaveExit: Pointer;
+  SaveExit: Pointer;  { Pointer to save exit storage }
 
 procedure DetectVideo;
 procedure ExitDrivers; far;
@@ -300,26 +300,27 @@ var
 
 { Event manager variables }
 
-  LastButtons: Byte;
-  DownButtons: Byte;
-  LastDouble: Boolean;
-  LastWhere: TPoint;
-  DownWhere: TPoint;
-  DownTicks: Word;
-  AutoTicks: Word;
-  AutoDelay: Word;
-  EventCount: Word;
-  EventQHead: Word;
-  EventQTail: Word;
-  EventQueue: array[0..EventQSize - 1] of TEvent;
-  EventQLast: record end;
+  LastButtons: Byte;  { Last buttons in DRIVERS }
+  DownButtons: Byte;  { Down buttons in DRIVERS }
+  LastDouble: Boolean;  { Last double flag }
+  LastWhere: TPoint;  { Last where in DRIVERS }
+  DownWhere: TPoint;  { Down where in DRIVERS }
+  DownTicks: Word;  { Down ticks in DRIVERS }
+  AutoTicks: Word;  { Auto ticks in DRIVERS }
+  AutoDelay: Word;  { Auto delay in DRIVERS }
+  EventCount: Word;  { Event count in DRIVERS }
+  EventQHead: Word;  { Event q head in DRIVERS }
+  EventQTail: Word;  { Event q tail in DRIVERS }
+  EventQueue: array[0..EventQSize - 1] of TEvent;  { Event queue table }
+  EventQLast: record end;  { Event q last in DRIVERS }
 
 var
-  ShiftState: Byte absolute 64:23;
-  Ticks: Word absolute 64:108;
+  ShiftState: Byte absolute 64:23;  { Shift state in DRIVERS }
+  Ticks: Word absolute 64:108;  { Ticks in DRIVERS }
 
 { Detect mouse driver }
 
+{ Invoke interrupt 21H. }
 procedure DetectMouse; near; assembler;
 asm
 	MOV	AX,3533H
@@ -342,6 +343,7 @@ end;
 
 { Store event in GetMouseEvent and GetKeyEvent }
 
+{ Store event. }
 procedure StoreEvent; near; assembler;
 asm
 	MOV	DI,SP
@@ -362,6 +364,7 @@ end;
 {	DX = Y coordinate }
 {	DI = Timer ticks }
 
+{ Retrieve mouse state. }
 procedure GetMouseState; near; assembler;
 asm
 	CLI
@@ -400,6 +403,7 @@ asm
 @@4:
 end;
 
+{ Implement MouseInt in assembly using SI, DS and CL. }
 procedure MouseInt; far; assembler;
 asm
 	MOV	SI,SEG @DATA
@@ -436,6 +440,7 @@ asm
 @@2:	MOV	MouseIntFlag,1
 end;
 
+{ Initialize events via interrupt 33H. }
 procedure InitEvents; assembler;
 asm
 	XOR	AX,AX
@@ -471,6 +476,7 @@ asm
 @@1:
 end;
 
+{ Invoke interrupt 33H. }
 procedure DoneEvents; assembler;
 asm
 	CMP	ButtonCount,0
@@ -488,6 +494,7 @@ asm
 @@1:
 end;
 
+{ Show mouse via interrupt 33H. }
 procedure ShowMouse; assembler;
 asm
 	CMP	ButtonCount,0
@@ -499,6 +506,7 @@ asm
 @@1:
 end;
 
+{ Hide mouse via interrupt 33H. }
 procedure HideMouse; assembler;
 asm
 	CMP	ButtonCount,0
@@ -510,6 +518,7 @@ asm
 @@1:
 end;
 
+{ Retrieve mouse event. }
 procedure GetMouseEvent(var Event: TEvent); assembler;
 asm
 	CMP	MouseEvents,0
@@ -574,6 +583,7 @@ asm
 @@9:	CALL	StoreEvent
 end;
 
+{ Retrieve key event via interrupt 16H. }
 procedure GetKeyEvent(var Event: TEvent); assembler;
 asm
 	MOV	AH,1
@@ -590,6 +600,7 @@ asm
 	CALL	StoreEvent
 end;
 
+{ Retrieve shift state. }
 function GetShiftState: Byte; assembler;
 asm
 	MOV	ES,Seg0040
@@ -599,12 +610,13 @@ end;
 { ******** SCREEN MANAGER ******** }
 
 var
-  Equipment: Word absolute 64:16;
-  CrtRows: Byte absolute 64:132;
-  CrtInfo: Byte absolute 64:135;
+  Equipment: Word absolute 64:16;  { Equipment for GetShiftState }
+  CrtRows: Byte absolute 64:132;  { Crt rows for GetShiftState }
+  CrtInfo: Byte absolute 64:135;  { Crt info for GetShiftState }
 
 { Save registers and call video interrupt }
 
+{ Invoke interrupt 10H. }
 procedure VideoInt; near; assembler;
 asm
 	PUSH	BP
@@ -616,6 +628,7 @@ end;
 
 { Return CRT mode in AX and dimensions in DX }
 
+{ Retrieve crt mode. }
 procedure GetCrtMode; near; assembler;
 asm
 	MOV	AH,0FH
@@ -634,6 +647,7 @@ end;
 
 { Set CRT mode to value in AX }
 
+{ Set crt mode. }
 procedure SetCrtMode; near; assembler;
 asm
 	MOV	ES,Seg0040
@@ -671,6 +685,7 @@ end;
 
 { Fix CRT mode in AX if required }
 
+{ Implement FixCrtMode in assembly using AX. }
 procedure FixCrtMode; near; assembler;
 asm
 	CMP	AL,smMono
@@ -685,6 +700,7 @@ end;
 
 { Set CRT data areas and mouse range }
 
+{ Set crt data via interrupt 33H. }
 procedure SetCrtData; near; assembler;
 asm
 	CALL	GetCrtMode
@@ -733,6 +749,7 @@ end;
 
 { Detect video modes }
 
+{ Implement DetectVideo in assembly using ScreenMode. }
 procedure DetectVideo; assembler;
 asm
 	CALL	GetCrtMode
@@ -740,6 +757,7 @@ asm
 	MOV	ScreenMode,AX
 end;
 
+{ Initialize video. }
 procedure InitVideo; assembler;
 asm
 	CALL	GetCrtMode
@@ -751,6 +769,7 @@ asm
 @@1:	CALL	SetCrtData
 end;
 
+{ Implement DoneVideo in assembly using AX, AH and CX. }
 procedure DoneVideo; assembler;
 asm
 	MOV	AX,StartupMode
@@ -767,6 +786,7 @@ asm
 @@2:
 end;
 
+{ Set video mode. }
 procedure SetVideoMode(Mode: Word); assembler;
 asm
 	MOV	AX,Mode
@@ -775,6 +795,7 @@ asm
 	CALL	SetCrtData
 end;
 
+{ Clear screen. }
 procedure ClearScreen; assembler;
 asm
 	MOV	AX,600H
@@ -804,6 +825,7 @@ end;
 procedure InitSysError; external;
 procedure DoneSysError; external;
 
+{ Implement SwapStatusLine in assembly using CL, CH and AL. }
 procedure SwapStatusLine(var Buffer); near; assembler;
 asm
 	MOV	CL,ScreenWidth
@@ -823,6 +845,7 @@ asm
 	POP	DS
 end;
 
+{ Select key via interrupt 16H. }
 function SelectKey: Integer; near; assembler;
 asm
 	MOV	AH,3
@@ -854,12 +877,13 @@ end;
 
 {$V-}
 
+{ Return SelectKey after calling FormatStr. }
 function SystemError(ErrorCode: Integer; Drive: Byte): Integer;
 var
   C: Word;
-  P: Pointer;
+  P: Pointer;  { Result of Pointer }
   S: string[63];
-  B: array[0..79] of Word;
+  B: array[0..79] of Word;  { B table for SystemError }
 begin
   if FailSysErrors then
   begin
@@ -894,6 +918,7 @@ const
   AltCodes2: array[120..131] of Char =
     '1234567890-=';
 
+{ Retrieve alt character. }
 function GetAltChar(KeyCode: Word): Char;
 begin
   GetAltChar := #0;
@@ -905,6 +930,7 @@ begin
     end;
 end;
 
+{ Retrieve alt code. }
 function GetAltCode(Ch: Char): Word;
 var
   I: Word;
@@ -931,6 +957,7 @@ begin
     end;
 end;
 
+{ Retrieve ctrl character. }
 function GetCtrlChar(KeyCode: Word): Char;
 begin
   GetCtrlChar := #0;
@@ -938,11 +965,13 @@ begin
     GetCtrlChar := Char(Lo(KeyCode) + Byte('A') - 1);
 end;
 
+{ Retrieve ctrl code. }
 function GetCtrlCode(Ch: Char): Word;
 begin
   GetCtrlCode := GetAltCode(Ch) or (Byte(UpCase(Ch)) - Byte('A') + 1);
 end;
 
+{ Evaluate CtrlToArrow using KeyCode and NumCodes. }
 function CtrlToArrow(KeyCode: Word): Word;
 const
   NumCodes = 11;
@@ -969,6 +998,7 @@ end;
 procedure FormatStr(var Result: String; const Format: String; var Params);
 external {FORMAT};
 
+{ Print string via interrupt 21H. }
 procedure PrintStr(const S: String); assembler;
 asm
 	PUSH	DS
@@ -986,6 +1016,7 @@ end;
 
 { Buffer move routines }
 
+{ Move buffer. }
 procedure MoveBuf(var Dest; var Source; Attr: Byte; Count: Word); assembler;
 asm
 	MOV	CX,Count
@@ -1008,6 +1039,7 @@ asm
 @@5:
 end;
 
+{ Move character. }
 procedure MoveChar(var Dest; C: Char; Attr: Byte; Count: Word); assembler;
 asm
 	MOV	CX,Count
@@ -1029,6 +1061,7 @@ asm
 @@4:
 end;
 
+{ Move c string. }
 procedure MoveCStr(var Dest; const Str: String; Attrs: Word); assembler;
 asm
 	MOV	DX,DS
@@ -1052,6 +1085,7 @@ asm
 @@3:	MOV	DS,DX
 end;
 
+{ Move string. }
 procedure MoveStr(var Dest; const Str: String; Attr: Byte); assembler;
 asm
 	MOV	DX,DS
@@ -1075,6 +1109,7 @@ asm
 @@4:	MOV	DS,DX
 end;
 
+{ Measure the displayed text without counting control codes. }
 function CStrLen(const S: String): Integer; assembler;
 asm
 	LES	DI,S
@@ -1094,6 +1129,7 @@ end;
 
 { Drivers unit initialization and shutdown }
 
+{ Update ExitProc during ExitDrivers. }
 procedure ExitDrivers;
 begin
   DoneSysError;

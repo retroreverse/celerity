@@ -7,9 +7,9 @@ interface
 uses ApPort, ApPort2, ApMisc, ApUart, Crt, Vars, ERRTEXT, TASKER;
 
 var
-  P : PortRecPtr;
-  ModemExitSave : Pointer;
-  ReceivedBytes, SentBytes : LongInt;
+  P : PortRecPtr;  { P in MODEM }
+  ModemExitSave : Pointer;  { Pointer to modem exit save storage }
+  ReceivedBytes, SentBytes : LongInt;  { Received bytes and sent bytes }
 
 procedure ModemDelay(Milliseconds : Word);
 procedure SendChar(K : Char);
@@ -28,12 +28,14 @@ procedure ModemExitProc;
 
 implementation
 
+{ Handle ModemDelay using InDos and TaskYield. }
 procedure ModemDelay(Milliseconds : Word);
 begin
   if InDos^ = 0 then TaskYield;
   Delay(Milliseconds);
 end;
 
+{ Send one character to the output stream. }
 procedure SendChar(K : Char);
 var I : Word;
 begin
@@ -44,11 +46,13 @@ begin
   until AsyncStatus = 0;
 end;
 
+{ Send ANSI character using SendChar. }
 procedure SendAnsiChar(K : Char);
 begin
   SendChar(K);
 end;
 
+{ Count waiting input characters. }
 function NumChars : Integer;
 begin
   if Setup.UseCom = 0 then NumChars := 0
@@ -56,6 +60,7 @@ begin
   else NumChars := 0;
 end;
 
+{ Read a character from the input stream. }
 function GetChar : Char;
 var K : Char;
 begin
@@ -70,6 +75,7 @@ begin
   end;
 end;
 
+{ Disconnect the modem. }
 procedure Hangup;
 var I : Word;
 begin
@@ -84,6 +90,7 @@ begin
     SendChar(Setup.ModemHangupStr[I]);
 end;
 
+{ Retrieve base address and update Setup.BaseAddr. }
 function GetBaseAddr : Word;
 var N : Word;
     E : Integer;
@@ -93,8 +100,9 @@ begin
   GetBaseAddr := N;
 end;
 
+{ Set param using SetUart. }
 procedure SetParam(ComNum : Byte; Baud : LongInt; Parity : Boolean);
-var Com : ComNameType;
+var Com : ComNameType;  { Serial for SetParam }
 begin
   if ComNum = 0 then Exit;
   case ComNum of
@@ -155,12 +163,14 @@ begin
   HWFlowEnable(P,Setup.OutBuffer - Setup.OutBuffer div 5, Setup.OutBuffer div 5, 10);
 end;
 
+{ Set baud using ChangeBaud. }
 procedure SetBaud(Baud : LongInt);
 begin
   if Setup.UseCom = 0 then Exit;
   ChangeBaud(P,Baud);
 end;
 
+{ Check the modem carrier signal. }
 function Carrier : Boolean;
 var B : Word;
 begin
@@ -168,18 +178,21 @@ begin
   else Carrier := CheckDCD(P);
 end;
 
+{ Set terminal ready using SetDTR. }
 procedure SetTerminalReady(B : Boolean);
 begin
   if Setup.UseCom = 0 then Exit;
   SetDTR(P,B);
 end;
 
+{ Set request to send using SetRTS. }
 procedure SetRequestToSend(B : Boolean);
 begin
   if Setup.UseCom = 0 then Exit;
   SetRTS(P,B);
 end;
 
+{ Enable fifo and update Setup.BaseAddr. }
 procedure EnableFIFO(B : Boolean);
 var N : Word;
 begin
@@ -189,6 +202,7 @@ begin
   SetFifoBuffering(N,B,7);
 end;
 
+{ Update ExitProc during ModemExitProc. }
 procedure ModemExitProc;
 begin
   if Setup.UseCom = 0 then Exit;

@@ -9,17 +9,17 @@ uses Crt, Records, Vars;
 type
   TextBlock = array[1..512] of Char;
   TextCacheEntry = record
-    MessageID: Integer;
-    DataLength, DataOffset: LongInt
+    MessageID: Integer;  { +0x00 Message ID in TextCacheEntry }
+    DataLength, DataOffset: LongInt  { Data length and data offset in TextCacheEntry }
   end;
   TextCacheLocation = record
-    DataLength, DataOffset: Integer
+    DataLength, DataOffset: Integer  { +0x00 Data length and data offset in TextCacheLocation }
   end;
 
 var
-  CachedEntries: array[1..100] of TextCacheEntry;
-  CachedText: array[1..2048] of Char;
-  CachedTextLocations: array[1..100] of TextCacheLocation;
+  CachedEntries: array[1..100] of TextCacheEntry;  { Cached entries table }
+  CachedText: array[1..2048] of Char;  { Cached text table }
+  CachedTextLocations: array[1..100] of TextCacheLocation;  { Cached text locations table }
 
 function TextExists(MessageID: Integer): Boolean;
 procedure GetTextIndex(MessageID: Integer; var DataLength, DataOffset: LongInt; var CacheIndex: Integer);
@@ -49,14 +49,15 @@ implementation
 
 uses TitlePg, GenSubs, Subs1, Tasker, Modem, TermIO, ACS, Callog, MailRet, SysAvail;
 
+{ Update Slot and Error during TextExists. }
 function TextExists(MessageID: Integer): Boolean;
 var
-  Index: File of TextIndexRec;
-  Entry: TextIndexRec;
-  Error, Slot: Integer;
+  Index: File of TextIndexRec;  { File opened using IndexName }
+  Entry: TextIndexRec;  { Data read from Index }
+  Error, Slot: Integer;  { Error and slot for TextExists }
   UnusedText: String;  {Preserves the original stack layout.}
-  IndexName: String;
-  IndexID: Integer;
+  IndexName: String;  { Index name for TextExists }
+  IndexID: Integer;  { Record position for Index }
 begin
   TextExists:=False;
   Slot:=0;
@@ -96,14 +97,15 @@ begin
     end
 end;
 
+{ Retrieve text index using error.log. }
 procedure GetTextIndex(MessageID: Integer; var DataLength, DataOffset: LongInt; var CacheIndex: Integer);
 var
-  Index: File of TextIndexRec;
-  Entry: TextIndexRec;
-  Error, Slot: Integer;
-  Log: Text;
-  IndexName: String;
-  IndexID: Integer;
+  Index: File of TextIndexRec;  { File opened using IndexName }
+  Entry: TextIndexRec;  { Data written to Index }
+  Error, Slot: Integer;  { Error and slot for GetTextIndex }
+  Log: Text;  { File opened using Setup.Data_Dir }
+  IndexName: String;  { Index name for GetTextIndex }
+  IndexID: Integer;  { Record position for Index }
 begin
   Slot:=0;
   Error:=0;
@@ -170,6 +172,7 @@ begin
   end
 end;
 
+{ Update PipeSeen and LastRemoteColor during PipeColor. }
 procedure PipeColor(Ch: Char);
 begin
   if (Ch='|') and not PipeSeen then PipeSeen:=True
@@ -214,6 +217,7 @@ begin
   end else if Ch<>#10 then Write(Usr,Ch)
 end;
 
+{ Write a line for TextOut. }
 procedure TextOut(Ch: Char; Destination: Byte);
 begin
   if Ch=#13 then
@@ -230,10 +234,11 @@ begin
     end
 end;
 
+{ Format param and update Width. }
 procedure FormatParam(Value, Format: String; Destination: Byte);
 var
-  I, Padding, Width: Integer;
-  Pad: Char;
+  I, Padding, Width: Integer;  { I, padding and width for FormatParam }
+  Pad: Char;  { Reserved storage }
 begin
   Width:=valu(Copy(Format,2,2));
   if Length(Format)>3 then Pad:=Format[4] else Pad:=' ';
@@ -254,15 +259,17 @@ begin
   for I:=1 to Length(Value) do TextOut(Value[I],Destination)
 end;
 
+{ Retrieve param. }
 function GetParam(Index: Byte): String;
 begin
   GetParam:=Params[Index]
 end;
 
+{ Wait for keyboard input. }
 procedure WaitKey;
 var
-  Key: Char;
-  Deadline, NextWarning: Integer;
+  Key: Char;  { Key for WaitKey }
+  Deadline, NextWarning: Integer;  { Deadline and next warning for WaitKey }
 begin
   while KeyPressed do Key:=ReadKey;
   while NumChars>0 do Key:=GetChar;
@@ -295,23 +302,25 @@ begin
   while NumChars>0 do Key:=GetChar
 end;
 
+{ Extract the requested parameter value. }
 function ParamValue(Value: String): Integer;
 var
-  Number: Integer;
+  Number: Integer;  { Number from valu }
 begin
   if Value[1]='I' then Number:=AccessInputs[valu(Copy(Value,2,Length(Value)-1))]
   else Number:=valu(Value);
   ParamValue:=Number
 end;
 
+{ Update Expansion and Expression during TextCommand. }
 procedure TextCommand(var Command, Format: String; Destination: Byte);
 var
-  I, Column: Integer;
-  LeftValue, RightValue: LongInt;
-  Computed: Integer;
-  Expression, LeftOperand, RightOperand: String;
+  I, Column: Integer;  { I and column for TextCommand }
+  LeftValue, RightValue: LongInt;  { Left value and right value for TextCommand }
+  Computed: Integer;  { Computed for TextCommand }
+  Expression, LeftOperand, RightOperand: String;  { Expression, left operand and right operand for TextCommand }
   ReservedWord, OperatorPosition: Integer;  {The first word preserves the original stack layout.}
-  Expansion: String;
+  Expansion: String;  { Expansion from StrInt }
 begin
   flushrepeat;
   Expansion:='';
@@ -529,10 +538,11 @@ begin
   FormatParam(Expansion,Format,Destination)
 end;
 
+{ Update Last and OldOffset during CacheText. }
 procedure CacheText(Slot: Integer; Text: TextBlock; Size: Integer);
 var
-  Last, OldOffset, I, J: Integer;
-  SavedText: array[1..2048] of Char;
+  Last, OldOffset, I, J: Integer;  { Last, old offset, i and j for CacheText }
+  SavedText: array[1..2048] of Char;  { Saved text table for CacheText }
 begin
   Last:=1;
   for I:=1 to 100 do
@@ -558,23 +568,24 @@ begin
   end
 end;
 
+{ Access error.log. }
 procedure CelText(MessageID: Integer; Destination: Byte);
 var
-  Remaining, Position: LongInt;
-  I, ReadCount: Word;
-  Buffer: TextBlock;
-  F: File;
-  Header: MsgDataHeader;
-  Log: Text;
-  Error, Separator: Integer;
-  ChunkSize: LongInt;
-  ReservedWord: Word;
-  Command: String;
-  InCommand: Boolean;
-  Format: String;
-  ReservedSlot: Word;
-  Slot: Integer;
-  BasePath: String;
+  Remaining, Position: LongInt;  { Remaining and position for CelText }
+  I, ReadCount: Word;  { I and read count for CelText }
+  Buffer: TextBlock;  { Data read from F }
+  F: File;  { File opened using BasePath }
+  Header: MsgDataHeader;  { Data read from F }
+  Log: Text;  { File opened using Setup.Data_Dir }
+  Error, Separator: Integer;  { Error and separator for CelText }
+  ChunkSize: LongInt;  { Chunk size for CelText }
+  ReservedWord: Word;  { Reserved storage }
+  Command: String;  { Command being processed }
+  InCommand: Boolean;  { In command flag for CelText }
+  Format: String;  { Format for CelText }
+  ReservedSlot: Word;  { Reserved storage }
+  Slot: Integer;  { Index into CachedTextLocations }
+  BasePath: String;  { Base path for CelText }
 begin
   if DebugText then Write('(',MessageID,')');
   InCommand:=False;
@@ -694,20 +705,21 @@ begin
   LastMessageID:=MessageID
 end;
 
+{ Update InCommand and Command during CelTextFile. }
 procedure CelTextFile(Path: String; Destination: Byte);
 var
-  I, ReadCount: Word;
-  Buffer: TextBlock;
-  F: File;
+  I, ReadCount: Word;  { I and read count for CelTextFile }
+  Buffer: TextBlock;  { Data read from F }
+  F: File;  { File opened using Path }
   Unused: array[1..266] of Byte;  {Preserves the original stack layout.}
-  Error, Separator: Integer;
-  ChunkSize: LongInt;
-  ReservedWord: Word;
-  Command: String;
-  InCommand: Boolean;
-  Format: String;
-  Remaining, Position: LongInt;
-  ReservedCount: Word;
+  Error, Separator: Integer;  { Error and separator for CelTextFile }
+  ChunkSize: LongInt;  { Chunk size for CelTextFile }
+  ReservedWord: Word;  { Reserved storage }
+  Command: String;  { Command being processed }
+  InCommand: Boolean;  { In command flag for CelTextFile }
+  Format: String;  { Format for CelTextFile }
+  Remaining, Position: LongInt;  { Remaining and position for CelTextFile }
+  ReservedCount: Word;  { Reserved storage }
 begin
   InCommand:=False;
   Command:='';
@@ -777,18 +789,21 @@ begin
   until (Remaining=0) or hungupon
 end;
 
+{ Retrieve the requested language string. }
 function Txt(MessageID: Integer): String;
 begin
   CelText(MessageID,0);
   Txt:=''
 end;
 
+{ Retrieve the requested language string. }
 function TxtUsr(MessageID: Integer): String;
 begin
   CelText(MessageID,1);
   TxtUsr:=''
 end;
 
+{ Retrieve the numbered language text for display. }
 function Txt1(MessageID: Integer; P1: String): String;
 begin
   Params[1]:=P1;
@@ -796,6 +811,7 @@ begin
   Txt1:=''
 end;
 
+{ Retrieve the numbered language text for display. }
 function Txt2(MessageID: Integer; P1,P2: String): String;
 begin
   Params[1]:=P1;
@@ -804,6 +820,7 @@ begin
   Txt2:=''
 end;
 
+{ Retrieve the numbered language text for display. }
 function Txt5(MessageID: Integer; P1,P2,P3,P4,P5: String): String;
 begin
   Params[1]:=P1;
@@ -815,6 +832,7 @@ begin
   Txt5:=''
 end;
 
+{ Retrieve the numbered language text for display. }
 function Txt10(MessageID: Integer; P1,P2,P3,P4,P5,P6,P7,P8,P9,P10: String): String;
 begin
   Params[1]:=P1;
@@ -831,6 +849,7 @@ begin
   Txt10:=''
 end;
 
+{ Retrieve the numbered language text for display. }
 function TxtUsr1(MessageID: Integer; P1: String): String;
 begin
   Params[1]:=P1;
@@ -838,9 +857,11 @@ begin
   TxtUsr1:=''
 end;
 
+{ Test whether EntryID <> 0. }
 function MenuHelp(MessageID: Integer; Parameter: String; ReverseOrder: Boolean): Boolean;
 var
-  EntryID: Integer;
+  EntryID: Integer;  { Entry ID from FindHelpEntry }
+  { Find help entry. }
   function FindHelpEntry(First, Second, Third, Fourth: Integer): Integer;
   begin
     if TextExists(EntryID+First) then FindHelpEntry:=EntryID+First
@@ -874,6 +895,7 @@ begin
   MenuHelp:=EntryID<>0
 end;
 
+{ Clear text cache. }
 procedure ClearTextCache;
 begin
   FillChar(CachedText,SizeOf(CachedText),0);
@@ -881,10 +903,11 @@ begin
   FillChar(CachedEntries,SizeOf(CachedEntries),0)
 end;
 
+{ Update UsedEntries and CachedCount during TextCacheReport. }
 procedure TextCacheReport;
 var
-  SecondColumn: Boolean;
-  I, UsedEntries, CachedCount, CacheUsed: Integer;
+  SecondColumn: Boolean;  { Second column flag for TextCacheReport }
+  I, UsedEntries, CachedCount, CacheUsed: Integer;  { I, used entries, cached count and cache used for TextCacheReport }
 begin
   UsedEntries:=0;
   CachedCount:=0;
@@ -918,9 +941,10 @@ begin
   Writeln(#13#13)
 end;
 
+{ Provide a placeholder entry point for LANGTEXT. }
 procedure langtextdummy;
 var
-  Counter: Integer;
+  Counter: Integer;  { Counter for langtextdummy }
 begin
   Counter:=0
 end;

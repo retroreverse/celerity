@@ -1,3 +1,4 @@
+{ Login checks and caller setup. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit GETLOGIN;
 
@@ -6,12 +7,12 @@ interface
 uses Records;
 
 var
-  AnsiDetect, AvtDetect, TermDetect, RipDetect, NaplpsDetect: Boolean;
-  SavedUser: UserRec;
-  ShellDone, ShellApply: Boolean;
-  ShellUsed: array[1..5] of Boolean;
-  LoggedIn: Boolean;
-  ShellPasswords: array[1..3] of String[30];
+  AnsiDetect, AvtDetect, TermDetect, RipDetect, NaplpsDetect: Boolean;  { ANSI detect, avt detect, term detect, rip detect and naplps detect flag }
+  SavedUser: UserRec;  { Working UserRec record }
+  ShellDone, ShellApply: Boolean;  { Shell done and shell apply flag }
+  ShellUsed: array[1..5] of Boolean;  { Shell used table }
+  LoggedIn: Boolean;  { Logged in flag }
+  ShellPasswords: array[1..3] of String[30];  { Shell passwords table }
 
 procedure RejectUser;
 procedure Holidays;
@@ -66,24 +67,25 @@ uses Crt, Dos, Vars, GENSUBS, EMAIL, LANGTEXT, MAINCORE, SUBS1, USERRET,
 
 type
   LoginSettings = packed record
-    Prefix: array[0..423] of Byte;
-    LoginMode: Integer;
-    Reserved: array[426..661] of Byte;
-    ShowConnectionNotice: Boolean;
-    PasswordPrefix: array[663..4960] of Byte;
-    SysopLoginPassword: String[15];
-    PasswordPad: array[4977..4982] of Byte;
-    ShellPassword1, ShellPassword2, ShellPassword3: String[30];
-    RestrictedBaudPad: array[5076..5106] of Byte;
-    RestrictedBaudPassword: String[30];
-    SpeedMaskPrefix: array[5138..7397] of Byte;
-    LowSpeedMask, HighSpeedMask: Word
+    Prefix: array[0..423] of Byte;  { +0x00 Prefix entries in LoginSettings }
+    LoginMode: Integer;  { +0x1A8 Login mode in LoginSettings }
+    Reserved: array[426..661] of Byte;  { +0x1AA Reserved space in LoginSettings }
+    ShowConnectionNotice: Boolean;  { +0x296 Show connection notice flag in LoginSettings }
+    PasswordPrefix: array[663..4960] of Byte;  { +0x297 Password prefix entries in LoginSettings }
+    SysopLoginPassword: String[15];  { +0x1361 Sysop login password in LoginSettings }
+    PasswordPad: array[4977..4982] of Byte;  { +0x1371 Password pad entries in LoginSettings }
+    ShellPassword1, ShellPassword2, ShellPassword3: String[30];  { +0x1377 Shell password1, shell password2 and shell password3 in LoginSettings }
+    RestrictedBaudPad: array[5076..5106] of Byte;  { +0x13D4 Restricted baud pad entries in LoginSettings }
+    RestrictedBaudPassword: String[30];  { +0x13F3 Restricted baud password in LoginSettings }
+    SpeedMaskPrefix: array[5138..7397] of Byte;  { +0x1412 Speed mask prefix entries in LoginSettings }
+    LowSpeedMask, HighSpeedMask: Word  { +0x1CE6 Low speed mask and high speed mask in LoginSettings }
   end;
 
 var
-  LoginSetup: LoginSettings absolute Setup;
+  LoginSetup: LoginSettings absolute Setup;  { Login setup in GETLOGIN }
 
 
+{ Refuse the login attempt. }
 procedure RejectUser;
 var I: Byte;
 begin
@@ -106,6 +108,7 @@ begin
   end
 end;
 
+{ Update CurrentUser.UDPoints during Holidays. }
 procedure Holidays;
 begin
   if Copy(datestr(now),1,5)='10/31' then begin
@@ -125,6 +128,7 @@ begin
   end
 end;
 
+{ Access System.Not and system.not. }
 procedure SysopNotices;
 begin
   if issysop(3) and exist(Setup.Data_Dir+'System.Not') then begin
@@ -141,8 +145,9 @@ begin
   end
 end;
 
+{ Log call type using CountCall. }
 procedure LogCallType(Kind: Byte);
-var Status: SystemCallsRec;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
 begin
   CountCall;
   if ReadStatus(Status,Setup.BBSNode) then begin
@@ -181,8 +186,9 @@ begin
   end else LogError('Could not read node status for node ',StrInt(Setup.BBSNode),'')
 end;
 
+{ Handle a network login. }
 function NetLogin(S: String): Byte;
-var Status: SystemCallsRec;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
 begin
   NetLogin:=0;
   if (Pos('NET',UpString(S))>0) and Setup.NetHost then begin
@@ -201,12 +207,13 @@ begin
   end
 end;
 
+{ Access nodelist.nod. }
 procedure VerifyUser;
 var
-  F: File of NodeIDRec;
-  Rec: NodeIDRec;
-  Found: Boolean;
-  Err: Integer;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  Rec: NodeIDRec;  { Data read from F }
+  Found: Boolean;  { Indicates a matching entry }
+  Err: Integer;  { Error from ResetFile }
   I: Word;
 begin
   if withintime(Setup.TimeRestStart,Setup.TimeRestEnd) and (CurrentUser.Level<Setup.TimeRestLvl) then begin
@@ -273,10 +280,11 @@ begin
   end
 end;
 
+{ Initialize chat mail using Chat.dat. }
 procedure InitChatMail;
 var
-  Mail: File of TChatMailbox;
-  Entry: TChatMailbox;
+  Mail: File of TChatMailbox;  { File opened using Setup.Multi_Dir }
+  Entry: TChatMailbox;  { Data read from Mail }
   I: Byte;
 begin
   Assign(Mail,Setup.Multi_Dir+'Chat.dat');
@@ -294,17 +302,19 @@ begin
   killfile(Setup.Multi_Dir+'Nodecmd.'+StrInt(Setup.BBSNode))
 end;
 
+{ Update Abort and Step during LogonScreens. }
 procedure LogonScreens;
 var
-  Abort: Boolean;
-  Entry, Step: Word;
+  Abort: Boolean;  { Set when the operation is interrupted }
+  Entry, Step: Word;  { Entry and step for LogonScreens }
 
+  { Show welcome using FindFirst. }
   procedure ShowWelcome;
   var
-    Ext: String[3];
-    Names: array[1..100] of String[12];
-    SR: SearchRec;
-    Count: Byte;
+    Ext: String[3];  { Extension for ShowWelcome }
+    Names: array[1..100] of String[12];  { Names table for ShowWelcome }
+    SR: SearchRec;  { Working SearchRec record }
+    Count: Byte;  { Index into Names }
   begin
     if TerminalEmulation>2 then Ext:='WEL'
     else if bitset(CurrentUser.TermCharacter,4) then Ext:='WAS'
@@ -327,16 +337,18 @@ var
     end
   end;
 
+  { Show logon stats using ShowLoginStatistics. }
   procedure ShowLogonStats;
   begin
     if exist(Setup.Display_Dir+'lognstat') then ShowStatFile('lognstat')
     else ShowLoginStatistics
   end;
 
+  { Check expiration and update Days. }
   procedure CheckExpiration;
   var
-    Access: PAccess;
-    NewLevel, Days: Integer;
+    Access: PAccess;  { Access for CheckExpiration }
+    NewLevel, Days: Integer;  { New level and days for CheckExpiration }
   begin
     Days:=30;
     if now>CurrentUser.Expiration then begin
@@ -355,11 +367,13 @@ var
     end
   end;
 
+  { Show news using ScanNews. }
   procedure ShowNews(Pause: Boolean);
   begin
     ScanNews(PreviousLogon,Setup.Conf_Dir+'news.bul',Pause)
   end;
 
+  { Show top tens using ShowTopTen. }
   procedure ShowTopTens;
   begin
     if not Setup.UseTopTen or (CurrentUser.SkipTopTen and Setup.UserTopTenDisable) then Exit;
@@ -377,6 +391,7 @@ var
     writeprompt
   end;
 
+  { Show auto message using Auto.msg. }
   procedure ShowAutoMessage;
   begin
     if exist(Setup.Data_Dir+'Auto.msg') then begin
@@ -386,6 +401,7 @@ var
     end
   end;
 
+  { Show graffiti using GraffitiWall. }
   procedure ShowGraffiti;
   begin
     Write(Txt(3530));
@@ -393,24 +409,28 @@ var
     Write(Txt(3531))
   end;
 
+  { Show ballot using voteonmandatory. }
   procedure ShowBallot;
   begin
     voteonmandatory(Setup.Conf_Dir+'ballot.vot')
   end;
 
+  { Check voting using NuvMenu. }
   procedure CheckVoting;
   begin
     if (CurrentUser.Level>=Setup.ForceVote) and Setup.NewUserVoting and (CountUnvotedUsers>0) then
       NuvMenu
   end;
 
+  { Check mail. }
   procedure CheckMail;
-  var Count: Word;
+  var Count: Word;  { Count from GetNumMail }
   begin
     Count:=GetNumMail(CurrentUser.Handle);
     if (Count>0) and (Count<9999) and not Abort then emailmenu
   end;
 
+  { Update NodeStatus.Username and NodeStatus.ChatAvail for LogonScreens. }
   procedure SetupNode;
   begin
     InitChatMail;
@@ -465,13 +485,15 @@ begin
   RestoreBatch
 end;
 
+{ Update NodeStatus.Username and Ovl16Flag during LogonUser. }
 procedure LogonUser;
 var
   I: Integer;
-  Spare: String[9];
-  Where: String[80];
-  Status: SystemCallsRec;
+  Spare: String[9];  { Spare for LogonUser }
+  Where: String[80];  { Where for LogonUser }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
 
+  { Evaluate Ratio using CurrentUser and UpBytes_All. }
   function Ratio: Integer;
   var R, D: LongInt;
   begin
@@ -613,6 +635,7 @@ begin
   setnodestatus(4)
 end;
 
+{ Show top info using Top. }
 procedure ShowTopInfo;
 begin
   if Setup.SecureConsole then Exit;
@@ -625,15 +648,17 @@ begin
   Bottom
 end;
 
+{ Update TopActive during TopOff. }
 procedure TopOff;
 begin
   TopActive:=False
 end;
 
+{ Retrieve unum and update LastRemoteColor. }
 function getunum: Boolean;
 var
-  Name, Password: String[30];
-  Tries: Byte;
+  Name, Password: String[30];  { Name and password for getunum }
+  Tries: Byte;  { Tries for getunum }
 begin
   LastRemoteColor:=6;
   ansicolor(7);
@@ -721,6 +746,7 @@ begin
   end
 end;
 
+{ Set shell term and update ShellDone. }
 procedure SetShellTerm;
 begin
   writeprompt;
@@ -731,10 +757,12 @@ begin
   CurrentUser.UseColor:=True
 end;
 
+{ Show shell and update MaxLen. }
 procedure ShowShell(Kind: Byte);
 var
-  MaxLen, I, Count: Byte;
+  MaxLen, I, Count: Byte;  { Maximum length, i and count for ShowShell }
 
+  { Show shell1 and update ChainedInput. }
   procedure ShowShell1;
   begin
     if exist(Setup.Display_Dir+'Shell.1') then
@@ -763,13 +791,15 @@ var
     end
   end;
 
+  { Show shell2 and update ChainedInput. }
   procedure ShowShell2;
   var
     J: Byte;
 
+    { List entry and update Size. }
     procedure ListEntry(S: SStr);
     var
-      Size: LongInt;
+      Size: LongInt;  { Size for ListEntry }
       Ch: Char;
       Tmp: SStr;
     begin
@@ -823,6 +853,7 @@ begin
   end
 end;
 
+{ Retrieve systempassword and update ShellDone. }
 procedure getsystempassword(N: Byte);
 var
   Unused: Byte;
@@ -855,6 +886,7 @@ begin
       Halt(N+120)
 end;
 
+{ Update ShellDone and ShellApply during ShellEnter. }
 procedure ShellEnter;
 var
   Unused: Byte;
@@ -865,6 +897,7 @@ begin
   ShellApply:=True
 end;
 
+{ Update OnlineName during matrixnewuser. }
 procedure matrixnewuser;
 begin
   if Setup.ShellCom[4]='' then Exit;
@@ -875,6 +908,7 @@ begin
   SetShellTerm
 end;
 
+{ Update OnlineName and ChatPartner during matrixchat. }
 procedure matrixchat;
 begin
   if Setup.ShellCom[7]='' then Exit;
@@ -897,6 +931,7 @@ begin
   summonbeep
 end;
 
+{ Update OnlineName during matrixfeedback. }
 procedure matrixfeedback;
 begin
   if Setup.ShellCom[6]='' then Exit;
@@ -912,6 +947,7 @@ begin
   SysopFeedback
 end;
 
+{ End the login menu session. }
 procedure matrixlogoff;
 begin
   WriteSystemLog(13,9,'');
@@ -919,8 +955,9 @@ begin
 end;
 
 
+{ Update SavedUser and Name during matrixcheck. }
 procedure matrixcheck;
-var Name, Password: String[30];
+var Name, Password: String[30];  { Name and password for matrixcheck }
 begin
   SavedUser:=CurrentUser;
   InputLimit:=50;
@@ -996,17 +1033,19 @@ begin
   SetShellTerm
 end;
 
+{ Update ShellDone during ShellLogon. }
 function ShellLogon: Boolean;
 begin
   ShellLogon:=True;
   ShellDone:=True
 end;
 
+{ Update Attempts and Command during system1. }
 function system1: Byte;
 var
-  Attempts: Byte;
-  Command: String[15];
-  Reserved: Word;
+  Attempts: Byte;  { Attempts for system1 }
+  Command: String[15];  { Command from UpString }
+  Reserved: Word;  { Reserved storage }
 begin
   Attempts:=0;
   system1:=0;
@@ -1037,10 +1076,11 @@ begin
   if ShellApply then system1:=2
 end;
 
+{ Update ShellDone and Attempts during system2. }
 function system2: Byte;
 var
-  Attempts: Byte;
-  Command: String[15];
+  Attempts: Byte;  { Attempts for system2 }
+  Command: String[15];  { Command from UpString }
 begin
   system2:=0;
   ShellDone:=False;
@@ -1085,14 +1125,16 @@ begin
   if ShellApply then system2:=2
 end;
 
+{ Update Files and Blocks during VaxDirectory. }
 procedure VaxDirectory(Kind: Byte);
-var I, Files, Blocks: Word;
+var I, Files, Blocks: Word;  { I, files and blocks for VaxDirectory }
 
+  { Update Size and Digits for VaxDirectory. }
   procedure VaxEntry(S: SStr);
   var
-    Size: LongInt;
+    Size: LongInt;  { Size for VaxEntry }
     Ch: Char;
-    Digits: String[15];
+    Digits: String[15];  { Digits from StrInt }
   begin
     Size:=Ord(S[1])+Ord(S[2])*100+Ord(S[3])*1000;
     Size:=Abs(Size);
@@ -1131,10 +1173,11 @@ begin
   else Write('Total of  ',Files,' files.')
 end;
 
+{ Update ShellDone and Attempts during system3. }
 function system3: Byte;
 var
-  Attempts: Byte;
-  Command, Reserved: String[15];
+  Attempts: Byte;  { Attempts for system3 }
+  Command, Reserved: String[15];  { Command and reserved for system3 }
 begin
   system3:=0;
   ShellDone:=False;
@@ -1178,17 +1221,19 @@ begin
   if ShellApply then system3:=2
 end;
 
+{ Update Attempts and ShellDone during LightBarShell. }
 function LightBarShell: Byte;
 var
-  Selected: Integer;
+  Selected: Integer;  { Selected for LightBarShell }
   Ch: Char;
-  NextSelection, Attempts: Integer;
+  NextSelection, Attempts: Integer;  { Next selection and attempts for LightBarShell }
   Choices: array[1..8] of record
-    Name: String[30];
-    Command: Byte
+    Name: String[30];  { +0x00 Name in GETLOGIN }
+    Command: Byte  { Command being processed }
   end;
   Count, Foreground, Background: Byte;
 
+  { Load choices and update Foreground. }
   procedure LoadChoices;
   var I: Byte;
   begin
@@ -1213,6 +1258,7 @@ var
       end
   end;
 
+  { Translate the color selection to a display code. }
   function ColorCode(Color: Byte; IsBackground: Boolean): String;
   var S: String;
   begin
@@ -1231,20 +1277,24 @@ var
     ColorCode:=S
   end;
 
+  { Write output for LightBarShell. }
   procedure BrightOn;
   begin
     Write(#27'[1;'+ColorCode(Foreground,False))
   end;
 
+  { Write output for LightBarShell. }
   procedure BrightOff;
   begin
     Write(#27'[0;'+ColorCode(Foreground,False))
   end;
 
+  { Draw bar using ansicls. }
   procedure DrawBar;
-  var Reserved: array[1..4] of Byte;
+  var Reserved: array[1..4] of Byte;  { Reserved storage }
       I: Byte;
 
+    { Draw choice using ansigotoxy. }
     procedure DrawChoice(N: Byte; S: String);
     begin
       ansigotoxy(26,N+5);
@@ -1270,6 +1320,7 @@ var
     Write(#27'[0m')
   end;
 
+  { Apply the selection highlight. }
   procedure Highlight;
   begin
     ansigotoxy(30,Selected+5);
@@ -1278,6 +1329,7 @@ var
     Write(Choices[Selected].Name)
   end;
 
+  { Remove the selection highlight. }
   procedure Unhighlight;
   begin
     ansigotoxy(30,Selected+5);
@@ -1286,9 +1338,10 @@ var
     Write(Choices[Selected].Name)
   end;
 
+  { Update EscapeKey and Attempts for LightBarShell. }
   procedure BarLoop;
-  var EscapeKey: Boolean;
-      Key: ChatKey;
+  var EscapeKey: Boolean;  { Escape key flag for BarLoop }
+      Key: ChatKey;  { Key for BarLoop }
   begin
     EscapeKey:=False;
     Attempts:=0;
@@ -1385,22 +1438,25 @@ begin
   Write(#27'[0;',ColorCode(Background,False))
 end;
 
+{ Return DosError after calling swapexecute. }
 function RunLogShell: Byte;
 begin
   swapexecute(Setup.Main_Dir+'LogShell.Exe','',0);
   RunLogShell:=DosError
 end;
 
+{ Update Attempts and ShellDone during LogonMenu. }
 function LogonMenu: Byte;
 var
-  Selected: Integer;
+  Selected: Integer;  { Selected from valu }
   Ch: Char;
-  I, Reserved, Attempts: Integer;
-  EscapeKey: Boolean;
-  Key: ChatKey;
-  Options: array[1..9] of Byte;
-  Count: Byte;
+  I, Reserved, Attempts: Integer;  { I, reserved and attempts for LogonMenu }
+  EscapeKey: Boolean;  { Escape key flag for LogonMenu }
+  Key: ChatKey;  { Key for LogonMenu }
+  Options: array[1..9] of Byte;  { Options table for LogonMenu }
+  Count: Byte;  { Index into Options }
 
+  { Write output for LogonMenu. }
   procedure ItemOff(N: Byte);
   begin
     case Options[N] of
@@ -1416,6 +1472,7 @@ var
     end
   end;
 
+  { Write output for LogonMenu. }
   procedure ItemOn(N: Byte);
   begin
     case Options[N] of
@@ -1431,6 +1488,7 @@ var
     end
   end;
 
+  { Enter ing. }
   procedure Entering(N: Byte);
   begin
     case Options[N] of
@@ -1446,6 +1504,7 @@ var
     end
   end;
 
+  { Process menu selections until exit. }
   procedure MenuLoop;
   var N: Byte;
   begin
@@ -1563,17 +1622,19 @@ begin
   end else LogonMenu:=system1
 end;
 
+{ Update Files and Blocks during UnixCommand. }
 procedure UnixCommand(Command: String);
 var
-  I, Files, Blocks, TotalBytes: Word;
-  ShowHidden, LongListing, Quota: Boolean;
+  I, Files, Blocks, TotalBytes: Word;  { I, files, blocks and total bytes for UnixCommand }
+  ShowHidden, LongListing, Quota: Boolean;  { Show hidden, long listing and quota flag for UnixCommand }
 
+  { Update Size and TotalBytes for UnixCommand. }
   procedure UnixList(Name: String; Display: Boolean);
   var
-    Size: LongInt;
-    Spare: String;
-    Empty: String[1];
-    Reserved: Word;
+    Size: LongInt;  { Size for UnixList }
+    Spare: String;  { Spare for UnixList }
+    Empty: String[1];  { Empty for UnixList }
+    Reserved: Word;  { Reserved storage }
   begin
     Size:=Ord(Name[1])+Ord(Name[2])*100+Ord(Name[3])*1000;
     Size:=Abs(Size);
@@ -1618,10 +1679,11 @@ begin
   if not LongListing then Writeln
 end;
 
+{ Update ShellDone and Attempts during UnixShell. }
 function UnixShell: Byte;
 var
-  Attempts: Byte;
-  Command, Reserved: String;
+  Attempts: Byte;  { Attempts for UnixShell }
+  Command, Reserved: String;  { Command and reserved for UnixShell }
 begin
   UnixShell:=0;
   ShellDone:=False;
@@ -1692,6 +1754,7 @@ begin
   if ShellApply then UnixShell:=2
 end;
 
+{ Check lockout and update CheckSysopPw. }
 procedure CheckLockout;
 begin
   if not Carrier or LocalCall then Exit;
@@ -1714,6 +1777,7 @@ begin
   end
 end;
 
+{ Call swapexecute and disconnect from CelNetLink. }
 procedure CelNetLink;
 begin
   Writeln('This is CelerityNet!  Linking mailer...');
@@ -1721,16 +1785,18 @@ begin
   disconnect(True)
 end;
 
+{ Update TerminalEmulation and AnsiDetect during DetectTerm. }
 procedure DetectTerm;
 var
-  Reserved: Word;
-  Reply, VisibleReply: String;
-  Marker: Char;
+  Reserved: Word;  { Reserved storage }
+  Reply, VisibleReply: String;  { Reply and visible reply for DetectTerm }
+  Marker: Char;  { Marker for DetectTerm }
   I: Word;
-  Done, LinkMailer: Boolean;
+  Done, LinkMailer: Boolean;  { Done and link mailer flag for DetectTerm }
 
+  { Check response using SendChar. }
   procedure CheckResponse(S: LStr);
-  var N: Byte;
+  var N: Byte;  { Index into S }
   begin
     for N:=1 to Length(S) do begin
       SendChar(S[N]);
@@ -1830,6 +1896,7 @@ begin
   end
 end;
 
+{ Access CAEIntro.bbs and CAEINtro.bbs. }
 procedure CAELogon;
 var I: Integer;
 begin
@@ -1919,13 +1986,14 @@ begin
   SendNodeNote('','!|1'+OnlineName+' logged into the CAE.')
 end;
 
+{ Choose account and update Default. }
 procedure PickAccount;
 var
-  Default: Word;
-  I, Err: Integer;
+  Default: Word;  { Index into Accounts }
+  I, Err: Integer;  { I and error for PickAccount }
   Accounts: array[1..9] of record
-    Handle, RealName: String;
-    Number: Integer
+    Handle, RealName: String;  { +0x00 Handle and real name in GETLOGIN }
+    Number: Integer  { Number in GETLOGIN }
   end;
   Count: Byte;
   F: File of UserRec;
@@ -1974,8 +2042,9 @@ begin
   end
 end;
 
+{ Run the caller login sequence. }
 procedure getloginproc;
-var Attempts: Byte;
+var Attempts: Byte;  { Attempts for getloginproc }
 begin
   SavedUser:=CurrentUser;
   Attempts:=0;
@@ -1997,15 +2066,17 @@ begin
   until (Attempts>0) or (UNum>0) or hungupon
 end;
 
+{ Run cae using CAELogon. }
 procedure RunCAE;
-var Reserved: Word;
+var Reserved: Word;  { Reserved storage }
 begin
   CAELogon;
   EnterConf(Setup.Conf_Dir+'cae.cnf')
 end;
 
+{ Access PRESHELL.BBS. }
 procedure WelcomeCaller;
-var ShellResult, Attempts: Byte;
+var ShellResult, Attempts: Byte;  { Shell result and attempts for WelcomeCaller }
 begin
   SelectLanguageAndMenu(-1,-1);
   if LocalCall then TerminalEmulation:=4;
@@ -2067,6 +2138,7 @@ begin
   end
 end;
 
+{ Reset logon and update AnsiDetect. }
 procedure ResetLogon;
 var I: Byte;
 begin
@@ -2110,8 +2182,9 @@ begin
   end
 end;
 
+{ Update LogonTime and LoginStat5 during DoLogon. }
 procedure DoLogon;
-var Reserved: Word;
+var Reserved: Word;  { Reserved storage }
 begin
   if timetillevent<5 then begin
     Write(Txt(2585));
@@ -2136,8 +2209,9 @@ begin
   end
 end;
 
+{ Update LogonTime and ConnectBaud during CmdLineLogon. }
 procedure CmdLineLogon;
-var Reserved: String[15];
+var Reserved: String[15];  { Reserved storage }
 begin
   setscreen(10);
   LogonTime:=BiosTicks^;
@@ -2163,9 +2237,10 @@ begin
   end
 end;
 
+{ Provide a placeholder entry point for GETLOGIN. }
 procedure getlogindummy;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Reserved := 0
 end;

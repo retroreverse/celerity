@@ -1,3 +1,4 @@
+{ QWK control and message files. }
 {$A+,B-,D-,E+,F+,G+,I-,L-,N+,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit QWKMAIL;
 
@@ -8,26 +9,26 @@ uses RECORDS;
 type
   TQwkPacketID = String[79];
   TQwkHeader = packed record
-    Status: Char;
-    MsgNumber: array[1..7] of Char;
-    DateText: array[1..8] of Char;
-    TimeText: array[1..5] of Char;
-    Recipient, Sender, Subject: array[1..25] of Char;
-    Password: array[1..12] of Char;
-    ReplyNumber: array[1..8] of Char;
-    BlockCount: array[1..6] of Char;
-    Active, AreaLow, AreaHigh: Byte;
-    Reserved: array[1..3] of Char
+    Status: Char;  { +0x00 Status in TQwkHeader }
+    MsgNumber: array[1..7] of Char;  { +0x01 Message number entries in TQwkHeader }
+    DateText: array[1..8] of Char;  { +0x08 Date text entries in TQwkHeader }
+    TimeText: array[1..5] of Char;  { +0x10 Time text entries in TQwkHeader }
+    Recipient, Sender, Subject: array[1..25] of Char;  { +0x15 Recipient, sender and subject entries in TQwkHeader }
+    Password: array[1..12] of Char;  { +0x60 Password entries in TQwkHeader }
+    ReplyNumber: array[1..8] of Char;  { +0x6C Reply number entries in TQwkHeader }
+    BlockCount: array[1..6] of Char;  { +0x74 Block count entries in TQwkHeader }
+    Active, AreaLow, AreaHigh: Byte;  { +0x7A Active, area low and area high in TQwkHeader }
+    Reserved: array[1..3] of Char  { +0x7D Reserved space in TQwkHeader }
   end;
 
 const
   QwkSpaces: array[1..12] of Char = '            ';
 
 var
-  QwkFlag: Boolean;
-  QwkMessageCount: Word;
-  QwkScanMode: Char;
-  QwkCutoff: LongInt;
+  QwkFlag: Boolean;  { QWK flag flag }
+  QwkMessageCount: Word;  { QWK message count in QWKMAIL }
+  QwkScanMode: Char;  { QWK scan mode in QWKMAIL }
+  QwkCutoff: LongInt;  { QWK cutoff in QWKMAIL }
 
 procedure MakeControlDat(PacketID: TQwkPacketID);
 function longtomsbin(RecordNumber: Integer): LongInt;
@@ -42,12 +43,13 @@ implementation
 uses CRT, VARS, LANGTEXT, SUBS1, WINTTT5, CONFMENU, GENSUBS, TITLEPG,
   TERMIO, MAINCORE, DIRTTT5, ARCLIST, PROTOCOL, CALLOG, MSGBASE, SYSAVAIL, MSGREAD;
 
+{ Build control dat using main.cnf and xfer.cnf. }
 procedure MakeControlDat(PacketID: TQwkPacketID);
 var
-  Control: Text;
+  Control: Text;  { File opened using Setup.Temp_Dir }
   Unused: Word;
-  Stamp: String;
-  ConferenceCount: Integer;
+  Stamp: String;  { Stamp for MakeControlDat }
+  ConferenceCount: Integer;  { Conference count for MakeControlDat }
 begin
   ConferenceMenu:=nil;
   ConferenceMenuCursor:=ConferenceMenu;
@@ -96,13 +98,14 @@ begin
   close(Control)
 end;
 
+{ Update Value and Bits during longtomsbin. }
 function longtomsbin(RecordNumber: Integer): LongInt;
 var
-  HighWord: ^Word;
-  HighByte: ^Byte;
-  SignBit, Exponent: Word;
-  Bits: ^LongInt;
-  Value: Single;
+  HighWord: ^Word;  { Pointer to high word storage }
+  HighByte: ^Byte;  { Pointer to high byte storage }
+  SignBit, Exponent: Word;  { Sign bit and exponent for longtomsbin }
+  Bits: ^LongInt;  { Pointer to bits storage }
+  Value: Single;  { Value for longtomsbin }
 begin
   Value:=RecordNumber;
   Bits:=@Value;
@@ -118,28 +121,30 @@ begin
   longtomsbin:=Bits^
 end;
 
+{ Build messages dat using messages.dat. }
 function MakeMessagesDat: Boolean;
 type
   QwkBlock = array[1..128] of Char;
   QwkIndexEntry = packed record
-    RecordNumber: LongInt;
-    Conference: Byte
+    RecordNumber: LongInt;  { +0x00 Record number in QwkIndexEntry }
+    Conference: Byte  { +0x04 Conference in QwkIndexEntry }
   end;
 var
-  Packet: File;
-  Header: TQwkHeader;
-  Banner: QwkBlock;
-  IndexFile: File of QwkIndexEntry;
+  Packet: File;  { File opened using Setup.Temp_Dir }
+  Header: TQwkHeader;  { Header for MakeMessagesDat }
+  Banner: QwkBlock;  { Data written to Packet }
+  IndexFile: File of QwkIndexEntry;  { File of QwkIndexEntry records }
   Unused: Word;
-  BannerText: String[128];
-  RecordNumber, HeaderRecord: Word;
-  UnusedLong: LongInt;
+  BannerText: String[128];  { Banner text for MakeMessagesDat }
+  RecordNumber, HeaderRecord: Word;  { Record number and header record for MakeMessagesDat }
+  UnusedLong: LongInt;  { Reserved storage }
   I: Integer;
 
+{ Build QWK header and update Status. }
 procedure MakeQwkHeader(var Header: TQwkHeader; Message: MsgIndexRec;
   Conference: Word);
 var
-  Line: String[80];
+  Line: String[80];  { Line for MakeQwkHeader }
   I: Integer;
 begin
   with Header do begin
@@ -168,18 +173,19 @@ begin
   end
 end;
 
+{ Add QWK message and update Error. }
 procedure AddQwkMessage(var Message: MsgIndexRec; Conference: Word);
 var
-  Block: QwkBlock;
-  Column: Word;
-  Buffer: array[1..1024] of Char;
-  IndexEntry: QwkIndexEntry;
-  Position, Remaining, UnusedPosition, Requested: LongInt;
-  Count: Integer;
-  Source: File;
-  DataHeader: MsgDataHeader;
-  Error: Byte;
-  StartOfLine, SkipLine: Boolean;
+  Block: QwkBlock;  { Data written to Packet }
+  Column: Word;  { Index into Block }
+  Buffer: array[1..1024] of Char;  { Data read from Source }
+  IndexEntry: QwkIndexEntry;  { Data written to IndexFile }
+  Position, Remaining, UnusedPosition, Requested: LongInt;  { Position, remaining, unused position and requested for AddQwkMessage }
+  Count: Integer;  { Count for AddQwkMessage }
+  Source: File;  { File opened using CurrentBase.DataPath }
+  DataHeader: MsgDataHeader;  { Data read from Source }
+  Error: Byte;  { Error from ResetFile }
+  StartOfLine, SkipLine: Boolean;  { Start of line and skip line flag for AddQwkMessage }
 begin
   if Message.Size<1 then Exit;
   Assign(Source,CurrentBase.DataPath);
@@ -277,15 +283,16 @@ begin
   Inc(QwkMessageCount)
 end;
 
+{ Scan QWK area and update Limit. }
 procedure ScanQwkArea(Conference: Word; var Area: ConferenceMenuLink; PersonalOnly: Boolean);
 var
-  Position, Probe, Limit, NewStart, Start: LongInt;
-  Error: Integer;
-  NextKnown, Found: Boolean;
-  AreaNumber: String;
-  Count: Integer;
-  Message: MsgIndexRec;
-  Scan: QscanSlots;
+  Position, Probe, Limit, NewStart, Start: LongInt;  { Position, probe, limit, new start and start for ScanQwkArea }
+  Error: Integer;  { Error from ReadIndex }
+  NextKnown, Found: Boolean;  { Next known and found flag for ScanQwkArea }
+  AreaNumber: String;  { Area number from StrInt }
+  Count: Integer;  { Count for ScanQwkArea }
+  Message: MsgIndexRec;  { Working MsgIndexRec record }
+  Scan: QscanSlots;  { Scan for ScanQwkArea }
 begin
   if not ReadBase(CurrentBase,Area^.AreaPath) then Exit;
   Limit:=NumMsgs(CurrentBase.IndexPath);
@@ -378,24 +385,25 @@ begin
   close(Packet)
 end;
 
+{ Import replies using mail.idx and mail.Idx. }
 procedure ImportReplies;
 type ReplyBlock = array[1..128] of Char;
 var
-  BodyFile, SizeFile: File;
-  Packet: File of ReplyBlock;
-  Block: ReplyBlock;
-  Body: array[1..1024] of Char;
-  Conference, UnusedWord, I, RecordIndex, BodyIndex, Error, Records: Integer;
-  BodyLength, MessagePosition: LongInt;
-  HeaderText, UnusedString: String;
-  Message: MsgIndexRec;
-  Found: Boolean;
-  ConferenceHigh, ConferenceLow: Byte;
-  BodyPath: TQwkPacketID;
-  Status: SystemCallsRec;
-  History: SystemHistoryRec;
-  Posted: Word;
-  ReplyType: Char;
+  BodyFile, SizeFile: File;  { Binary file handle for ImportReplies }
+  Packet: File of ReplyBlock;  { File opened using Setup.Temp_Dir }
+  Block: ReplyBlock;  { Data read from Packet }
+  Body: array[1..1024] of Char;  { Data written to BodyFile }
+  Conference, UnusedWord, I, RecordIndex, BodyIndex, Error, Records: Integer;  { Conference through records for ImportReplies }
+  BodyLength, MessagePosition: LongInt;  { Body length and message position for ImportReplies }
+  HeaderText, UnusedString: String;  { Header text and unused string for ImportReplies }
+  Message: MsgIndexRec;  { Working MsgIndexRec record }
+  Found: Boolean;  { Indicates a matching entry }
+  ConferenceHigh, ConferenceLow: Byte;  { Conference high and conference low for ImportReplies }
+  BodyPath: TQwkPacketID;  { Body path for ImportReplies }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
+  Posted: Word;  { Posted for ImportReplies }
+  ReplyType: Char;  { Reply type for ImportReplies }
 begin
   Posted:=0;
   Assign(Packet,Setup.Temp_Dir+Setup.Acronym+'.MSG');
@@ -541,12 +549,13 @@ begin
   WriteHistory(History)
 end;
 
+{ Access main.cnf and xfer.cnf. }
 procedure UploadReplies(PacketID: TQwkPacketID);
 var
   Unused: array[1..108] of Byte;
-  DirectoryResult, UnusedWord: Integer;
-  ReplyName: String;
-  ConferenceCount: Integer;
+  DirectoryResult, UnusedWord: Integer;  { Directory result and unused word for UploadReplies }
+  ReplyName: String;  { Reply name from Display_Directory }
+  ConferenceCount: Integer;  { Conference count for UploadReplies }
 begin
   ansicls;
   killfiles(Setup.Temp_Dir);
@@ -576,9 +585,10 @@ begin
   end
 end;
 
+{ Update PacketName during ArchivePacket. }
 procedure ArchivePacket;
 var
-  PacketName: String[80];
+  PacketName: String[80];  { Packet name for ArchivePacket }
   Unused: array[1..16] of Byte;
 begin
   Write(Txt(3456));
@@ -596,10 +606,11 @@ begin
   DisposeScreen(1)
 end;
 
+{ Update QwkFlag and QwkMessageCount during DownloadQwk. }
 procedure DownloadQwk(PacketID: TQwkPacketID);
 var
   Unused: Byte;
-  Cancelled: Boolean;
+  Cancelled: Boolean;  { Cancelled flag for DownloadQwk }
 begin
   if CurrentUser.Level<Setup.QwkAccessLvl then Exit;
   setnodestatus(11);

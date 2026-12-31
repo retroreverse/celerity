@@ -58,8 +58,8 @@ const
   Meridiem: array[Boolean] of String[2] = ('am','pm');
 
 var
-  SavedExit: Pointer;
-  ErrorMessage: ^String;
+  SavedExit: Pointer;  { Pointer to saved exit storage }
+  ErrorMessage: ^String;  { Pointer to error message storage }
 
 procedure DumpScreen;
 function NowPacked: LongInt;
@@ -73,13 +73,14 @@ implementation
 type
   ScreenLine = array[1..160] of Char;
 
+{ Access CRASH.LOG. }
 procedure DumpScreen;
 var
-  VideoLine: ^ScreenLine;
-  Row, Column: Byte;
-  Log: Text;
-  Line: ScreenLine;
-  Unstyled: String;
+  VideoLine: ^ScreenLine;  { Pointer to video line storage }
+  Row, Column: Byte;  { Row and column for DumpScreen }
+  Log: Text;  { Text stream for DumpScreen }
+  Line: ScreenLine;  { Line for DumpScreen }
+  Unstyled: String;  { Unstyled for DumpScreen }
   Unused: Word;
 begin
   for Row:=0 to 24 do begin
@@ -98,11 +99,12 @@ begin
   end
 end;
 
+{ Return Stamp after calling GetTime. }
 function NowPacked: LongInt;
 var
-  D: DateTime;
-  Ignored: Word;
-  Stamp: LongInt;
+  D: DateTime;  { D for NowPacked }
+  Ignored: Word;  { Ignored for NowPacked }
+  Stamp: LongInt;  { Stamp for NowPacked }
 begin
   GetTime(D.Hour,D.Min,D.Sec,Ignored);
   GetDate(D.Year,D.Month,D.Day,Ignored);
@@ -110,12 +112,13 @@ begin
   NowPacked:=Stamp
 end;
 
+{ Format the time for display. }
 function TimeStr(Stamp: LongInt): String;
 var
-  Hour: Integer;
-  Minutes, TimeText: String;
-  D: DateTime;
-  AMPM: String[2];
+  Hour: Integer;  { Hour for TimeStr }
+  Minutes, TimeText: String;  { Minutes and time text for TimeStr }
+  D: DateTime;  { D for TimeStr }
+  AMPM: String[2];  { Ampm for TimeStr }
 begin
   UnpackTime(Stamp,D);
   AMPM:=Meridiem[D.Hour>11];
@@ -129,9 +132,10 @@ begin
   TimeStr:=TimeText
 end;
 
+{ Log crash using CRASH.log. }
 procedure LogCrash(MessageText: String);
 var
-  Log: Text;
+  Log: Text;  { Text stream for LogCrash }
 begin
   DumpScreen;
   Assign(Log,'CRASH.log');
@@ -142,6 +146,7 @@ begin
   Close(Log)
 end;
 
+{ Update ExitProc and ErrorMessage during ErrorHandler. }
 procedure ErrorHandler;
 begin
   ExitProc:=SavedExit;
@@ -198,6 +203,7 @@ begin
   end
 end;
 
+{ Write output for ErrMsgVersion. }
 function ErrMsgVersion(Verbose: Boolean): Integer;
 begin
   ErrMsgVersion:=120;

@@ -12,21 +12,23 @@ uses Crt, DTSTUB;
 
 type
   SetupType = record
-    Pad: array[0..9] of Byte;
-    Node_Dir: String[127];
-    Pad2: array[0..9] of Byte;
-    EventBatch: String[8];
+    Pad: array[0..9] of Byte;  { +0x00 Reserved space in SetupType }
+    Node_Dir: String[127];  { Node directory in SetupType }
+    Pad2: array[0..9] of Byte;  { Reserved space in SetupType }
+    EventBatch: String[8];  { Event batch in SetupType }
   end;
 
 var
-  Usr: Text;
-  Setup: SetupType;
+  Usr: Text;  { Text stream }
+  Setup: SetupType;  { Setup in DOTIMED }
 
+{ Run the idle screen until a call or local action interrupts it. }
 procedure WaitForACall;
 
+  { Access Door.bat and main.bat in WaitForACall. }
   procedure DoTimedEvent;
   var
-    tf: Text;
+    tf: Text;  { File opened using Setup.Node_Dir }
   begin
     ClrScr;
     Writeln(Usr, 'Executing timed event: ', Setup.EventBatch);

@@ -1,3 +1,4 @@
+{ Line editing and input state. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit LINEEDIT;
 
@@ -12,12 +13,14 @@ implementation
 
 uses MAINCORE, LANGTEXT, TERMIO, Vars, MSGBASE, SUBS1, GENSUBS;
 
+{ Edit the supplied line interactively. }
 function linereedit(var M: MessageBuffer; Offset, Size: LongInt;
   Title, Addressee: String; Width: Byte): Boolean;
 var
-  Done, EditMode: Boolean;
-  CurrentLine, FirstLine, LastLine: Integer;
+  Done, EditMode: Boolean;  { Done and edit mode flag for linereedit }
+  CurrentLine, FirstLine, LastLine: Integer;  { Current line, first line and last line for linereedit }
 
+  { Update linereedit and EditMode for linereedit. }
   procedure init;
   var I: Byte;
   begin
@@ -30,6 +33,7 @@ var
     for I:=1 to Byte(M.NumLines) do Writeln(M.Text[I])
   end;
 
+  { Set break and update AbortOutput. }
   procedure setbreak;
   begin
     clearbreak;
@@ -39,17 +43,20 @@ var
     OutputLineCount:=0
   end;
 
+  { Test whether M.NumLines = 0. }
   function msgisblank: Boolean;
   begin
     msgisblank:=M.NumLines=0
   end;
 
+  { Test whether FirstLine <> 0. }
   function getrange: Boolean;
   begin
     parserange(M.NumLines,FirstLine,LastLine);
     getrange:=FirstLine<>0
   end;
 
+  { Retrieve linenum and update FirstLine. }
   function getlinenum(Action: MStr): Boolean;
   begin
     writestr(Txt1(2616,Action));
@@ -63,22 +70,25 @@ var
     end
   end;
 
+  { Update M.NumLines for linereedit. }
   procedure inslines(First, Last: Integer);
-  var Count, I: Integer;
+  var Count, I: Integer;  { Count and i for inslines }
   begin
     Count:=Last-First+1;
     M.NumLines:=M.NumLines+Count;
     for I:=M.NumLines downto Last+1 do M.Text[I]:=M.Text[I-Count]
   end;
 
+  { Update M.NumLines for linereedit. }
   procedure dellines(First, Last: Integer);
-  var Count, I: Integer;
+  var Count, I: Integer;  { Count and i for dellines }
   begin
     Count:=Last-First+1;
     M.NumLines:=M.NumLines-Count;
     for I:=First to M.NumLines do M.Text[I]:=M.Text[I+Count]
   end;
 
+  { Insert line and update CurrentLine. }
   procedure insertline;
   var Unused: Integer;
   begin
@@ -88,27 +98,32 @@ var
     CurrentLine:=CurrentLine+1
   end;
 
+  { Evaluate iseditcommand using LastInput. }
   function iseditcommand: Boolean;
   begin
     iseditcommand:=(LastInput[1]='/') and (Length(LastInput)>0)
   end;
 
+  { Return the result of GetYN. }
   function userissure: Boolean;
   begin
     Write(Txt(2622));
     userissure:=GetYN(False)
   end;
 
+  { Write output for linereedit. }
   procedure topofmsg;
   begin
     Write(Txt(2625))
   end;
 
+  { Handle abortmes using Done and userissure. }
   procedure abortmes;
   begin
     Done:=userissure
   end;
 
+  { Update CurrentLine for linereedit. }
   procedure backline;
   begin
     if M.NumLines<1 then topofmsg
@@ -119,6 +134,7 @@ var
     end
   end;
 
+  { Update CurrentLine and EditMode for linereedit. }
   procedure continuemes;
   begin
     Write(Txt(2632));
@@ -126,6 +142,7 @@ var
     EditMode:=False
   end;
 
+  { Delete lines using dellines. }
   procedure deletelines;
   begin
     if not getrange then Exit;
@@ -136,11 +153,13 @@ var
     dellines(FirstLine,LastLine)
   end;
 
+  { Set editmode. }
   procedure seteditmode;
   begin
     EditMode:=True
   end;
 
+  { Update LineEditorInput and PreserveLeadingSpaces for linereedit. }
   procedure fixline;
   var Unused: LStr;
   begin
@@ -154,14 +173,15 @@ var
     continuemes
   end;
 
+  { Update Mode and DisplayWidth for linereedit. }
   procedure quotemes(Mode: Byte);
   var
-    Source: MessageBuffer;
-    I, First, Last: Byte;
-    Preview: LStr;
-    DisplayWidth, Count: Word;
-    Reserved: array[1..3] of Byte;
-    Quoted: MessageBuffer;
+    Source: MessageBuffer;  { Source for quotemes }
+    I, First, Last: Byte;  { I, first and last for quotemes }
+    Preview: LStr;  { Preview for quotemes }
+    DisplayWidth, Count: Word;  { Display width and count for quotemes }
+    Reserved: array[1..3] of Byte;  { Reserved storage }
+    Quoted: MessageBuffer;  { Quoted for quotemes }
   begin
     if (Size<0) or (Offset=0) then begin
       Writeln(Txt(1317));
@@ -231,16 +251,18 @@ var
     Inc(CurrentLine)
   end;
 
+  { Insert lines and update CurrentLine. }
   procedure insertlines;
   begin
     if not getlinenum('insert before') then continuemes;
     CurrentLine:=FirstLine
   end;
 
+  { List mes and update ShowNumbers. }
   procedure listmes;
   var
-    I, First, Last: Integer;
-    ShowNumbers: Boolean;
+    I, First, Last: Integer;  { I, first and last for listmes }
+    ShowNumbers: Boolean;  { Show numbers from GetYN }
   begin
     if msgisblank then Exit;
     parserange(M.NumLines,First,Last);
@@ -254,8 +276,9 @@ var
     end
   end;
 
+  { Update LineEditorInput and LastInput for linereedit. }
   procedure centerline;
-  var Spaces: LStr;
+  var Spaces: LStr;  { Spaces for centerline }
   begin
     FillChar(Spaces[1],80,' ');
     if EditMode then begin
@@ -271,6 +294,7 @@ var
     insertline
   end;
 
+  { Clear mes and update M.NumLines. }
   procedure clearmes;
   begin
     if userissure then begin
@@ -280,15 +304,17 @@ var
     end
   end;
 
+  { Search andreplace and update SearchText. }
   procedure searchandreplace;
   var
-    SearchText, Replacement: LStr;
-    Line: ^LStr;
-    Ask: Boolean;
-    LineNumber, Column, SearchLength, MaxColumn: Integer;
+    SearchText, Replacement: LStr;  { Search text and replacement for searchandreplace }
+    Line: ^LStr;  { Line from Addr }
+    Ask: Boolean;  { Ask from GetYN }
+    LineNumber, Column, SearchLength, MaxColumn: Integer;  { Line number, column, search length and maximum column for searchandreplace }
 
+    { Update OldText and NewText for searchandreplace. }
     procedure replace;
-    var NewText, OldText: LStr;
+    var NewText, OldText: LStr;  { New text and old text for replace }
     begin
       OldText:=Copy(Line^,Column,SearchLength);
       NewText:=Replacement;
@@ -300,6 +326,7 @@ var
       Column:=Length(NewText)+Column-1
     end;
 
+    { Call replace for searchandreplace. }
     procedure maybereplace;
     var I: Integer;
     begin
@@ -339,6 +366,7 @@ var
     Write(Txt(2659))
   end;
 
+  { Save mes and update linereedit. }
   procedure savemes;
   begin
     Done:=True;
@@ -348,14 +376,16 @@ var
     end
   end;
 
+  { Edit help and update EditMode. }
   procedure edithelp;
   begin
     Write(Txt(2611));
     EditMode:=True
   end;
 
+  { Edit command and update EditMode. }
   procedure editcommand;
-  var Key: Char;
+  var Key: Char;  { Key for editcommand }
   begin
     while iseditcommand and (Length(LastInput)>0) do Delete(LastInput,1,1);
     if Length(LastInput)=0 then begin
@@ -382,6 +412,7 @@ var
     end
   end;
 
+  { Edit commands using editcommand. }
   procedure editcommands;
   begin
     editcommand;
@@ -391,6 +422,7 @@ var
     end
   end;
 
+  { Retrieve line and update ChatOutputMarker. }
   procedure getline;
   begin
     ChatOutputMarker:=2632;
@@ -416,6 +448,7 @@ var
     end else if not iseditcommand then insertline
   end;
 
+  { Retrieve lines and update LastInput. }
   procedure getlines;
   begin
     repeat

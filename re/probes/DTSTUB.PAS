@@ -10,10 +10,12 @@ procedure SetOffHook(B: Boolean);
 
 implementation
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure TextClose(var F: Text);
 begin
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure SetOffHook(B: Boolean);
 begin
 end;

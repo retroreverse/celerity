@@ -24,10 +24,11 @@ implementation
 
 uses MAINCORE, LANGTEXT, NEWUSER, TVSTRM2, CALLOG, USERRET, MAILRET, SUBS1, TITLEPG, GENSUBS;
 
+{ Tally votes for the current topic. }
 function CountVotes(Votes: NuvSet): Integer;
 var I: Integer;
     Unused: Word;
-    Count: Byte;
+    Count: Byte;  { Count for CountVotes }
 begin
   Count:=0;
   for I:=1 to 100 do
@@ -35,14 +36,15 @@ begin
   CountVotes:=Count
 end;
 
+{ Access USERVOTE.DAT. }
 procedure RemoveFromNuv(Handle: String);
 var I: Integer;
     Unused: Word;
-    Error: Word;
-    Found: Boolean;
-    UnusedPosition: Word;
-    Vote: NewUserVoteRec;
-    F: File of NewUserVoteRec;
+    Error: Word;  { Error from ResetFile }
+    Found: Boolean;  { Indicates a matching entry }
+    UnusedPosition: Word;  { Reserved storage }
+    Vote: NewUserVoteRec;  { Data read from F }
+    F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
 begin
   I:=-1;
   Found:=False;
@@ -66,13 +68,14 @@ begin
   if Found then Write(F,Vote)
 end;
 
+{ Update Position and Error during NuvValidate. }
 procedure NuvValidate(Vote: NewUserVoteRec);
 var
-  User: UserRec;
+  User: UserRec;  { Data read from UFile }
   I: Byte;
-  Position, Error: Word;
-  Template: PQVal;
-  LastCall: LongInt;
+  Position, Error: Word;  { Position and error for NuvValidate }
+  Template: PQVal;  { Template for NuvValidate }
+  LastCall: LongInt;  { Last call for NuvValidate }
 begin
   Position:=LookupUser(Vote.Handle);
   if Position<1 then Exit;
@@ -116,9 +119,10 @@ begin
   WriteSystemLog(22,3,User.Handle)
 end;
 
+{ Update Position and Error during AutoDelete. }
 procedure AutoDelete(Vote: NewUserVoteRec);
-var User: UserRec;
-    Position, Unused, Error: Word;
+var User: UserRec;  { Data read from UFile }
+    Position, Unused, Error: Word;  { Position, unused and error for AutoDelete }
 begin
   Position:=LookupUser(Vote.Handle);
   if Position<1 then Exit;
@@ -140,11 +144,12 @@ begin
   WriteSystemLog(22,4,User.Handle)
 end;
 
+{ Process nuv using USERVOTE.DAT. }
 procedure ProcessNuv;
 var I: Integer;
-    F: File of NewUserVoteRec;
-    Vote: NewUserVoteRec;
-    Error: Word;
+    F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+    Vote: NewUserVoteRec;  { Data read from F }
+    Error: Word;  { Error from ResetFile }
 begin
   Write(Txt(2835));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
@@ -171,6 +176,7 @@ begin
   Write(Txt(2839))
 end;
 
+{ Check for an existing vote by this user. }
 function AlreadyVoted(Vote: NewUserVoteRec): Boolean;
 var I: Integer;
 begin
@@ -181,6 +187,7 @@ begin
       AlreadyVoted:=True
 end;
 
+{ Evaluate VotedYes using Vote and VoteYes. }
 function VotedYes(Vote: NewUserVoteRec): Boolean;
 var I: Integer;
 begin
@@ -190,11 +197,12 @@ begin
       VotedYes:=True
 end;
 
+{ List accounts using USERVOTE.DAT. }
 procedure ListAccounts;
 var I: Integer;
-    F: File of NewUserVoteRec;
-    Vote: NewUserVoteRec;
-    Error: Word;
+    F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+    Vote: NewUserVoteRec;  { Data read from F }
+    Error: Word;  { Error from ResetFile }
 begin
   Write(Txt(2840));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
@@ -222,6 +230,7 @@ begin
   Write(Txt(2849))
 end;
 
+{ Record a comment on the new user ballot. }
 procedure NUVComment(var Vote: NewUserVoteRec);
 var I: Integer;
 begin
@@ -239,14 +248,15 @@ begin
     Vote.Comment[I]:='|2'+Copy(OnlineName+blankline,1,17)+'|3:|4'+LastInput
 end;
 
+{ Access USERVOTE.DAT and info5.inf. }
 procedure VoteOn;
 var
-  Choice: Char;
-  Index, I: Integer;
-  SkipVoted, VoteAgain, Recorded: Boolean;
-  F: File of NewUserVoteRec;
-  Vote: NewUserVoteRec;
-  Error: Word;
+  Choice: Char;  { Selected option }
+  Index, I: Integer;  { Index and i for VoteOn }
+  SkipVoted, VoteAgain, Recorded: Boolean;  { Skip voted, vote again and recorded flag for VoteOn }
+  F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+  Vote: NewUserVoteRec;  { Data read from F }
+  Error: Word;  { Error from ResetFile }
 begin
   Write(Txt(2860));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
@@ -373,8 +383,9 @@ begin
   Write(Txt(2890))
 end;
 
+{ List xfers using xferlist.upl and xferlist.dnl. }
 procedure ListXfers(Uploads: Boolean);
-var F: File of XferListRec;
+var F: File of XferListRec;  { File opened using Setup.Data_Dir }
     I: Integer;
     T: XferListRec;
 begin
@@ -400,11 +411,12 @@ begin
   Write(Txt(2907))
 end;
 
+{ List callers using Caller.log. }
 procedure ListCallers;
-var F: File of CallerLogRec;
+var F: File of CallerLogRec;  { File opened using Setup.Data_Dir }
     I: Integer;
-    Error: Word;
-    C: CallerLogRec;
+    Error: Word;  { Error from ResetFile }
+    C: CallerLogRec;  { Data read from F }
 begin
   if CurrentUser.Level<Setup.ListLastLvl then Exit;
   Assign(F,Setup.Data_Dir+'Caller.log');

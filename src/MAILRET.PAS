@@ -13,11 +13,12 @@ procedure delmail (un:mailname);
 
 implementation
 
+{ Retrieve nummail using mail.idx. }
 function getnummail (un:mailname):word;
-var cnt, total:word;
-    mfile:file of MsgIndexRec;
-    m:MsgIndexRec;
-    e:word;
+var cnt, total:word;  { Count and total for getnummail }
+    mfile:file of MsgIndexRec;  { File opened using Setup.Mail_Dir }
+    m:MsgIndexRec;  { Data written to mfile }
+    e:word;  { Result of ResetFile }
 begin
   getnummail:=0;
   total:=0;
@@ -47,10 +48,11 @@ begin
   getnummail:=total
 end;
 
+{ Remove the selected mail entry. }
 procedure delmail (un:mailname);
-var c:word;
-    mfile:file of MsgIndexRec;
-    m:MsgIndexRec;
+var c:word;  { Record position for mfile }
+    mfile:file of MsgIndexRec;  { File opened using Setup.Mail_Dir }
+    m:MsgIndexRec;  { Data read from mfile }
 begin
   Assign(mfile,Setup.Mail_Dir+'mail.idx');
   Reset(mfile);

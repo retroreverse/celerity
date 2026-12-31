@@ -24,8 +24,8 @@ uses                                                                  {!!.10}
 type
   {For calculating timeouts}
   EventTimer = record
-    StartTics : LongInt;
-    ExpireTics : LongInt;
+    StartTics : LongInt;  { +0x00 Start tics in EventTimer }
+    ExpireTics : LongInt;  { Expire tics in EventTimer }
   end;
 
 const
@@ -94,18 +94,21 @@ var
   BiosTics : ^LongInt; {$IFDEF STONYBROOK} VOLATILE {$ENDIF} {absolute $40:$6C;}{!!.10}{!!.12}
   BiosTicsLow : ^Word; {$IFDEF STONYBROOK} VOLATILE {$ENDIF} {absolute $40:$6C;}{!!.10}{!!.12}
 
+{ Convert timer ticks to seconds. }
 function Tics2Secs(Tics : LongInt) : LongInt;
   {-Returns seconds value for Tics tics}
 begin
   Tics2Secs := ((Tics + 9) * SecsFreq) div TicsFreq;
 end;
 
+{ Convert seconds to timer ticks. }
 function Secs2Tics(Secs : LongInt) : LongInt;
   {-Returns tics value for Secs seconds}
 begin
   Secs2Tics := (Secs * TicsFreq) div SecsFreq;
 end;
 
+{ Update Tics and StartTics during NewTimer. }
 procedure NewTimer(var ET : EventTimer; Tics : LongInt);
   {-Returns a set EventTimer that will expire in Tics}
 begin
@@ -119,16 +122,18 @@ begin
   end;
 end;
 
+{ Call NewTimer from NewTimerSecs. }
 procedure NewTimerSecs(var ET : EventTimer; Secs : LongInt);
   {-Returns a set EventTimer}
 begin
   NewTimer(ET, Secs2Tics(Secs));
 end;
 
+{ Update CurTics during TimerExpired. }
 function TimerExpired(ET : EventTimer) : Boolean;
   {-Returns True if ET has expired}
 var
-  CurTics : LongInt;
+  CurTics : LongInt;  { Current tics for TimerExpired }
 begin
   with ET do begin
     {Get current tics; assume timer has expired}
@@ -147,10 +152,11 @@ begin
   end;
 end;
 
+{ Update CurTics during ElapsedTime. }
 function ElapsedTime(ET : EventTimer) : LongInt;
   {-Returns elapsed time, in tics, for this timer}
 var
-  CurTics : LongInt;
+  CurTics : LongInt;  { Current tics for ElapsedTime }
 begin
   with ET do begin
     CurTics := BiosTics^;                                              {!!.10}
@@ -163,23 +169,26 @@ begin
   end;
 end;
 
+{ Measure elapsed time in seconds. }
 function ElapsedTimeInSecs(ET : EventTimer) : LongInt;
   {-Returns elapsed time, in seconds, for this timer}
 begin
   ElapsedTimeInSecs := Tics2Secs(ElapsedTime(ET));
 end;
 
+{ Measure elapsed time in milliseconds. }
 function ElapsedTimeInMSecs(ET : EventTimer) : LongInt;
   {-Returns elapsed time, in milliseconds, for this timer}
 begin
   ElapsedTimeInMSecs := ElapsedTime(ET) * 55;
 end;
 
+{ Return RemainingTics. }
 function RemainingTime(ET : EventTimer) : LongInt;
   {-Returns remaining time, in tics, for this timer}
 var
-  CurTics : LongInt;
-  RemainingTics : LongInt;
+  CurTics : LongInt;  { Current tics for RemainingTime }
+  RemainingTics : LongInt;  { Remaining tics for RemainingTime }
 begin
   with ET do begin
     CurTics := BiosTics^;                                              {!!.10}
@@ -196,22 +205,25 @@ begin
     RemainingTime := RemainingTics;
 end;
 
+{ Return the seconds left on the timer. }
 function RemainingTimeInSecs(ET : EventTimer) : LongInt;
   {-Returns remaining time, in seconds, for this timer}
 begin
   RemainingTimeInSecs := Tics2Secs(RemainingTime(ET));
 end;
 
+{ Return the milliseconds left on the timer. }
 function RemainingTimeInMSecs(ET : EventTimer) : LongInt;
   {-Returns remaining time (in milliseconds) for this timer}
 begin
   RemainingTimeInMSecs := RemainingTime(ET) * 55;
 end;
 
+{ Update Tics during DelayTics. }
 procedure DelayTics(Tics : LongInt);
   {-Delay for Tics tics}
 var
-  ET : EventTimer;
+  ET : EventTimer;  { Et for DelayTics }
 begin
   if Tics <= 0 then
     Exit
@@ -224,13 +236,14 @@ begin
   until TimerExpired(ET);
 end;
 
+{ Update InitTicks and Extra during Delay. }
 procedure Delay(Ms : Word);
   {-Delay for specified number of milliseconds}
 var
   DummyLow : ^Word;  {absolute $0 : $0;}                               {!!.10}
-  InitTicks : Word;
-  Counts : Word;
-  Done : Boolean;
+  InitTicks : Word;  { Init ticks for Delay }
+  Counts : Word;  { Counts for Delay }
+  Done : Boolean;  { Signals completion of the loop }
   T : Word;
   Extra : Word;                                                        {!!.04}
 begin
@@ -249,12 +262,13 @@ begin
   end;
 end;
 
+{ Update InitTics and Extra during CalibrateDelay. }
 procedure CalibrateDelay;
   {-Delay calibration routine, similar to CRT unit}
 var
-  InitTics : Word;
-  Counts : Word;
-  Done : Boolean;
+  InitTics : Word;  { Init tics for CalibrateDelay }
+  Counts : Word;  { Counts for CalibrateDelay }
+  Done : Boolean;  { Signals completion of the loop }
   Extra : Word;                                                        {!!.04}
 begin
   inline($FB);                   {sti}

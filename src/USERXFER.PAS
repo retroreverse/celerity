@@ -1,3 +1,4 @@
+{ Per-user transfer statistics. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit USERXFER;
 
@@ -29,18 +30,21 @@ implementation
 
 uses Vars, Gensubs, LangText, MainCore, NewUser, Subs1, UserRet, CalLog;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure EditReserved1(var User: UserRec);
 begin
 end;
 
+{ Edit transfer stats and update Finished. }
 procedure EditXferStats(var User: UserRec);
 var
-  Finished: Boolean;
-  Choice: Char;
+  Finished: Boolean;  { Finished flag for EditXferStats }
+  Choice: Char;  { Selected option }
 
+  { Show transfer stat. }
   procedure ShowTransferStat(User: UserRec; Item: Byte);
   var
-    Key: Char;
+    Key: Char;  { Key for ShowTransferStat }
   begin
     if (Item>0) and (Item<15) then Key:=Chr(Item+64) else Key:=' ';
     if Item<=12 then case Item of
@@ -59,6 +63,7 @@ var
     end
   end;
 
+  { Show transfer stats and update Item. }
   procedure ShowTransferStats(User: UserRec);
   var
     Item: Byte;
@@ -67,6 +72,7 @@ var
     for Item:=1 to 12 do ShowTransferStat(User,Item)
   end;
 
+  { Edit transfer stat and update User.Uploads_All. }
   procedure EditTransferStat(var User: UserRec; Item: Byte);
   begin
     InputLimit:=12;
@@ -137,6 +143,7 @@ begin
   until hungupon or Finished
 end;
 
+{ Edit ratios and update User.UserUDR. }
 procedure EditRatios(var User: UserRec);
 begin
   Write(Txt2(4630,CurrentUser.RealName,CurrentUser.Handle));
@@ -154,10 +161,12 @@ begin
   if Length(LastInput)<>0 then User.RemainingTimeCredit:=valu(LastInput)
 end;
 
+{ Edit exemptions and update Item. }
 procedure EditExemptions(var User: UserRec);
 var
   Item: Byte;
 
+  { Show exemption. }
   procedure ShowExemption(Item: Byte);
   begin
     case Item of
@@ -184,6 +193,7 @@ begin
   until (UpCase(LastInput[1])='Q') or (UpCase(LastInput[1])='S') or hungupon
 end;
 
+{ Show levels and update User.Level. }
 procedure ShowLevels(var User: UserRec);
 begin
   writestr(Txt2(4487,User.Handle,StrInt(User.Level))+'*');
@@ -194,10 +204,11 @@ begin
     User.UDLevel:=valu(LastInput)
 end;
 
+{ View infoscripts and update Form. }
 procedure ViewInfoscripts(var User: UserRec);
 var
   Unused: Byte;
-  Form: Byte;
+  Form: Byte;  { Index into InfoName }
 begin
   repeat
     Write(Txt(4503));
@@ -217,15 +228,18 @@ begin
   until hungupon or (valu(LastInput)=0) or (UpCase(LastInput[1])='Q')
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure EditReserved2(var User: UserRec);
 begin
 end;
 
+{ Edit user flags and update Mask. }
 procedure EditUserFlags(var Flags: LongInt);
 var
-  Mask: LongInt;
-  Unused, Item: Byte;
+  Mask: LongInt;  { Mask from setbitl }
+  Unused, Item: Byte;  { Reserved storage }
 
+  { Show flag. }
   procedure ShowFlag(Bit: LongInt);
   begin
     case Bit of
@@ -325,6 +339,7 @@ var
     end
   end;
 
+  { Show flags. }
   procedure ShowFlags;
   var
     Bit: Byte;
@@ -348,11 +363,13 @@ begin
   Flags:=Mask
 end;
 
+{ Edit sysop flags and update Mask. }
 procedure EditSysopFlags(var Flags: LongInt);
 var
-  Mask: LongInt;
-  Unused, Item: Byte;
+  Mask: LongInt;  { Mask for EditSysopFlags }
+  Unused, Item: Byte;  { Reserved storage }
 
+  { Show flag. }
   procedure ShowFlag(Bit: LongInt);
   begin
     case Bit of
@@ -452,6 +469,7 @@ var
     end
   end;
 
+  { Show flags. }
   procedure ShowFlags;
   var
     Bit: Byte;
@@ -475,8 +493,9 @@ begin
   Flags:=Mask
 end;
 
+{ Show user item. }
 procedure ShowUserItem(User: UserRec; Item: Byte);
-var Key: Char;
+var Key: Char;  { Key for ShowUserItem }
 begin
   if (Item>0) and (Item<13) then Key:=Chr(Item+64) else Key:=' ';
   if Item<=12 then case Item of
@@ -512,6 +531,7 @@ begin
   end
 end;
 
+{ Show user screen and update Item. }
 procedure ShowUserScreen(User: UserRec);
 var
   Item: Byte;
@@ -521,6 +541,7 @@ begin
   ShowUserItem(User,0)
 end;
 
+{ Handle DoUserCommand using Choice and EditReserved1. }
 procedure DoUserCommand(var User: UserRec; Choice: Char);
 begin
   case Choice of
@@ -536,6 +557,7 @@ begin
   end
 end;
 
+{ Edit user item and update User.Handle. }
 procedure EditUserItem(var User: UserRec; Item: Byte);
 begin
   case Item of
@@ -644,11 +666,12 @@ begin
   end
 end;
 
+{ Return Choice after calling ShowUserScreen. }
 function UserEditor(var User: UserRec): Char;
 var
-  Finished: Boolean;
-  Choice: Char;
-  Draft: UserRec;
+  Finished: Boolean;  { Finished flag for UserEditor }
+  Choice: Char;  { Selected option }
+  Draft: UserRec;  { Working UserRec record }
 begin
   Draft:=User;
   ShowUserScreen(Draft);
@@ -685,11 +708,12 @@ begin
   UserEditor:=Choice
 end;
 
+{ Show found user and update Form. }
 procedure ShowFoundUser(User: UserRec);
 var
-  Form: Integer;
-  Available: array[1..5] of Char;
-  Digit: String[1];
+  Form: Integer;  { Index into InfoForms }
+  Available: array[1..5] of Char;  { Available table for ShowFoundUser }
+  Digit: String[1];  { Digit from StrInt }
 begin
   for Form:=1 to 5 do
     if User.InfoForms[Form]>-1 then begin
@@ -701,10 +725,11 @@ begin
     Available[2],Available[3],Available[4],Available[5]))
 end;
 
+{ Update Finished and Choice during UserLookup. }
 procedure UserLookup(var User: UserRec; Mode: Byte);
 var
-  Choice: Char;
-  Finished: Boolean;
+  Choice: Char;  { Selected option }
+  Finished: Boolean;  { Finished flag for UserLookup }
 begin
   Finished:=False;
   repeat
@@ -720,12 +745,13 @@ begin
   until Finished or hungupon
 end;
 
+{ Select user and update Finished. }
 procedure SelectUser(var Number: Integer);
 var
-  Choice: Char;
-  Finished: Boolean;
-  Draft: UserRec;
-  Error: Integer;
+  Choice: Char;  { Choice from UserEditor }
+  Finished: Boolean;  { Finished flag for SelectUser }
+  Draft: UserRec;  { Data written to UFile }
+  Error: Integer;  { Error from ResetFile }
 begin
   Finished:=False;
   Number:=UNum;
@@ -754,13 +780,15 @@ begin
   ReadURec
 end;
 
+{ Update Search and Number during TransferUser. }
 procedure TransferUser;
 var
-  Number, Minutes, LevelIndex: Integer;
-  Draft: UserRec;
-  Found: Boolean;
-  Search: String;
+  Number, Minutes, LevelIndex: Integer;  { Number, minutes and level index for TransferUser }
+  Draft: UserRec;  { Data read from UFile }
+  Found: Boolean;  { Indicates a matching entry }
+  Search: String;  { Search from UpString }
 
+  { Restore level and update CurrentUser.Level. }
   procedure RestoreLevel;
   begin
     if TempSysop then begin
@@ -818,12 +846,13 @@ begin
   end
 end;
 
+{ Remove user and update Search. }
 procedure RemoveUser;
 var
-  Number, Unused1, Unused2: Integer;
-  Draft: UserRec;
-  Found: Boolean;
-  Search: String;
+  Number, Unused1, Unused2: Integer;  { Number, unused1 and unused2 for RemoveUser }
+  Draft: UserRec;  { Data read from UFile }
+  Found: Boolean;  { Indicates a matching entry }
+  Search: String;  { Search from UpString }
 begin
   writestr(Txt(4469)+'*');
   if Length(LastInput)=0 then Exit;

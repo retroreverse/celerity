@@ -21,13 +21,13 @@ const
   WinEndRegs : Registers = (AX:$1682; BX:0; CX:0; DX:0; BP:0; SI:0; DI:0; DS:0; ES:0; Flags:0);
 
 var
-  systype : Byte;
-  OSVersion : Word;
-  OSName : String;
-  MultiTasking : Boolean;
-  InDosOfs, InDosSeg : Word;
-  InDos : ^Byte absolute InDosOfs;
-  TaskYield, BeginCritical, EndCritical : procedure;
+  systype : Byte;  { Systype in TASKER }
+  OSVersion : Word;  { Os version in TASKER }
+  OSName : String;  { Os name in TASKER }
+  MultiTasking : Boolean;  { Multi tasking flag }
+  InDosOfs, InDosSeg : Word;  { In DOS ofs and in DOS seg }
+  InDos : ^Byte absolute InDosOfs;  { Pointer to in DOS storage }
+  TaskYield, BeginCritical, EndCritical : procedure;  { Task yield, begin critical and end critical }
 
 procedure TimeSlice;
 procedure NullProc;
@@ -46,10 +46,12 @@ procedure DosIdle;
 
 implementation
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure NullProc;
 begin
 end;
 
+{ Update LastSlice during Dv_Pause. }
 procedure Dv_Pause;
 begin
   if Ticks - LastSlice >= YieldInterval then begin
@@ -58,19 +60,22 @@ begin
   end;
 end;
 
+{ Enter a DESQview critical section. }
 procedure Dv_Begin_Critical;
 begin
   Intr($15, DvBeginRegs);
 end;
 
+{ Leave the DESQview critical section. }
 procedure Dv_End_Critical;
 begin
   Intr($15, DvEndRegs);
 end;
 
+{ Update systype and OSVersion during Dv_There. }
 function Dv_There : Boolean;
 var
-  Reg : Registers;
+  Reg : Registers;  { Reg for Dv_There }
 begin
   Reg.AX := $2B01;
   Reg.CX := $4445;
@@ -94,6 +99,7 @@ begin
     Dv_There := False;
 end;
 
+{ Update LastSlice during WinPause. }
 procedure WinPause;
 begin
   if Ticks - LastSlice >= YieldInterval then begin
@@ -102,19 +108,22 @@ begin
   end;
 end;
 
+{ Enter a Windows critical section. }
 procedure WinBeginCritical;
 begin
   Intr($2F, WinBeginRegs);
 end;
 
+{ Leave the Windows critical section. }
 procedure WinEndCritical;
 begin
   Intr($2F, WinEndRegs);
 end;
 
+{ Update systype and OSVersion during DetectNT. }
 function DetectNT : Boolean;
 var
-  Reg : Registers;
+  Reg : Registers;  { Reg for DetectNT }
 begin
   if GetEnv('OS') = 'Windows_NT' then begin
     systype := 4;
@@ -130,9 +139,10 @@ begin
   end;
 end;
 
+{ Update systype and OSVersion during DetectWindows. }
 function DetectWindows : Boolean;
 var
-  Reg : Registers;
+  Reg : Registers;  { Reg for DetectWindows }
 begin
   Reg.AX := $1600;
   Intr($2F, Reg);
@@ -151,6 +161,7 @@ begin
   end;
 end;
 
+{ Yield processor time to other tasks. }
 procedure DosIdle;
 begin
   asm
@@ -158,9 +169,10 @@ begin
   end;
 end;
 
+{ Update MultiTasking and systype during DetectDos. }
 procedure DetectDos;
 var
-  Reg : Registers;
+  Reg : Registers;  { Reg for DetectDos }
 begin
   MultiTasking := False;
   Reg.AX := $3001;
@@ -193,9 +205,10 @@ begin
   end;
 end;
 
+{ Update InDosSeg and InDosOfs during GetInDos. }
 procedure GetInDos;
 var
-  Reg : Registers;
+  Reg : Registers;  { Reg for GetInDos }
 begin
   Reg.AH := $34;
   Intr($21, Reg);
@@ -203,6 +216,7 @@ begin
   InDosOfs := Reg.BX;
 end;
 
+{ Yield processor time to other tasks. }
 procedure timeslice;
 begin
   case systype of

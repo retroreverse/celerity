@@ -63,39 +63,39 @@ Const
 
 Type
    DirDisplay = record
-                     TopX       : byte;
-                     TopY       : Byte;
-                     Rows       : byte;
-                     Attrib     : byte;
-                     BoxType    : byte;
-                     BoxFCol    : byte;
-                     BoxBCol    : byte;
-                     KeyFCol    : byte;
-                     BacCol     : byte;
-                     NorFCol    : byte;
-                     DirFCol    : byte;
-                     HiFCol     : byte;
-                     HiBCol     : byte;
-                     AllowEsc   : boolean;
-                     ShowDetails: boolean;
-                     Colswide   : byte;
-                     DisplayInfo: boolean;
-                     RestoreScreen : boolean;
-                     AllowHelp     : boolean;
-                     AllowToggle   : boolean;
-                     AllowZoom     : boolean;
-                     ZoomLine      : byte;
-                     AllowSort     : boolean;
-                     InitSort      : byte;
-                     Asc           : byte;
-                     AllowCD       : boolean;
-                     SelectDir     : boolean;
-                     AllowInput    : boolean;
+                     TopX       : byte;  { +0x00 Top x in DirDisplay }
+                     TopY       : Byte;  { Top y in DirDisplay }
+                     Rows       : byte;  { Rows in DirDisplay }
+                     Attrib     : byte;  { Attrib in DirDisplay }
+                     BoxType    : byte;  { Box type in DirDisplay }
+                     BoxFCol    : byte;  { Box f column in DirDisplay }
+                     BoxBCol    : byte;  { Box b column in DirDisplay }
+                     KeyFCol    : byte;  { Key f column in DirDisplay }
+                     BacCol     : byte;  { Bac column in DirDisplay }
+                     NorFCol    : byte;  { Nor f column in DirDisplay }
+                     DirFCol    : byte;  { Directory f column in DirDisplay }
+                     HiFCol     : byte;  { Hi f column in DirDisplay }
+                     HiBCol     : byte;  { Hi b column in DirDisplay }
+                     AllowEsc   : boolean;  { Allow esc flag in DirDisplay }
+                     ShowDetails: boolean;  { Show details flag in DirDisplay }
+                     Colswide   : byte;  { Colswide in DirDisplay }
+                     DisplayInfo: boolean;  { Display info flag in DirDisplay }
+                     RestoreScreen : boolean;  { Restore screen flag in DirDisplay }
+                     AllowHelp     : boolean;  { Allow help flag in DirDisplay }
+                     AllowToggle   : boolean;  { Allow toggle flag in DirDisplay }
+                     AllowZoom     : boolean;  { Allow zoom flag in DirDisplay }
+                     ZoomLine      : byte;  { Zoom line in DirDisplay }
+                     AllowSort     : boolean;  { Allow sort flag in DirDisplay }
+                     InitSort      : byte;  { Init sort in DirDisplay }
+                     Asc           : byte;  { Asc in DirDisplay }
+                     AllowCD       : boolean;  { Allow cd flag in DirDisplay }
+                     SelectDir     : boolean;  { Select directory flag in DirDisplay }
+                     AllowInput    : boolean;  { Allow input flag in DirDisplay }
                  end;
 
 Var
-   DTTT : DirDisplay;
-   NoMemory : boolean;
+   DTTT : DirDisplay;  { Dttt in DIRTTT5 }
+   NoMemory : boolean;  { No memory flag }
 
 Function Display_Directory(DIRFULLFileName: StrScreen;var Retcode:integer): StrScreen;
 Procedure Default_Settings;
@@ -103,6 +103,7 @@ Procedure Default_Settings;
 IMPLEMENTATION
 
   
+{ Update TopX and TopY during Default_Settings. }
 Procedure Default_Settings;
 begin
     With  DTTT  do
@@ -158,6 +159,7 @@ end;
 
 
 
+{ Return ChosenFile after calling Mark. }
 Function Display_Directory( DIRFULLFilename: StrScreen; var Retcode : integer): StrScreen;
 {
               X1                                    X2
@@ -185,14 +187,14 @@ Function Display_Directory( DIRFULLFilename: StrScreen; var Retcode : integer): 
 Type
   FRptr = ^FR;
   FR = record
-            Name : string[8];
-            Ext  : string[3];
-            Size : longint;
-            Time : longint;
-            Attr : byte;
-            Fn : integer;
-            PrevFR: FRptr;
-            NextFR : FRptr;
+            Name : string[8];  { +0x00 Name in FR }
+            Ext  : string[3];  { Extension in FR }
+            Size : longint;  { Size in FR }
+            Time : longint;  { Time in FR }
+            Attr : byte;  { Attribute in FR }
+            Fn : integer;  { Filename in FR }
+            PrevFR: FRptr;  { Previous fr in FR }
+            NextFR : FRptr;  { Next fr in FR }
        end;
 
 const
@@ -208,33 +210,35 @@ const
 var
   X1,X2,Y1,Y2,Y3,R,Y3_Unzoomed : byte;{box dimensions}
   StartDir : StrScreen;      {default directory}
-  ColumnsWide : byte;
+  ColumnsWide : byte;  { Columns wide for Display_Directory }
   TopFn : integer;           {file number of top file in the display}
   BotFn : integer;           {file number of bottom file in the display}
   HiFn  : integer;           {file number of hilighted file}
   Zoomed: boolean;           {is file display extended to bottom of screen}
-  ShowingDetails : boolean;
+  ShowingDetails : boolean;  { Showing details flag for Display_Directory }
   PathName : StrScreen;      {the path section of filename}
-  FileMask : StrScreen;
-  FirstFile : FRptr;
-  List_End : FRptr;
-  ChosenFile: strscreen;
-  TotalFiles: word;
-  TotalDirs : word;
-  TotalBytes: LongInt;
-  Ftemp : FRPtr;
-  HeapTop : pointer;
-  DirTop : pointer;
-  Scrn : pointer;
-  CursRec : array[1..4] of byte;
+  FileMask : StrScreen;  { Pattern used to select files }
+  FirstFile : FRptr;  { First file for Display_Directory }
+  List_End : FRptr;  { List end for Display_Directory }
+  ChosenFile: strscreen;  { Chosen file for Display_Directory }
+  TotalFiles: word;  { Total files for Display_Directory }
+  TotalDirs : word;  { Total dirs for Display_Directory }
+  TotalBytes: LongInt;  { Total bytes for Display_Directory }
+  Ftemp : FRPtr;  { Ftemp for Display_Directory }
+  HeapTop : pointer;  { Pointer to heap top storage }
+  DirTop : pointer;  { Pointer to directory top storage }
+  Scrn : pointer;  { Pointer to scrn storage }
+  CursRec : array[1..4] of byte;  { Curs record table for Display_Directory }
   SortOrder : byte;               {1-DOS, 2-Name, 3-Ext, 4-Size, 5-Time}
-  SortAsc : boolean;
+  SortAsc : boolean;  { Sort asc flag for Display_Directory }
 
+    { Evaluate Subdirectory using Directory. }
     Function Subdirectory(B : byte):boolean;
     begin
         Subdirectory := ((B and Directory) = Directory);
     end;
 
+    { Read DOS file attributes. }
     Function FileAttribs(B:byte):StrScreen;
     var
       S : StrScreen;
@@ -251,9 +255,10 @@ var
         FileAttribs := S;
      end;
 
+     { Call UnPackTime for Display_Directory. }
      Function LongFileDesc(F:FRptr):StrScreen;
      var
-       DT :datetime;
+       DT :datetime;  { Dt for LongFileDesc }
        S  : StrScreen;
      begin
          If ShowingDetails then
@@ -315,6 +320,7 @@ var
          LongFileDesc := S;
      end;
 
+    { Normalize the trailing path separator. }
     Function PathSlash(S : StrScreen):StrScreen;
     begin
         If S[length(S)] <> '\' then
@@ -322,6 +328,7 @@ var
         PathSlash := S;
     end;  {Sub Func PathSlash}
 
+    { Remove the trailing path separator. }
     Function PathNoSlash(S : StrScreen):StrScreen;
     begin
         If S[length(S)] = '\' then
@@ -329,21 +336,24 @@ var
         PathNoSlash := S;
     end;  {Sub Func PathSlash}
 
+    { Return the parent directory. }
     Function PathParent(S : StrScreen):StrScreen;
-    var P1 : byte;
+    var P1 : byte;  { Result of LastPos }
     begin
         S := PathNoSlash(S);
         P1 := LastPos('\',S);
         PathParent := copy(S,1,P1);
     end;
 
+    { Form the path to a child entry. }
     Function PathChild(S : StrScreen):StrScreen;
     begin
         PathChild := PathSlash(PathName + S);
     end;
 
+    { Extract path mask and update FileMask. }
     Procedure Extract_Path_Mask;
-    var P1,P2 : byte;
+    var P1,P2 : byte;  { P1 and p2 for Extract_Path_Mask }
     begin
         P1 := LastPos('\',DIRFULLFileName);
         P2 := Pos(':',DIRFULLFilename);
@@ -375,11 +385,13 @@ var
         PathName := copy(DIRFULLFileName,1,P1);
     end;  {Extract_Path_Mask}
 
+    { Load files and update RecSize. }
     Procedure LoadFiles(Mask:StrScreen;Attrib:byte);
     var
-      Finfo : SearchRec;
-      Recsize : word;
+      Finfo : SearchRec;  { Working SearchRec record }
+      Recsize : word;  { Recsize for LoadFiles }
 
+      { Update Attr and Time for LoadFiles. }
       Procedure PushOnHeap(var F:FrPtr);
       var P : byte;
       begin
@@ -417,6 +429,7 @@ var
              Inc(TotalDirs);
       end;   {sub sub proc TransferFileToHeap}
 
+      { Update Ftemp and List_End for LoadFiles. }
       Procedure AllocHeap;
       begin
           If ( (Attrib = Directory) and (FInfo.Attr <> Directory) ) then
@@ -470,9 +483,10 @@ var
         end; {while}
     end; {Sub Proc Loadfiles}
 
+    { Calculate box dimensions and update Boxwidth. }
     Procedure Calculate_Box_Dimensions;
     var
-      Boxwidth : byte;
+      Boxwidth : byte;  { Boxwidth for Calculate_Box_Dimensions }
     begin
         If ShowingDetails then
            Boxwidth := 54
@@ -525,10 +539,11 @@ var
         end;
     end;  {sub proc Calculate_Box_Dimensions}
 
+    { Display box using ClearText. }
     Procedure Display_Box;
     var
-      LChar,Rchar : char;
-      Col,
+      LChar,Rchar : char;  { L character and rchar for Display_Box }
+      Col,  { Column for Display_Box }
       I : integer;
     begin
         with DTTT do
@@ -582,11 +597,12 @@ var
         end;
     end;  {sub proc display box}
 
+    { Display path using Fastwrite. }
     Procedure DisplayPath;
     var
-       L : byte;
+       L : byte;  { Size of P }
        Y : byte;
-       P : StrScreen;
+       P : StrScreen;  { P for DisplayPath }
     begin
         P := Pathname+Filemask;
         L := length(P);
@@ -606,9 +622,10 @@ var
     end;  {sub Proc DisplayPath}
 
 
+    { Fill info using DisplayPath. }
     Procedure FillInfo;
     var
-      TB,Di : StrScreen;
+      TB,Di : StrScreen;  { Tb and di for FillInfo }
       C,H,L  : byte;
     begin
         with DTTT do
@@ -660,10 +677,11 @@ var
 {$ENDIF}
     end;  {sub proc Fillinfo}
 
+    { Locate the directory entry by file number. }
     Function FilePointer(Fn:word): FRptr;
     {MODIFY to go from current pointer - for speed}
     var
-      P : FRptr;
+      P : FRptr;  { P for FilePointer }
       I : integer;
     begin
         If  SortAsc then
@@ -683,26 +701,31 @@ var
         FilePointer := P;
     end;  {sub proc filepointer}
 
+    { Read the cursor row. }
     Function Y_Coord(Fn : word):byte;
     begin
          Y_Coord := Succ(Y2) + ((Fn-TopFn) DIV ColumnsWide);
     end;
 
+    { Read the cursor column. }
     Function X_Coord(Fn : word):byte;
     begin
            X_Coord := succ(X1) + 14*((Fn-TopFn) MOD Columnswide);
     end;
 
+    { Evaluate TopLine using HiFn and ColumnsWide. }
     Function TopLine:Boolean;
     begin
           TopLine := (HiFn <= ColumnsWide);
     end;
 
+    { Evaluate BottomLine using HiFn and ColumnsWide. }
     Function BottomLine:Boolean;
     begin
           BottomLine := (HiFn + ColumnsWide > TotalFiles);
     end;
 
+    { Evaluate FirstColumn using Columnswide and HiFn. }
     Function FirstColumn:boolean;
     begin
            If Columnswide = 1 then
@@ -711,11 +734,13 @@ var
               FirstColumn := (HiFn MOD ColumnsWide = 1);
     end;
 
+    { Evaluate LastColumn using HiFn and ColumnsWide. }
     Function LastColumn:boolean;
     begin
            LastColumn := (HiFn MOD ColumnsWide = 0);
     end;
 
+    { Update TopFn for Display_Directory. }
     Procedure RecalcTopFn;
     begin
         If ColumnsWide = 1 then
@@ -727,6 +752,7 @@ var
                           );
     end;
 
+    { Update BotFn for Display_Directory. }
     Procedure RecalcBotFn;
     begin
         BotFn := pred( TopFn + ColumnsWide*R);
@@ -734,10 +760,11 @@ var
            BotFn := TotalFiles;
     end;
 
+    { Draw the file entry without highlighting. }
     Procedure LolightFile(Fn:word);
     var
-      C : byte;
-      F : FRptr;
+      C : byte;  { Result of attr }
+      F : FRptr;  { Result of Filepointer }
     begin
         If (Fn < TopFn) or (Fn > BotFn ) then
            exit;    {file not in display area}
@@ -752,9 +779,10 @@ var
                   ' '+LongFileDesc(F)+' ');
     end;
 
+    { Highlight the selected file. }
     Procedure HilightFile(Fn:word);
     var
-      F : FRptr;
+      F : FRptr;  { Result of Filepointer }
     begin
         If (Fn < TopFn) or (Fn > BotFn) then
            exit;    {file not in display area}
@@ -765,10 +793,11 @@ var
                   +' '+LongFileDesc(F)+' ')
     end;
 
+    { Extract the name from the file specification. }
     Function File_name(Fn : word):StrScreen;
     var
-       F : FRPtr;
-       Fname : strscreen;
+       F : FRPtr;  { Result of FilePointer }
+       Fname : strscreen;  { Fname for File_name }
     begin
         F := FilePointer(Fn);
         Fname := F^.Name;
@@ -777,6 +806,7 @@ var
         File_Name := Fname;
     end;   {Sub Funct File_name}
 
+    { Display files using ClearText. }
     Procedure DisplayFiles;
     var
       I : integer;
@@ -789,6 +819,7 @@ var
         HiLightFile(HiFn);
     end; {sub proc DisplayFiles}
 
+    { Scroll down and update TopFn. }
     Procedure Scroll_Down;
     begin
         TopFn := TopFn + Columnswide;
@@ -796,6 +827,7 @@ var
         DisplayFiles;
     end; {scroll_down}
 
+    { Update TopFn for Display_Directory. }
     Procedure Scroll_Up;
     begin
         TopFn := TopFn - Columnswide;
@@ -803,6 +835,7 @@ var
         DisplayFiles;
     end; {scroll_up}
 
+    { Scroll top and update TopFn. }
     Procedure Scroll_Top;
     begin
         TopFn := 1;
@@ -811,6 +844,7 @@ var
         DisplayFiles;
     end; {scroll_Home}
 
+    { Scroll bottom and update TopFn. }
     Procedure Scroll_Bottom;
     begin
         TopFn := succ(TotalFiles - R);
@@ -823,10 +857,11 @@ var
 {\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\    SORTING   \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\}
 {$IFDEF DIRFULL}
 
+{ Evaluate Larger using SortOrder and DSortDos. }
 Function Larger(Ptr1,Ptr2: FRptr) : boolean;
 var
-   N1,N2 : string[8];
-   E1,E2 : string[8];
+   N1,N2 : string[8];  { N1 and n2 for Larger }
+   E1,E2 : string[8];  { E1 and e2 for Larger }
 begin
     Case SortOrder of
     DSortDos   : Larger := (Ptr1^.Fn > Ptr2^.Fn);
@@ -844,10 +879,11 @@ begin
     end; {Case}
 end; {suc proc larger}
 
+{ Update Size for Display_Directory. }
 Procedure SwapIt(var Ptr1,Ptr2: FRPtr);
 var
    Temp : FR;
-   Size : integer;
+   Size : integer;  { Size for SwapIt }
 begin
     Temp := Ptr2^;
     Size := sizeof(Temp) - 8;
@@ -855,11 +891,12 @@ begin
     Move(Temp,Ptr1^,Size);
 end;  {sub proc Swap}
 
+{ Update Delta and Swapped for Display_Directory. }
 Procedure ShellSort;
 var
-   I,J,Delta : longint;
-   Swapped : boolean;
-   Ptr1,Ptr2 : FRPtr;
+   I,J,Delta : longint;  { I, j and delta for ShellSort }
+   Swapped : boolean;  { Swapped flag for ShellSort }
+   Ptr1,Ptr2 : FRPtr;  { Ptr1 and ptr2 for ShellSort }
 
 begin
     Delta := TotalFiles div 2;
@@ -888,6 +925,7 @@ begin
     Until Delta = 0;
 end;
 
+				{ Update TopFn and HiFn for Display_Directory. }
 				Procedure ReSort;
 				begin
 			    	ClearText(succ(X1),Succ(Y2),pred(X2),pred(Y3),DTTT.NorFcol,DTTT.BacCol);
@@ -900,6 +938,7 @@ end;
 				end;
 {$ENDIF}
 
+    { Display new directory and update TotalFiles. }
     Procedure DisplayNewDirectory;
     var A : byte;
     begin
@@ -933,16 +972,17 @@ end;
     end;  {sub proc DisplayNewDirectory}
 
 {$IFDEF DIRFULL}
+    { Show help screen using GetMem. }
     Procedure ShowHelpScreen;
     const
         width = 55;
         depth = 14;
     var
-      Str : StrScreen;
+      Str : StrScreen;  { String for ShowHelpScreen }
       S  : word;
-      Sc : pointer;
+      Sc : pointer;  { Pointer to sc storage }
       X,Y : byte;
-      ChH : char;
+      ChH : char;  { Character h for ShowHelpScreen }
     begin
         If X1 + width > 80 then
            X := pred((80 - width) div 2)
@@ -1031,14 +1071,15 @@ end;
         FreeMem(Sc,S);
     end;
 
+    { Update OldP and OldM for Display_Directory. }
     Procedure PromptForDirectory;
     const
        width = 55;
     var
        S : word;
-       Sc : pointer;
+       Sc : pointer;  { Pointer to sc storage }
        X : byte;
-       OldP,OldM,Strng : String;
+       OldP,OldM,Strng : String;  { Old p, old m and strng for PromptForDirectory }
     begin
         S := 160*DisplayLines;
         If MaxAvail < S then
@@ -1074,15 +1115,16 @@ end;
         end;
     end;
 
+    { Update Msg and Strng for Display_Directory. }
     Function PromptForFilename(C:char):string;
     const
        width = 55;
     var
        S : word;
-       Sc : pointer;
+       Sc : pointer;  { Pointer to sc storage }
        X : byte;
-       Strng : String;
-       Msg : Strscreen;
+       Strng : String;  { Strng for PromptForFilename }
+       Msg : Strscreen;  { Message for PromptForFilename }
     begin
         S := 160*DisplayLines;
         If MaxAvail < S then
@@ -1118,6 +1160,7 @@ end;
 
 {\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\}
 {$IFDEF DIRFULL}
+     { Update ChosenFile and DIRFULLFileName for Display_Directory. }
      Function No_Files_Found: integer;
      {returns 99 if user escaped
            or 0  if user enter a file
@@ -1153,10 +1196,11 @@ end;
      end; {of func No_Files_Found}
 {$ENDIF}
 
+    { Process keys and update Finished. }
     Procedure Process_Keys;
     var
-      ChD : char;
-      Finished : Boolean;
+      ChD : char;  { Character d for Process_Keys }
+      Finished : Boolean;  { Finished flag for Process_Keys }
     begin
         Finished := false;
         If TotalFiles = 0 then
@@ -1532,6 +1576,7 @@ end;
         Until Finished;
     end; {sub proc Process_Keys}
 
+    { Save init screen and update NoMemory. }
     Procedure SaveInitScreen;
     var S : word;
     begin
@@ -1547,6 +1592,7 @@ end;
         end;
     end;
 
+    { Call MoveToScreen and PosCursor for Display_Directory. }
     Procedure Clear;
     begin
         If DTTT.RestoreScreen then

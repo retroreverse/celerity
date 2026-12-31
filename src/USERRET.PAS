@@ -10,9 +10,9 @@ type
   UserHandle = String[30];
 
 var
-  UFile: File of UserRec;
-  CachedHandles: array[1..10] of UserHandle;
-  CachedIDs: array[1..10] of LongInt;
+  UFile: File of UserRec;  { File of UserRec records }
+  CachedHandles: array[1..10] of UserHandle;  { Cached handles table }
+  CachedIDs: array[1..10] of LongInt;  { Cached i ds table }
 
 function NumUsers: Integer;
 procedure WriteUFile(var U: UserRec; N: Integer);
@@ -30,9 +30,10 @@ function HighestUserID: LongInt;
 
 implementation
 
+{ Update Err during NumUsers. }
 function NumUsers: Integer;
-var F: File of UserRec;
-    Err: Word;
+var F: File of UserRec;  { File opened using Setup.Main_Dir }
+    Err: Word;  { Error from ResetFile }
 begin
   Assign(F,Setup.Main_Dir+'users');
   repeat
@@ -43,8 +44,9 @@ begin
   close(F)
 end;
 
+{ Write u file. }
 procedure WriteUFile(var U: UserRec; N: Integer);
-var Err: Word;
+var Err: Word;  { Error from ResetFile }
 begin
   if N<0 then Exit;
   repeat
@@ -56,14 +58,16 @@ begin
   close(UFile)
 end;
 
+{ Store the selected user record. }
 procedure WriteURec;
 begin
   if UNum<1 then Exit;
   WriteUFile(CurrentUser,UNum)
 end;
 
+{ Load the selected user record. }
 procedure ReadURec;
-var Err: Word;
+var Err: Word;  { Error from ResetFile }
 begin
   if UNum<0 then Exit;
   repeat
@@ -76,11 +80,12 @@ begin
   OnlineName:=CurrentUser.Handle
 end;
 
+{ Find user ID and update Name. }
 function FindUserID(Name: UserHandle): LongInt;
 var
   I: LongInt;
-  Found: Boolean;
-  U: UserRec;
+  Found: Boolean;  { Indicates a matching entry }
+  U: UserRec;  { Data read from UFile }
 begin
   Found:=False;
   Name:=upstring(Name);
@@ -111,12 +116,13 @@ begin
   close(UFile)
 end;
 
+{ Find user number. }
 function FindUserNumber(Name: UserHandle): Integer;
 var
   I: Integer;
-  Found: Boolean;
-  Err: Word;
-  U: UserRec;
+  Found: Boolean;  { Indicates a matching entry }
+  Err: Word;  { Error from ResetFile }
+  U: UserRec;  { Data read from UFile }
 begin
   Found:=False;
   FindUserNumber:=0;
@@ -138,13 +144,14 @@ begin
   close(UFile)
 end;
 
+{ Update Total and Err during LookupUser. }
 function LookupUser(var UName: UserHandle): Integer;
 var
   Cnt: Integer;
-  CandidateName: String[33];
-  U: UserRec;
-  Err: Word;
-  Total: Integer;
+  CandidateName: String[33];  { Candidate name for LookupUser }
+  U: UserRec;  { Data read from UFile }
+  Err: Word;  { Error from ResetFile }
+  Total: Integer;  { Total for LookupUser }
 begin
   LookupUser:=0;
   if UName='' then Exit;
@@ -190,14 +197,15 @@ begin
   close(UFile)
 end;
 
+{ Add user using WriteUFile. }
 function AddUser(var U: UserRec): Integer;
 label Found;
 var
-  Existing: UserRec;
-  Num, Cnt: Integer;
-  SavedXferLevel, Level: Integer;
-  Handle: UserHandle;
-  Password: String[15];
+  Existing: UserRec;  { Data read from UFile }
+  Num, Cnt: Integer;  { Number and count for AddUser }
+  SavedXferLevel, Level: Integer;  { Saved transfer level and level for AddUser }
+  Handle: UserHandle;  { Handle for AddUser }
+  Password: String[15];  { Password for AddUser }
 begin
   Num:=NumUsers+1;
   Reset(UFile);
@@ -223,19 +231,21 @@ Found:
   AddUser:=Num
 end;
 
+{ Delete user using WriteUFile. }
 procedure DeleteUser(N: Integer);
 var
   I: Integer;
-  U: UserRec;
+  U: UserRec;  { Working UserRec record }
 begin
   FillChar(U,SizeOf(U),0);
   for I:=1 to 5 do U.InfoForms[I]:=-1;
   WriteUFile(U,N)
 end;
 
+{ Update user stats and update CurrentUser.TotalTimeOnline. }
 procedure UpdateUserStats(Disconnecting: Boolean);
 var
-  TimeOn: Integer;
+  TimeOn: Integer;  { Time on for UpdateUserStats }
 begin
   CurrentUser.TotalTimeOnline:=CurrentUser.TotalTimeOnline+timeontoday;
   CurrentUser.RemainingTimeCredit:=TimeLeft;
@@ -248,6 +258,7 @@ begin
   WriteURec
 end;
 
+{ Evaluate postcallratio using NumCalls and Posts_All. }
 function postcallratio (var u:userrec):real;
 begin
   if u.NumCalls=0
@@ -255,12 +266,14 @@ begin
     else postcallratio:=u.Posts_All/u.NumCalls
 end;
 
+{ Update days and pcr during fitsspecs. }
 function fitsspecs (var u:userrec; var us:userspecsrec):boolean;
-var days:integer;
-    pcr:real;
-    thisyear,thismonth,thisday,t:word;
-    lastcall:datetime;
+var days:integer;  { Days for fitsspecs }
+    pcr:real;  { Pcr from PostCallRatio }
+    thisyear,thismonth,thisday,t:word;  { Thisyear, thismonth, thisday and t for fitsspecs }
+    lastcall:datetime;  { Lastcall for fitsspecs }
 
+  { Check the value against the supplied bounds. }
   function inrange (n,min,max:integer):boolean;
   begin
     inrange:=(n>=min) and (n<=max)
@@ -277,10 +290,11 @@ begin
              (pcr>=us.minpcr) and (pcr<=us.maxpcr)
 end;
 
+{ Return MaxID. }
 function HighestUserID: LongInt;
 var
-  U: UserRec;
-  MaxID, I: LongInt;
+  U: UserRec;  { Data read from UFile }
+  MaxID, I: LongInt;  { Maximum ID and i for HighestUserID }
 begin
   MaxID:=0;
   Reset(UFile);

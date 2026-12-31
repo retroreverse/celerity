@@ -11,13 +11,13 @@ type
   TUploadName = String[30];
   PFailedDownload = ^TFailedDownload;
   TFailedDownload = record
-    FileName: TTransferPath;
-    Next: PFailedDownload
+    FileName: TTransferPath;  { +0x00 File name in TFailedDownload }
+    Next: PFailedDownload  { Next in TFailedDownload }
   end;
 
 var
-  FileLookupFailed: Boolean;
-  FailedDownloadTail, FailedDownloadHead: PFailedDownload;
+  FileLookupFailed: Boolean;  { File lookup failed flag }
+  FailedDownloadTail, FailedDownloadHead: PFailedDownload;  { Failed download tail and failed download head }
 
 procedure AddFailed(FileName: String);
 function IsFailed(FileName: String): Boolean;
@@ -53,8 +53,9 @@ implementation
 
 uses ACS, ANSIEDIT, CALLOG, CRT, Dos, GENSUBS, LANGTEXT, LINEEDIT, MAINCORE, MODEM, MODEMCMD, MSGBASE, SUBS1, VARS, WINTTT5;
 
+{ Add failed and update FileName. }
 procedure AddFailed(FileName: String);
-var Entry: PFailedDownload;
+var Entry: PFailedDownload;  { Entry for AddFailed }
 begin
   WriteLn('Adding file ',FileName,' to failed list.');
   New(Entry);
@@ -66,9 +67,10 @@ begin
   FailedDownloadTail:=Entry
 end;
 
+{ Check IsFailed for the caller and update FileName. }
 function IsFailed(FileName: String): Boolean;
 var
-  Entry: PFailedDownload;
+  Entry: PFailedDownload;  { Entry for IsFailed }
 begin
   IsFailed:=False;
   FileName:=UpString(FileName);
@@ -82,10 +84,11 @@ begin
   end
 end;
 
+{ Return TooLong. }
 function TimeAllowed(FileBytes: LongInt): Boolean;
 var
-  TooLong: Boolean;
-  Rate: LongInt;
+  TooLong: Boolean;  { Too long flag for TimeAllowed }
+  Rate: LongInt;  { Rate for TimeAllowed }
 begin
   if IsAuthor or LocalCall then begin
     TimeAllowed:=False;
@@ -104,8 +107,9 @@ begin
   TimeAllowed:=TooLong
 end;
 
+{ Return Denied. }
 function PointsAllowed(Points: Integer): Boolean;
-var Denied: Boolean;
+var Denied: Boolean;  { Denied flag for PointsAllowed }
 begin
   if IsAuthor then begin
     PointsAllowed:=False;
@@ -136,6 +140,7 @@ begin
   PointsAllowed:=Denied
 end;
 
+{ Write output for KbAllowed. }
 function KbAllowed(KBytes: LongInt): Boolean;
 begin
   if KBytes+CurrentUser.KToday>DailyDownloadLimit then begin
@@ -144,15 +149,17 @@ begin
   end else KbAllowed:=False
 end;
 
+{ Process files using Filerec.dir and slowcmnt.BAT. }
 procedure ProcessFiles(var Entry: Records.FileRec; SlowDrive: Boolean);
 var
-  Directory: TTransferPath;
-  BaseName, Extension: String[15];
-  Work: Word;
-  Info: file of Records.FileRec;
+  Directory: TTransferPath;  { Directory from UpString }
+  BaseName, Extension: String[15];  { Base name and extension for ProcessFiles }
+  Work: Word;  { Work for ProcessFiles }
+  Info: file of Records.FileRec;  { File opened using Setup.Temp_Dir }
 
+  { Process file using fileinfo.dir. }
   procedure ProcessFile(var Entry: Records.FileRec);
-  var Info: file of Records.FileRec;
+  var Info: file of Records.FileRec;  { File opened using Setup.Temp_Dir }
   begin
     if not exist(Setup.Temp_Dir+'fileinfo.dir') then Exit;
     Assign(Info,Setup.Temp_Dir+'fileinfo.dir');
@@ -190,8 +197,9 @@ begin
   Write(Txt(4061))
 end;
 
+{ Return FullPath. }
 function MakePath(Directory: TTransferPath; FileName: TUploadName): TTransferPath;
-var FullPath: TTransferPath;
+var FullPath: TTransferPath;  { Directory and file name }
 begin
   FullPath:=Directory;
   if (FullPath<>'') and not (FullPath[Length(FullPath)] in [':','\']) then FullPath:=FullPath+'\';
@@ -199,8 +207,9 @@ begin
   MakePath:=FullPath
 end;
 
+{ Set file cost and update Entry.Points. }
 procedure SetFileCost(var Entry: Records.FileRec);
-var Choice: Char;
+var Choice: Char;  { Selected option }
 begin
   if Setup.PointVal<>0 then begin
     Entry.Points:=(Entry.FileSize div 1024) div Setup.PointVal;
@@ -224,8 +233,9 @@ begin
   end
 end;
 
+{ Validate upload and update Entry.NewFile. }
 procedure ValidateUpload(var Entry: Records.FileRec);
-var Work: Word;
+var Work: Word;  { Work for ValidateUpload }
 begin
   Entry.NewFile:=False;
   Entry.WhenRated:=now;
@@ -239,15 +249,16 @@ begin
   end
 end;
 
+{ Check data files and update Error. }
 procedure CheckDataFiles;
 var
-  Index: Word;
-  Area: AreaRec;
-  Created: file of AreaRec;
-  FoundDir, SearchBase: TTransferPath;
-  SplitDir, BaseName, Extension: String;
-  Error: Integer;
-  Areas: file of AreaRec absolute FileAreaData;
+  Index: Word;  { Record position for Areas }
+  Area: AreaRec;  { Data read from Areas }
+  Created: file of AreaRec;  { File opened using Area.DataName }
+  FoundDir, SearchBase: TTransferPath;  { Found directory and search base for CheckDataFiles }
+  SplitDir, BaseName, Extension: String;  { Split directory, base name and extension for CheckDataFiles }
+  Error: Integer;  { Error from ResetFile }
+  Areas: file of AreaRec absolute FileAreaData;  { File of AreaRec absolute FileAreaData records }
 begin
   Write(Txt(4086));
   Error:=ResetFile(FileAreaData,SizeOf(AreaRec),2);
@@ -291,9 +302,10 @@ begin
   close(FileAreaData)
 end;
 
+{ Update AbortOutput and Key during AutoLogoff. }
 function AutoLogoff: Boolean;
 var
-  Key: Char;
+  Key: Char;  { Key for AutoLogoff }
   Seconds: Integer;
 begin
   AutoLogoff:=False;
@@ -311,11 +323,12 @@ begin
   AutoLogoff:=True
 end;
 
+{ Show upload item and update OptionLetter. }
 procedure ShowUploadItem(Entry: Records.FileRec; Choice: Byte);
 var
-  Work: Byte;
-  Lines: Byte;
-  OptionLetter: Char;
+  Work: Byte;  { Work for ShowUploadItem }
+  Lines: Byte;  { Lines for ShowUploadItem }
+  OptionLetter: Char;  { Option letter for ShowUploadItem }
 begin
   OptionLetter:=Chr(Choice+Ord('@'));
   case Choice of
@@ -343,6 +356,7 @@ begin
   end
 end;
 
+{ Show upload screen and update Choice. }
 procedure ShowUploadScreen(var Entry: Records.FileRec);
 var Choice: Byte;
 begin
@@ -351,6 +365,7 @@ begin
   for Choice:=1 to 5 do ShowUploadItem(Entry,Choice)
 end;
 
+{ Edit upload item and update Entry.Private. }
 procedure EditUploadItem(var Entry: Records.FileRec; Choice: Byte);
 begin
   case Choice of
@@ -378,11 +393,12 @@ begin
   end
 end;
 
+{ Edit upload data and update UserBreak. }
 procedure EditUploadData(var Entry: Records.FileRec);
 var
-  Done: Boolean;
+  Done: Boolean;  { Signals completion of the loop }
   Key: Char;
-  Work: UserRec;
+  Work: UserRec;  { Working UserRec record }
 begin
   UserBreak:=False;
   AbortOutput:=True;
@@ -406,6 +422,7 @@ begin
   until hungupon or Done
 end;
 
+{ Retrieve private for and update Entry.Private. }
 procedure GetPrivateFor(var Entry: Records.FileRec);
 begin
   InputLimit:=1;
@@ -417,6 +434,7 @@ begin
   end else Entry.Private:=''
 end;
 
+{ Retrieve file password and update Entry.DlPw. }
 procedure GetFilePassword(var Entry: Records.FileRec);
 begin
   if Setup.Files_Password then begin
@@ -427,12 +445,13 @@ begin
   end else Entry.DlPw:=''
 end;
 
+{ Return Written. }
 function WriteDescFile(Description: MessageBuffer; FileName: TTransferPath): Word;
 type TWordBytes = array[0..1] of Byte;
 var
-  Dest: Text;
-  LineNo: Word;
-  Written: Byte;
+  Dest: Text;  { File opened using FileName }
+  LineNo: Word;  { Index into Text }
+  Written: Byte;  { Written for WriteDescFile }
 begin
   WriteDescFile:=0;
   Written:=0;
@@ -456,15 +475,16 @@ begin
   WriteDescFile:=Written
 end;
 
+{ Retrieve description and update Position. }
 procedure GetDescription(var Entry: Records.FileRec; Edit: Boolean);
 var
-  Info: MsgIndexRec;
-  Position, InitialOffset, OldOffset: LongInt;
-  Work: array[1..4] of Byte;
-  Lines: Word;
-  Original: Records.FileRec;
-  Reserved: Word;
-  Description: MessageBuffer;
+  Info: MsgIndexRec;  { Working MsgIndexRec record }
+  Position, InitialOffset, OldOffset: LongInt;  { Position, initial offset and old offset for GetDescription }
+  Work: array[1..4] of Byte;  { Work table for GetDescription }
+  Lines: Word;  { Lines for GetDescription }
+  Original: Records.FileRec;  { Working Records.FileRec record }
+  Reserved: Word;  { Reserved storage }
+  Description: MessageBuffer;  { Description for GetDescription }
 begin
   Position:=0;
   Lines:=0;
@@ -505,12 +525,14 @@ begin
   Entry.DescOffset:=Info.Offset
 end;
 
+{ Provide a placeholder entry point for XFERUTIL. }
 procedure ExtDescDummy(var Entry: Records.FileRec);
-var Work: array[1..1032] of Byte;
+var Work: array[1..1032] of Byte;  { Work table for ExtDescDummy }
 begin
   Exit
 end;
 
+{ Retrieve upload info and update SentBy. }
 procedure GetUploadInfo(var Entry: Records.FileRec);
 begin
   with Entry do begin
@@ -538,6 +560,7 @@ begin
   end
 end;
 
+{ Return FileName. }
 function ISOName(FileName: String): String;
 var I: Byte;
 begin
@@ -546,6 +569,7 @@ begin
   ISOName:=FileName
 end;
 
+{ Update Right and Left during SameName. }
 function SameName(Left, Right: String): Boolean;
 begin
   SameName:=False;
@@ -559,21 +583,22 @@ begin
   if Left=Right then SameName:=True
 end;
 
+{ Search this file area for a duplicate. }
 function DupeInArea(AreaFile, Name: String; Allowed: Boolean): Boolean;
 var
-  AreaIndex: Integer;
-  Areas: file of AreaRec;
-  RawAreas: File absolute Areas;
-  Error: Integer;
-  Found: Boolean;
-  Area: AreaRec;
-  Entry: Records.FileRec;
-  DirFile: File;
-  Entries: array[1..15] of Records.FileRec;
-  BytesRead: Word;
-  Done: Boolean;
-  Work: Byte;
-  EntryIndex: Integer;
+  AreaIndex: Integer;  { Record position for Areas }
+  Areas: file of AreaRec;  { File opened using AreaFile }
+  RawAreas: File absolute Areas;  { Raw areas for DupeInArea }
+  Error: Integer;  { Error from ResetFile }
+  Found: Boolean;  { Indicates a matching entry }
+  Area: AreaRec;  { Data read from Areas }
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  DirFile: File;  { File opened using Area.DataName }
+  Entries: array[1..15] of Records.FileRec;  { Data read from DirFile }
+  BytesRead: Word;  { Bytes read for DupeInArea }
+  Done: Boolean;  { Signals completion of the loop }
+  Work: Byte;  { Work for DupeInArea }
+  EntryIndex: Integer;  { Entry index for DupeInArea }
 begin
   DupeInArea:=False;
   Done:=False;
@@ -619,16 +644,17 @@ begin
   close(Areas)
 end;
 
+{ Search the conference for a duplicate. }
 function DupeInConf(ConfFile: EditorPath; Name: String; CheckAccess: Boolean): Boolean;
 var
-  Saved, Entry: ConferenceRec;
-  Count, Index, Error: Integer;
-  Work: Word;
-  Done: Boolean;
+  Saved, Entry: ConferenceRec;  { Working ConferenceRec record }
+  Count, Index, Error: Integer;  { Count, index and error for DupeInConf }
+  Work: Word;  { Work for DupeInConf }
+  Done: Boolean;  { Signals completion of the loop }
   SearchWork: array[1..831] of Byte; {Unused space in the original stack frame}
-  SavedCurrent: ConferenceRec;
-  WorkOffset: LongInt;
-  Found: Boolean;
+  SavedCurrent: ConferenceRec;  { Working ConferenceRec record }
+  WorkOffset: LongInt;  { Work offset for DupeInConf }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   Done:=False;
   DupeInConf:=False;
@@ -653,13 +679,14 @@ begin
   DupeInConf:=Found
 end;
 
+{ Check for a duplicate file. }
 function DupeCheck(FileName: TTransferPath): Boolean;
 var
-  SearchState: array[1..276] of Byte;
-  InitialFlag: Boolean;
+  SearchState: array[1..276] of Byte;  { Search state table for DupeCheck }
+  InitialFlag: Boolean;  { Initial flag flag for DupeCheck }
   SearchWork: array[1..4175] of Byte; {Unused space in the original stack frame}
-  Started: LongInt;
-  Found: Boolean;
+  Started: LongInt;  { Started for DupeCheck }
+  Found: Boolean;  { Found from DupeInConf }
 begin
   DupeCheck:=False;
   InitialFlag:=False;
@@ -679,6 +706,7 @@ begin
   if not Found then FileLookupFailed:=True
 end;
 
+{ Update User.UpBytes_All and User.UdPoints during DeductUpload. }
 procedure DeductUpload(var User: UserRec; Entry: Records.FileRec);
 begin
   Dec(User.LastUps);
@@ -690,6 +718,7 @@ begin
     strlong(Entry.Points*Setup.UploadFactor)))
 end;
 
+{ Update User.UpBytes_All during CreditUpload. }
 procedure CreditUpload(var User: UserRec; Entry: Records.FileRec);
 begin
   Inc(User.Uploads_All);
@@ -697,6 +726,7 @@ begin
   User.SpareLongs[16]:=Entry.FileSize div 1024+User.SpareLongs[16]
 end;
 
+{ Update User.KToday and User.DnBytes_All during CreditDownload. }
 procedure CreditDownload(var User: UserRec; Entry: Records.FileRec);
 begin
   Inc(User.Dnloads_All);

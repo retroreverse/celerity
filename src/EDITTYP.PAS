@@ -13,11 +13,11 @@ type
   MStr = String[30];
   LStr = LongString;
      MessageBuffer = packed record
-       text:array [1..maxmessagesize] of lstr;
-       leftto:mstr;
-       title:lstr;
-       anon:boolean;
-       numlines:integer
+       text:array [1..maxmessagesize] of lstr;  { +0x00 Text entries in MessageBuffer }
+       leftto:mstr;  { Leftto in MessageBuffer }
+       title:lstr;  { Title in MessageBuffer }
+       anon:boolean;  { Anon flag in MessageBuffer }
+       numlines:integer  { Number of lines }
      end;
 
 implementation

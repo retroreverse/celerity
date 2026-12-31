@@ -20,17 +20,19 @@ implementation
 
 uses Vars, CALLOG, SUBS1, GENSUBS, MAINCORE, LANGTEXT;
 
+{ Show one liner author using datestr. }
 procedure ShowOneLinerAuthor(Entry: OneLinerRec);
 begin
   Write(Txt5(3200,Entry.Author,Entry.Origin,
     datestr(Entry.When),timestr(Entry.When),''))
 end;
 
+{ Show one liner using Oneliner.dat. }
 procedure ShowOneLiner(Number: Integer; ShowAuthor: Boolean);
 var
-  Entry: OneLinerRec;
-  F: File of OneLinerRec;
-  Error, Reserved: Integer;
+  Entry: OneLinerRec;  { Data read from F }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  Error, Reserved: Integer;  { Error and reserved for ShowOneLiner }
 begin
   Assign(F,Setup.Data_Dir+'Oneliner.dat');
   Reset(F);
@@ -60,11 +62,12 @@ begin
   if not CurrentUser.UseFloatPrompt then Write(Txt($C88))
 end;
 
+{ Access oneliner.dat. }
 procedure RandomOneLiner;
 var
-  Entry: OneLinerRec;
-  F: File of OneLinerRec;
-  Error, Count: Integer;
+  Entry: OneLinerRec;  { Working OneLinerRec record }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  Error, Count: Integer;  { Error and count for RandomOneLiner }
 begin
   Randomize;
   if not Setup.UseRumor then Exit;
@@ -77,10 +80,11 @@ begin
   ShowOneLiner(Random(Count)+1,False)
 end;
 
+{ Add one liner using Oneliner.dat. }
 procedure AddOneLiner;
 var
-  Entry: OneLinerRec;
-  F: File of OneLinerRec;
+  Entry: OneLinerRec;  { Data written to F }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
 begin
   Write(Txt(3210));
   InputLimit:=78;
@@ -105,11 +109,12 @@ begin
   close(F)
 end;
 
+{ Delete one liner using oneliner.dat. }
 procedure DeleteOneLiner;
 var
-  Entry: OneLinerRec;
-  F: File of OneLinerRec;
-  I, Number: Integer;
+  Entry: OneLinerRec;  { Data read from F }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  I, Number: Integer;  { I and number for DeleteOneLiner }
 begin
   repeat
     writestr(Txt(3220)+'*');
@@ -153,11 +158,12 @@ begin
   close(F)
 end;
 
+{ List one liners using oneliner.dat. }
 procedure ListOneLiners;
 var
-  I, Count, First, Last: Integer;
-  F: File of OneLinerRec;
-  ShowAuthor: Boolean;
+  I, Count, First, Last: Integer;  { I, count, first and last for ListOneLiners }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  ShowAuthor: Boolean;  { Show author flag for ListOneLiners }
 begin
   WriteSystemLog(6,3,'');
   Write(Txt(3228));
@@ -181,12 +187,13 @@ begin
   Write(Txt(3234))
 end;
 
+{ Access oneliner.dat. }
 procedure PurgeOneLiners;
 var
   I, J: Integer;
-  F: File of OneLinerRec;
-  Entry: OneLinerRec;
-  BeforeDate: LongInt;
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  Entry: OneLinerRec;  { Data read from F }
+  BeforeDate: LongInt;  { Before date from GetScanDate }
 begin
   WriteSystemLog(6,4,'');
   Write(Txt(3236));
@@ -212,11 +219,12 @@ begin
   close(F)
 end;
 
+{ Initialize one liners using Oneliner.dat. }
 procedure InitializeOneLiners;
 var
-  F: File of OneLinerRec;
-  Entry: OneLinerRec;
-  Error: Integer;
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  Entry: OneLinerRec;  { Data written to F }
+  Error: Integer;  { Error status }
 begin
   Assign(F,Setup.Data_Dir+'Oneliner.dat');
   Reset(F);
@@ -232,11 +240,12 @@ begin
   close(F)
 end;
 
+{ Access Graffiti.dat. }
 procedure GraffitiWall;
 var
-  Entry: OneLinerRec;
-  F: File of OneLinerRec;
-  Error, I: Integer;
+  Entry: OneLinerRec;  { Data written to F }
+  F: File of OneLinerRec;  { File opened using Setup.Data_Dir }
+  Error, I: Integer;  { Error and i for GraffitiWall }
 begin
   Assign(F,Setup.Data_Dir+'Graffiti.dat');
   Reset(F);

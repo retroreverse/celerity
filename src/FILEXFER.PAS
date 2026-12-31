@@ -1,3 +1,4 @@
+{ File transfer processing. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILEXFER;
 
@@ -27,17 +28,18 @@ uses CRT, Dos, Records, Vars, STATMENU, SYSAVAIL, GENSUBS, LANGTEXT,
      DIRTTT5, MAINCORE, SUBS1, TOP10, TITLEPG, FILEAREA, PROTOCOL, CALLOG,
      CONFIGUR, TERMIO, INIT, DIRLIST, EMAIL, ARCLIST, XFERUTIL, FILEUTIL, ACS, USERRET, WINDOWS;
 
+{ Update Full and Flag during download. }
 procedure download(Area: Integer);
 var
-  N: Integer;
-  PadA: array[1..107] of Byte;
-  Full: TTransferPath;
-  PadB: array[1..216] of Byte;
-  Flag: Boolean;
-  PadC: array[1..185] of Byte;
-  Rec: FileRec;
-  Entry: TXferEntry;
-  Uploads: file of FileRec absolute UploadData;
+  N: Integer;  { Record position for Uploads }
+  PadA: array[1..107] of Byte;  { Reserved storage }
+  Full: TTransferPath;  { Full from MakePath }
+  PadB: array[1..216] of Byte;  { Reserved storage }
+  Flag: Boolean;  { Flag from GetYN }
+  PadC: array[1..185] of Byte;  { Reserved storage }
+  Rec: FileRec;  { Data read from Uploads }
+  Entry: TXferEntry;  { Entry for download }
+  Uploads: file of FileRec absolute UploadData;  { File of FileRec absolute UploadData records }
 begin
   if (Setup.SystemType=1) or (Setup.SystemType=2) then
     if withintime(Setup.TimeRestStart,Setup.TimeRestEnd) then begin
@@ -104,15 +106,16 @@ begin
   killfile(DszLogPath)
 end;
 
+{ Update Rec.FileName and Rec.Path during upload. }
 procedure upload;
 var
-  Rec: FileRec;
-  Gap, Flag: Boolean;
-  Pad1: array[1..6] of Byte;
-  StartTime: Integer;
-  Full: TTransferPath;
-  Pad2: array[1..281] of Byte;
-  Credit: Integer;
+  Rec: FileRec;  { Working FileRec record }
+  Gap, Flag: Boolean;  { Gap and flag flag for upload }
+  Pad1: array[1..6] of Byte;  { Reserved storage }
+  StartTime: Integer;  { Time at the start of the operation }
+  Full: TTransferPath;  { Full from MakePath }
+  Pad2: array[1..281] of Byte;  { Reserved storage }
+  Credit: Integer;  { Credit for upload }
 begin
   if not DownloadBaudAllowed then Exit;
   if timetillevent<30 then begin
@@ -186,12 +189,13 @@ begin
   else ShowTransferStatistics
 end;
 
+{ Add file and update UserBreak. }
 function addfile(FileName: TTransferPath; LocalTransfer: Boolean): Byte;
 var
-  Rec: FileRec;
-  PadE: array[1..82] of Byte;
-  Cmd: Char;
-  PadD: array[1..190] of Byte;
+  Rec: FileRec;  { Working FileRec record }
+  PadE: array[1..82] of Byte;  { Reserved storage }
+  Cmd: Char;  { Command for addfile }
+  PadD: array[1..190] of Byte;  { Reserved storage }
 begin
   addfile:=0;
   SplitArchivePath(FileName,Rec.Path,Rec.FileName);
@@ -286,10 +290,11 @@ begin
   addfile:=1
 end;
 
+{ Update DTTT.ZoomLine and FileName during sysopadd. }
 procedure sysopadd;
 var
-  FileName: TTransferPath;
-  Code: Integer;
+  FileName: TTransferPath;  { File name from Display_Directory }
+  Code: Integer;  { Code from addfile }
 begin
   if not LocalCall then
     Write(Txt(603))
@@ -304,15 +309,16 @@ begin
   end
 end;
 
+{ Add residentfile and update Flag. }
 procedure addresidentfile;
 var
-  Path: TTransferPath;
-  Directory: ArchiveName;
-  Name: DosName;
+  Path: TTransferPath;  { Path for addresidentfile }
+  Directory: ArchiveName;  { Directory for addresidentfile }
+  Name: DosName;  { Name for addresidentfile }
   J: Integer;
   Unused: String[126];
-  SR: SearchRec;
-  SkipOwned, Ask, Flag: Boolean;
+  SR: SearchRec;  { Working SearchRec record }
+  SkipOwned, Ask, Flag: Boolean;  { Skip owned, ask and flag flag for addresidentfile }
 begin
   if not issysop(6) then begin
     Write(Txt(1719));
@@ -354,15 +360,16 @@ begin
   end
 end;
 
+{ Extract download and update Name. }
 procedure ExtractDownload;
 var
-  N: Integer;
-  Rec, Rec2: FileRec;
-  Done: Boolean;
-  Name, Extracted, ZipName: TTransferPath;
-  F: File;
-  Dir, FName, Ext: String[13];
-  Uploads: file of FileRec absolute UploadData;
+  N: Integer;  { Record position for Uploads }
+  Rec, Rec2: FileRec;  { Working FileRec record }
+  Done: Boolean;  { Signals completion of the loop }
+  Name, Extracted, ZipName: TTransferPath;  { Name, extracted and zip name for ExtractDownload }
+  F: File;  { File opened using Extracted }
+  Dir, FName, Ext: String[13];  { Directory, f name and extension for ExtractDownload }
+  Uploads: file of FileRec absolute UploadData;  { File of FileRec absolute UploadData records }
 begin
   N:=getfilenum(1632);
   if N=0 then Exit;
@@ -436,14 +443,15 @@ begin
   WriteSystemLog(15,9,Name+' from '+Rec.FileName)
 end;
 
+{ Add multiplefiles and update Flag. }
 procedure addmultiplefiles(AllAreas: Boolean);
 var
   I, J: Integer;
-  Cmd: Char;
-  Pad: array[1..397] of Byte;
-  Last, First: Byte;
-  SR: SearchRec;
-  Flag: Boolean;
+  Cmd: Char;  { Command for addmultiplefiles }
+  Pad: array[1..397] of Byte;  { Reserved storage }
+  Last, First: Byte;  { Last and first for addmultiplefiles }
+  SR: SearchRec;  { Working SearchRec record }
+  Flag: Boolean;  { Flag flag for addmultiplefiles }
 begin
   Write(Txt(2080));
   Flag:=False;
@@ -476,15 +484,16 @@ begin
   end
 end;
 
+{ Update All and First during DescScan. }
 procedure DescScan;
 var
   I, J: Integer;
-  Rec: FileRec;
+  Rec: FileRec;  { Data read from Uploads }
   Unused: String[127];
-  All: Boolean;
-  Gap: Boolean;
-  First, Last: Byte;
-  Uploads: file of FileRec absolute UploadData;
+  All: Boolean;  { All from GetYN }
+  Gap: Boolean;  { Gap flag for DescScan }
+  First, Last: Byte;  { First and last for DescScan }
+  Uploads: file of FileRec absolute UploadData;  { File of FileRec absolute UploadData records }
 begin
   Write(Txt(3475));
   Write(Txt(3476));
@@ -512,12 +521,13 @@ begin
   end
 end;
 
+{ Update FileName during DownloadPath. }
 procedure DownloadPath;
 var
-  Hold: String;
-  Pad: array[1..14] of Byte;
-  FileName: String[79];
-  Dir, Name, Ext: String[129];
+  Hold: String;  { Hold for DownloadPath }
+  Pad: array[1..14] of Byte;  { Reserved storage }
+  FileName: String[79];  { File name for DownloadPath }
+  Dir, Name, Ext: String[129];  { Directory, name and extension for DownloadPath }
 begin
   Write(Txt(2090));
   writestr(Txt(2093)+'*');
@@ -535,6 +545,7 @@ begin
   end
 end;
 
+{ Call ApplyUserNotices and ShowStatFile from yourudstatus. }
 procedure yourudstatus;
 begin
   ApplyUserNotices(CurrentUser);
@@ -547,12 +558,13 @@ begin
   end
 end;
 
+{ Update Msg.LeftTo and Msg.Title during requestfile. }
 procedure requestfile(Recipient: TTransferPath);
 var
-  N: Integer;
-  Rec: FileRec;
-  Msg: EmailText;
-  Uploads: file of FileRec absolute UploadData;
+  N: Integer;  { Record position for Uploads }
+  Rec: FileRec;  { Data read from Uploads }
+  Msg: EmailText;  { Message for requestfile }
+  Uploads: file of FileRec absolute UploadData;  { File of FileRec absolute UploadData records }
 begin
   if not Setup.AllowRequest then Exit;
   N:=getfilenum(1633);
@@ -582,8 +594,9 @@ begin
   Write(Txt(2107))
 end;
 
+{ Show transfer stats using strlong. }
 procedure ShowXferStats;
-var Status: SystemCallsRec;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
 begin
   if not ReadStatus(Status,0) then Exit;
   Write(Txt5(2112,
@@ -594,6 +607,7 @@ begin
     strlong(Status.TotalDnK)))
 end;
 
+{ Update CurrentUser.CurList and QuietXfer during udsection. }
 procedure udsection;
 begin
   if Setup.SystemType<3 then CurrentUser.CurList:=1;
@@ -633,6 +647,7 @@ begin
   setarea(1)
 end;
 
+{ Close transfer using UpdateTopTen. }
 procedure CloseXfer;
 begin
   close(FileAreaData);
@@ -653,6 +668,7 @@ begin
   setnodestatus(4)
 end;
 
+{ Provide a placeholder entry point for FILEXFER. }
 procedure filexferdummy;
 var Unused: Integer;
 begin

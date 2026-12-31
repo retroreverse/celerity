@@ -1,3 +1,4 @@
+{ Celerity startup and communications initialization. }
 {$A+,B-,D-,E+,F+,G-,I-,L-,N+,O+,P-,Q-,R-,S-,T-,V-,X+}
 {$M 65520,30000,600000}
 program CELERITY;
@@ -115,34 +116,35 @@ label WaitAgain, Restart, Done;
 
 type
   SetupView = packed record
-    Prefix: array[0..419] of Byte;
-    HangupOnExit: Boolean;
-    Pad1: array[421..423] of Byte;
-    LoginMode: Integer;
-    Pad2: array[426..4692] of Byte;
-    UseSysopMenu: Boolean;
-    Pad3: array[4694..7354] of Byte;
-    StartupError: Integer
+    Prefix: array[0..419] of Byte;  { +0x00 Prefix entries in SetupView }
+    HangupOnExit: Boolean;  { +0x1A4 Hangup on exit flag in SetupView }
+    Pad1: array[421..423] of Byte;  { +0x1A5 Reserved space in SetupView }
+    LoginMode: Integer;  { +0x1A8 Login mode in SetupView }
+    Pad2: array[426..4692] of Byte;  { +0x1AA Reserved space in SetupView }
+    UseSysopMenu: Boolean;  { +0x1255 Use sysop menu flag in SetupView }
+    Pad3: array[4694..7354] of Byte;  { +0x1256 Reserved space in SetupView }
+    StartupError: Integer  { +0x1CBB Startup error in SetupView }
   end;
   RegistrationView = packed record
-    Name: String[32];
-    Reserved: Byte;
-    BBSName: String[32]
+    Name: String[32];  { +0x00 Name in RegistrationView }
+    Reserved: Byte;  { +0x21 Reserved space in RegistrationView }
+    BBSName: String[32]  { +0x22 BBS name in RegistrationView }
   end;
   RegistrationCodeView = String[6];
 
 var
-  Timer: ^LongInt;
-  StartLogin: Boolean;
-  I: Word;
-  ParamIndex: Integer;
-  StartupMode: Word;
-  Command: String[15];
-  KeyField: String[4];
-  Registration: RegistrationView absolute RegisteredSysop;
-  SerialCode: RegistrationCodeView absolute RegistrationNumber;
-  Settings: SetupView absolute Setup;
+  Timer: ^LongInt;  { Pointer to timer storage }
+  StartLogin: Boolean;  { Start login flag }
+  I: Word;  { I in CELERITY }
+  ParamIndex: Integer;  { Param index in CELERITY }
+  StartupMode: Word;  { Startup mode in CELERITY }
+  Command: String[15];  { Command being processed }
+  KeyField: String[4];  { Key field in CELERITY }
+  Registration: RegistrationView absolute RegisteredSysop;  { Registration in CELERITY }
+  SerialCode: RegistrationCodeView absolute RegistrationNumber;  { Serial code in CELERITY }
+  Settings: SetupView absolute Setup;  { Settings in CELERITY }
 
+{ Initialize serial port using SetParam. }
 procedure InitComPort;
 begin
   if Setup.UseCom = 0 then Exit;
@@ -151,18 +153,20 @@ begin
   SetTerminalReady(True)
 end;
 
+{ Read the system tick counter. }
 function GetTicks: LongInt;
 begin
   GetTicks := Round(Timer^)
 end;
 
+{ Update UserName and Timer during SpeedTest. }
 procedure SpeedTest;
 var
-  Result, Pass: Integer;
-  StartTick, EndTick: LongInt;
-  LookupName, UserName: String;
-  FirstUserTicks, LastUserTicks, CountTicks, ShellTicks: LongInt;
-  SpareTicks, OverlayTicks, TotalTicks: LongInt;
+  Result, Pass: Integer;  { Result and pass for SpeedTest }
+  StartTick, EndTick: LongInt;  { Start tick and end tick for SpeedTest }
+  LookupName, UserName: String;  { Lookup name and user name for SpeedTest }
+  FirstUserTicks, LastUserTicks, CountTicks, ShellTicks: LongInt;  { First user ticks, last user ticks, count ticks and shell ticks for SpeedTest }
+  SpareTicks, OverlayTicks, TotalTicks: LongInt;  { Spare ticks, overlay ticks and total ticks for SpeedTest }
 begin
   ansicls;
   Writeln('Celerity speed test.  This test will calculate various figures');
@@ -241,11 +245,12 @@ begin
   writeprompt
 end;
 
+{ Run celerity using SETUP.DAT and Celerity.key. }
 procedure RunCelerity(CheckConfiguration: Boolean);
 var
-  Started: Boolean;
-  KeyFile: File;
-  Count: Word;
+  Started: Boolean;  { Started flag for RunCelerity }
+  KeyFile: File;  { File opened using Setup.Node_Dir }
+  Count: Word;  { Count for RunCelerity }
 begin
   ActivityFlag := False;
   Randomize;

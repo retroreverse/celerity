@@ -16,9 +16,10 @@ procedure EditIndexedMessage(var Position: LongInt);
 
 implementation
 
+{ Write message file. }
 procedure WriteMessageFile(M: MessageBuffer; FileName: LongString);
 var
-  F: Text;
+  F: Text;  { File opened using FileName }
   I: Word;
 begin
   Assign(F,FileName);
@@ -28,12 +29,13 @@ begin
   close(F)
 end;
 
+{ Edit message file using toped.exe. }
 function EditMessageFile(PrepareExternal, OfferImport: Boolean;
   Offset, Size: LongInt; Title: EditorPath; Addressee: MStr): String;
 var
-  DirectoryResult: Integer;
-  M: MessageBuffer;
-  Imported: Boolean;
+  DirectoryResult: Integer;  { Directory result for EditMessageFile }
+  M: MessageBuffer;  { M for EditMessageFile }
+  Imported: Boolean;  { Imported from UploadFile }
 begin
   setnodestatus(19);
   FillChar(M,SizeOf(M),0);
@@ -79,11 +81,12 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Read message file and update M.NumLines. }
 function ReadMessageFile(var M: MessageBuffer; FileName: LongString): Boolean;
 var
-  F: Text;
-  Line: String[128];
-  Count: Integer;
+  F: Text;  { File opened using FileName }
+  Line: String[128];  { Line for ReadMessageFile }
+  Count: Integer;  { Index into Text }
 begin
   Count:=0;
   ReadMessageFile:=False;
@@ -102,11 +105,12 @@ begin
   end
 end;
 
+{ Edit text file and update M.NumLines. }
 procedure EditTextFile(FileName: EditorPath);
 var
-  DirectoryResult: Integer;
-  M: MessageBuffer;
-  Imported: Boolean;
+  DirectoryResult: Integer;  { Directory result for EditTextFile }
+  M: MessageBuffer;  { M for EditTextFile }
+  Imported: Boolean;  { Imported from UploadFile }
 begin
   FillChar(M,SizeOf(M),0);
   M.NumLines:=0;
@@ -135,11 +139,12 @@ begin
   end else if ansireedit(M,0,0,'','',79) then WriteMessageFile(M,FileName)
 end;
 
+{ Edit indexed message and update Error. }
 procedure EditIndexedMessage(var Position: LongInt);
 var
-  Error: Integer;
-  Index: MsgIndexRec;
-  M: MessageBuffer;
+  Error: Integer;  { Error from ReadIndex }
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  M: MessageBuffer;  { M for EditIndexedMessage }
 begin
   Error:=ReadIndex(Position,Index,CurrentBase.IndexPath);
   LoadMsg(Index.Offset,Index.Size,CurrentBase.DataPath,M,True);

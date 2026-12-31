@@ -17,10 +17,11 @@ procedure dialnumber(num : lstr);
 
 implementation
 
+{ Send modemstr using sendchar. }
 procedure sendmodemstr (ss:anystr; endifcarrier:boolean);
-var cnt,ptr:integer;
+var cnt,ptr:integer;  { Count and pointer for sendmodemstr }
     k:char;
-    Response : string[200];
+    Response : string[200];  { Response for sendmodemstr }
 begin
   if Setup.UseCom=0 then Exit;
   ptr:=0;
@@ -51,6 +52,7 @@ begin
   until (Pos('OK',Response)>0) or (cnt>2000);
 end;
 
+{ Set offhook using sendmodemstr. }
 procedure setoffhook(B : Boolean);
 begin
   if Setup.UseCom=0 then Exit;
@@ -59,6 +61,7 @@ begin
   Delay(500);
 end;
 
+{ Update tries during hangupmodem. }
 procedure hangupmodem;
 var tries:integer;
 begin
@@ -71,11 +74,12 @@ begin
   SetBaud(BaudRate(Setup.LockedDTERate));
 end;
 
+{ Set upmodem using SetBaud. }
 procedure setupmodem;
 var ss : lstr;
     k : Char;
-    ptr : Word;
-    found : Boolean;
+    ptr : Word;  { Index into ss }
+    found : Boolean;  { Indicates a matching entry }
 begin
   if Carrier then Exit;
   SetBaud(BaudRate(Setup.LockedDTERate));
@@ -100,6 +104,7 @@ begin
   while NumChars>0 do k:=GetChar;
 end;
 
+{ Call setoffhook and sendmodemstr from dialnumber. }
 procedure dialnumber(num : lstr);
 begin
   setoffhook(True);

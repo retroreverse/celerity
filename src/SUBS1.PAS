@@ -10,8 +10,8 @@ type Path80 = String[80];
      Path128 = String[128];
 
   ChatKey = record
-  Code: Char;
-  Extended: Boolean;
+  Code: Char;  { +0x00 Code in ChatKey }
+  Extended: Boolean;  { Extended flag in ChatKey }
 end;
 
 procedure setscreen(Mode: Byte);
@@ -29,9 +29,9 @@ type
 
 var
   {The main program assigns these to ExecSwap, which must link last.}
-  SwapExec: SwapExecFunc;
-  SwapInit: SwapInitFunc;
-  SwapDone: SwapDoneProc;
+  SwapExec: SwapExecFunc;  { Swap exec in SUBS1 }
+  SwapInit: SwapInitFunc;  { Swap init in SUBS1 }
+  SwapDone: SwapDoneProc;  { Swap done in SUBS1 }
 
   {Bounds of the node-state block saved to and loaded from kau.Dat. As in
    Forum's readdataarea/writedataarea, the file holds every byte from
@@ -76,6 +76,7 @@ implementation
 
 uses TASKER, MAINCORE, WINDOWS, TITLEPG, WinTTT5, FastTTT5;
 
+{ Set screen and update DisplayLines. }
 procedure setscreen(Mode: Byte);
 begin
   case Mode of
@@ -123,24 +124,27 @@ begin
   DirectVideo:=systype in [0,2]
 end;
 
+{ Update MessageText during tampermsg. }
 procedure tampermsg;
 var
-  Index: Word;
-  MessageText: String;
+  Index: Word;  { Index into MessageText }
+  MessageText: String;  { Message text for tampermsg }
 begin
   MessageText:='!retsiger ot posys ruoy lleT  !detpurroc ytireleC ';
   for Index:=Length(MessageText) downto 1 do
     SendChar(MessageText[Index])
 end;
 
+{ Test the caller's operator privileges. }
 function issysop(Bit: LongInt): Boolean;
 begin
   issysop:=(SysopFlagsEnabled and flagset(Bit,CurrentUser.SysopFlags)) or TempSysop
 end;
 
+{ Return Total. }
 function timemins(Value: SStr): Integer;
-var Hours, Minutes, Total: Integer;
-    Suffix: Char;
+var Hours, Minutes, Total: Integer;  { Hours, minutes and total for timemins }
+    Suffix: Char;  { Suffix for timemins }
 begin
   Hours:=valu(Copy(Value,1,Pos(':',Value)-1));
   Value:=Copy(Value,Pos(':',Value)+1,Length(Value)-Pos(':',Value));
@@ -151,8 +155,9 @@ begin
   timemins:=Total
 end;
 
+{ Return Minutes. }
 function timetill(Value: SStr): Integer;
-var Minutes: Integer;
+var Minutes: Integer;  { Minutes from timemins }
 begin
   if Value='' then Minutes:=1440
   else Minutes:=timemins(Value)-timer;
@@ -163,9 +168,10 @@ begin
   timetill:=Minutes
 end;
 
+{ Calculate the time remaining before the next event. }
 function timetillevent: Integer;
 var Unused: Boolean;
-    Minutes: Integer;
+    Minutes: Integer;  { Minutes from timetill }
 begin
   Unused:=False;
   Minutes:=250;
@@ -176,6 +182,7 @@ begin
   timetillevent:=Minutes
 end;
 
+{ Update PadWithDots during tab. }
 procedure tab(Value: Path128; Width: Integer);
 var I: Integer;
 begin
@@ -185,27 +192,31 @@ begin
   PadWithDots:=False
 end;
 
+{ Read a yes or no response. }
 function yes: Boolean;
 begin
   if Length(LastInput)=0 then yes:=False
   else yes:=UpCase(LastInput[1])='Y'
 end;
 
+{ Format a yes or no response. }
 function yesno(Value: Boolean): SStr;
 begin
   if Value then yesno:='Yes'
   else yesno:='No'
 end;
 
+{ Test whether F.Handle <> 0. }
 function IsOpen(var FF): Boolean;
-var F: Dos.FileRec absolute FF;
+var F: Dos.FileRec absolute FF;  { F for IsOpen }
 begin
   IsOpen:=F.Handle<>0
 end;
 
+{ Update fi.handle during TextClose. }
 procedure TextClose (var f:text);
 var n:integer;
-    fi:TextRec absolute f;
+    fi:TextRec absolute f;  { Fi for TextClose }
 begin
   if IsOpen(f)
     then system.close (f);
@@ -213,9 +224,10 @@ begin
   n:=ioresult
 end;
 
+{ Update fi.handle during close. }
 procedure close (var ff);
-var f:file absolute ff;
-    fi:Dos.FileRec absolute ff;
+var f:file absolute ff;  { F for close }
+    fi:Dos.FileRec absolute ff;  { Fi for close }
     n:integer;
 begin
   if IsOpen(f)
@@ -224,21 +236,24 @@ begin
   n:=ioresult;
 end;
 
+{ Check whether the caller has disconnected. }
 function hungupon: Boolean;
 begin
   hungupon:=ForceHangup or (Online and not Carrier)
 end;
 
+{ Check for input without consuming it. }
 function keyhit: Boolean;
-var Reg: Registers;
+var Reg: Registers;  { Reg for keyhit }
 begin
   Reg.AH:=1;
   Intr($16,Reg);
   keyhit:=(Reg.Flags and $40)=0
 end;
 
+{ Read keyboard state through the BIOS. }
 function bioskey: Char;
-var Reg: Registers;
+var Reg: Registers;  { Reg for bioskey }
 begin
   Reg.AH:=0;
   Intr($16,Reg);
@@ -246,8 +261,9 @@ begin
   else bioskey:=Chr(Reg.AL)
 end;
 
+{ Update Key.Extended and Key.Code during bioschatkey. }
 procedure bioschatkey(var Key: ChatKey);
-var Reg: Registers;
+var Reg: Registers;  { Reg for bioschatkey }
 begin
   Key.Extended:=False;
   Reg.AH:=0;
@@ -258,13 +274,15 @@ begin
   end else Key.Code:=Chr(Reg.AL)
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure ensureclosed;
 begin
 end;
 
+{ Update Params and Path during swapexecstatus. }
 function swapexecstatus(Path, Params: String): Word;
 var
-  ExecStatus: Word;
+  ExecStatus: Word;  { Exec status from SwapExec }
   Unused: String;
 begin
   if Pos('.BAT',UpString(Path))>0 then begin
@@ -289,9 +307,10 @@ begin
   if Setup.UART16550 then EnableFIFO(True)
 end;
 
+{ Update Params and Path during swapexecute. }
 procedure swapexecute(Path, Params: String; Mode: Byte);
 var
-  ExecStatus: Word;
+  ExecStatus: Word;  { Exec status from SwapExec }
 begin
   if Pos('.BAT',UpString(Path))>0 then begin
     Params:=' /c '+Path+Params;
@@ -314,12 +333,13 @@ begin
   if Setup.UART16550 then EnableFIFO(True)
 end;
 
+{ Access tempshel.bat. }
 procedure runcommand(RedirectOutput: Boolean; CommandLine: String; var ExitStatus: Word);
 var
-  Batch: Text;
+  Batch: Text;  { Text stream for runcommand }
   Unused: array[1..260] of Byte;
-  Index: Integer;
-  UnusedByte: Byte;
+  Index: Integer;  { Index for runcommand }
+  UnusedByte: Byte;  { Reserved storage }
 begin
   changedir(Setup.Node_Dir);
   if CommandLine<>'' then begin
@@ -381,10 +401,11 @@ begin
   changedir(Setup.Node_Dir)
 end;
 
+{ Call SaveScreen and runcommand from execcomcom. }
 procedure execcomcom;
-var UnusedFile: File;
-    UnusedWords: array[1..2] of Word;
-    ExitStatus: Word;
+var UnusedFile: File;  { Binary file handle for execcomcom }
+    UnusedWords: array[1..2] of Word;  { Reserved storage }
+    ExitStatus: Word;  { Exit status for execcomcom }
     Unused: Word;
 begin
   SaveScreen(2);
@@ -400,6 +421,7 @@ begin
   DisposeScreen(2)
 end;
 
+{ Reset the user interrupt flag. }
 procedure clearbreak;
 begin
   UserBreak:=False;
@@ -408,9 +430,10 @@ begin
   AbortOutput:=False
 end;
 
+{ Read data area using kau.Dat. }
 procedure ReadDataArea;
 var
-  F: file of Byte;
+  F: file of Byte;  { File opened using Setup.Node_Dir }
 begin
   Assign(F,Setup.Node_Dir+'kau.Dat');
   Reset(F);
@@ -422,9 +445,10 @@ begin
   end
 end;
 
+{ Write data area using kau.Dat. }
 procedure WriteDataArea;
 var
-  F: file of Byte;
+  F: file of Byte;  { File opened using Setup.Node_Dir }
 begin
   Assign(F,Setup.Node_Dir+'kau.Dat');
   Rewrite(F);
@@ -435,18 +459,20 @@ end;
 
 {Door callers use the existing swap-aware executor. The full command
  parsing and DOS output redirection are part of the remaining SUBS1 work.}
+{ Evaluate wordreal using Value. }
 function wordreal(Value: Integer): Real;
 begin
   if Value>=0 then wordreal:=Value
   else wordreal:=Value+65536.0
 end;
 
+{ Return Summary after calling Intr. }
 function drivespace(Path: Path80): String;
 var
   Unused: Word;
-  Regs: Registers;
-  ClusterBytes, FreeSpace, TotalSpace: Real;
-  Summary: String;
+  Regs: Registers;  { Regs for drivespace }
+  ClusterBytes, FreeSpace, TotalSpace: Real;  { Cluster bytes, free space and total space for drivespace }
+  Summary: String;  { Summary from strlong }
 begin
   Summary:='';
   Regs.AH:=$36;
@@ -473,15 +499,17 @@ begin
   end
 end;
 
+{ Reset timeout and update NodeTimeout. }
 procedure resettimeout;
 begin
   NodeTimeout:=1500
 end;
 
+{ Set nodestatus using Nodelist.nod. }
 procedure setnodestatus(Activity: Byte);
 var
-  F: File of NodeIDRec;
-  Previous: NodeIDRec;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  Previous: NodeIDRec;  { Data read from F }
 begin
   SavedNodeActivity:=NodeStatus.Activity;
   if Setup.BBSNode<>0 then begin
@@ -502,11 +530,12 @@ begin
   end
 end;
 
+{ Initialize nodelist using Nodelist.nod. }
 procedure initnodelist;
 var
-  F: File of NodeIDRec;
-  EmptyNode: NodeIDRec;
-  Node: Byte;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  EmptyNode: NodeIDRec;  { Data written to F }
+  Node: Byte;  { Record position for F }
   Unused: array[1..80] of Byte;
 begin
   Assign(F,Setup.Multi_Dir+'Nodelist.nod');
@@ -523,22 +552,24 @@ begin
   close(F)
 end;
 
+{ Query the available disk space. }
 function drivefree(Path: Path80): LongInt;
-var DriveLetter: Char;
-    DriveNumber: Byte;
+var DriveLetter: Char;  { Drive letter for drivefree }
+    DriveNumber: Byte;  { Drive number for drivefree }
 begin
   DriveLetter:=UpCase(Path[1]);
   DriveNumber:=Ord(DriveLetter)-64;
   drivefree:=DiskFree(DriveNumber)
 end;
 
+{ Return Total after calling BlockRead. }
 function checksumexe(Mask: Byte): LongInt;
 var
-  F: File;
-  Count: Word;
-  Buffer: array[1..2048] of Byte;
-  Total, Sum, Index: LongInt;
-  OldMode: Byte;
+  F: File;  { Binary file handle for checksumexe }
+  Count: Word;  { Count for checksumexe }
+  Buffer: array[1..2048] of Byte;  { Data read from F }
+  Total, Sum, Index: LongInt;  { Total, sum and index for checksumexe }
+  OldMode: Byte;  { Mode to restore }
 begin
   OldMode:=FileMode;
   FileMode:=0;
@@ -567,13 +598,14 @@ begin
   checksumexe:=Total
 end;
 
+{ Test whether Total = Sum. }
 function checkkey(Mask: Byte): Boolean;
 var
-  F: File;
-  Count: Word;
-  Buffer: array[1..512] of Byte;
-  Total, Sum, Index: LongInt;
-  OldMode: Byte;
+  F: File;  { Binary file handle for checkkey }
+  Count: Word;  { Count for checkkey }
+  Buffer: array[1..512] of Byte;  { Data read from F }
+  Total, Sum, Index: LongInt;  { Total, sum and index for checkkey }
+  OldMode: Byte;  { Mode to restore }
   Unused: array[1..10] of Byte;
 begin
   OldMode:=FileMode;
@@ -599,10 +631,11 @@ begin
   if Total<>Sum then begin end
 end;
 
+{ Compute ExpiryDate-Today for the caller. }
 function daystoexpire: Integer;
 var
-  Year, Month, Day, DayOfWeek: Word;
-  ExpiryDate, Today: LongInt;
+  Year, Month, Day, DayOfWeek: Word;  { Year, month, day and day of week for daystoexpire }
+  ExpiryDate, Today: LongInt;  { Expiry date and today for daystoexpire }
 begin
   GetDate(Year,Month,Day,DayOfWeek);
   ExpiryDate:=ExpiryDay+ExpiryMonth*30+(ExpiryYear+1990)*365;
@@ -610,12 +643,13 @@ begin
   daystoexpire:=ExpiryDate-Today
 end;
 
+{ Read setup using SETUP.DAT and setup.dat. }
 procedure readsetup;
 var
-  F: File;
-  UnusedFile: File;
-  Count: LongInt;
-  Error: Word;
+  F: File;  { Binary file handle for readsetup }
+  UnusedFile: File;  { Binary file handle for readsetup }
+  Count: LongInt;  { Count from FileSize }
+  Error: Word;  { Error status }
 begin
   if exist('SETUP.DAT') then begin
     Assign(F,'setup.dat');
@@ -634,12 +668,14 @@ begin
 end;
 
 {Forum and TCS SUBS1 save the session's contiguous node data area.}
+{ Call TimeSlice from slicedelay. }
 procedure slicedelay(Milliseconds: Word);
 begin
   TimeSlice;
   Delay(Milliseconds)
 end;
 
+{ Test whether IOResult = 0. }
 function makedir(Path: String): Boolean;
 var Unused: Word;
 begin

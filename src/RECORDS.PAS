@@ -1,3 +1,4 @@
+{ Persistent BBS record layouts. }
 {$R-,S-,I-,D-,F+,V-,B-,N-,L+,O+}
 
 Unit records;
@@ -110,7 +111,7 @@ type UserRec=record                   {Version 2.00}
 		 KperDay,                {Download k limit per day}
 		 KToday:Word;            {K downloaded so far today}
 		 NoNet:boolean;          {Deny net access}
-		 Exempt:array[1..5] of boolean;
+		 Exempt:array[1..5] of boolean;  { Exempt entries in UserRec }
                              {Exemptions: 1-pcr, 2=udr, 3=genr, 4=, 5=xfer}
 		 SpecialAccess:boolean;  {unused with 2.0}
      Naplps:boolean;         {Display NAPLPS screens}
@@ -177,18 +178,18 @@ type  BBSrec=record           {*.LST for version 2.0}
 
       ISDN:boolean;           {ISDN Connection}
 
-      Allow56k,
+      Allow56k,  { Allow56k in BBSrec }
       Allow64k:boolean;       {ISDN connections}
-      Allow128k,
+      Allow128k,  { Allow128k in BBSrec }
       Allow144k:boolean;      {ISDN Multiplexing}
 
-      Allow1,
-      Allow2,
-      Allow3,
-      Allow4,
-      Allow5,
-      Allow6,
-      Allow7,
+      Allow1,  { Allow1 in BBSrec }
+      Allow2,  { Allow2 in BBSrec }
+      Allow3,  { Allow3 in BBSrec }
+      Allow4,  { Allow4 in BBSrec }
+      Allow5,  { Allow5 in BBSrec }
+      Allow6,  { Allow6 in BBSrec }
+      Allow7,  { Allow7 in BBSrec }
       Allow8:boolean;         {Future use}
 
 
@@ -283,9 +284,9 @@ type NewUserVoteRec=record   {USERVOTE.DAT for version 2.0}
 {                                                                          }
 {**************************************************************************}
 type userspecsrec=record   {USERSPEC for version 2.0}
- 		 name:string[30];
-		 minlevel,maxlevel,minlaston,maxlaston:integer;
-		 minpcr,maxpcr:real
+ 		 name:string[30];  { +0x00 Name in userspecsrec }
+		 minlevel,maxlevel,minlaston,maxlaston:integer;  { Minlevel, maxlevel, minlaston and maxlaston in userspecsrec }
+		 minpcr,maxpcr:real  { Minpcr and maxpcr in userspecsrec }
 		end;
 
 (*
@@ -376,15 +377,15 @@ type MsgIndexRec = record     {*.IDX format for Celerity v2.00}
 		 Child			: longint;		{First reply to THIS post.. eldest "child"}
 
      MsgRefId  : longint;     {Reference to this post}
-     FidoToss,
-     Toss2,
+     FidoToss,  { Fido toss in MsgIndexRec }
+     Toss2,  { Toss2 in MsgIndexRec }
      Toss3,                   {Flags for third-party utilities}
      ExtTossed : boolean;     {External utility tossed}
 
-     NetStatus : byte;
+     NetStatus : byte;  { Net status in MsgIndexRec }
      AreaName  : string[20];  {internal name of network}
      NetIdent  : string[30];  {Name for network}
-     AssortedCrap:array[1..60] of char;
+     AssortedCrap:array[1..60] of char;  { Assorted crap entries in MsgIndexRec }
 		 end;
 
 
@@ -424,16 +425,16 @@ type MsgBaseRec=record {*.BSE format for Celerity v2.00}
      AllowDnload,              {Allow post downloads}
      RequireValidate,          {Require Post Validation}
      TimeStopped,              {Time doesn't count when in sub}
-     option1,
-     option2,
-     option3,
-     option4,
-     option5    :boolean;
+     option1,  { Option1 in MsgBaseRec }
+     option2,  { Option2 in MsgBaseRec }
+     option3,  { Option3 in MsgBaseRec }
+     option4,  { Option4 in MsgBaseRec }
+     option5    :boolean;  { Option5 flag in MsgBaseRec }
 
      CurMsgRefID: longint;     {Last message id on this sub}
      Index      : longint;     {Pointer to the records loc in data file}
                                {This needs to be updated when subs change}
-     QwkConfNum : Word; 
+     QwkConfNum : Word;   { QWK conference number in MsgBaseRec }
      Compression:byte;         {0=uncompressed - default}
      PostSizeLimit:integer;    {0=no limit.  A byte was too small.}
      FileCredit:integer;       {bytes per credit point.      }
@@ -480,7 +481,7 @@ type QscanRec = Record   {*.QSN / *.QSX format for Celerity v2.00}
      RefId      : longint; {MsgRefId of last message the user read}
      ScanMe     : byte;    {0=Don't scan.  1 = Scan. 2=Ask. 3=?? As yet undefined}
      Updated    : longint; {Last time this record was used.}
-     Space1,
+     Space1,  { Space1 in QscanRec }
      Space2     : longint; {Room to grow.}
      end;
 
@@ -595,10 +596,10 @@ type arearec=record               {*.XFR Transfer Area record for v2.00 }
      name,                        { Name of xfer volume}
      xmodemdir:string[80];        { Pathname to files in section}
      AccessCode:string[50];       { Access string }
-     unu1,
-     unu2,
-     unu3,
-     unu4,
+     unu1,  { Unu1 in arearec }
+     unu2,  { Unu2 in arearec }
+     unu3,  { Unu3 in arearec }
+     unu4,  { Unu4 in arearec }
      unu5:byte;                   { Currently unused }
      AskAboutDiz,                 { Allow user to override File_id.DIZ }
      ImportDiz,                   { Import file_id.diz/desc.sdi if it exists }
@@ -699,7 +700,7 @@ type NewsRecord=record    {*.BUL definition for 2.00+  7/14/93}
      origin:string[30];   {Origin of the news}
      when:longint;        {When was the news written}
      filename:string[12]; {Filename of news on the disk}
-     Unused:array[1..3] of byte;
+     Unused:array[1..3] of byte;  { Reserved space in NewsRecord }
      Descript:string[80]; {Description of the news/bulletin}
      Access:string[80];   {Access string required to read news/bulletin}
      AlwaysShow:boolean;  {Always Show news/bulletin when scanned}
@@ -1013,21 +1014,21 @@ type SystemCallsRec=record
      CallsYesterday:word;   { Calls taken yesterday }
      CallsLocal,            { total local calls }
      Calls300,              { total 300bps calls }
-     Calls1200,
-     Calls2400,
-     Calls4800,
-     Calls7200,
-     Calls9600,
-     Calls12000,
-     Calls14400,
-     Calls16800,
-     Calls19200,
-     Calls21600,
-     Calls24000,
-     Calls26400,
-     Calls28800,
-     Calls38400,
-     Calls57600,
+     Calls1200,  { Calls1200 in SystemCallsRec }
+     Calls2400,  { Calls2400 in SystemCallsRec }
+     Calls4800,  { Calls4800 in SystemCallsRec }
+     Calls7200,  { Calls7200 in SystemCallsRec }
+     Calls9600,  { Calls9600 in SystemCallsRec }
+     Calls12000,  { Calls12000 in SystemCallsRec }
+     Calls14400,  { Calls14400 in SystemCallsRec }
+     Calls16800,  { Calls16800 in SystemCallsRec }
+     Calls19200,  { Calls19200 in SystemCallsRec }
+     Calls21600,  { Calls21600 in SystemCallsRec }
+     Calls24000,  { Calls24000 in SystemCallsRec }
+     Calls26400,  { Calls26400 in SystemCallsRec }
+     Calls28800,  { Calls28800 in SystemCallsRec }
+     Calls38400,  { Calls38400 in SystemCallsRec }
+     Calls57600,  { Calls57600 in SystemCallsRec }
      Calls115k:longint;       { total direct-connect 115,200 calls }
      CallsFiler,              { unused }
      CallsNetwork:longint;    { CElerityNet calls }
@@ -1040,13 +1041,13 @@ type SystemCallsRec=record
      TotalUpK,                { uploaded k   }
      TotalDnK:longint;        { downloaded k }
      TodaysDateTime:longint;  { packtime of last day written to this file }
-     MinutesIdle,
-     MinutesUsed,
-     MinutesXfer:longint;
-     TotalSystemIDs:longint;
+     MinutesIdle,  { Minutes idle in SystemCallsRec }
+     MinutesUsed,  { Minutes used in SystemCallsRec }
+     MinutesXfer:longint;  { Minutes transfer in SystemCallsRec }
+     TotalSystemIDs:longint;  { Total system i ds in SystemCallsRec }
      SysopAvailable:char;     {Sysop is available}
      ScreenOutput:boolean;    {Screen output is on}
-     TotalMessages:word;
+     TotalMessages:word;  { Total messages in SystemCallsRec }
      end;
 
 {**************************************************************************}
@@ -1060,13 +1061,13 @@ type SystemCallsRec=record
 {                                                                          }
 {**************************************************************************}
 type NodeCommandRec=record
-     Snoop:boolean;
-     Print:boolean;
-     Trap:boolean;
-     HangUp:boolean;
-     TempSysop:boolean;
-     TimeAdjust:integer;
-     PointsAdjust:integer;
+     Snoop:boolean;  { +0x00 Snoop flag in NodeCommandRec }
+     Print:boolean;  { Print flag in NodeCommandRec }
+     Trap:boolean;  { Trap flag in NodeCommandRec }
+     HangUp:boolean;  { Hang up flag in NodeCommandRec }
+     TempSysop:boolean;  { Temporary sysop flag in NodeCommandRec }
+     TimeAdjust:integer;  { Time adjust in NodeCommandRec }
+     PointsAdjust:integer;  { Points adjust in NodeCommandRec }
      end;
 
 
@@ -1115,10 +1116,10 @@ type LangRec=record
      Naplps,                { Does it require NAPLPS? }
      Rip:boolean;           { Does it require RIP? }
      dummy1,                { Unused with 2.0 }
-     dummy2,
-     dummy3,
-     dummy4,
-     dummy5:boolean;
+     dummy2,  { Dummy2 in LangRec }
+     dummy3,  { Dummy3 in LangRec }
+     dummy4,  { Dummy4 in LangRec }
+     dummy5:boolean;  { Dummy5 flag in LangRec }
      end;
 
 
@@ -1249,9 +1250,9 @@ type setuptype=record
     {tracking info}
     Version: word;         {version code: format = 138}
 
-    CheckSum: longint;
-    filter:byte;
-    SerialNum: string[5];
+    CheckSum: longint;  { Check sum in setuptype }
+    filter:byte;  { Filter in setuptype }
+    SerialNum: string[5];  { Serial number in setuptype }
 
 		{System Info}
 		sysop_name,             {sysop's handle * UNUSED AS OF 1.40 * }
@@ -1423,15 +1424,15 @@ type setuptype=record
 		originline : String[80];{Network origin line}
 
 		{netfeatures : Word; Checkbox}
-		FeatureA,
-		FeatureB,
-		FeatureC,
-		FeatureD,
-		FeatureE,
-		FeatureF,
-		FeatureG,
-		FeatureH,
-		FeatureI,
+		FeatureA,  { Feature a in setuptype }
+		FeatureB,  { Feature b in setuptype }
+		FeatureC,  { Feature c in setuptype }
+		FeatureD,  { Feature d in setuptype }
+		FeatureE,  { Feature e in setuptype }
+		FeatureF,  { Feature f in setuptype }
+		FeatureG,  { Feature g in setuptype }
+		FeatureH,  { Feature h in setuptype }
+		FeatureI,  { Feature i in setuptype }
     FeatureJ: boolean;  {network features for CelerityNet}
 
 
@@ -1491,9 +1492,9 @@ type setuptype=record
 
     QvalNote: string[30];	{User Note to assign quick validated user}
 
-		QvalMsgCon,
-		QvalXferCon,
-		BasicMsgCon,
+		QvalMsgCon,  { Qval message con in setuptype }
+		QvalXferCon,  { Qval transfer con in setuptype }
+		BasicMsgCon,  { Basic message con in setuptype }
 		BasicXferCon: array[1..5] of boolean; {unused with 2.0}
 
 
@@ -1525,28 +1526,28 @@ type setuptype=record
     GenExempt:integer;{Level to exempt for General Ratio}
 
     {Colors}
-    Color1,
-    Color2,
-    Color3,
-    Color4,
-    Color5,
-    Color6,
-    Color7,
+    Color1,  { Color1 in setuptype }
+    Color2,  { Color2 in setuptype }
+    Color3,  { Color3 in setuptype }
+    Color4,  { Color4 in setuptype }
+    Color5,  { Color5 in setuptype }
+    Color6,  { Color6 in setuptype }
+    Color7,  { Color7 in setuptype }
 		Color8,								{Attribute type....  Various color settings}
 		SysopToolColor,				{Color for sysop tools}
 		StatLineColor,     		{Color of status Line}	{End of 1.38 record}
 
-		SysopToolHigh,
+		SysopToolHigh,  { Sysop tool high in setuptype }
 
 		WFC_Back,							{Wait for call colors}
-		WFC_Text1,
-		WFC_Text2,
-		WFC_Panel1,
-		WFC_Panel2,
-		WFC_Border,
+		WFC_Text1,  { Wfc text1 in setuptype }
+		WFC_Text2,  { Wfc text2 in setuptype }
+		WFC_Panel1,  { Wfc panel1 in setuptype }
+		WFC_Panel2,  { Wfc panel2 in setuptype }
+		WFC_Border,  { Wfc border in setuptype }
 
-		PopupColor,
-		LightBarColor: byte;
+		PopupColor,  { Popup color in setuptype }
+		LightBarColor: byte;  { Light bar color in setuptype }
 
 		{pathnames}
 		Art_Dir,               	{Ansi Art Gallery directory}
@@ -1569,20 +1570,20 @@ type setuptype=record
 
 		{FidoNet Data}
 
-		fidoLocalAttribute,
-		fidoDelSentMsg,
-	 	fidoDelTossedMsg,
-		fidoSetCrash,
-		fidoSetPrivate,
-		fidoSetHold,
-		fidoSetLocal,
-		fidoFlag8	:	boolean;
+		fidoLocalAttribute,  { Fido local attribute in setuptype }
+		fidoDelSentMsg,  { Fido del sent message in setuptype }
+	 	fidoDelTossedMsg,  { Fido del tossed message in setuptype }
+		fidoSetCrash,  { Fido set crash in setuptype }
+		fidoSetPrivate,  { Fido set private in setuptype }
+		fidoSetHold,  { Fido set hold in setuptype }
+		fidoSetLocal,  { Fido set local in setuptype }
+		fidoFlag8	:	boolean;  { Fido flag8 flag in setuptype }
 
 		fidoAddress	:	string[15];	{Zone:Net/Node/Point Address}
 		fidoOrigin	: string[80];	{Fidonet origin line}
 
 		{Addition Modem Connect Stings}
-		connectStr : array[1..13] of string[15];
+		connectStr : array[1..13] of string[15];  { Connect string entries in setuptype }
 
 		{More Look and Feel}
 		UserNoteEdit,        {Allow users to edit user notes}
@@ -1672,12 +1673,12 @@ type setuptype=record
      every v2.00 field above sits at its v2.00 offset in that file, so the
      2.04 fields are a 681-byte tail whose names/types are not yet known.}
     Ext204 : packed record
-      Unknown1: Byte;
-      UseChatRooms: Boolean;
-      MaxChatNodes: Integer;
-      Unknown5To9: array[5..9] of Byte;
-      AccessFlagNames: array[1..31] of String[20];
-      Unknown661To681: array[661..681] of Byte
+      Unknown1: Byte;  { +0x00 Unknown1 in RECORDS }
+      UseChatRooms: Boolean;  { +0x01 Use chat rooms flag in RECORDS }
+      MaxChatNodes: Integer;  { +0x02 Maximum chat nodes in RECORDS }
+      Unknown5To9: array[5..9] of Byte;  { +0x04 Unknown5 to9 entries in RECORDS }
+      AccessFlagNames: array[1..31] of String[20];  { +0x09 Access flag names entries in RECORDS }
+      Unknown661To681: array[661..681] of Byte  { +0x294 Unknown661 to681 entries in RECORDS }
     end;
 
     end; {Setup Record}
@@ -1728,8 +1729,8 @@ type anystr=string[128];
 
 var
 
-    UserFile: userfiletype;
-    ScreenAddr : ScreenType absolute $B800:0;
+    UserFile: userfiletype;  { User file in RECORDS }
+    ScreenAddr : ScreenType absolute $B800:0;  { Screen address in RECORDS }
 
 
 

@@ -58,9 +58,9 @@ Type
 const
     NoPrompt:string[1] = '';
 Var
-  RTTT : R_Display;
-  R_Char : char;
-  R_Null : boolean;
+  RTTT : R_Display;  { Rttt in READTTT5 }
+  R_Char : char;  { R character in READTTT5 }
+  R_Null : boolean;  { R null flag }
 
 Procedure Default_Settings;
 Procedure ReadLine(X,Y,L,F,B:byte;var Text: string;var Retcode:integer);
@@ -133,11 +133,12 @@ CONST
     MinWord             =  0;
     
 VAR
-   Cursor_X,
-   Cursor_Y,
-   ScanTop,
-   ScanBot   : byte;
+   Cursor_X,  { Cursor x for READTTT5 }
+   Cursor_Y,  { Cursor y for READTTT5 }
+   ScanTop,  { Scan top for READTTT5 }
+   ScanBot   : byte;  { Scan bot in READTTT5 }
 
+{ Update WhiteSpace and Beep during Default_Settings. }
 Procedure Default_Settings;
 begin
    with RTTT do
@@ -188,6 +189,7 @@ begin
    end;
 end;
 
+{ Call sound and nosound from Clang. }
 Procedure Clang;
 begin
     If RTTT.Beep then
@@ -198,6 +200,7 @@ begin
     end;
 end;
 
+{ Read line and update R_Null. }
 Procedure Read_Line(X,Y,L,F,B,Format:byte;
                      var Text   :string);
 {
@@ -222,14 +225,15 @@ Fornat Codes:      1   Any String
 Text is a string updated with the string equivalent of user input
 }
 var
-    TempText : string;
-    CursorPos : byte;
-    InsertMode,
-    Password,
-    Alldone : boolean;
-    FirstCharPress: boolean;
+    TempText : string;  { Temporary text for Read_Line }
+    CursorPos : byte;  { Cursor position for Read_Line }
+    InsertMode,  { Insert mode for Read_Line }
+    Password,  { Password for Read_Line }
+    Alldone : boolean;  { Alldone flag for Read_Line }
+    FirstCharPress: boolean;  { First character press flag for Read_Line }
     Ch : char;
 
+    { Check parameters and update CursorPos. }
     Procedure Check_Parameters;
     begin
         TempText := Text;
@@ -260,6 +264,7 @@ var
            Password := false;
     end;  {sub Proc Check_Parameters}
 
+    { Fill white space. }
     Function FillWhiteSpace(Str:string):string;
     var I : integer;
     begin
@@ -270,17 +275,20 @@ var
         FillWhiteSpace := Str;
     end; {sub Func FillWhiteSpace}
 
+    { Move the cursor. }
     Procedure MoveTheCursor;
     begin
         GotoXY(X+CursorPos-1,Y);
     end;  {sub Proc MoveTheCursor}
 
+    { Write string using Fastwrite. }
     Procedure Write_String;
     begin
         Fastwrite(X,Y,attr(F,B),FillWhiteSpace(TempText));
         MoveTheCursor;
     end;
 
+    { Erase field and update CursorPos. }
     Procedure Erase_Field;
     begin
         TempText := '';
@@ -288,6 +296,7 @@ var
         Write_String;
     end;
 
+    { Update CursorPos for Read_Line. }
     Procedure Char_Backspace;
     begin
         If CursorPos > 1 then
@@ -298,6 +307,7 @@ var
        end;
     end;   {sub Proc Char_Backspace}
 
+    { Call Delete and Write_String for Read_Line. }
     Procedure Char_Del;
     begin
         If CursorPos <= length(TempText) then
@@ -307,6 +317,7 @@ var
         end;
     end;   {sub Proc Char_Del}
 
+    { Add character and update CursorPos. }
     Procedure Add_Char(Ch:char);
     begin
         If InsertMode then
@@ -477,6 +488,7 @@ begin                  {main Procedure Read_Line}
       SizeCursor(ScanTop,ScanBot);
 end;  {Proc Read_Line}
 
+{ Display box and prompt and update InBorder. }
 Procedure Display_Box_and_Prompt(var X1,Y: byte;
                                  BoxType:byte;
                                  Prompt: StrScreen;
@@ -487,7 +499,7 @@ const
    DnChar = '_';
 var
   P,
-  width:byte;
+  width:byte;  { Horizontal extent }
   InBorder : byte;    {is title in box border - 0 no, 1 upper, 2 lower}
 begin
     If not ( (Y-ord(BoxType > 0)) in [1..DisplayLines] ) then
@@ -552,6 +564,7 @@ begin
 end;
 {++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++}
 
+ { Read a line of text. }
  Procedure ReadLine(X,Y,L,F,B:byte;var Text: string;var Retcode:integer);
  {compatibility module with TTT 4.0}
  begin
@@ -563,6 +576,7 @@ end;
  end; {of proc ReadLine}
 
 
+{ Read string using Display_Box_and_Prompt. }
 Procedure Read_String(X,Y,L:byte;
                       Prompt:StrScreen;
                       BoxType: byte;
@@ -572,6 +586,7 @@ begin
     Read_Line(X,Y,L,RTTT.FCol,RTTT.BCol,1,Txt);
 end;
 
+{ Read string upper using Display_Box_and_Prompt. }
 Procedure Read_String_Upper(X,Y,L:byte;
                             Prompt:StrScreen;
                             BoxType: byte;
@@ -582,6 +597,7 @@ begin
     Read_Line(X,Y,L,RTTT.FCol,RTTT.BCol,2,Txt);
 end;
 
+{ Read password using Display_Box_and_Prompt. }
 Procedure Read_Password(X,Y,L:byte;
                         Prompt:StrScreen;
                         BoxType: byte;
@@ -591,6 +607,7 @@ begin
     Read_Line(X,Y,L,RTTT.FCol,RTTT.BCol,11,Txt);
 end;
 
+{ Read alpha using Display_Box_and_Prompt. }
 Procedure Read_Alpha(X,Y,L:byte;
                      Prompt:StrScreen;
                      BoxType: byte;
@@ -600,14 +617,15 @@ begin
     Read_Line(X,Y,L,RTTT.FCol,RTTT.BCol,4,Txt);
 end;
 
+{ Read yn using Display_Box_and_Prompt. }
 Procedure Read_YN(X,Y:byte;
                   Prompt:StrScreen;
                   BoxType: byte;
                   Var Yes:Boolean);
 
 var
-  Global_Insert : boolean;
-  Txt : StrScreen;
+  Global_Insert : boolean;  { Global insert flag for Read_YN }
+  Txt : StrScreen;  { Txt for Read_YN }
 begin
     If Yes then
        Txt := 'Y'
@@ -626,6 +644,7 @@ end;
 
 {\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\}
 
+{ Call Clang and TempMessageCH from Invalid_Message. }
 Procedure Invalid_Message(Y : byte; var CH : char);
 begin
    Clang;
@@ -633,6 +652,7 @@ begin
                PadCenter('Invalid number - press any key to resume',80,' '),CH);
 end;
 
+{ Call Clang and TempMessageCh from OutOfRange_Message. }
 Procedure OutOfRange_Message(Y : byte;MinS,MaxS : StrScreen;var CH:char);
 var S : StrScreen;
 begin
@@ -641,6 +661,7 @@ begin
    TempMessageCh(1,Y,RTTT.Msg_Fcol,RTTT.Msg_BCol,PadCenter(S,80,' '),CH);
 end;
 
+{ Evaluate MessageLine using RTTT and Msg_Line. }
 Function MessageLine(Y : byte):byte;
 begin
     If (RTTT.Msg_Line = 0) or (RTTT.Msg_Line > DisplayLines) then
@@ -656,6 +677,7 @@ end;
 
 {\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\}
 
+{ Read byte using Display_Box_and_Prompt. }
 Procedure Read_Byte(X,Y,L:byte; 
                     Prompt:StrScreen;
                     BoxType: byte;
@@ -663,11 +685,11 @@ Procedure Read_Byte(X,Y,L:byte;
                     Min, Max : byte);
 var
    Temp : byte;
-   Txt : StrScreen;
-   Valid : boolean;
-   Code : integer;
-   YT : byte;
-   CHB : char;
+   Txt : StrScreen;  { Txt from Int_To_Str }
+   Valid : boolean;  { Valid flag for Read_Byte }
+   Code : integer;  { Code for Read_Byte }
+   YT : byte;  { Result of MessageLine }
+   CHB : char;  { Chb for Read_Byte }
 begin
     If Max = 0 then
       Max := 255;
@@ -720,6 +742,7 @@ begin
     Until Valid or ((R_Char = #027) and RTTT.AllowEsc);
 end;
 
+{ Read word using Display_Box_and_Prompt. }
 Procedure Read_Word(X,Y,L:byte; 
                     Prompt:StrScreen;
                     BoxType: byte;
@@ -727,11 +750,11 @@ Procedure Read_Word(X,Y,L:byte;
                     Min, Max : word);
 var
    Temp : word;
-   Txt : StrScreen;
-   Valid : boolean;
-   Code : integer;
-   YT : byte;
-   ChW : char;
+   Txt : StrScreen;  { Txt from Int_To_Str }
+   Valid : boolean;  { Valid flag for Read_Word }
+   Code : integer;  { Code for Read_Word }
+   YT : byte;  { Result of MessageLine }
+   ChW : char;  { Character w for Read_Word }
 begin
     If Max = 0 then
       Max := MaxWord;
@@ -785,6 +808,7 @@ begin
 end;
 
 
+{ Read int using Display_Box_and_Prompt. }
 Procedure Read_Int(X,Y,L:byte;
                    Prompt:StrScreen;
                    BoxType: byte;
@@ -792,11 +816,11 @@ Procedure Read_Int(X,Y,L:byte;
                    Min, Max : integer);
 var
    Temp : integer;
-   Txt : StrScreen;
-   Valid : boolean;
-   Code : integer;
-   YT : byte;
-   ChI : char;
+   Txt : StrScreen;  { Txt from Int_To_Str }
+   Valid : boolean;  { Valid flag for Read_Int }
+   Code : integer;  { Code for Read_Int }
+   YT : byte;  { Result of MessageLine }
+   ChI : char;  { Character i for Read_Int }
 begin
     If Max = 0 then
       Max := MaxInt;
@@ -848,6 +872,7 @@ begin
     Until Valid  or ((R_Char = #027) and RTTT.AllowEsc);
 end;
 
+{ Read long int using Display_Box_and_Prompt. }
 Procedure Read_LongInt(X,Y,L:byte;
                    Prompt:StrScreen;
                    BoxType: byte;
@@ -855,11 +880,11 @@ Procedure Read_LongInt(X,Y,L:byte;
                    Min, Max : longint);
 var
    Temp : longint;
-   Txt : StrScreen;
-   Valid : boolean;
-   Code : integer;
-   YT : byte;
-   ChI : char;
+   Txt : StrScreen;  { Txt from Int_To_Str }
+   Valid : boolean;  { Valid flag for Read_LongInt }
+   Code : integer;  { Code for Read_LongInt }
+   YT : byte;  { Result of MessageLine }
+   ChI : char;  { Character i for Read_LongInt }
 begin
     If Max = 0 then
       Max := MaxLongInt;
@@ -910,6 +935,7 @@ begin
     Until Valid  or ((R_Char = #027) and RTTT.AllowEsc);
 end;
 
+{ Read real using Display_Box_and_Prompt. }
 Procedure Read_Real(X,Y,L:byte;
                     Prompt:StrScreen;
                     BoxType: byte;
@@ -917,11 +943,11 @@ Procedure Read_Real(X,Y,L:byte;
                     Min, Max : real);
 var
    Temp : Real;
-   Txt : StrScreen;
-   Valid : boolean;
-   Code : integer;
-   YT : byte;
-   ChR : char;
+   Txt : StrScreen;  { Txt from Real_To_Str }
+   Valid : boolean;  { Valid flag for Read_Real }
+   Code : integer;  { Code for Read_Real }
+   YT : byte;  { Result of MessageLine }
+   ChR : char;  { Character r for Read_Real }
 begin
     If Max = 0 then
       Max := 99999999;
@@ -974,14 +1000,16 @@ begin
     Until Valid  or ((R_Char = #027) and RTTT.AllowEsc);
 end;
   
+{ Read select and update Horiz. }
 Procedure Read_Select(X,Y:byte;Pmt,Txt:StrScreen;var Choice:byte);
 Const
      UpChar:string[1] = '^';
      JoinChar:string[1] = '_';
 var
-  W : byte;
+  W : byte;  { Result of Wordcnt }
   I : integer;
-  Horiz : boolean;
+  Horiz : boolean;  { Horiz flag for Read_Select }
+     { Replace join character. }
      Function Replace_JoinChar(Str:string): string;
      {}
      var I : integer;
@@ -992,8 +1020,9 @@ var
          Replace_JoinChar := Str;
      end; {of func Replace_JoinChar}
 
+     { Update Col for Read_Select. }
      Procedure HiLightWord(W:byte;Hi:boolean);
-     var Col : byte;
+     var Col : byte;  { Column from attr }
      begin
          If Hi then
             Col := attr(RTTT.HiFCol,RTTT.HiBcol)
@@ -1012,10 +1041,11 @@ var
          end;
      end;
 
+     { Process keys and update Finished. }
      Procedure Process_Keys;
      var
-       ChP : char;
-       Finished : boolean;
+       ChP : char;  { Character p for Process_Keys }
+       Finished : boolean;  { Finished flag for Process_Keys }
      begin
          Finished := false;
          Repeat

@@ -66,8 +66,8 @@ function commastr(S: String): String;
 function validfilename(Name: String): Boolean;
 
 var
-  ExitStack: array[1..25] of Pointer;
-  ExitStackDepth: Integer;
+  ExitStack: array[1..25] of Pointer;  { Exit stack table }
+  ExitStackDepth: Integer;  { Exit stack depth in GENSUBS }
 
 function packdatetime(var DT: DateTime): LongInt;
 function setbitl(Mask, Bit: LongInt; SetBit: Boolean): LongInt;
@@ -111,6 +111,7 @@ const
 
 implementation
 
+{ Format an integer as text. }
 function strint(Value : Integer) : String;
 var S : String;
 begin
@@ -118,6 +119,7 @@ begin
   strint:=S
 end;
 
+{ Format an unsigned word as text. }
 function strword(Value: Word): String;
 var S: String;
 begin
@@ -125,23 +127,26 @@ begin
   strword:=S
 end;
 
+{ Format a real number as text. }
 function streal(Value: Real): String;
-var Text: String;
+var Text: String;  { Text for streal }
 begin
   Str(Value:0:0,Text);
   streal:=Text
 end;
 
+{ Format a long integer as text. }
 function strlong(Value: LongInt): String;
 var
-  Text: String;
+  Text: String;  { Text for strlong }
 begin
   Str(Value,Text);
   strlong:=Text
 end;
 
+{ Compute the text length accounting for pipe codes. }
 function PipeLength(S: String): Byte;
-var Count, I: Word;
+var Count, I: Word;  { Count and i for PipeLength }
 begin
   Count:=0;
   for I:=1 to Length(S) do begin
@@ -153,12 +158,13 @@ begin
   PipeLength:=Count
 end;
 
+{ Parse a decimal integer from text. }
 function valu(S: String): Integer;
 var
-  UnusedBefore: Integer;
-  Error: Integer;
-  UnusedAfter: Integer;
-  Number: Real;
+  UnusedBefore: Integer;  { Reserved storage }
+  Error: Integer;  { Error status }
+  UnusedAfter: Integer;  { Reserved storage }
+  Number: Real;  { Number for valu }
 begin
   valu:=0;
   if S='' then Exit;
@@ -170,10 +176,11 @@ begin
     valu:=Round(Number)
 end;
 
+{ Parse a long integer from text. }
 function longvalu(S: String): LongInt;
 var Unused: array[1..8] of Byte;
-    Error: Integer;
-    Number: Real;
+    Error: Integer;  { Error status }
+    Number: Real;  { Number for longvalu }
 begin
   longvalu:=-1;
   if Length(S)=0 then Exit;
@@ -185,18 +192,20 @@ begin
   longvalu:=Round(Number)
 end;
 
+{ Return Stamp after calling PackTime. }
 function packdatetime(var DT: DateTime): LongInt;
-var Stamp: LongInt;
+var Stamp: LongInt;  { Stamp for packdatetime }
 begin
   PackTime(DT,Stamp);
   packdatetime:=Stamp
 end;
 
+{ Return PackedStamp after calling GetTime. }
 function now: LongInt;
 var
-  Stamp: DateTime;
-  Ignored: Word;
-  PackedStamp: LongInt;
+  Stamp: DateTime;  { Stamp for now }
+  Ignored: Word;  { Ignored for now }
+  PackedStamp: LongInt;  { Packed stamp for now }
 begin
   GetTime(Stamp.Hour, Stamp.Min, Stamp.Sec, Ignored);
   GetDate(Stamp.Year, Stamp.Month, Stamp.Day, Ignored);
@@ -204,11 +213,12 @@ begin
   now := PackedStamp
 end;
 
+{ Format the time for display. }
 function timestr(Stamp: LongInt): String;
 var H: Integer;
-    MinuteText: String;
-    DT: DateTime;
-    Suffix: String[2];
+    MinuteText: String;  { Minute text from strint }
+    DT: DateTime;  { Dt for timestr }
+    Suffix: String[2];  { Suffix for timestr }
 begin
   UnpackTime(Stamp,DT);
   Suffix:=TimeSuffix[DT.Hour>11];
@@ -220,10 +230,11 @@ begin
   timestr:=strint(H)+':'+MinuteText+' '+Suffix
 end;
 
+{ Update MinuteText during timestr24. }
 function timestr24(Stamp: LongInt): String;
 var H: Integer;
-    MinuteText: String;
-    DT: DateTime;
+    MinuteText: String;  { Minute text from strint }
+    DT: DateTime;  { Dt for timestr24 }
 begin
   UnpackTime(Stamp,DT);
   H:=DT.Hour;
@@ -232,9 +243,11 @@ begin
   timestr24:=strint(H)+':'+MinuteText
 end;
 
+{ Format the date for display. }
 function datestr(Stamp: LongInt): String;
-var DT: DateTime;
+var DT: DateTime;  { Dt for datestr }
 
+  { Format a two-digit date or time component. }
   function TwoDigits(S: String): String;
   begin
     if Length(S)=1 then S:='0'+S;
@@ -246,21 +259,25 @@ begin
   datestr:=TwoDigits(strint(DT.Month))+'/'+TwoDigits(strint(DT.Day))+'/'+strint(DT.Year-1900)
 end;
 
+{ Extract the time component of the timestamp. }
 function timepart(Stamp: LongInt): LongInt;
 begin
   timepart:=Stamp and $FFFF
 end;
 
+{ Extract the date component of the timestamp. }
 function datepart(Stamp: LongInt): LongInt;
 begin
   datepart:=Stamp and LongInt($FFFF0000)
 end;
 
+{ Update Position during parse3. }
 procedure parse3(S: String; var First, Second, Third: Word);
-var Position: Integer;
+var Position: Integer;  { Position for parse3 }
 
+  { Read number and update Digits. }
   procedure ReadNumber(var Number: Word);
-  var Digits: String;
+  var Digits: String;  { Digits for ReadNumber }
   begin
     Digits:='';
     while (Position<=Length(S)) and (S[Position] in ['0'..'9']) do begin
@@ -278,10 +295,11 @@ begin
   ReadNumber(Third)
 end;
 
+{ Update Suffix and DT.Hour during timeval. }
 function timeval(S: String): LongInt;
-var HourValue, Unused: Word;
-    Suffix: Char;
-    DT: DateTime;
+var HourValue, Unused: Word;  { Hour value and unused for timeval }
+    Suffix: Char;  { Suffix for timeval }
+    DT: DateTime;  { Dt for timeval }
 begin
   UnpackTime(0,DT);
   parse3(S,HourValue,DT.Min,Unused);
@@ -294,8 +312,9 @@ begin
   timeval:=timepart(packdatetime(DT))
 end;
 
+{ Update DT.Hour and DT.Min during dateval. }
 function dateval(S: String): LongInt;
-var DT: DateTime;
+var DT: DateTime;  { Dt for dateval }
 begin
   UnpackTime(0,DT);
   DT.Hour:=0;
@@ -306,8 +325,9 @@ begin
   dateval:=datepart(packdatetime(DT))
 end;
 
+{ Update Current and First during withintime. }
 function withintime(StartTime, EndTime: String): Boolean;
-var Current, First, Last: Integer;
+var Current, First, Last: Integer;  { Current, first and last for withintime }
 begin
   Current:=timeval(timestr(now));
   First:=timeval(StartTime);
@@ -316,6 +336,7 @@ begin
   else withintime:=(Current>=Last) or (Current<=First)
 end;
 
+{ Convert letters in the supplied string to uppercase. }
 function upstring (s:upstr):upstr;
 var cnt:word;
 begin
@@ -323,12 +344,14 @@ begin
   upstring:=s
 end;
 
+{ Convert one character to lowercase. }
 function lowcasechar(C: Char): Char;
 begin
   if (C>'@') and (C<'[') then lowcasechar:=Chr(Ord(C)+32)
   else lowcasechar:=C
 end;
 
+{ Convert the string to lowercase. }
 function lowcase(S: UpStr): UpStr;
 var I: Word;
 begin
@@ -337,6 +360,7 @@ begin
   lowcase:=S
 end;
 
+{ Capitalize the supplied text. }
 function capitalize(S: String): String;
 var I: Integer;
 begin
@@ -347,6 +371,7 @@ begin
   capitalize:=S
 end;
 
+{ Evaluate match using UpString and Left. }
 function match(Left, Right: UpStr): Boolean;
 var Unused: Integer;
 begin
@@ -354,10 +379,11 @@ begin
   else match:=False
 end;
 
+{ Call Intr from devicename. }
 function devicename(Name: String): Boolean;
-var F: File;
-    Handle: Integer absolute F;
-    R: Registers;
+var F: File;  { File opened using Name }
+    Handle: Integer absolute F;  { Handle for devicename }
+    R: Registers;  { R for devicename }
 begin
   devicename:=False;
   Assign(F,Name);
@@ -370,21 +396,24 @@ begin
   Close(F)
 end;
 
+{ Check whether the named file exists. }
 function exist(Filename: String): Boolean;
 var
-  Info: SearchRec;
+  Info: SearchRec;  { Working SearchRec record }
 begin
   FindFirst(Filename, AnyFile, Info);
   exist := DosError = 0
 end;
 
+{ Return Info.Time after calling FindFirst. }
 function filetime(FileName: String): LongInt;
-var Info: SearchRec;
+var Info: SearchRec;  { Working SearchRec record }
 begin
   FindFirst(FileName, AnyFile, Info);
   filetime:=Info.Time
 end;
 
+{ Add exitproc. }
 procedure addexitproc(P: Pointer);
 begin
   Inc(ExitStackDepth);
@@ -397,12 +426,14 @@ begin
   end
 end;
 
+{ Update ExitProc during doneexitproc. }
 procedure doneexitproc;
 begin
   ExitProc:=ExitStack[ExitStackDepth];
   Dec(ExitStackDepth)
 end;
 
+{ Return the current communication speed. }
 function BaudRate(Index : Integer) : LongInt;
 begin
   case Index of
@@ -418,6 +449,7 @@ begin
   end
 end;
 
+{ Map the baud rate to its flag bit. }
 function baudbit(Baud: LongInt): LongInt;
 begin
   baudbit:=65535;
@@ -445,6 +477,7 @@ begin
   if Baud=230400 then baudbit:=2097152
 end;
 
+{ Update Baud during baudinmask. }
 function baudinmask(Baud: LongInt; Mask: Word): Boolean;
 begin
   if Baud=300 then Baud:=4096;
@@ -463,14 +496,16 @@ begin
   baudinmask:=(Mask and (Mask and Baud))=Baud
 end;
 
+{ Update Mask and Baud during baudallowed. }
 function baudallowed(Baud, LowMask, HighMask: LongInt): Boolean;
-var Mask: LongInt;
+var Mask: LongInt;  { Mask for baudallowed }
 begin
   Mask:=(HighMask shl 11) or LowMask;
   Baud:=baudbit(Baud);
   baudallowed:=((Baud and Mask) and Mask)=Baud
 end;
 
+{ Draw a dotted separator. }
 function dotline: String;
 var I: Integer;
     S: String;
@@ -480,6 +515,7 @@ begin
   dotline:=S
 end;
 
+{ Output an empty line. }
 function blankline: String;
 var I: Integer;
     S: String;
@@ -489,15 +525,17 @@ begin
   blankline:=S
 end;
 
+{ Change directory and update Path. }
 procedure changedir(Path: NodePath);
 begin
   if Path[Length(Path)]='\' then Path:=Copy(Path,1,Length(Path)-1);
   ChDir(Path)
 end;
 
+{ Remove the named file. }
 procedure killfile(FileName: String);
 var
-  F: File;
+  F: File;  { File opened using FileName }
 begin
   if exist(FileName) then begin
     Assign(F,FileName);
@@ -505,9 +543,10 @@ begin
   end
 end;
 
+{ Update Pattern during killfiles. }
 procedure killfiles(Path: String);
-var Info: SearchRec;
-    Pattern: String;
+var Info: SearchRec;  { Working SearchRec record }
+    Pattern: String;  { Pattern for killfiles }
 begin
   Pattern:=Path+'*.*';
   FindFirst(Pattern,$17,Info);
@@ -519,12 +558,13 @@ begin
     end
 end;
 
+{ Update Pattern during killdir. }
 procedure killdir(Path: String);
-var UnusedSearchData: array[1..20] of Byte;
-    Info: SearchRec;
-    Pattern: UpStr;
-    Unused, Count: Integer;
-    UnusedPath: String;
+var UnusedSearchData: array[1..20] of Byte;  { Reserved storage }
+    Info: SearchRec;  { Working SearchRec record }
+    Pattern: UpStr;  { Pattern for killdir }
+    Unused, Count: Integer;  { Reserved storage }
+    UnusedPath: String;  { Reserved storage }
 begin
   WriteLn('Killing Directory ',Path);
   Pattern:=Path+'*.*';
@@ -541,8 +581,9 @@ begin
     end
 end;
 
+{ Remove surrounding spaces. }
 function trim(S: String): String;
-var I, First, Last: Integer;
+var I, First, Last: Integer;  { I, first and last for trim }
 begin
   I:=1;
   while S[I]=' ' do Inc(I);
@@ -553,9 +594,10 @@ begin
   trim:=Copy(S,First,Last-First+1)
 end;
 
+{ Return ResultText. }
 function stripctrl(S: String): String;
 var I: Integer;
-    ResultText: String;
+    ResultText: String;  { Result text for stripctrl }
 begin
   ResultText:='';
   for I:=1 to Length(S) do
@@ -563,9 +605,10 @@ begin
   stripctrl:=ResultText
 end;
 
+{ Return ResultText. }
 function rempipe(S: String): String;
 var I: Integer;
-    ResultText: String;
+    ResultText: String;  { Result text for rempipe }
 begin
   ResultText:='';
   for I:=1 to Length(S) do
@@ -574,9 +617,10 @@ begin
   rempipe:=ResultText
 end;
 
+{ Return ResultText. }
 function commastr(S: String): String;
-var ResultText: String;
-    GroupSize, I: Integer;
+var ResultText: String;  { Result text for commastr }
+    GroupSize, I: Integer;  { Group size and i for commastr }
 begin
   ResultText:='';
   GroupSize:=0;
@@ -591,10 +635,11 @@ begin
   commastr:=ResultText
 end;
 
+{ Update Dot during validfilename. }
 function validfilename(Name: String): Boolean;
-var I, Unused: Integer;
+var I, Unused: Integer;  { I and unused for validfilename }
     C: Char;
-    Dot: Boolean;
+    Dot: Boolean;  { Dot flag for validfilename }
 begin
   validfilename:=False;
   Dot:=False;
@@ -616,6 +661,7 @@ begin
   if Name[1]='-' then validfilename:=False
 end;
 
+{ Return Mask. }
 function setbitl(Mask, Bit: LongInt; SetBit: Boolean): LongInt;
 begin
   if SetBit then Mask:=(LongInt(1) shl Bit) or Mask
@@ -623,14 +669,16 @@ begin
   setbitl:=Mask
 end;
 
+{ Update Bit during bitset. }
 function bitset(Mask, Bit: LongInt): Boolean;
 begin
   Bit:=LongInt(1) shl Bit;
   bitset:=((Bit and Mask) and Mask)=Bit
 end;
 
+{ Find file using FindFirst. }
 procedure findfile(Path: DirStr; FileName: String; var FoundPath: DirStr);
-var Info: SearchRec;
+var Info: SearchRec;  { Working SearchRec record }
 begin
   if Length(FoundPath)=0 then Exit;
   FindFirst(Path+'*.*',AnyFile,Info);
@@ -645,20 +693,23 @@ begin
   end
 end;
 
+{ Update Bit during flagset. }
 function flagset(Bit, Mask: LongInt): Boolean;
 begin
   Bit:=LongInt(1) shl (Bit-1);
   flagset:=((Mask and Bit) and Mask)=Bit
 end;
 
+{ Set flag and update Mask. }
 procedure setflag(Bit: LongInt; SetBit: Boolean; var Mask: LongInt);
 begin
   if SetBit then Mask:=(LongInt(1) shl (Bit-1)) or Mask
   else Mask:=(-1-(LongInt(1) shl (Bit-1))) and Mask
 end;
 
+{ Return ResultText. }
 function padpipe(S: String; Width: Byte; Pad: Char): String;
-var ResultText, Unused: String;
+var ResultText, Unused: String;  { Result text and unused for padpipe }
 begin
   ResultText:=S;
   while PipeLength(ResultText)<Width do ResultText:=ResultText+Pad;
@@ -668,14 +719,17 @@ begin
   padpipe:=ResultText
 end;
 
+{ Test for a decimal digit. }
 function isdigit(C: Char): Boolean;
 begin
   isdigit:=C in ['0'..'9']
 end;
 
+{ Check the time format. }
 function validtime(S: String): Boolean;
-var First, Second: Char;
+var First, Second: Char;  { First and second for validtime }
 
+  { Fetch the next character. }
   function NextChar: Char;
   begin
     if Length(S)=0 then NextChar:='?'
@@ -713,11 +767,12 @@ begin
   if isdigit(NextChar) and isdigit(NextChar) then validtime:=True
 end;
 
+{ Shorten text for display. }
 function abbreviate(Title: String; Width: Byte): String;
 var S: String;
-    Count: Byte;
-    Words: array[1..10] of String[20];
-    I, Unused, J: Byte;
+    Count: Byte;  { Index into Words }
+    Words: array[1..10] of String[20];  { Words table for abbreviate }
+    I, Unused, J: Byte;  { I, unused and j for abbreviate }
 begin
   abbreviate:='';
   FillChar(Words,SizeOf(Words),0);
@@ -747,6 +802,7 @@ begin
   abbreviate:=S
 end;
 
+{ Return the system name. }
 function systemname: String;
 begin
   case Setup.SystemType of
@@ -757,6 +813,7 @@ begin
   end
 end;
 
+{ Return ResultText. }
 function stripcomment(S: String): String;
 var I: Integer; ResultText: String;
 begin
@@ -768,9 +825,10 @@ begin
   stripcomment:=ResultText
 end;
 
+{ Update Key and Start during keyvalue. }
 function keyvalue(Key, Line: String): String;
-var Start, I: Byte;
-    Value: String;
+var Start, I: Byte;  { Start and i for keyvalue }
+    Value: String;  { Value for keyvalue }
 begin
   Key:=UpString(Key);
   Start:=Pos(Key,Line);
@@ -787,9 +845,10 @@ begin
   keyvalue:=trim(Value)
 end;
 
+{ Reset file and update oldmode. }
 function ResetFile(var f:file; size:word; mode:byte):word;
 var cnt:word;
-    oldmode:byte;
+    oldmode:byte;  { Mode to restore }
     e:word;
 begin
   oldmode:=FileMode;
@@ -811,31 +870,36 @@ begin
   ResetFile:=e
 end;
 
+{ Call Intr from timer. }
 function timer: Integer;
-var Reg: Registers;
+var Reg: Registers;  { Reg for timer }
 begin
   Reg.AX:=$2C00;
   Intr($21, Reg);
   timer:=(Reg.CX shr 8)*60+(Reg.CX and $FF)
 end;
 
+{ Determine how long the caller has been online. }
 function timeon : Integer;
 begin
   timeon := (BiosTicks^ - LogonTime) div 1092;
 end;
 
+{ Compute AllowedTime - timeon for the caller. }
 function TimeLeft : Integer;
 begin
   TimeLeft := AllowedTime - timeon;
 end;
 
+{ Set timeleft and update AllowedTime. }
 procedure settimeleft(Minutes: Integer);
 begin
   AllowedTime:=timeon+Minutes
 end;
 
+{ Return Posts. }
 function GetPCR: Integer;
-var Posts, Calls: LongInt;
+var Posts, Calls: LongInt;  { Posts and calls for GetPCR }
 begin
   Posts:=CurrentUser.Posts_all;
   Posts:=Posts*100;
@@ -845,8 +909,9 @@ begin
   GetPCR:=Posts
 end;
 
+{ Return Uploaded. }
 function GetUDR: Integer;
-var Uploaded, Downloaded: LongInt;
+var Uploaded, Downloaded: LongInt;  { Uploaded and downloaded for GetUDR }
 begin
   Uploaded:=CurrentUser.SpareLongs[16];
   Downloaded:=CurrentUser.SpareLongs[17] div 100;
@@ -855,13 +920,15 @@ begin
   GetUDR:=Uploaded
 end;
 
+{ Retrieve ratio. }
 function GetRatio: Integer;
 begin
   GetRatio:=Abs((GetPCR+GetUDR) div 2)
 end;
 
+{ Update Directory during parsepath. }
 function parsepath(Path: String): String;
-var Directory, Name, Extension: String;
+var Directory, Name, Extension: String;  { Directory, name and extension for parsepath }
 begin
   FSplit(Path,Directory,Name,Extension);
   Directory:=UpString(Directory);
@@ -913,28 +980,32 @@ begin
       Copy(Directory,Pos(':\',Directory)+2,Length(Directory)-Pos(':',Directory))+Name+Extension
 end;
 
+{ Test whether DosError = 0. }
 function direxist(Path: String): Boolean;
-var Info: SearchRec;
+var Info: SearchRec;  { Working SearchRec record }
 begin
   if Path[Length(Path)]='\' then Dec(Path[0]);
   FindFirst(Path, AnyFile, Info);
   direxist:=DosError=0
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure copylog(S: String);
-var UnusedFile: File;
-    UnusedStatus: Integer;
+var UnusedFile: File;  { Binary file handle for copylog }
+    UnusedStatus: Integer;  { Reserved storage }
 begin
 end;
 
+{ Return Info.Size after calling FindFirst. }
 function sizeoffile(FileName: String): LongInt;
-var Info: SearchRec;
+var Info: SearchRec;  { Working SearchRec record }
 begin
   FindFirst(FileName, AnyFile, Info);
   if DosError=0 then sizeoffile:=Info.Size
   else sizeoffile:=-1
 end;
 
+{ Calculate today's accumulated online time. }
 function timeontoday: Integer;
 var
   T: Integer;
@@ -944,22 +1015,24 @@ begin
   timeontoday:=T
 end;
 
+{ Retrieve extension using FSplit. }
 function getext(Path: String): String;
-var Dir, Name, Ext: String;
+var Dir, Name, Ext: String;  { Directory, name and extension for getext }
 begin
   FSplit(Path,Dir,Name,Ext);
   getext:=Ext
 end;
 
+{ Copy file and update SourceName. }
 function copyfile(SourceName, DestName: String; ReplaceExisting, MoveFile: Boolean): Boolean;
-var SourceFile, DestFile: File;
-    SourceSize, TotalWritten, Stamp: LongInt;
-    BytesRead, BytesWritten: Word;
-    Buffer: array[1..8098] of Byte;
-    Dir, Name, Ext, UnusedPath: String;
-    Error: Integer;
-    Retries: Word;
-    OldMode: Byte;
+var SourceFile, DestFile: File;  { Binary file handle for copyfile }
+    SourceSize, TotalWritten, Stamp: LongInt;  { Source size, total written and stamp for copyfile }
+    BytesRead, BytesWritten: Word;  { Bytes read and bytes written for copyfile }
+    Buffer: array[1..8098] of Byte;  { Data read from SourceFile }
+    Dir, Name, Ext, UnusedPath: String;  { Directory, name, extension and unused path for copyfile }
+    Error: Integer;  { Error status }
+    Retries: Word;  { Retries for copyfile }
+    OldMode: Byte;  { Mode to restore }
 begin
   FSplit(SourceName,Dir,Name,Ext);
   SourceName:=Dir+Name+Ext;
@@ -1032,6 +1105,7 @@ begin
   end
 end;
 
+{ Provide a placeholder entry point for GENSUBS. }
 procedure gensubsdummy;
 var Unused: Integer;
 begin

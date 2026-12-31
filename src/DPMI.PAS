@@ -29,61 +29,61 @@ const
 type
   {.Z+}
   DoubleWord = record
-                 LoWord  : Word;
-                 HiWord  : Word;
+                 LoWord  : Word;  { +0x00 Lo word in DoubleWord }
+                 HiWord  : Word;  { Hi word in DoubleWord }
                end;
 
   DPMIRegisters =
     record
-      DI : LongInt;
-      SI : LongInt;
-      BP : LongInt;
-      Reserved : LongInt;
-      BX : LongInt;
-      DX : LongInt;
-      CX : LongInt;
-      AX : LongInt;
-      Flags : Word;
-      ES : Word;
-      DS : Word;
-      FS : Word;
-      GS : Word;
-      IP : Word;
-      CS : Word;
-      SP : Word;
-      SS : Word;
+      DI : LongInt;  { +0x00 Di in DPMI }
+      SI : LongInt;  { Si in DPMI }
+      BP : LongInt;  { Bp in DPMI }
+      Reserved : LongInt;  { Reserved space in DPMI }
+      BX : LongInt;  { Bx in DPMI }
+      DX : LongInt;  { Dx in DPMI }
+      CX : LongInt;  { Cx in DPMI }
+      AX : LongInt;  { Ax in DPMI }
+      Flags : Word;  { Flags in DPMI }
+      ES : Word;  { Es in DPMI }
+      DS : Word;  { Ds in DPMI }
+      FS : Word;  { Fs in DPMI }
+      GS : Word;  { Gs in DPMI }
+      IP : Word;  { Ip in DPMI }
+      CS : Word;  { Cs in DPMI }
+      SP : Word;  { Sp in DPMI }
+      SS : Word;  { Ss in DPMI }
     end;
 
   MemInfoRec =
     record
-      LargestFreeBlock   : LongInt;
-      MaxUnlockedPages   : LongInt;
-      MaxLockedPages     : LongInt;
-      LinearAddrPages    : LongInt;
-      TotalUnlockedPages : LongInt;
-      TotalFreePages     : LongInt;
-      TotalPhysicalPages : LongInt;
-      FreeLinearPages    : LongInt;
-      PageSize           : LongInt;
-      Reserved           : Array[1..12] of Byte;
+      LargestFreeBlock   : LongInt;  { +0x00 Largest free block in DPMI }
+      MaxUnlockedPages   : LongInt;  { Maximum unlocked pages in DPMI }
+      MaxLockedPages     : LongInt;  { Maximum locked pages in DPMI }
+      LinearAddrPages    : LongInt;  { Linear address pages in DPMI }
+      TotalUnlockedPages : LongInt;  { Total unlocked pages in DPMI }
+      TotalFreePages     : LongInt;  { Total free pages in DPMI }
+      TotalPhysicalPages : LongInt;  { Total physical pages in DPMI }
+      FreeLinearPages    : LongInt;  { Free linear pages in DPMI }
+      PageSize           : LongInt;  { Page size in DPMI }
+      Reserved           : Array[1..12] of Byte;  { Reserved space in DPMI }
     end;
 
   DPMIInfoRec =
     record {Information returned by GetDPMIInfo routine}
-      MinorVersion     : Byte;
-      MajorVersion     : Byte;
-      Flags            : Word;
-      SlavePICInt      : Byte;
-      MasterPICInt     : Byte;
-      Processor        : Byte;
+      MinorVersion     : Byte;  { +0x00 Minor version in DPMI }
+      MajorVersion     : Byte;  { Major version in DPMI }
+      Flags            : Word;  { Flags in DPMI }
+      SlavePICInt      : Byte;  { Slave pic int in DPMI }
+      MasterPICInt     : Byte;  { Master pic int in DPMI }
+      Processor        : Byte;  { Processor in DPMI }
     end;
 
 type
   DescriptorTableEntry =
     record
-      LimitL : Word;
-      BaseL  : Word;
-      Words : Array[0..1] of Word;
+      LimitL : Word;  { +0x00 Limit l in DPMI }
+      BaseL  : Word;  { Base l in DPMI }
+      Words : Array[0..1] of Word;  { Words entries in DPMI }
     end;
   {.Z-}
 
@@ -187,12 +187,13 @@ implementation
 type
   OS =
     record
-      O, S : Word;
+      O, S : Word;  { +0x00 O and s in DPMI }
     end;
 
 var
-  DpmiPrimExitPtr : Pointer;
+  DpmiPrimExitPtr : Pointer;  { Pointer to dpmi prim exit pointer storage }
 
+  { Evaluate Linear for DPMI. }
   function Linear(P : Pointer) : LongInt;
     {-Converts a pointer to a linear address to allow differences in addresses
       to be calculated. The pointer must be in the range $0:$0 to $FFFF:$000F.}
@@ -201,6 +202,7 @@ var
       Linear := (LongInt(S) shl 4)+LongInt(O);
   end;
 
+  { Evaluate UnLinear for DPMI. }
   function UnLinear(L : LongInt) : Pointer;
     {-Converts a linear address to a pointer allow selector base addresses to
       be converted to pointers. The longInt must be in the range $0 to $000FFFFF.}
@@ -208,6 +210,7 @@ var
     UnLinear := Ptr(Word(L shr 4), Word(L and $000F));  {!!.21}
   end;
 
+  { Implement ValidPointer in assembly using ax, dx and al. }
   function ValidPointer(P : Pointer) : Boolean; Assembler;  {!!.12 new}
     {-verify a pmode pointer is valid}
   asm
@@ -229,6 +232,7 @@ var
     pop    dx               {restore dx}
   end;
 
+  { Call far real mode proc via interrupt 31h. }
   function CallFarRealModeProc(StackWords : Word; StackData : Pointer;
                                var Regs : DPMIRegisters) : Word; Assembler;
   asm
@@ -261,6 +265,7 @@ var
     pop     ds
   end;
 
+  { Invoke interrupt 31h. }
   function SimulateRealModeInt(IntNo : Byte;
                                var Regs : DPMIRegisters) : Word; Assembler;
   asm
@@ -275,6 +280,7 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve real mode int vector via interrupt 31h. }
   procedure GetRealModeIntVector(IntNo : Byte; var Vector : Pointer); Assembler;
   asm
     mov     ax,0200h
@@ -285,6 +291,7 @@ var
     mov     word ptr es:[di+2],cx
   end;
 
+  { Set real mode int vector via interrupt $31. }
   procedure SetRealModeIntVector(IntNo : Byte; Vector : Pointer); assembler;
   asm
     mov     ax,$0201
@@ -294,6 +301,7 @@ var
     int     $31
   end;
 
+  { Retrieve cpu flags. }
   function GetCPUFlags : Byte; Assembler;
   asm
     lahf
@@ -301,6 +309,7 @@ var
   end;
 
   {Doesn't work under Windows 3.1. Don't use in Windows!}
+  { Invoke interrupt 31h. }
   function AllocDosMem(SizeInParas : Word;
                        var RealModeSeg : Word;
                        var ProtModeSel : Word) : Word; Assembler;
@@ -318,6 +327,7 @@ var
   end;
 
   {Doesn't work under Windows 3.1. Don't use in Windows!}
+  { Free DOS mem via interrupt 31h. }
   function FreeDosMem(ProtModeSel : Word) : Word; Assembler;
   asm
     mov     ax,0101h
@@ -328,6 +338,7 @@ var
   @@ExitPoint:
   end;
 
+  { Invoke interrupt 31h. }
   function AllocLDTDescriptors(NumOfDesc : Word; var BaseSelector : Word) : Word; Assembler;
   asm
     mov     cx,NumOfDesc
@@ -340,6 +351,7 @@ var
   @@ExitPoint:
   end;
 
+  { Set segment base address via interrupt 31h. }
   function SetSegmentBaseAddr(Selector : Word; BaseAddress : LongInt) : Word; Assembler;
   asm
     mov     bx,Selector
@@ -352,10 +364,11 @@ var
   @@ExitPoint:
   end;
 
+  { Read the segment access rights. }
   function GetSegmentAccessRights(Selector : Word; var Rights : Word) : Word;
   var
-    Status : Word;
-    Descriptor : DescriptorTableEntry;
+    Status : Word;  { Status from GetDescriptor }
+    Descriptor : DescriptorTableEntry;  { Descriptor for GetSegmentAccessRights }
   begin
     Status := GetDescriptor(Selector, Descriptor);
     if Status = 0 then
@@ -364,6 +377,7 @@ var
     GetSegmentAccessRights := Status;
   end;
 
+  { Set rights prim via interrupt 31h. }
   function SetRightsPrim(Selector : Word; Rights : Word) : Word; Assembler;
     {-Primitive rights change}
   asm
@@ -376,11 +390,12 @@ var
   @@ExitPoint:
   end;
 
+  { Set segment access rights and update Status. }
   function SetSegmentAccessRights(Selector : Word;
                                   ReadWrite : WordBool; Code : WordBool) : Word;
   var
-    Rights : Word;
-    Status : Word;
+    Rights : Word;  { Rights for SetSegmentAccessRights }
+    Status : Word;  { Status from GetSegmentAccessRights }
   begin
     Status := GetSegmentAccessRights(Selector, Rights);
     if Status <> 0 then begin
@@ -404,10 +419,11 @@ var
     SetSegmentAccessRights := SetRightsPrim(Selector, Rights);
   end;
 
+  { Return the upper bound of the segment. }
   function GetSegmentLimit(Selector : Word; var Limit : LongInt) : Word;
   var
-    Status : Word;
-    Descriptor : DescriptorTableEntry;
+    Status : Word;  { Status from GetDescriptor }
+    Descriptor : DescriptorTableEntry;  { Descriptor for GetSegmentLimit }
   begin
     Status := GetDescriptor(Selector, Descriptor);
     if Status = 0 then
@@ -420,6 +436,7 @@ var
     GetSegmentLimit := Status;
   end;
 
+  { Retrieve segment base address via interrupt 31h. }
   function GetSegmentBaseAddr(Selector : Word; var BaseAddress : LongInt) : Word; Assembler;
   asm
     mov     bx,Selector
@@ -433,6 +450,7 @@ var
   @@ExitPoint:
   end;
 
+  { Set limit prim via interrupt 31h. }
   function SetLimitPrim(Selector : Word; Limit : LongInt) : Word; Assembler;
     {-Primitive limit change}
   asm
@@ -446,10 +464,11 @@ var
   @@ExitPoint:
   end;
 
+  { Set segment limit and update Status. }
   function SetSegmentLimit(Selector : Word; Limit : LongInt) : Word;
   var
-    Rights : Word;
-    Status : Word;
+    Rights : Word;  { Rights for SetSegmentLimit }
+    Status : Word;  { Status from GetSegmentAccessRights }
   begin
     {Handle limit granularity}
     Status := GetSegmentAccessRights(Selector, Rights);
@@ -477,6 +496,7 @@ var
     SetSegmentLimit := Status;
   end;
 
+  { Free ldt descriptor via interrupt 31h. }
   function FreeLDTDescriptor(Selector : Word) : Word; Assembler;
   asm
     mov     bx,Selector
@@ -487,21 +507,24 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve selector increment via interrupt 31h. }
   function GetSelectorIncrement : Word; Assembler;
   asm
     mov     ax,0003h
     int     31h
   end;
 
+  { Return ErrorCode after calling FreeSele. }
   function GetSelectorForRealMem(RealPtr : Pointer; Limit : LongInt; var Selector : Word) : Word;
 
+    { Free sele using FreeLDTDescriptor. }
     procedure FreeSele;
     begin
       FreeLDTDescriptor(Selector);
     end;
 
   var
-    ErrorCode : Word;
+    ErrorCode : Word;  { Error code for FreeSele }
 
   begin
     ErrorCode := AllocLDTDescriptors(1, Selector);
@@ -518,6 +541,7 @@ var
     GetSelectorForRealMem := ErrorCode;
   end;
 
+  { Invoke interrupt 31h. }
   function AllocRealModeCallbackAddr(CallbackProc : Pointer;
                                      var Regs : DPMIRegisters;
                                      var Callback : Pointer) : Word; Assembler;
@@ -540,6 +564,7 @@ var
     pop     ds
   end;
 
+  { Free real mode callback address via interrupt 31h. }
   function FreeRealModeCallbackAddr(Callback : Pointer) : Word; Assembler;
   asm
     mov     cx,word ptr Callback+2
@@ -551,6 +576,7 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve protected mode int via interrupt 31h. }
   procedure GetProtectedModeInt(IntNo : Byte; var Handler : Pointer); Assembler;
   asm
     mov     ax,0204h
@@ -561,6 +587,7 @@ var
     mov     word ptr es:[di+2],cx
   end;
 
+  { Set protected mode int via interrupt 31h. }
   function SetProtectedModeInt(IntNo : Byte; Handler : Pointer) : Word; Assembler;
   asm
     mov     bl,IntNo
@@ -573,6 +600,7 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve exception handler via interrupt 31h. }
   function GetExceptionHandler(ExceptionNum : Byte;
                                var Handler : Pointer) : Word; Assembler;
   asm
@@ -587,6 +615,7 @@ var
   @@ExitPoint:
   end;
 
+  { Set exception handler via interrupt 31h. }
   function SetExceptionHandler(ExceptionNum : Byte;
                                Handler : Pointer) : Word; Assembler;
   asm
@@ -601,6 +630,7 @@ var
   end;
 
 
+  { Retrieve dpmi mem info via interrupt 31h. }
   procedure GetDPMIMemInfo(var MemInfo : MemInfoRec); Assembler;
   const
     SizeOfMemInfoRec = SizeOf(MemInfoRec);
@@ -626,6 +656,7 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve dpmi info via interrupt 31h. }
   procedure GetDPMIInfo(var DPMIInfo : DPMIInfoRec); Assembler;
   asm
     mov     ax,0400h
@@ -641,6 +672,7 @@ var
     stosb                  {store processor type}
   end;
 
+  { Retrieve page size via interrupt 31h. }
   function GetPageSize(var PageSize : LongInt) : Word; Assembler;
   asm
     mov     ax,0604h
@@ -653,6 +685,7 @@ var
   @@ExitPoint:
   end;
 
+  { Retrieve descriptor via interrupt 31h. }
   function GetDescriptor(Selector : Word;
                          var Descriptor : DescriptorTableEntry) : Word; Assembler;
   asm
@@ -665,6 +698,7 @@ var
   @@ExitPoint:
   end;
 
+  { Update ExitProc during DpmiPrimExitProc. }
   procedure DpmiPrimExitProc;
     {-Our exit handler for this unit}
   begin

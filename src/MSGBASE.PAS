@@ -8,34 +8,34 @@ uses Records, EditTyp, Vars;
 
 type
   QscanSlots = record
-    UserID: LongInt;
-    LastRead: array[0..9] of LongInt;
-    ScanMe: array[0..9] of Byte;
-    LastScan: LongInt;
+    UserID: LongInt;  { +0x00 Numeric account identifier }
+    LastRead: array[0..9] of LongInt;  { Last read entries in QscanSlots }
+    ScanMe: array[0..9] of Byte;  { Scan me entries in QscanSlots }
+    LastScan: LongInt;  { Last scan in QscanSlots }
   end;
 
 type
   MessageBytePtr = ^Char;
   MessageByteAddress = record
-    Offset, Segment: Word;
+    Offset, Segment: Word;  { +0x00 Offset and segment in MessageByteAddress }
   end;
 
   PathLinkPtr = ^PathLink;
   PathLink = record
-    Path: EditorPath;
-    Next: PathLinkPtr;
+    Path: EditorPath;  { +0x00 Path in PathLink }
+    Next: PathLinkPtr;  { Next in PathLink }
   end;
 
 var
-  MsgPathReserved: array[1..80] of Byte;
-  CurrentConferenceFile: String[79];
-  CurrentConfEntry: ConferenceRec;
-  CurrentAreaPath: String[79];
-  CurrentBase: MsgBaseRec;
-  QscanRecNo: LongInt;
-  ScanPrevMsg, ScanCurrentMsg: LongInt;
-  IndexPathStack, DataPathStack: PathLinkPtr;
-  MessageMenuActive: Boolean;
+  MsgPathReserved: array[1..80] of Byte;  { Message path reserved table }
+  CurrentConferenceFile: String[79];  { Current conference file in MSGBASE }
+  CurrentConfEntry: ConferenceRec;  { Working ConferenceRec record }
+  CurrentAreaPath: String[79];  { Current area path in MSGBASE }
+  CurrentBase: MsgBaseRec;  { Working MsgBaseRec record }
+  QscanRecNo: LongInt;  { Qscan record no in MSGBASE }
+  ScanPrevMsg, ScanCurrentMsg: LongInt;  { Scan previous message and scan current message }
+  IndexPathStack, DataPathStack: PathLinkPtr;  { Index path stack and data path stack }
+  MessageMenuActive: Boolean;  { Message menu active flag }
 
 
 procedure PushPath(Path: EditorPath; IndexList: Boolean);
@@ -74,9 +74,10 @@ implementation
 
 uses GENSUBS, SUBS1, TASKER, Crt, Dos, TERMIO, MAINCORE;
 
+{ Push path and update DataPathStack. }
 procedure PushPath(Path: EditorPath; IndexList: Boolean);
 var
-  Item: PathLinkPtr;
+  Item: PathLinkPtr;  { Item for PushPath }
 begin
   New(Item);
   Item^.Path := Path;
@@ -89,9 +90,10 @@ begin
   end
 end;
 
+{ Pop path and update Item. }
 function PopPath(IndexList: Boolean): EditorPath;
 var
-  Item: PathLinkPtr;
+  Item: PathLinkPtr;  { Item for PopPath }
 begin
   if IndexList then begin
     PopPath := IndexPathStack^.Path;
@@ -105,6 +107,7 @@ begin
   Dispose(Item)
 end;
 
+{ Evaluate PathStackEmpty using IndexList and IndexPathStack. }
 function PathStackEmpty(IndexList: Boolean): Boolean;
 begin
   PathStackEmpty := False;
@@ -114,11 +117,12 @@ begin
     if DataPathStack = nil then PathStackEmpty := True
 end;
 
+{ Count messages in the current base. }
 function NumMsgs(Path: EditorPath): LongInt;
 var
-  F: File of MsgIndexRec;
-  Error: Word;
-  Reserved: LongInt;
+  F: File of MsgIndexRec;  { File opened using Path }
+  Error: Word;  { Error from ResetFile }
+  Reserved: LongInt;  { Reserved storage }
 begin
   if not exist(Path) then
     NumMsgs := 0
@@ -139,11 +143,12 @@ begin
   end
 end;
 
+{ Return the result of FileSize. }
 function NumConfItems(Path: EditorPath): LongInt;
 var
-  F: File of ConferenceRec;
-  Error: Word;
-  Reserved: LongInt;
+  F: File of ConferenceRec;  { File opened using Path }
+  Error: Word;  { Error from ResetFile }
+  Reserved: LongInt;  { Reserved storage }
 begin
   if not exist(Path) then
     NumConfItems := 0
@@ -162,12 +167,13 @@ begin
   end
 end;
 
+{ Save message buffer and update Error. }
 procedure SaveMsgBuffer(var Entry: MsgIndexRec; Position: LongInt; Buffer: MessageBytePtr; Path: EditorPath);
 var
-  F: File;
-  Start: LongInt;
-  Header: MsgDataHeader;
-  Error: Integer;
+  F: File;  { File opened using Path }
+  Start: LongInt;  { Record position for F }
+  Header: MsgDataHeader;  { Data written to F }
+  Error: Integer;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(F, 1, 2);
@@ -207,14 +213,15 @@ begin
   close(F)
 end;
 
+{ Save message and update Error. }
 procedure SaveMsg(var Index: MsgIndexRec; Position: LongInt; TextFile, DataFile: EditorPath);
 var
-  Source, Dest: File;
-  Header: MsgDataHeader;
-  Error: Integer;
-  ReadCount: Word;
-  Buffer: array[1..1024] of Byte;
-  Remaining, Start, ReadSize: LongInt;
+  Source, Dest: File;  { Binary file handle for SaveMsg }
+  Header: MsgDataHeader;  { Data written to Dest }
+  Error: Integer;  { Error from ResetFile }
+  ReadCount: Word;  { Read count for SaveMsg }
+  Buffer: array[1..1024] of Byte;  { Data read from Source }
+  Remaining, Start, ReadSize: LongInt;  { Remaining, start and read size for SaveMsg }
 begin
   if not exist(TextFile) then Exit;
   Assign(Dest, DataFile);
@@ -277,11 +284,12 @@ begin
   close(Source)
 end;
 
+{ Write index and update Reserved. }
 procedure WriteIndex(var Position: LongInt; Index: MsgIndexRec; IndexFile: EditorPath);
 var
-  F: File of MsgIndexRec;
-  Error: Byte;
-  Reserved: Integer;
+  F: File of MsgIndexRec;  { File opened using IndexFile }
+  Error: Byte;  { Error from ResetFile }
+  Reserved: Integer;  { Reserved storage }
 begin
   Reserved := 0;
   Assign(F, IndexFile);
@@ -312,12 +320,13 @@ begin
   close(F)
 end;
 
+{ Read index and update Error. }
 function ReadIndex(Position: LongInt; var Index: MsgIndexRec; IndexFile: EditorPath): Integer;
 var
-  F: File of MsgIndexRec;
-  Entry: MsgIndexRec;
-  Error: Byte;
-  Count: LongInt;
+  F: File of MsgIndexRec;  { File opened using IndexFile }
+  Entry: MsgIndexRec;  { Data read from F }
+  Error: Byte;  { Error from ResetFile }
+  Count: LongInt;  { Count from FileSize }
 begin
   if not exist(IndexFile) then ReadIndex := -2
   else begin
@@ -348,11 +357,12 @@ begin
   end
 end;
 
+{ Read message buffer and update Error. }
 procedure ReadMsgBuffer(Offset, Bytes: LongInt; var Buffer: MessageBytePtr; Path: EditorPath);
 var
-  F: File;
-  Header: MsgDataHeader;
-  Error: Byte;
+  F: File;  { File opened using Path }
+  Header: MsgDataHeader;  { Data read from F }
+  Error: Byte;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(F, 1, 2);
@@ -370,13 +380,14 @@ begin
   close(F)
 end;
 
+{ Load message and update Position. }
 procedure LoadMsg(Offset, Size: LongInt; DataFile: EditorPath; var M: MessageBuffer; Load: Boolean);
 var
-  Position, SplitAt, Column, Width: Word;
-  Cursor: MessageBytePtr;
-  Line: LongString;
-  Buffer: MessageBytePtr;
-  Wrapped: Boolean;
+  Position, SplitAt, Column, Width: Word;  { Position, split at, column and width for LoadMsg }
+  Cursor: MessageBytePtr;  { Cursor for LoadMsg }
+  Line: LongString;  { Line for LoadMsg }
+  Buffer: MessageBytePtr;  { Buffer for LoadMsg }
+  Wrapped: Boolean;  { Wrapped flag for LoadMsg }
 begin
   GetMem(Buffer, Size + 1000);
   Position := 1;
@@ -430,6 +441,7 @@ begin
   FreeMem(Buffer, Size + 1000)
 end;
 
+{ Handle GarbleChar using Random and UpCase. }
 procedure GarbleChar(var Ch: Char);
 begin
   if (Ch >= '2') or (Ch <= '{') then
@@ -534,17 +546,18 @@ begin
     end
 end;
 
+{ Show message text and update Suppress. }
 procedure ShowMsgText(Index: MsgIndexRec; Path: EditorPath; ShowControlLines: Boolean);
 var
-  I, DivideAt, ReadCount: Word;
-  Buffer: array[1..1024] of Char;
-  Remaining, ReadSize: LongInt;
-  F: File;
-  Header: MsgDataHeader;
-  Error: Byte;
-  Distort: Boolean;
+  I, DivideAt, ReadCount: Word;  { I, divide at and read count for ShowMsgText }
+  Buffer: array[1..1024] of Char;  { Data read from F }
+  Remaining, ReadSize: LongInt;  { Remaining and read size for ShowMsgText }
+  F: File;  { File opened using Path }
+  Header: MsgDataHeader;  { Data read from F }
+  Error: Byte;  { Error from ResetFile }
+  Distort: Boolean;  { Distort flag for ShowMsgText }
   Ch: Char;
-  Suppress, FirstChar: Boolean;
+  Suppress, FirstChar: Boolean;  { Suppress and first character flag for ShowMsgText }
 begin
   Suppress := False;
   FirstChar := True;
@@ -610,17 +623,18 @@ begin
   end
 end;
 
+{ Show description and update LineNumber. }
 procedure ShowDesc(Size, Offset: LongInt; Path: EditorPath; Indent, FirstLine: Byte; var Lines: Byte);
 var
-  I, Reserved: Word;
-  ReadCount: Word;
-  Buffer: array[1..1024] of Char;
-  F: File;
-  Header: MsgDataHeader;
-  Error: Byte;
-  Remaining, ReadSize: LongInt;
-  OutputEnabled: Boolean;
-  LineNumber: Byte;
+  I, Reserved: Word;  { I and reserved for ShowDesc }
+  ReadCount: Word;  { Read count for ShowDesc }
+  Buffer: array[1..1024] of Char;  { Data read from F }
+  F: File;  { File opened using Path }
+  Header: MsgDataHeader;  { Data read from F }
+  Error: Byte;  { Error from ResetFile }
+  Remaining, ReadSize: LongInt;  { Remaining and read size for ShowDesc }
+  OutputEnabled: Boolean;  { Output enabled flag for ShowDesc }
+  LineNumber: Byte;  { Line number for ShowDesc }
 begin
   LineNumber := 0;
   OutputEnabled := FirstLine = 0;
@@ -678,18 +692,19 @@ begin
   Lines := LineNumber + 1
 end;
 
+{ Retrieve description line and update LineNumber. }
 function GetDescLine(Size, Offset: LongInt; Path: EditorPath; RequestedLine: Byte): String;
 var
-  I, Reserved: Word;
-  ReadCount: Word;
-  Buffer: array[1..1024] of Char;
-  F: File;
-  Header: MsgDataHeader;
-  Error: Byte;
-  Remaining, ReadSize: LongInt;
-  ReservedFlag: Boolean;
-  LineNumber: Byte;
-  Line: String;
+  I, Reserved: Word;  { I and reserved for GetDescLine }
+  ReadCount: Word;  { Read count for GetDescLine }
+  Buffer: array[1..1024] of Char;  { Data read from F }
+  F: File;  { File opened using Path }
+  Header: MsgDataHeader;  { Data read from F }
+  Error: Byte;  { Error from ResetFile }
+  Remaining, ReadSize: LongInt;  { Remaining and read size for GetDescLine }
+  ReservedFlag: Boolean;  { Reserved storage }
+  LineNumber: Byte;  { Line number for GetDescLine }
+  Line: String;  { Line for GetDescLine }
 begin
   LineNumber := 1;
   I := 0;
@@ -747,11 +762,12 @@ begin
   GetDescLine := 'Unknown'
 end;
 
+{ Copy message data and update Entry.Size. }
 procedure CopyMsgData(Bytes: LongInt; var Offset: LongInt; SourcePath, DestPath: EditorPath);
 var
-  Buffer: MessageBytePtr;
-  Entry: MsgIndexRec;
-  Position: LongInt;
+  Buffer: MessageBytePtr;  { Buffer for CopyMsgData }
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Position: LongInt;  { Position for CopyMsgData }
 begin
   GetMem(Buffer, Bytes);
   ReadMsgBuffer(Offset, Bytes, Buffer, SourcePath);
@@ -761,12 +777,13 @@ begin
   FreeMem(Buffer, Bytes)
 end;
 
+{ Strip kludges and update Lines. }
 procedure StripKludges(Path: String);
 var
-  Source, Dest: Text;
-  Line: String;
-  Lines: Integer;
-  Directory, Stem, Ext: String;
+  Source, Dest: Text;  { Text stream for StripKludges }
+  Line: String;  { Line for StripKludges }
+  Lines: Integer;  { Lines for StripKludges }
+  Directory, Stem, Ext: String;  { Directory, stem and extension for StripKludges }
 begin
   FSplit(Path, Directory, Stem, Ext);
   killfile(Directory + Stem + '.tm$');
@@ -802,15 +819,16 @@ begin
   end
 end;
 
+{ Export text and update Error. }
 procedure ExportText(Bytes, Offset: LongInt; DataPath, TextPath: EditorPath; StripControlLines: Boolean);
 var
-  Reserved: LongInt;
-  Count: Word;
-  Remaining: LongInt;
-  Error: Word;
-  Dest, Source: File;
-  ReservedWord: Word;
-  Buffer: array[1..4096] of Byte;
+  Reserved: LongInt;  { Reserved storage }
+  Count: Word;  { Count for ExportText }
+  Remaining: LongInt;  { Remaining for ExportText }
+  Error: Word;  { Error from ResetFile }
+  Dest, Source: File;  { Binary file handle for ExportText }
+  ReservedWord: Word;  { Reserved storage }
+  Buffer: array[1..4096] of Byte;  { Data read from Source }
 begin
   if Bytes <> 0 then begin
     Assign(Dest, TextPath);
@@ -835,21 +853,23 @@ begin
   end
 end;
 
+{ Return Bytes. }
 function MsgBytes(M: MessageBuffer): LongInt;
 var
   I: Byte;
-  Bytes: LongInt;
+  Bytes: LongInt;  { Bytes for MsgBytes }
 begin
   Bytes := 0;
   for I := 1 to Byte(M.NumLines) do Bytes := Bytes + Length(M.Text[I]) + 1;
   MsgBytes := Bytes
 end;
 
+{ Update Cursor and Line during MsgToBuffer. }
 procedure MsgToBuffer(var Bytes: LongInt; M: MessageBuffer; var Buffer: MessageBytePtr);
 var
   I, J: Word;
-  Cursor: MessageBytePtr;
-  Line: LongString;
+  Cursor: MessageBytePtr;  { Cursor for MsgToBuffer }
+  Line: LongString;  { Line for MsgToBuffer }
 begin
   Cursor := Buffer;
   for I := 1 to Word(M.NumLines) do begin
@@ -863,10 +883,11 @@ begin
   end
 end;
 
+{ Return Base.CurMsgRefID. }
 function NextMsgId(var Base: MsgBaseRec; Path: EditorPath): LongInt;
 var
-  F: File of MsgBaseRec;
-  Error: Byte;
+  F: File of MsgBaseRec;  { File opened using Path }
+  Error: Byte;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(File(F), SizeOf(MsgBaseRec), 18);
@@ -880,13 +901,14 @@ begin
   close(F)
 end;
 
+{ Find ref ID and update Highest. }
 function FindRefId(RefId, Start: LongInt; Path: EditorPath): LongInt;
 var
-  F: File of MsgIndexRec;
-  Entry: MsgIndexRec;
-  Found: Boolean;
-  Error: Byte;
-  Position, Count, Highest: LongInt;
+  F: File of MsgIndexRec;  { File opened using Path }
+  Entry: MsgIndexRec;  { Data read from F }
+  Found: Boolean;  { Indicates a matching entry }
+  Error: Byte;  { Error from ResetFile }
+  Position, Count, Highest: LongInt;  { Position, count and highest for FindRefId }
 begin
   Highest := 0;
   Assign(F, Path);
@@ -928,11 +950,12 @@ begin
   else FindRefId := -3
 end;
 
+{ Read base and update Error. }
 function ReadBase(var Base: MsgBaseRec; Path: EditorPath): Boolean;
 var
-  F: File of MsgBaseRec;
-  Error: Word;
-  Directory, Stem, Ext: String;
+  F: File of MsgBaseRec;  { File opened using Path }
+  Error: Word;  { Error from ResetFile }
+  Directory, Stem, Ext: String;  { Directory, stem and extension for ReadBase }
 begin
   if not exist(Path) then ReadBase := False
   else begin
@@ -959,10 +982,11 @@ begin
   end
 end;
 
+{ Write base and update Error. }
 function WriteBase(var Base: MsgBaseRec; Path: EditorPath): Boolean;
 var
-  F: File of MsgBaseRec;
-  Error: Byte;
+  F: File of MsgBaseRec;  { File opened using Path }
+  Error: Byte;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(File(F), SizeOf(MsgBaseRec), 18);
@@ -986,10 +1010,11 @@ begin
   close(F)
 end;
 
+{ Read conference item and update Error. }
 function ReadConfItem(var Entry: ConferenceRec; Index: Integer; Path: EditorPath): Integer;
 var
-  F: File of ConferenceRec;
-  Error: Byte;
+  F: File of ConferenceRec;  { File opened using Path }
+  Error: Byte;  { Error from ResetFile }
 begin
   if not exist(Path) then ReadConfItem := -2
   else begin
@@ -1015,10 +1040,11 @@ begin
   end
 end;
 
+{ Write conference item and update Error. }
 function WriteConfItem(var Entry: ConferenceRec; Index: Integer; Path: EditorPath): Integer;
 var
-  F: File of ConferenceRec;
-  Error: Byte;
+  F: File of ConferenceRec;  { File opened using Path }
+  Error: Byte;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(File(F), SizeOf(ConferenceRec), 18);
@@ -1049,12 +1075,13 @@ begin
   close(F)
 end;
 
+{ Update Scan.LastScan and Scan.UserID during NewScanRec. }
 function NewScanRec(var Scan: QscanSlots; var RecNo: LongInt; Path: EditorPath): LongInt;
 var
-  F: File of QscanSlots;
-  Reserved: QscanSlots;
-  I, Position: LongInt;
-  Error: Word;
+  F: File of QscanSlots;  { File opened using Path }
+  Reserved: QscanSlots;  { Reserved storage }
+  I, Position: LongInt;  { I and position for NewScanRec }
+  Error: Word;  { Error from ResetFile }
 begin
   FillChar(Scan, SizeOf(Scan), 0);
   Scan.LastScan := now;
@@ -1086,14 +1113,15 @@ begin
   close(F)
 end;
 
+{ Find scan record and update Error. }
 function FindScanRec(var Scan: QscanSlots; var RecNo: LongInt; Path: EditorPath): LongInt;
 var
-  F: File of QscanSlots;
-  Entry: QscanSlots;
-  Position, Count: LongInt;
-  Reserved: LongInt;
-  Error: Word;
-  Found: Boolean;
+  F: File of QscanSlots;  { File opened using Path }
+  Entry: QscanSlots;  { Data read from F }
+  Position, Count: LongInt;  { Position and count for FindScanRec }
+  Reserved: LongInt;  { Reserved storage }
+  Error: Word;  { Error from ResetFile }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   if not exist(Path) then begin
     FindScanRec := -1;
@@ -1128,11 +1156,12 @@ begin
   end
 end;
 
+{ Set last read and update Error. }
 procedure SetLastRead(Position, LastRead, RecNo: LongInt; Path: EditorPath);
 var
-  F: File of QscanSlots;
-  Scan: QscanSlots;
-  Error: Word;
+  F: File of QscanSlots;  { File opened using Path }
+  Scan: QscanSlots;  { Data read from F }
+  Error: Word;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(File(F), SizeOf(QscanSlots), 34);
@@ -1150,11 +1179,12 @@ begin
   close(F)
 end;
 
+{ Write scan record and update Error. }
 procedure WriteScanRec(Scan: QscanSlots; RecNo: LongInt; Path: EditorPath);
 var
-  F: File of QscanSlots;
-  Reserved: QscanSlots;
-  Error: Word;
+  F: File of QscanSlots;  { File opened using Path }
+  Reserved: QscanSlots;  { Reserved storage }
+  Error: Word;  { Error from ResetFile }
 begin
   Assign(F, Path);
   Error := ResetFile(File(F), SizeOf(QscanSlots), 34);
@@ -1165,12 +1195,13 @@ begin
   close(F)
 end;
 
+{ Update Needle and Bytes during FindInText. }
 function FindInText(Path, Needle: String; Offset, Bytes: LongInt): Boolean;
 var
-  Buffer, Cursor: MessageBytePtr;
-  Position: LongInt;
-  Line, ShortText: String;
-  Found: Boolean;
+  Buffer, Cursor: MessageBytePtr;  { Buffer and cursor for FindInText }
+  Position: LongInt;  { Position for FindInText }
+  Line, ShortText: String;  { Line and short text for FindInText }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   Found := False;
   FindInText := False;

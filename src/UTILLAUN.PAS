@@ -16,25 +16,28 @@ implementation
 
 type
   UtilityRec = packed record
-    Name: String[30];
-    ProgramPath: String[80];
-    Parameters: String[30];
+    Name: String[30];  { +0x00 Name in UtilityRec }
+    ProgramPath: String[80];  { +0x1F Program path in UtilityRec }
+    Parameters: String[30];  { +0x70 Parameters in UtilityRec }
   end;
 
+{ Evaluate ToolForeground using Setup and SysopToolColor. }
 function ToolForeground: Byte;
 begin
   ToolForeground:=Setup.SysopToolColor and $F
 end;
 
+{ Compute Setup.SysopToolColor shr 4 for the caller. }
 function ToolBackground: Byte;
 begin
   ToolBackground:=Setup.SysopToolColor shr 4
 end;
 
+{ Run utility and update ProgramPath. }
 procedure RunUtility(Command: String);
 var
-  Position: Byte;
-  Dir, Name, Ext, ProgramPath, Args: String;
+  Position: Byte;  { Position for RunUtility }
+  Dir, Name, Ext, ProgramPath, Args: String;  { Directory, name, extension, program path and args for RunUtility }
 begin
   if Pos(',',Command)>0 then begin
     ProgramPath:=Copy(Command,1,Pos(',',Command)-1);
@@ -86,18 +89,20 @@ begin
   readsetup
 end;
 
+{ Show utility launcher and update CurrentUser.RemainingTimeCredit. }
 procedure ShowUtilityLauncher(U: UserRec);
 var
-  Menu: Menu_Record;
-  Utilities: array[1..30] of UtilityRec;
-  Choice, ErrorCode: Integer;
-  SavedAttr: Byte;
-  ScreenMode: Char;
-  Done: Boolean;
+  Menu: Menu_Record;  { Menu for ShowUtilityLauncher }
+  Utilities: array[1..30] of UtilityRec;  { Working array[1..30] of UtilityRec record }
+  Choice, ErrorCode: Integer;  { Choice and error code for ShowUtilityLauncher }
+  SavedAttr: Byte;  { Text attributes to restore }
+  ScreenMode: Char;  { Screen mode for ShowUtilityLauncher }
+  Done: Boolean;  { Signals completion of the loop }
 
+  { Fill background and update W_Error. }
   procedure FillBackground(X1,Y1,X2,Y2,F,B: Byte; Pattern: String);
   var X,Y,I: Integer;
-      PatternBuffer: String;
+      PatternBuffer: String;  { Pattern buffer for FillBackground }
   begin
     W_Error:=0;
     I:=1;
@@ -110,11 +115,12 @@ var
       end
   end;
 
+  { Load utilities using extern.dat. }
   procedure LoadUtilities;
   var
-    F: Text;
-    Line: String;
-    I, Count: Byte;
+    F: Text;  { File opened using Setup.Main_Dir }
+    Line: String;  { Line for LoadUtilities }
+    I, Count: Byte;  { I and count for LoadUtilities }
   begin
     Count:=0;
     Assign(F,Setup.Main_Dir+'extern.dat');
@@ -149,8 +155,9 @@ var
     close(F)
   end;
 
+  { Build menu and update Heading1. }
   procedure BuildMenu;
-  var I, Count: Byte;
+  var I, Count: Byte;  { I and count for BuildMenu }
   begin
     Count:=0;
     Menu_Set(Menu);

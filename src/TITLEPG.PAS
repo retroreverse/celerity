@@ -10,17 +10,19 @@ const
 {$I TITLESC.INC}
 
 var
-  TitleMode : Byte;
+  TitleMode : Byte;  { Title mode in TITLEPG }
 
 procedure TitlePage(Mode : Byte);
 
 implementation
 
+{ Update TitleMode and Foreground during TitlePage. }
 procedure TitlePage(Mode : Byte);
 var
-  X, Y, J, Cnt : Integer;
-  Foreground, Background : Byte;
+  X, Y, J, Cnt : Integer;  { X, y, j and count for TitlePage }
+  Foreground, Background : Byte;  { Foreground and background for TitlePage }
 
+  { Unpack screen. }
   procedure UnpackScreen(var Source, Dest; Count : Word); assembler;
   asm
     push ds

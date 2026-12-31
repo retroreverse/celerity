@@ -14,17 +14,19 @@ implementation
 
 uses LANGTEXT, GENSUBS, MAINCORE, VARS, CALLOG, SUBS1;
 
+{ Compute r.al+1 for the caller. }
 function defaultdrive:byte;
-  var r:registers;
+  var r:registers;  { R for defaultdrive }
   begin
     r.ah:=25;
     intr ($21,r);
     defaultdrive:=r.al+1
   end;
 
+{ Display file and update Attributes. }
 procedure displayfile(var ffinfo: searchrec);
 var
-  Attributes: Byte;
+  Attributes: Byte;  { Attributes for displayfile }
 begin
   Attributes := ffinfo.Attr;
   if Attributes and VolumeID = VolumeID then Exit;
@@ -39,13 +41,14 @@ begin
   Write(Txt(4109));
 end;
 
+{ Update Pattern during directory. }
 procedure directory;
 var
-  DriveLabel: String[19];
-  Entry: SearchRec;
-  Pattern: String[128];
-  Drive: Word;
-  Count: Integer;
+  DriveLabel: String[19];  { Drive label for directory }
+  Entry: SearchRec;  { Working SearchRec record }
+  Pattern: String[128];  { Pattern for directory }
+  Drive: Word;  { Drive for directory }
+  Count: Integer;  { Count for directory }
 begin
   Pattern := ActiveArea.XmodemDir;
   if Pattern[Length(Pattern)] <> '\' then Pattern := Pattern + '\';

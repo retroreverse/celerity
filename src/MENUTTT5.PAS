@@ -36,23 +36,23 @@ type
 {$ENDIF}
    Menu_record = record
                   Heading1     : string[MenuStrLength];   { '' for no heading}
-                  Heading2     : string[MenuStrLength];
-                  Topic        : array[1..Max_Choices] of string[MenuStrLength];
-                  TotalPicks   : integer;
-                  PicksPerLine : byte;
+                  Heading2     : string[MenuStrLength];  { Heading2 in Menu_record }
+                  Topic        : array[1..Max_Choices] of string[MenuStrLength];  { Topic entries in Menu_record }
+                  TotalPicks   : integer;  { Total picks in Menu_record }
+                  PicksPerLine : byte;  { Picks per line in Menu_record }
                   AddPrefix    : byte;                    {0 no, 1 No.'s, 2 Lets}
                   TopLeftXY    : array[1..2] of byte;     {X,Y}
                   Boxtype      : byte;                    {0,1,2,3, >3}
                   Colors       : array[1..5] of byte;     {HF,HB,LF,LB,Box}
-                  Margins      : byte;
+                  Margins      : byte;  { Margins in Menu_record }
                   AllowEsc     : boolean;                 {true if Esc will exit}
                   {$IFDEF VER50}
-                  Hook         : Menu_hook;
+                  Hook         : Menu_hook;  { Hook in Menu_record }
                   {$ENDIF}
                 end;
 {$IFNDEF VER50}
 Var
-  M_UserHook : Pointer;
+  M_UserHook : Pointer;  { Pointer to m user hook storage }
 {$ENDIF}
 Procedure No_Hook(var Ch:char; Choice:integer; var Ecode : integer);
 Procedure Menu_Set(var M : Menu_record);
@@ -63,17 +63,20 @@ Procedure DisplayMenu(MenuDef: Menu_record;
 IMPLEMENTATION
 
 {$IFNDEF VER50}
+   { Call hook. }
    Procedure Call_Hook(var Ch:char; Choice:integer; var Ecode:integer);
           Inline($FF/$1E/M_UserHook);
 {$ENDIF}
 
 {$F+}
+ { Leave the caller state unchanged in this empty hook. }
  Procedure No_Hook(var Ch:char; Choice:integer; var Ecode : integer);
  {}
  begin
  end; {of proc No_Hook}
 {$F-}
 
+ { Update Heading1 and Heading2 during Menu_Set. }
  Procedure Menu_Set(var M : Menu_record);
  {}
  begin
@@ -115,6 +118,7 @@ IMPLEMENTATION
  end; {of proc Menu_Set}
 
 {Celerity 2.04 additions: '~' marks the hot-key letter of a menu topic}
+{ Evaluate TildePos for MENUTTT5. }
 Function TildePos(S:string):byte; near;
 var P : byte;
 begin
@@ -124,8 +128,9 @@ begin
     TildePos := P;
 end;
 
+{ Evaluate HotKey using TildePos. }
 Function HotKey(S:string):char; near;
-var P : byte;
+var P : byte;  { Result of TildePos }
 begin
     P := TildePos(S) + 1;
     If P > 0 then
@@ -134,8 +139,9 @@ begin
        HotKey := #0;
 end;
 
+ { Update Message during MenuError. }
  Procedure MenuError(Code:byte);    {fatal error -- msg and halt}
- var Message:string;
+ var Message:string;  { Message for MenuError }
  begin
      {Clrscr;}
      Case Code of
@@ -147,6 +153,7 @@ end;
      Halt;
  end;    {proc MenuError}
 
+{ Display menu and update Horiz_Sensitivity. }
 Procedure DisplayMenu(MenuDef: Menu_record;
                       Window:Boolean;
                       var Choice,Errorcode : integer);
@@ -154,10 +161,11 @@ Const
 Alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 Numbers  = '123456789';
 var
-I,J,X2,Y2,heading_Lines : integer;
-TextWidth : byte;
+I,J,X2,Y2,heading_Lines : integer;  { I, j, x2, y2 and heading lines for DisplayMenu }
+TextWidth : byte;  { Text width for DisplayMenu }
 
 
+    { Convert an integer to decimal text. }
     Function Int_to_Str(Number:Integer):string;
     var Temp : string;
     begin
@@ -165,8 +173,9 @@ TextWidth : byte;
        Int_to_Str := temp;
     end;
 
+    { Parse an integer from decimal text. }
     Function  Str_to_Int(Str:string):integer;
-    var temp,code : integer;
+    var temp,code : integer;  { Temporary and code for Str_to_Int }
     begin
         If length(Str) = 0 then
            Str_to_Int := 0
@@ -180,9 +189,11 @@ TextWidth : byte;
         end;
     end;
 
+   { Retrieve dimensions using Validate_Prefix. }
    Procedure GetDimensions;
-   var Fullwidth,MaxWidth: integer;
+   var Fullwidth,MaxWidth: integer;  { Fullwidth and maximum width for GetDimensions }
 
+     { Validate prefix and update PicksPerLine. }
      Procedure Validate_Prefix;                          { 0   no prefix  }
      begin                                               { 1   numbers prefix}
          with MenuDef do                                 { 2   letters prefix}
@@ -197,6 +208,7 @@ TextWidth : byte;
              end; {do}
      end; {Validate_Prefix}
 
+   { Add prefix. }
    Procedure Add_Prefix;
    var I : integer;
    begin
@@ -220,6 +232,7 @@ TextWidth : byte;
        end;  {do}
    end;  {proc Add_Prefix}
 
+     { Find longest topic and update Textwidth. }
      Procedure Find_Longest_Topic;
      var
        I,J: integer;
@@ -233,6 +246,7 @@ TextWidth : byte;
          end;  {with}
      end;   {Proc Find_Widest_Line}
 
+   { Call Delete for GetDimensions. }
    Procedure Adjust_Text_Width(Len:integer);
    var I,J : integer;
    begin
@@ -247,6 +261,7 @@ TextWidth : byte;
        end; {do}
    end;
 
+   { Update Margins and BoxType for GetDimensions. }
    Procedure Determine_MaxWidth;
    {findout the max internal menu space - MaxWidth}
    begin
@@ -264,6 +279,7 @@ TextWidth : byte;
        end; {with}
    end;
 
+   { Validate picks per line and update TextWidth. }
    Procedure Validate_PicksPerLine;
    begin
        With MenuDef do
@@ -285,6 +301,7 @@ TextWidth : byte;
        end; {with}
    end;  {Proc Validate_PicksPerLine}
 
+   { Update Fullwidth and FullWidth for GetDimensions. }
    Procedure Determine_X_Dimensions;
    {Checks to see if the menu will fit, if it won't it changes something!}
    begin
@@ -308,11 +325,12 @@ TextWidth : byte;
        end; {with}
    end; {Proc Determine_X_Dimensions}
 
+   { Update TopicLines and Boxlines for GetDimensions. }
    Procedure Determine_Y_Dimensions;
    var
-      BoxLines,
-      TopicLines,
-      FullDepth  : integer;
+      BoxLines,  { Box lines for Determine_Y_Dimensions }
+      TopicLines,  { Topic lines for Determine_Y_Dimensions }
+      FullDepth  : integer;  { Full depth for Determine_Y_Dimensions }
    begin
        With MenuDef do
        begin
@@ -375,6 +393,7 @@ TextWidth : byte;
        Determine_Y_Dimensions;
    end;   {proc GetDimensions}
 
+   { Write text using WriteAt. }
    Procedure Write_Text(Item:integer;Highlight:boolean);
    Var X,Y,A:integer;
        T : string;
@@ -412,6 +431,7 @@ TextWidth : byte;
        end;  {do}
    end;  {Proc Write_Text}
 
+   { Create menu using MkWin. }
    Procedure CreateMenu;
    var I : integer;
    begin
@@ -455,16 +475,17 @@ TextWidth : byte;
    end; {do}
    end; {Proc CreateMenu}
 
+   { Process keystrokes and update Selected. }
    Procedure Process_Keystrokes;
    var
-     Found,
-     Selected: Boolean;
-     ChT,
-     CHpk:char;
-     Oldchoice:integer;
+     Found,  { Found for Process_Keystrokes }
+     Selected: Boolean;  { Selected flag for Process_Keystrokes }
+     ChT,  { Character t for Process_Keystrokes }
+     CHpk:char;  { C hpk for Process_Keystrokes }
+     Oldchoice:integer;  { Oldchoice for Process_Keystrokes }
      I,
-     Ecode:integer;
-     ScanTop,ScanBot,Cx,Cy : byte;
+     Ecode:integer;  { Ecode for Process_Keystrokes }
+     ScanTop,ScanBot,Cx,Cy : byte;  { Scan top, scan bot, cx and cy for Process_Keystrokes }
    begin
        Selected := false;
        Found := false;

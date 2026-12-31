@@ -75,7 +75,7 @@ type
   {For accessing hi/lo words of a longint}
   LH =
     record
-      L, H : Word;
+      L, H : Word;  { +0x00 L and h in APMISC }
     end;
   StringPtr = ^String;
 {$ENDIF}
@@ -85,7 +85,7 @@ type
   {For accessing hi/lo words of a longint}
   LH =
     record
-      L, H : Word;
+      L, H : Word;  { +0x00 L and h in APMISC }
     end;
 
   {For internal date/time manipulations}
@@ -93,8 +93,8 @@ type
   Time = LongInt;
   DateTimeRec =
     record
-      D : Date;
-      T : Time;
+      D : Date;  { +0x00 D in APMISC }
+      T : Time;  { T in APMISC }
     end;
   DayType = (Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday);
 
@@ -633,7 +633,7 @@ const
   );
 
 var
-  Crc32TableOfs : Word;
+  Crc32TableOfs : Word;  { Crc32 table ofs in APMISC }
 
 function UpdateCrc32(CurByte : Byte; CurCrc : LongInt) : LongInt;
 {$IFNDEF VirtualPascal }
@@ -792,11 +792,13 @@ procedure IncPtr(var P; Size : Word);
 implementation
 
 {--- begin APMISC.PA1 (inlined: Exhume copies only .PAS/.INC/.OBJ) ---}
+{ Evaluate StatusStr using Code and ecOk. }
 function StatusStr(Code : Word) : String;
   {-Returns a one-line msg for Code}
 var
   S : String;
 
+  { Format an unsigned word as text. }
   function Word2Str(W : Word) : String;
   var
     S : String;
@@ -1100,6 +1102,7 @@ begin
 end;
 
 {$IFDEF VirtualPascal }
+{ Accumulate the CRC-32 across the supplied buffer. }
 function UpdateCrc32(CurByte : Byte; CurCrc : LongInt) : LongInt; ASSEMBLER;
   (* Model for assembly code below
   UpdateCrc32 := Crc32Table[Byte(CurCrc xor LongInt(CurByte))] xor
@@ -1123,8 +1126,8 @@ function UpdateCrc32(CurByte : Byte; CurCrc : LongInt) : LongInt; ASSEMBLER;
 
 {$IFDEF HeapDebug}
 var
-  HDebug : Text;
-  SaveExit : Pointer;
+  HDebug : Text;  { Text stream for UpdateCrc32 }
+  SaveExit : Pointer;  { Pointer to save exit storage }
 {$ENDIF}
 
 {$IFNDEF UseOPro}
@@ -1147,12 +1150,14 @@ const
   Digits : array[0..$F] of Char = '0123456789ABCDEF';
 {$ENDIF}
 
+  { Compute CheckSum + CurByte for the caller. }
   function UpdateChecksum(CurByte : Byte; CheckSum : Word) : Word;
     {-Returns an updated checksum}
   begin
     UpdateCheckSum := CheckSum + CurByte;
   end;
 
+  { Update CRC. }
   function UpdateCrc(CurByte : Byte; CurCrc : Word) : Word;
     {-Returns an updated CRC16}
   begin
@@ -1160,6 +1165,7 @@ const
                  (CurCrc shl 8) xor CurByte;
   end;
 
+  { Return CurCrc. }
   function UpdateCrcKermit(CurByte : Byte; CurCrc : Word) : Word;
     {-Returns an updated Crc16 (kermit style)}
   var
@@ -1177,6 +1183,7 @@ const
   end;
 
   {$IFDEF Standalone}
+  { Test the calendar year for a leap day. }
   function IsLeapYear(Year : Integer) : Boolean;
     {-Return True if Year is a leap year}
   begin
@@ -1184,6 +1191,7 @@ const
       ((Year mod 100 <> 0) or (Year mod 400 = 0));
   end;
 
+  { Advance the counter for DaysInMonth. }
   function DaysInMonth(Month, Year : Integer) : Integer;
     {-Return the number of days in the specified month of a given year}
   begin
@@ -1205,6 +1213,7 @@ const
     end;
   end;
 
+  { Validate the calendar date. }
   function ValidDate(Day, Month, Year : Integer) : Boolean;
     {-Verify that day, month, year is a valid date}
   begin
@@ -1224,6 +1233,7 @@ const
     end
   end;
 
+  { Advance the counter for DMYtoDate. }
   function DMYtoDate(Day, Month, Year : Integer) : Date;
     {-Convert from day, month, year to a julian date}
   begin
@@ -1254,6 +1264,7 @@ const
     end;
   end;
 
+  { Update Day and Month during DateToDMY. }
   procedure DateToDMY(Julian : Date; var Day, Month, Year : Integer);
     {-Convert from a julian date to month, day, year}
   var
@@ -1291,10 +1302,11 @@ const
     end;
   end;
 
+  { Update DTTemp and DT1 during DateTimeDiff. }
   procedure DateTimeDiff(DT1, DT2 : DateTimeRec; var Days : Word; var Secs : LongInt);
     {-Return the difference in days and seconds between two points in time}
   var
-    DTTemp : DateTimeRec;
+    DTTemp : DateTimeRec;  { Working DateTimeRec record }
   begin
     {swap if DT1 later than DT2}
     if (DT1.D > DT2.D) or ((DT1.D = DT2.D) and (DT1.T > DT2.T)) then begin
@@ -1315,6 +1327,7 @@ const
     Secs := DT2.T-DT1.T;
   end;
 
+  { Update Hours and Minutes during TimeToHMS. }
   procedure TimeToHMS(T : Time; var Hours, Minutes, Seconds : Byte);
     {-Convert a Time variable to Hours, Minutes, Seconds}
   begin
@@ -1332,6 +1345,7 @@ const
     end;
   end;
 
+  { Compute T mod SecondsInDay for the caller. }
   function HMStoTime(Hours, Minutes, Seconds : Byte) : Time;
     {-Convert Hours, Minutes, Seconds to a Time variable}
   var
@@ -1342,6 +1356,7 @@ const
     HMStoTime := T mod SecondsInDay;
   end;
 
+  { Update DT2 and Secs during IncDateTime. }
   procedure IncDateTime(var DT1, DT2 : DateTimeRec; Days : Integer; Secs : LongInt);
     {-Increment (or decrement) DT1 by the specified number of days and seconds
       and put the result in DT2}
@@ -1380,10 +1395,11 @@ const
     end;
   end;
 
+{ Return par1. }
 Function StUpCase (S: String): String;
 Var
   i: Byte;
-  par1: String;
+  par1: String;  { Par1 for StUpCase }
 
 Begin
   par1 := S;
@@ -1391,11 +1407,12 @@ Begin
   StUpCase := par1;
 End;
 
+  { Use Move for PadCh. }
   function PadCh(S : string; Ch : Char; Len : Byte) : string;
     {-Return a string right-padded to length Len with Ch}
   var
     O : string;
-    SLen : Byte absolute S;
+    SLen : Byte absolute S;  { S length for PadCh }
   begin
     if Length(S) >= Len then
       PadCh := S
@@ -1408,6 +1425,7 @@ End;
     end;
   end;
 
+  { Format the integer as hexadecimal. }
   function HexW(W : Word) : string;
     {-Return hex string for word}
   begin
@@ -1418,6 +1436,7 @@ End;
     HexW[4] := Digits[lo(W) and $F];
   end;
 
+  { Format a long integer as hexadecimal. }
   function HexL(L : LongInt) : string;
     {-Return hex string for LongInt}
   begin
@@ -1425,6 +1444,7 @@ End;
       HexL := HexW(H)+HexW(L);
   end;
 
+  { Add back slash. }
   function AddBackSlash(DirName : string) : string;
     {-Add a default backslash to a directory name}
   begin
@@ -1434,6 +1454,7 @@ End;
       AddBackSlash := DirName+'\';
   end;
 
+  { Decrease the counter for JustPathname. }
   function JustPathname(PathName : string) : string;
     {-Return just the drive:directory portion of a pathname}
   var
@@ -1462,6 +1483,7 @@ End;
       JustPathname := Copy(PathName, 1, I);
   end;
 
+  { Check HasExtension for the caller and update DotPos. }
   function HasExtension(Name : string; var DotPos : Word) : Boolean;
     {-Return whether and position of extension separator dot in a pathname}
   var
@@ -1474,10 +1496,11 @@ End;
     HasExtension := (DotPos > 0) and (Pos('\', Copy(Name, Succ(DotPos), 64)) = 0);
   end;
 
+  { Supply a filename extension when one is absent. }
   function DefaultExtension(Name : string; Ext : ExtStr) : string;
     {-Return a pathname with the specified extension attached}
   var
-    DotPos : Word;
+    DotPos : Word;  { Dot position for DefaultExtension }
   begin
     if HasExtension(Name, DotPos) then
       DefaultExtension := Name
@@ -1488,6 +1511,7 @@ End;
   end;
 
 {$IFDEF VirtualPascal }
+  { Locate the matching byte sequence in the buffer. }
   function Search {(const Buffer; BufLength : Word;
                   const Match; MatLength : Word) : Word}; ASSEMBLER;
     ASM
@@ -1533,6 +1557,7 @@ End;
      MatLength is length of string to match. Returns number of bytes searched
      to find Match, $FFFF if not found.}
 {$ELSE - Borland Pascal }
+  { Locate the matching byte sequence in the buffer. }
   function Search(var Buffer; BufLength : Word;
                   var Match; MatLength : Word) : Word;
    {-Search through Buffer for Match. BufLength is length of range to search.
@@ -1592,16 +1617,18 @@ End;
   type
     ByteArray = array[1..65521] of Byte;
     OS = record
-      O : Word;
-      S : Word;
+      O : Word;  { +0x00 O in OS }
+      S : Word;  { S in OS }
     end;
 
+  { Format a pointer as hexadecimal. }
   function HexPtr(P : Pointer) : string;
     {-Return hex string for pointer}
   begin
     HexPtr := HexW(OS(P).S)+':'+HexW(OS(P).O);                         {!!.01}
   end;
 
+  { Update ExitProc during DebugExit. }
   procedure DebugExit;
     {-Exit procedure to close the debug file}
   begin
@@ -1612,10 +1639,11 @@ End;
     Close(HDebug);
   end;
 
+  { Log error using HEAPERR.RPT. }
   procedure LogError(P : Pointer; Size : LongInt; Bound : Word);
     {-Log memory overwrite errors}
   var
-    F : Text;
+    F : Text;  { Text stream for LogError }
   begin
     Assign(F, 'HEAPERR.RPT');
     if ExistFile('HEAPERR.RPT') then
@@ -1634,10 +1662,11 @@ End;
   end;
   {$ENDIF}
 
+  { Retrieve mem check using GetMem. }
   function GetMemCheck(var P; Bytes : Word) : Boolean;
     {-Allocate heap space, returning true if successful}
   var
-    Pt : Pointer absolute P;
+    Pt : Pointer absolute P;  { Pt for GetMemCheck }
     {$IFDEF HeapDebug}
     X : Pointer;
     {$ENDIF}
@@ -1671,13 +1700,14 @@ End;
     {$ENDIF}
   end;
 
+  { Free mem check using LogError. }
   procedure FreeMemCheck(var P; Bytes : Word);
     {-Deallocate heap space}
   var
-    Pt : Pointer absolute P;
+    Pt : Pointer absolute P;  { Pt for FreeMemCheck }
     {$IFDEF HeapDebug}
     X : Pointer;
-    Found : Boolean;
+    Found : Boolean;  { Indicates a matching entry }
     I : Word;
     {$ENDIF}
   begin
@@ -1721,6 +1751,7 @@ End;
     {$ENDIF}
   end;
 
+  { Decrease the counter for JustFilename. }
   function JustFilename(PathName : string) : string;
     {-Return just the filename of a pathname}
   const
@@ -1736,21 +1767,23 @@ End;
   end;
 
 {$IFDEF VirtualPascal }
+  { Check for the file on disk. }
   FUNCTION ExistFile(FName : STRING) : BOOLEAN;
     VAR
-      FS3 : FileStatus3;
-      N   : ARRAY[0..255] OF CHAR;
+      FS3 : FileStatus3;  { Fs3 for ExistFile }
+      N   : ARRAY[0..255] OF CHAR;  { N table for ExistFile }
 
     BEGIN
       ExistFile:=(DosQueryPathInfo(StrPCopy(N,FName),FIL_STANDARD,FS3,
       SizeOf(FileStatus3))=NO_ERROR) AND (FS3.AttrFile AND $00000018=$00000000)
     END;
 {$ELSE - Borland Pascal }
+  { Check for the file on disk. }
   function ExistFile(FName : string) : Boolean;
     {-Return true if file is found}
   var
-    FLen : Byte absolute FName;
-    Regs : Registers;
+    FLen : Byte absolute FName;  { Index into FName }
+    Regs : Registers;  { Regs for ExistFile }
   begin
     {check for empty string}
     if Length(FName) = 0 then
@@ -1767,11 +1800,12 @@ End;
   end;
 {$ENDIF - Borland/Virtual Pascal }
 
+  { Allocate heap space for a copy of the string. }
   function StringToHeap(S : string) : StringPtr;
     {-Allocate space for s and return pointer}
   var
     L : Word;
-    P : Pointer;
+    P : Pointer;  { Pointer to p storage }
   begin
     L := Succ(Word(Length(S)));
     if MaxAvail < L then
@@ -1783,6 +1817,7 @@ End;
     end;
   end;
 
+  { Release the heap string. }
   procedure DisposeString(P : StringPtr);
     {-Deallocate space for string at p}
   begin
@@ -1791,6 +1826,7 @@ End;
   end;
 
   {$F+}
+  { Evaluate HeapFunc using Size. }
   function HeapFunc(Size : Word) : Integer;
     {-Return nil pointer if insufficient memory}
   begin
@@ -1805,19 +1841,21 @@ End;
   {$ENDIF}
 
   {$IFDEF DPMI}
+  { Test whether Pt <> nil. }
   function GlobalAllocCheck(var P; Flags : Word; Size : LongInt) : Boolean;
     {-Allocate memory under DPMI, returning True if successful}
   var
-    Pt : Pointer absolute P;
+    Pt : Pointer absolute P;  { Result of GlobalAllocPtr }
   begin
      Pt := GlobalAllocPtr(Flags, Size);
      GlobalAllocCheck := Pt <> nil;
    end;
 
+  { Handle GlobalFreeCheck using GlobalFreePtr. }
   procedure GlobalFreeCheck(var P);
     {-Free memory under DPMI}
   var
-    Pt : Pointer absolute P;
+    Pt : Pointer absolute P;  { Pt for GlobalFreeCheck }
   begin
     if Pt <> nil then begin
       if GlobalFreePtr(Pt) <> 0 then ;
@@ -1826,6 +1864,7 @@ End;
   end;
   {$ENDIF}
 
+  { Check range. }
   function CheckRange(Value, Low, High : Word) : Boolean;
     {-Range check Value}
   begin
@@ -1835,21 +1874,25 @@ End;
       CheckRange := True;
   end;
 
+  { Return AsyncStatus. }
   function GetAsyncStatus : Word;
   begin
     GetAsyncStatus := AsyncStatus;
   end;
 
+  { Set async status. }
   procedure SetAsyncStatus(Status : Word);
   begin
     AsyncStatus := Status;
   end;
 
+  { Return ArchiveStatus. }
   function GetArchiveStatus : Word;
   begin
     GetArchiveStatus := ArchiveStatus;
   end;
 
+  { Set archive status. }
   procedure SetArchiveStatus(Status : Word);
   begin
     ArchiveStatus := Status;

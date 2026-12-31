@@ -9,11 +9,11 @@ interface
 uses Overlay;
 
 var
-  OvrFlag1     : boolean;
-  OvrFlag2     : boolean;
-  OvrStartSize : LongInt;
-  OvrFinalSize : LongInt;
-  OvrReserved  : Word;
+  OvrFlag1     : boolean;  { Ovr flag1 flag }
+  OvrFlag2     : boolean;  { Ovr flag2 flag }
+  OvrStartSize : LongInt;  { Ovr start size in INITOVR }
+  OvrFinalSize : LongInt;  { Ovr final size in INITOVR }
+  OvrReserved  : Word;  { Ovr reserved in INITOVR }
 
 implementation
 

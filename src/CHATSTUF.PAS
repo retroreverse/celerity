@@ -1,3 +1,4 @@
+{ Operator chat and DOS shell commands. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit CHATSTUF;
 {Sysop chat. The single-window editor follows Forum CHATSTUF.PAS.}
@@ -14,20 +15,22 @@ uses Crt, Vars, UTILLAUN, USERRET, SUBS1, WINDOWS, GENSUBS, LANGTEXT, TERMIO, MO
 
 type ChatLine = String[80];
 
+{ Update Quit and OutputLineCount during SimpleChat. }
 procedure SimpleChat;
 var
   K: Char;
-  Reserved: array[1..3] of Byte;
-  Quit, FromKeyboard: Boolean;
-  ReservedByte: Byte;
-  LineBuffer: ChatLine;
-  L: Byte absolute LineBuffer;
-  Key: ChatKey;
+  Reserved: array[1..3] of Byte;  { Reserved storage }
+  Quit, FromKeyboard: Boolean;  { Quit and from keyboard flag for SimpleChat }
+  ReservedByte: Byte;  { Reserved storage }
+  LineBuffer: ChatLine;  { Line buffer for SimpleChat }
+  L: Byte absolute LineBuffer;  { L for SimpleChat }
+  Key: ChatKey;  { Key for SimpleChat }
 
+  { Update Wrapped and WrapLength for SimpleChat. }
   procedure WordWrap;
   var
-    I, WrapLength: Integer;
-    Wrapped: ChatLine;
+    I, WrapLength: Integer;  { I and wrap length for WordWrap }
+    Wrapped: ChatLine;  { Wrapped for WordWrap }
   begin
     Wrapped:='';
     I:=80;
@@ -46,6 +49,7 @@ var
     LineBuffer:=Wrapped
   end;
 
+  { Write output for SimpleChat. }
   procedure TypedChar(C: Char);
   begin
     L:=L+1;
@@ -116,21 +120,23 @@ begin
   until Quit or hungupon
 end;
 
+{ Update Quit and SysopRow during SplitChat. }
 procedure SplitChat;
 var
   K: Char;
-  Reserved: array[1..3] of Byte;
-  Quit, FromKeyboard: Boolean;
-  ReservedByte: Byte;
-  SysopLines, CallerLines: array[0..2] of ChatLine;
-  SysopColumn, CallerColumn, SysopRow, CallerRow: Byte;
-  Key: ChatKey;
+  Reserved: array[1..3] of Byte;  { Reserved storage }
+  Quit, FromKeyboard: Boolean;  { Quit and from keyboard flag for SplitChat }
+  ReservedByte: Byte;  { Reserved storage }
+  SysopLines, CallerLines: array[0..2] of ChatLine;  { Sysop lines and caller lines table for SplitChat }
+  SysopColumn, CallerColumn, SysopRow, CallerRow: Byte;  { Sysop column, caller column, sysop row and caller row for SplitChat }
+  Key: ChatKey;  { Key for SplitChat }
 
+  { Update Wrapped and Line for SplitChat. }
   procedure WordWrap(SysopSide: Boolean);
   var
-    I, WrapLength: Integer;
-    Wrapped: ChatLine;
-    Line: ChatLine;
+    I, WrapLength: Integer;  { I and wrap length for WordWrap }
+    Wrapped: ChatLine;  { Wrapped for WordWrap }
+    Line: ChatLine;  { Line for WordWrap }
   begin
     Wrapped:='';
     if SysopSide then Line:=SysopLines[2] else Line:=CallerLines[2];
@@ -158,6 +164,7 @@ var
     end
   end;
 
+  { Advance the counter for SplitChat. }
   procedure TypedChar(C: Char; SysopSide: Boolean);
   begin
     if SysopSide then begin
@@ -179,10 +186,11 @@ var
     end
   end;
 
+  { Clear pane using ansigotoxy. }
   procedure ClearPane(SysopSide: Boolean);
   var
     Row: Byte;
-    Reserved: array[1..257] of Byte;
+    Reserved: array[1..257] of Byte;  { Reserved storage }
   begin
     if SysopSide then
       for Row:=2 to 11 do begin
@@ -199,6 +207,7 @@ var
       timestr(now),OnlineName,RegisteredSysop))
   end;
 
+  { Scroll pane and update SysopRow. }
   procedure ScrollPane(SysopSide: Boolean);
   begin
     if SysopSide then begin
@@ -301,10 +310,11 @@ begin
   until Quit or (not LocalCall and not Carrier)
 end;
 
+{ Update SavedMinutes and SavedParam during SysopChat. }
 procedure SysopChat;
 var
-  SavedMinutes, SavedOutputMarker: LongInt;
-  SavedParam: String;
+  SavedMinutes, SavedOutputMarker: LongInt;  { Saved minutes and saved output marker for SysopChat }
+  SavedParam: String;  { Saved param for SysopChat }
 begin
   SavedMinutes:=TimeLeft;
   SavedParam:=Params[1];

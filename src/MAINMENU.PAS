@@ -30,14 +30,16 @@ implementation
 uses Records, Subs1, SysAvail, GenSubs, LangText, MsgIO, Callog, TitlePg,
      UserRet, Protocol, DirTTT5, Crt, Dos, SysLog, ApUart, Modem;
 
+{ Show auto message using printfile. }
 procedure ShowAutoMsg;
 begin
   printfile(Setup.Data_Dir+'auto.msg')
 end;
 
+{ Write auto message and update Source. }
 procedure WriteAutoMsg;
-var Source: String;
-    Copied: Boolean;
+var Source: String;  { Source from EditMessageFile }
+    Copied: Boolean;  { Copied from copyfile }
 begin
   if CurrentUser.Level>=Setup.AutoMsgLvl then begin
     Write(Txt(2910));
@@ -48,9 +50,10 @@ begin
   end
 end;
 
+{ Update DTTT.AllowCD and LastInput during UploadAutoMsg. }
 procedure UploadAutoMsg;
-var Reserved: Word;
-    RetCode: Integer;
+var Reserved: Word;  { Reserved storage }
+    RetCode: Integer;  { Ret code for UploadAutoMsg }
 begin
   if CurrentUser.Level>=Setup.AutoMsgLvl then begin
     if not LocalCall then begin
@@ -64,9 +67,10 @@ begin
   end
 end;
 
+{ Call printfile and disconnect from offtcs. }
 procedure offtcs;
 var I: Byte;
-    Reserved: array[1..164] of Byte;
+    Reserved: array[1..164] of Byte;  { Reserved storage }
 begin
   Write(Txt2(2920,Setup.LongName,Setup.ShortName));
   InputLimit:=1;
@@ -79,9 +83,10 @@ begin
   end else Write(Txt(2928))
 end;
 
+{ List users and update Line. }
 procedure listusers;
-var I, First, Last, Line, Reserved: Integer;
-    U: UserRec;
+var I, First, Last, Line, Reserved: Integer;  { I, first, last, line and reserved for listusers }
+    U: UserRec;  { Data read from UFile }
 begin
   if CurrentUser.Level<Setup.ListUserLvl then Exit;
   Write(Txt(2940));
@@ -116,6 +121,7 @@ begin
   Write(Txt(2948))
 end;
 
+{ Remove the error log. }
 procedure delerrlog;
 begin
   Write(Txt(2950));
@@ -125,6 +131,7 @@ begin
   Write(Txt(2952))
 end;
 
+{ Read errlog using Error.log. }
 procedure readerrlog;
 begin
   if exist(Setup.Node_Dir+'Error.log') then printfile(Setup.Node_Dir+'Error.log')
@@ -132,22 +139,25 @@ begin
   delerrlog
 end;
 
+{ Update LastTime and Position during viewsyslog. }
 procedure viewsyslog;
 label Finished, NextGroup;
 
-var Position: Integer;
-    Status: Word;
-    Entry: LogRec;
-    EndOfGroup: Boolean;
-    NextPosition: Integer;
-    F: File of LogRec;
-    LastTime: String;
+var Position: Integer;  { Record position for F }
+    Status: Word;  { Status from ResetFile }
+    Entry: LogRec;  { Data read from F }
+    EndOfGroup: Boolean;  { End of group flag for viewsyslog }
+    NextPosition: Integer;  { Next position for viewsyslog }
+    F: File of LogRec;  { File opened using Setup.Data_Dir }
+    LastTime: String;  { Last time for viewsyslog }
 
+  { Check IsGroupStart for the caller. }
   function IsGroupStart: Boolean;
   begin
     IsGroupStart:=(Entry.Menu=0) and (Entry.Subcommand in [0])
   end;
 
+  { Find group start and update Position. }
   procedure FindGroupStart;
   begin
     while Position<>0 do begin
@@ -159,10 +169,11 @@ var Position: Integer;
     Position:=-1
   end;
 
+  { Show log entry and update Text. }
   procedure ShowLogEntry(First: Boolean);
-  var Text: String[80];
-      Marker: Integer;
-      TimeText: String;
+  var Text: String[80];  { Text from LogText }
+      Marker: Integer;  { Marker for ShowLogEntry }
+      TimeText: String;  { Time text from timestr }
   begin
     Text:=LogText(Entry.Menu,Entry.Subcommand);
     Marker:=Pos('%',Text);
@@ -242,11 +253,12 @@ NextGroup:
 Finished:
 end;
 
+{ Show history using HISTORY.DAT. }
 procedure ShowHistory;
-var First, I: Integer;
-    Status: Word;
-    F: File of SystemHistoryRec;
-    History: SystemHistoryRec;
+var First, I: Integer;  { First and i for ShowHistory }
+    Status: Word;  { Status from ResetFile }
+    F: File of SystemHistoryRec;  { File opened using Setup.Data_Dir }
+    History: SystemHistoryRec;  { Data read from F }
 begin
   if CurrentUser.Level<Setup.SysHistLvl then Exit;
   Write(Txt(2970));
@@ -280,6 +292,7 @@ begin
   Writeln
 end;
 
+{ Show systemstatus. }
 procedure showsystemstatus;
 begin
   Reset(UFile);
@@ -290,8 +303,9 @@ begin
   Write(Txt(1474))
 end;
 
+{ Set calls and update Status.TotalCalls. }
 procedure SetCalls;
-var Status: SystemCallsRec;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
 begin
   if not issysop(4) then Exit;
   if not ReadStatus(Status,0) then Exit;
@@ -300,8 +314,9 @@ begin
   WriteStatus(Status,0)
 end;
 
+{ Set days up and update Status.TotalDaysUp. }
 procedure SetDaysUp;
-var Status: SystemCallsRec;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
 begin
   if not ReadStatus(Status,0) then Exit;
   if not issysop(4) then Exit;
@@ -312,6 +327,7 @@ begin
   end
 end;
 
+{ Call Truncate from TruncUsers. }
 procedure TruncUsers;
 begin
   if not issysop(4) then Exit;
@@ -325,10 +341,11 @@ begin
   close(UFile)
 end;
 
+{ Set time and update Minutes. }
 procedure settime;
-var Minutes: Integer;
-    R: Registers;
-    DT: DateTime;
+var Minutes: Integer;  { Minutes for settime }
+    R: Registers;  { R for settime }
+    DT: DateTime;  { Dt for settime }
 begin
   if not issysop(4) then Exit;
   Write(Txt2(2990,timestr(now),datestr(now)));
@@ -359,8 +376,9 @@ begin
   Write(Txt2(2990,timestr(now),datestr(now)))
 end;
 
+{ Update DriveText and TotalText during DriveLine. }
 procedure DriveLine(Drive: Byte; Total, Used, Free: Real);
-var DriveText, TotalText, UsedText, FreeText: String[15];
+var DriveText, TotalText, UsedText, FreeText: String[15];  { Drive text, total text, used text and free text for DriveLine }
 begin
   DriveText:='???';
   TotalText:='???';
@@ -377,18 +395,19 @@ begin
   Write(Txt5(2753,DriveText,TotalText,UsedText,FreeText,''))
 end;
 
+{ Access cheat.dat. }
 procedure diskcalcs;
 type DiskEntry = record
-       Total, Used: Real
+       Total, Used: Real  { +0x00 Total and used in DiskEntry }
      end;
 var I: Integer;
-    Search: SearchRec;
-    Total, Used, Free, GrandTotal, GrandUsed, GrandFree: Real;
-    Drives: array[2..24] of DiskEntry;
-    Reserved: LongInt;
-    F: Text;
-    Line: String[80];
-    Drive: Byte;
+    Search: SearchRec;  { Working SearchRec record }
+    Total, Used, Free, GrandTotal, GrandUsed, GrandFree: Real;  { Total through grand free for diskcalcs }
+    Drives: array[2..24] of DiskEntry;  { Drives table for diskcalcs }
+    Reserved: LongInt;  { Reserved storage }
+    F: Text;  { File opened using Setup.Main_Dir }
+    Line: String[80];  { Line for diskcalcs }
+    Drive: Byte;  { Drive for diskcalcs }
     Unused: Real;
 begin
   if CurrentUser.Level<Setup.SyStatLvl then Exit;
@@ -436,12 +455,13 @@ begin
   Write(Txt(2762))
 end;
 
+{ Update StatusRead and CallsPerDay during SystemInfo. }
 procedure SystemInfo;
-var Status: SystemCallsRec;
-    History: SystemHistoryRec;
-    BaseAddress, Error: Integer;
-    CallsPerDay: Real;
-    StatusRead: Boolean;
+var Status: SystemCallsRec;  { Working SystemCallsRec record }
+    History: SystemHistoryRec;  { Working SystemHistoryRec record }
+    BaseAddress, Error: Integer;  { Base address and error for SystemInfo }
+    CallsPerDay: Real;  { Calls per day for SystemInfo }
+    StatusRead: Boolean;  { Status read from ReadStatus }
 begin
   StatusRead:=ReadStatus(Status,0);
   ReadHistory(History);

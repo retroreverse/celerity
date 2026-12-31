@@ -35,18 +35,22 @@ implementation
 
 uses Dos, Vars, SUBS1, MAINCORE, LANGTEXT, WinTTT5;
 
+{ Return CompareExpanded after calling ExpandName. }
 function DosNameMatches(Left, Right: DosName): Boolean;
 var
-  ExpandedLeft, ExpandedRight: DosName;
+  ExpandedLeft, ExpandedRight: DosName;  { Expanded left and expanded right for DosNameMatches }
 
+  { Expand name and update Position. }
   procedure ExpandName(Source: DosName; var Expanded: DosName);
-  var Position: Integer;
+  var Position: Integer;  { Position for ExpandName }
 
+    { Update Expanded for ExpandName. }
     procedure Pad(Ch: Char; Limit: Integer);
     begin
       while Length(Expanded)<Limit do Expanded:=Expanded+Ch
     end;
 
+    { Read part and update Position. }
     procedure ReadPart(Limit: Integer);
     var Ch: Char;
     begin
@@ -69,6 +73,7 @@ var
     ReadPart(11)
   end;
 
+  { Evaluate CompareExpanded using ExpandedLeft and ExpandedRight. }
   function CompareExpanded: Boolean;
   var I: Integer;
   begin
@@ -85,57 +90,66 @@ begin
   DosNameMatches:=CompareExpanded
 end;
 
+{ List arc using swapexecute. }
 procedure ListArc(FileName: ArchiveName);
-var Reserved: String;
+var Reserved: String;  { Reserved storage }
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.Arc_Path+' -v '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List pak using swapexecute. }
 procedure ListPak(FileName: ArchiveName);
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.Pak_Path+' v '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List lha using swapexecute. }
 procedure ListLha(FileName: ArchiveName);
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.Lha_Path+' l '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List arj using swapexecute. }
 procedure ListArj(FileName: ArchiveName);
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.Arj_Path+' l '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List zoo using swapexecute. }
 procedure ListZoo(FileName: ArchiveName);
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.Zoo_Path+' l '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List ddd. }
 procedure ListDdd(FileName: ArchiveName);
 begin
   Write(Txt(3782))
 end;
 
+{ List td0. }
 procedure ListTd0(FileName: ArchiveName);
 begin
   Write(Txt(3784))
 end;
 
+{ List zip using swapexecute. }
 procedure ListZip(FileName: ArchiveName);
 begin
   swapexecute(GetEnv('COMSPEC'),'/C '+Setup.PKUnzip_Path+' -v '+FileName+' >'+Setup.Node_Dir+'FILE.LST',0);
   printfile(Setup.Node_Dir+'FILE.LST')
 end;
 
+{ List archive and update Position. }
 procedure ListArchive(FileName: ArchiveName);
 var
-  Position: Byte;
-  Extension: String[3];
+  Position: Byte;  { Position for ListArchive }
+  Extension: String[3];  { Extension from UpString }
 begin
   killfile(Setup.Node_Dir+'FILE.LST');
   Position:=Pos('.',FileName);
@@ -153,8 +167,9 @@ begin
   else if Extension='TXT' then printfile(FileName)
 end;
 
+{ Extract zip and update Error. }
 procedure ExtractZip(Mask, FileName, Destination: UpStr);
-var Error: Integer;
+var Error: Integer;  { Error status }
 begin
   SaveScreen(1);
   swapexecute(Setup.PKUnzip_Path,' -o '+FileName+' '+Mask+' '+Destination,0);
@@ -163,6 +178,7 @@ begin
   DisposeScreen(1)
 end;
 
+{ Extract arj using SaveScreen. }
 procedure ExtractArj(Mask, FileName, Destination: UpStr);
 begin
   SaveScreen(1);
@@ -171,8 +187,9 @@ begin
   DisposeScreen(1)
 end;
 
+{ Extract arc using SaveScreen. }
 procedure ExtractArc(Mask, FileName, Destination: UpStr);
-var Reserved: array[1..84] of Byte;
+var Reserved: array[1..84] of Byte;  { Reserved storage }
 begin
   SaveScreen(1);
   swapexecute(Setup.Unarc_Path,' '+FileName+' '+Mask+' '+Destination,0);
@@ -180,8 +197,9 @@ begin
   DisposeScreen(1)
 end;
 
+{ Extract pak using SaveScreen. }
 procedure ExtractPak(Mask, FileName, Destination: UpStr);
-var Reserved: array[1..2] of Byte;
+var Reserved: array[1..2] of Byte;  { Reserved storage }
 begin
   SaveScreen(1);
   swapexecute(Setup.Pak_Path,' e '+FileName+' '+Mask,0);
@@ -189,8 +207,9 @@ begin
   DisposeScreen(1)
 end;
 
+{ Extract lha using SaveScreen. }
 procedure ExtractLha(Mask, FileName, Destination: UpStr);
-var Reserved: array[1..2] of Byte;
+var Reserved: array[1..2] of Byte;  { Reserved storage }
 begin
   SaveScreen(1);
   swapexecute(Setup.Lha_Path,' e '+FileName+' '+Destination+' '+Mask+' -m',0);
@@ -198,16 +217,18 @@ begin
   DisposeScreen(1)
 end;
 
+{ Extract zoo. }
 procedure ExtractZoo(Mask, FileName, Destination: UpStr);
-var Reserved: array[1..2] of Byte;
+var Reserved: array[1..2] of Byte;  { Reserved storage }
 begin
   Write(Txt(3786))
 end;
 
+{ Extract archive and update Position. }
 procedure ExtractArchive(Mask, FileName, Destination: UpStr);
 var
-  Extension: DosName;
-  Position: Integer;
+  Extension: DosName;  { File name suffix }
+  Position: Integer;  { Position for ExtractArchive }
 begin
   Position:=Pos('.',FileName);
   if (Pos('-',FileName)>Position) or (FileName[1]='-') or (FileName[1]='/') then begin
@@ -225,8 +246,9 @@ begin
   else if Extension='ARJ' then ExtractArj(Mask,FileName,Destination)
 end;
 
+{ Create zip using SaveScreen. }
 procedure CreateZip(FileName, FileMask: UpStr);
-var Reserved: array[1..46] of Byte;
+var Reserved: array[1..46] of Byte;  { Reserved storage }
 begin
   SaveScreen(1);
   swapexecute(Setup.PKZip_Path,' '+FileName+' '+FileMask+' -ex',0);
@@ -234,8 +256,9 @@ begin
   DisposeScreen(1)
 end;
 
+{ Update Directory and Position during SplitArchivePath. }
 procedure SplitArchivePath(Path: ArchiveName; var Directory: ArchiveName; var FileName: DosName);
-var Position: Integer;
+var Position: Integer;  { Position for SplitArchivePath }
 begin
   Directory:='';
   repeat
@@ -248,6 +271,7 @@ begin
   FileName:=Path
 end;
 
+{ Return the result of baudinmask. }
 function DownloadBaudAllowed: Boolean;
 begin
   DownloadBaudAllowed:=baudinmask(StatusBaud,Setup.DownloadRates)

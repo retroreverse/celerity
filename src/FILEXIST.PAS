@@ -1,3 +1,4 @@
+{ File existence test. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILEXIST;
 
@@ -9,9 +10,10 @@ function Exist(FN : PathStr) : boolean;
 
 implementation
 
+{ Check whether the named file exists. }
 function Exist(FN : PathStr) : boolean;
-var F    : file;
-    Attr : word;
+var F    : file;  { File opened using FN }
+    Attr : word;  { Attribute for Exist }
 begin
     Assign(F,FN);
     GetFAttr(F,Attr);

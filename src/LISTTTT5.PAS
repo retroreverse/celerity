@@ -58,12 +58,12 @@ Type
                end;
 
 Var
-   LTTT    : L_Display;
-   L_Picks : Choices;
-   L_Char  : Char;
-   L_Pick  : Byte;
+   LTTT    : L_Display;  { Lttt in LISTTTT5 }
+   L_Picks : Choices;  { L picks in LISTTTT5 }
+   L_Char  : Char;  { L character in LISTTTT5 }
+   L_Pick  : Byte;  { L pick in LISTTTT5 }
    {$IFNDEF VER50}
-   L_UserHook  : pointer;
+   L_UserHook  : pointer;  { Pointer to l user hook storage }
    {$ENDIF}
 
 Procedure Default_Settings;
@@ -76,6 +76,7 @@ const
 
   {$IFDEF VER50}
   {$F+}
+  { Leave the caller state unchanged in this empty hook. }
   Procedure No_Hook(var Ch: char; HiPick :byte);
   {}
   begin
@@ -83,6 +84,7 @@ const
   {$F-}
   {$ENDIF}
 
+  { Update AlloWEsc and LeftSide during Default_Settings. }
   Procedure Default_Settings;
   begin
       with LTTT do
@@ -129,29 +131,32 @@ const
   end;  {Default_Settings}
 
   {$IFNDEF VER50}
+   { Handle CallFromListUserHook using L_UserHook. }
    Procedure CallFromListUserHook(var Ch:char;Hipick:byte);
              Inline($FF/$1E/L_UserHook);
   {$ENDIF}
 
+ { Show list and update Finished. }
  Procedure Show_List(var StrArray;StrLength:Byte;TotalPicks:byte);
  {}
  var
-   X1,Y1,X2,Y2 : byte;
-   ListWidth   : byte;
-   ListLines   : byte;
-   TopPick     : byte;
-   HiPick      : byte;
-   Selected    : Choices;
-   Finished    : boolean;
-   Scrolling   : boolean;
-   ChL         : char;
+   X1,Y1,X2,Y2 : byte;  { X1, y1, x2 and y2 for Show_List }
+   ListWidth   : byte;  { List width for Show_List }
+   ListLines   : byte;  { List lines for Show_List }
+   TopPick     : byte;  { Top pick for Show_List }
+   HiPick      : byte;  { Index into Selected }
+   Selected    : Choices;  { Selected for Show_List }
+   Finished    : boolean;  { Finished flag for Show_List }
+   Scrolling   : boolean;  { Scrolling flag for Show_List }
+   ChL         : char;  { Character l for Show_List }
 
+         { Return TempStr. }
          Function TopicStr(StrNo:byte): StrScreen;
          {searches through string array and returns the string}
          var
            W : word;
-           TempStr : String;
-           ArrayOffset: word;
+           TempStr : String;  { Temporary string for TopicStr }
+           ArrayOffset: word;  { Array offset from Ofs }
          begin
              W := pred(StrNo) * succ(StrLength);
              ArrayOffset := Ofs(StrArray) + W;
@@ -160,11 +165,12 @@ const
              TopicStr := TempStr;
          end; {of func TopicStr}
 
+         { Write topic and update Tick. }
          Procedure Write_Topic(TopicNo:word;Hilight:boolean);
          {}
          var
            A, Y : byte;
-           Tick : char;
+           Tick : char;  { Tick for Write_Topic }
          begin
              Y := Succ(Y1) + TopicNo - TopPick;
              If Selected[TopicNo] then
@@ -181,6 +187,7 @@ const
                           ' '+Tick+' '+padleft(TopicStr(TopicNo),ListWidth,' ')+' ');
          end; {of proc Write_Topic}
 
+         { Update ListWidth for Show_List. }
          Procedure Compute_Topic_Width;
          {}
          var
@@ -197,6 +204,7 @@ const
              Inc(ListWidth);  {add one char space to right}
          end; {of proc Compute_Topic_Width}
 
+         { Update ListWidth and ListLines for Show_List. }
          Procedure Compute_Coords;
          {determines the X Y coords of the list box}
          begin
@@ -250,6 +258,7 @@ const
              end;  {with LTTT}
          end; {of proc Compute_Coords}
 
+         { Draw list box using Box. }
          Procedure Draw_List_Box;
          {}
          begin
@@ -260,6 +269,7 @@ const
              end; {with}
          end; {of proc Draw_List_Box}
 
+         { Set parameters and update TopPick. }
          Procedure Set_Parameters;
          {}
          var I : integer;
@@ -270,9 +280,10 @@ const
              HiPick := 1;
          end; {of proc Set_Parameters}
 
+         { Display more using Fastwrite. }
          Procedure Display_More;
          {}
-         var A : byte;
+         var A : byte;  { Result of attr }
          begin
              If Scrolling then
              begin
@@ -288,6 +299,7 @@ const
              end;
          end; {of proc Display_More}
 
+         { Display all topics using Write_Topic. }
          Procedure Display_All_Topics;
          {}
          var  I : Integer;

@@ -1,3 +1,4 @@
+{ User account editing. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit USEREDIT;
 
@@ -33,14 +34,14 @@ uses Crt, Vars, GENSUBS, MAINCORE, TERMIO, SUBS1, USERRET, LANGTEXT, NEWUSER, CA
 
 type
   UserEditSettings = packed record
-    Prefix: array[0..423] of Byte;
-    RatioMode: Word;
-    BeforeDefaults: array[426..4339] of Byte;
-    DefaultNewUserMax: Integer;
-    Reserved: array[4342..4361] of Byte;
-    ReviewLevel: Integer;
-    BeforeRatios: array[4364..4387] of Byte;
-    DefaultPCR, PCRExempt, DefaultUDR, UDRExempt, DefaultGenRatio: Integer
+    Prefix: array[0..423] of Byte;  { +0x00 Prefix entries in UserEditSettings }
+    RatioMode: Word;  { +0x1A8 Ratio mode in UserEditSettings }
+    BeforeDefaults: array[426..4339] of Byte;  { +0x1AA Before defaults entries in UserEditSettings }
+    DefaultNewUserMax: Integer;  { +0x10F4 Default new user maximum in UserEditSettings }
+    Reserved: array[4342..4361] of Byte;  { +0x10F6 Reserved space in UserEditSettings }
+    ReviewLevel: Integer;  { +0x110A Review level in UserEditSettings }
+    BeforeRatios: array[4364..4387] of Byte;  { +0x110C Before ratios entries in UserEditSettings }
+    DefaultPCR, PCRExempt, DefaultUDR, UDRExempt, DefaultGenRatio: Integer  { +0x1124 Default pcr, pcr exempt, default udr, udr exempt and default gen ratio in UserEditSettings }
   end;
 
 const
@@ -52,12 +53,13 @@ const
   );
 
 var
-  EditSettings: UserEditSettings absolute Setup;
+  EditSettings: UserEditSettings absolute Setup;  { Edit settings in USEREDIT }
 
+{ List flags and update SavedUser. }
 procedure listflags(User: UserRec);
 var
   Flag: Word;
-  SavedUser: UserRec;
+  SavedUser: UserRec;  { Working UserRec record }
 begin
   SavedUser := CurrentUser;
   CurrentUser := User;
@@ -107,17 +109,19 @@ end;
 
 
 
+{ Edit user and update Command. }
 procedure edituser(Index: Integer);
 var
-  User: UserRec;
-  Reserved: Word;
-  Choice: Char;
-  Command: Integer;
+  User: UserRec;  { Data read from UFile }
+  Reserved: Word;  { Reserved storage }
+  Choice: Char;  { Selected option }
+  Command: Integer;  { Command from menu }
 
+  { Show account and update CurrentUser. }
   procedure ShowAccount;
   var
-    Reserved: Word;
-    ReservedByte: Byte;
+    Reserved: Word;  { Reserved storage }
+    ReservedByte: Byte;  { Reserved storage }
   begin
     ansicls;
     WriteURec;
@@ -141,6 +145,7 @@ var
     WriteSystemLog(18, 13, '')
   end;
 
+  { Retrieve new value. }
   procedure GetNewValue(Caption: EditCaption; var Value: EditCaption);
   begin
     Writeln(#18'Old '#19, Caption, #22': '#19, Value);
@@ -148,23 +153,26 @@ var
     writestr(#16'New '#19 + Caption + #16'? *');
     if Length(LastInput) > 0 then Value := LastInput
   end;
+  { Retrieve new password and update EditValue. }
   procedure GetNewPassword(Caption: EditName; var Value: EditPassword);
   var
-    EditValue: EditName;
+    EditValue: EditName;  { Edit value for GetNewPassword }
   begin
     EditValue := Value;
     GetNewValue(Caption, EditValue);
     Value := EditValue
   end;
+  { Retrieve new int and update EditValue. }
   procedure GetNewInt(Caption: EditName; var Value: Integer);
   var
-    EditValue: EditName;
+    EditValue: EditName;  { Edit value from StrInt }
   begin
     EditValue := StrInt(Value);
     GetNewValue(Caption, EditValue);
     Value := valu(EditValue)
   end;
 
+  { Edit auto chat and update User.AutoChatCall. }
   procedure EditAutoChat;
   begin
     Write(#18'Set Auto Chat Call?  ');
@@ -172,6 +180,7 @@ var
     WriteSystemLog(18, 1, yesno(User.AutoChatCall))
   end;
 
+  { Delete account and update Form. }
   procedure DeleteAccount;
   var
     Form: Byte;
@@ -187,9 +196,10 @@ var
     WriteSystemLog(18, 9, '')
   end;
 
+  { Edit names using GetNewValue. }
   procedure EditNames;
   var
-    Name: EditName;
+    Name: EditName;  { Name for EditNames }
   begin
     Name := User.Handle;
     GetNewValue('name', Name);
@@ -208,6 +218,7 @@ var
     WriteSystemLog(18, 6, Name)
   end;
 
+  { Edit password field using GetNewPassword. }
   procedure EditPasswordField;
   begin
     if not issysop(15) then Exit;
@@ -215,9 +226,10 @@ var
     WriteSystemLog(18, 8, '')
   end;
 
+  { Edit levels using GetNewInt. }
   procedure EditLevels;
   var
-    Level: Integer;
+    Level: Integer;  { Level for EditLevels }
   begin
     if not issysop(15) then Exit;
     Level := User.Level;
@@ -229,9 +241,10 @@ var
     WriteSystemLog(18, 15, StrInt(Level))
   end;
 
+  { Edit phones and update Number. }
   procedure EditPhones;
   var
-    Number: EditName;
+    Number: EditName;  { Number for EditPhones }
   begin
     Number := User.PhoneNum;
     InputLimit := 12;
@@ -250,6 +263,7 @@ var
     WriteSystemLog(18, 16, Number)
   end;
 
+  { Edit notes and update User.Note. }
   procedure EditNotes;
   begin
     InputLimit := 30;
@@ -260,6 +274,7 @@ var
     if Length(LastInput) > 0 then User.PrivNote := LastInput
   end;
 
+  { Edit transfer stats and update User.Uploads_All. }
   procedure EditTransferStats;
   begin
     writestr(#18'Number of Uploads    : *');
@@ -276,9 +291,10 @@ var
     if Length(LastInput) <> 0 then User.UDPoints := longvalu(LastInput)
   end;
 
+  { Update UDPoints and UDLevel for edituser. }
   procedure QuickValidate;
   var
-    Reserved: Word;
+    Reserved: Word;  { Reserved storage }
   begin
     Writeln;
     Writeln(#18'Quick-validating user');
@@ -291,6 +307,7 @@ var
     end
   end;
 
+  { Edit ratio value. }
   procedure EditRatioValue(var Ratio: Byte);
   begin
     writestr('What is the new value *');
@@ -298,6 +315,7 @@ var
       Ratio := valu(LastInput)
   end;
 
+  { Edit ratios and update Choice. }
   procedure EditRatios;
   begin
     Writeln('Edit User Ratios');
@@ -315,9 +333,10 @@ var
     end
   end;
 
+  { Edit sysop flags using ansigotoxy. }
   procedure EditSysopFlags;
   var
-    Flag: Byte;
+    Flag: Byte;  { Flag from valu }
   begin
     Writeln;
     repeat
@@ -366,9 +385,10 @@ var
     until hungupon or (Flag = 0)
   end;
 
+  { Edit access flags. }
   procedure EditAccessFlags;
   var
-    Flag: Byte;
+    Flag: Byte;  { Flag from valu }
   begin
     Writeln;
     repeat
@@ -441,6 +461,7 @@ begin
   end
 end;
 
+{ Open usfile and update DefaultSpecs.MaxLevel. }
 procedure openusfile;
 begin
   Assign(SpecsFile, Setup.Data_Dir + 'userspec');
@@ -453,10 +474,12 @@ begin
   end
 end;
 
+{ Edit specs and update Specs.Name. }
 procedure editspecs(var Specs: UserSpecsRec);
+  { Edit limit and update DisplayValue. }
   procedure EditLimit(Caption: String; var Value: Integer; Lower: Boolean);
   var
-    DisplayValue: String[15];
+    DisplayValue: String[15];  { Display value from StrInt }
   begin
     InputLimit := 6;
     if Abs(Value) = 32767 then DisplayValue := 'None'
@@ -468,10 +491,11 @@ procedure editspecs(var Specs: UserSpecsRec);
       end else Value := valu(LastInput)
   end;
 
+  { Edit ratio and update DisplayValue. }
   procedure EditRatio(Caption: String; var Value: Real; Lower: Boolean);
   var
-    DisplayValue: String[15];
-    Error: Integer;
+    DisplayValue: String[15];  { Display value from streal }
+    Error: Integer;  { Error status }
   begin
     InputLimit := 10;
     if Abs(Value) = 32767.0 then DisplayValue := 'None'
@@ -501,6 +525,7 @@ begin
   EditRatio('Highest post to call ratio', Specs.MaxPCR, True)
 end;
 
+{ Return the result of FileSize. }
 function getspecs(var Specs: UserSpecsRec): Integer;
 begin
   with Specs do begin
@@ -523,9 +548,10 @@ begin
   end else getspecs := -1
 end;
 
+{ Search for files matching the supplied specification. }
 function searchspecs(var Specs: UserSpecsRec; Name: EditName): Integer;
 var
-  NumericName, Index: Integer;
+  NumericName, Index: Integer;  { Numeric name and index for searchspecs }
 begin
   NumericName := valu(Name);
   Reset(SpecsFile);
@@ -545,17 +571,20 @@ begin
   writestr(#13'Not found!')
 end;
 
+{ List specs using tab. }
 procedure listspecs;
 var
-  Specs: UserSpecsRec;
-  Index: Integer;
+  Specs: UserSpecsRec;  { Data read from SpecsFile }
+  Index: Integer;  { Index for listspecs }
 
+  { Write limit. }
   procedure WriteLimit(Value: Integer);
   begin
     if Abs(Value) = 32767 then Write('   None')
     else Write(Value:7)
   end;
 
+  { Write ratio. }
   procedure WriteRatio(Value: Real);
   begin
     if Abs(Value) = 32767.0 then Write('   None')
@@ -587,10 +616,11 @@ begin
   close(SpecsFile)
 end;
 
+{ Select aspec using openusfile. }
 function selectaspec(var Specs: UserSpecsRec): Integer;
 var
-  Done: Boolean;
-  Index: Integer;
+  Done: Boolean;  { Signals completion of the loop }
+  Index: Integer;  { Index from getspecs }
 begin
   selectaspec := 0;
   openusfile;
@@ -616,9 +646,10 @@ begin
   close(SpecsFile)
 end;
 
+{ Test whether Index = 0. }
 function selectspecs(var Specs: UserSpecsRec): Boolean;
 var
-  Index: Integer;
+  Index: Integer;  { Index from selectaspec }
 begin
   openusfile;
   Index := selectaspec(Specs);
@@ -626,10 +657,11 @@ begin
   close(SpecsFile)
 end;
 
+{ Delete specs using openusfile. }
 procedure deletespecs(Index: Integer);
 var
   I: Integer;
-  Specs: UserSpecsRec;
+  Specs: UserSpecsRec;  { Data read from SpecsFile }
 begin
   openusfile;
   for I := Index to FileSize(SpecsFile) - 1 do begin
@@ -643,10 +675,11 @@ begin
   close(SpecsFile)
 end;
 
+{ Edit oldspecs using editspecs. }
 procedure editoldspecs;
 var
-  Index: Integer;
-  Specs: UserSpecsRec;
+  Index: Integer;  { Record position for SpecsFile }
+  Specs: UserSpecsRec;  { Data written to SpecsFile }
 begin
   repeat
     Index := selectaspec(Specs);
@@ -668,19 +701,22 @@ begin
   until (Index = 0) or hungupon
 end;
 
+{ Update LastInput and Selected during BrowseUsers. }
 procedure BrowseUsers;
 var
-  Selected: Integer;
-  Found: Boolean;
-  Error, Index, Lines: Integer;
-  User: UserRec;
-  Reserved: Byte;
+  Selected: Integer;  { Selected from valu }
+  Found: Boolean;  { Indicates a matching entry }
+  Error, Index, Lines: Integer;  { Error, index and lines for BrowseUsers }
+  User: UserRec;  { Data read from UFile }
+  Reserved: Byte;  { Reserved storage }
 
+  { List users and update First. }
   procedure ListUsers(Filter: Boolean);
   var
-    Row, First, Last: Integer;
-    Specs: UserSpecsRec;
+    Row, First, Last: Integer;  { Row, first and last for ListUsers }
+    Specs: UserSpecsRec;  { Working UserSpecsRec record }
 
+    { Write user. }
     procedure WriteUser;
     begin
       Write(Row:4, ' ');
@@ -731,11 +767,12 @@ var
       else Writeln(#2'No users found in that range!')
   end;
 
+  { Update Row and Choice for BrowseUsers. }
   procedure ReviewNewUsers;
   var
-    Row: Integer;
-    Candidate: UserRec;
-    Choice: Char;
+    Row: Integer;  { Record position for UFile }
+    Candidate: UserRec;  { Data read from UFile }
+    Choice: Char;  { Selected option }
   begin
     for Row := 1 to NumUsers do begin
       Reset(UFile);
@@ -791,13 +828,14 @@ begin
   until hungupon
 end;
 
+{ Update ConfirmEach and Form during specialediting. }
 procedure specialediting;
 var
-  Specs: UserSpecsRec;
-  ConfirmEach: Boolean;
-  User: UserRec;
-  Index, Form: Integer;
-  Done: Boolean;
+  Specs: UserSpecsRec;  { Working UserSpecsRec record }
+  ConfirmEach: Boolean;  { Confirm each from GetYN }
+  User: UserRec;  { Data read from UFile }
+  Index, Form: Integer;  { Index and form for specialediting }
+  Done: Boolean;  { Signals completion of the loop }
 begin
   if selectspecs(Specs) then Exit;
   Write('Confirm each deletion individually?  ');
@@ -846,11 +884,13 @@ begin
   end
 end;
 
+{ Show allsysops using ReviewUser. }
 procedure showallsysops;
 var
   I: Integer;
-  User: UserRec;
+  User: UserRec;  { Data read from UFile }
 
+  { Write output for showallsysops. }
   procedure ReviewUser;
   begin
     Write(Txt2(2806, User.Handle, StrInt(User.Level)));
@@ -874,9 +914,10 @@ begin
   close(UFile)
 end;
 
+{ Provide a placeholder entry point for USEREDIT. }
 procedure usereditdummy;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Reserved := 0
 end;

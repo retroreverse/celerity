@@ -18,10 +18,11 @@ procedure ShowTopTen(Category: Byte);
 
 implementation
 
+{ Read top ten using topten.dat. }
 procedure ReadTopTen(Category: Byte; var Entries: TopTenList);
 var
-  F: File of TopTenRec;
-  C1, Position: Byte;
+  F: File of TopTenRec;  { File opened using Setup.Data_Dir }
+  C1, Position: Byte;  { C1 and position for ReadTopTen }
 begin
   Assign(F,Setup.Data_Dir+'topten.dat');
   Reset(F);
@@ -34,10 +35,11 @@ begin
   close(F)
 end;
 
+{ Save top ten using topten.dat. }
 procedure SaveTopTen(Category: Byte; Entries: TopTenList);
 var
-  F: File of TopTenRec;
-  C1, Position: Byte;
+  F: File of TopTenRec;  { File opened using Setup.Data_Dir }
+  C1, Position: Byte;  { C1 and position for SaveTopTen }
 begin
   Assign(F,Setup.Data_Dir+'topten.dat');
   Reset(F);
@@ -51,10 +53,11 @@ begin
   close(F)
 end;
 
+{ Clear top ten and update Name. }
 procedure ClearTopTen(Category: Byte);
 var
-  C1: Byte;
-  Entries: TopTenList;
+  C1: Byte;  { Index into Entries }
+  Entries: TopTenList;  { Entries for ClearTopTen }
 begin
   for C1:=1 to 11 do with Entries[C1] do begin
     Name:='Nobody';
@@ -68,10 +71,11 @@ begin
   SaveTopTen(Category,Entries)
 end;
 
+{ Update top ten and update L_Pos. }
 procedure UpdateTopTen(Category: Byte);
 var
-  L_Pos, C1: Byte;
-  Entries: TopTenList;
+  L_Pos, C1: Byte;  { L position and c1 for UpdateTopTen }
+  Entries: TopTenList;  { Entries for UpdateTopTen }
 begin
   ReadTopTen(Category,Entries);
   L_Pos:=255;
@@ -122,10 +126,11 @@ begin
   SaveTopTen(Category,Entries)
 end;
 
+{ Show top ten using ReadTopTen. }
 procedure ShowTopTen(Category: Byte);
 var
-  Entries: TopTenList;
-  C1: Byte;
+  Entries: TopTenList;  { Entries for ShowTopTen }
+  C1: Byte;  { Index into Entries }
 begin
   if not Setup.UseTopTen then Exit;
   if CurrentUser.SkipTopTen and Setup.UserTopTenDisable then Exit;

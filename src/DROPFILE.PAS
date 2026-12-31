@@ -13,10 +13,11 @@ implementation
 
 uses Vars, Records, USERRET, SUBS1, GENSUBS;
 
+{ Build dor info using dorinfo1.def. }
 procedure MakeDorInfo;
 var
-  User: UserRec;
-  F: Text;
+  User: UserRec;  { Working UserRec record }
+  F: Text;  { File opened using Setup.Node_Dir }
 begin
   Assign(F,Setup.Node_Dir+'dorinfo1.def');
   Rewrite(F);
@@ -39,9 +40,10 @@ begin
   close(F)
 end;
 
+{ Build door sys using DOOR.SYS. }
 procedure MakeDoorSys;
 var
-  F: Text;
+  F: Text;  { File opened using Setup.Node_Dir }
 begin
   Assign(F,Setup.Node_Dir+'DOOR.SYS');
   Rewrite(F);
@@ -105,13 +107,15 @@ begin
   close(F)
 end;
 
+{ Prepare CHAIN.TXT for the external door. }
 procedure MakeChainTxt;
 type
   FlagString = String[15];
 var
-  F: Text;
-  Reserved: array[1..34] of Byte;
+  F: Text;  { File opened using Setup.Node_Dir }
+  Reserved: array[1..34] of Byte;  { Reserved storage }
 
+  { Evaluate FlagText using Flag. }
   function FlagText(Flag: Boolean): FlagString;
   begin
     if Flag then FlagText:='1'

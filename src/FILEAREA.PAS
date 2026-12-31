@@ -1,3 +1,4 @@
+{ File area selection and numbering. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILEAREA;
 
@@ -52,6 +53,7 @@ type
   TFileEntries = file of FileRec;
   TAreaEntries = file of AreaRec;
 
+{ Count file area entries. }
 function numuds: Integer;
 begin
   Reset(TFileEntries(UploadData));
@@ -59,14 +61,16 @@ begin
   close(UploadData)
 end;
 
+{ Bind the file handle to the selected area. }
 procedure assignud;
 begin
   Assign(UploadData,ActiveArea.dataname+'.dir');
   Assign(StartupFiles[2],ActiveArea.dataname+'.bck')
 end;
 
+{ Count the available file areas. }
 function NumAreas: Integer;
-var Error: Word;
+var Error: Word;  { Error from ResetFile }
 begin
   Error:=ResetFile(FileAreaData,SizeOf(AreaRec),2);
   if Error<>0 then begin
@@ -78,6 +82,7 @@ begin
   end
 end;
 
+{ Check whether the selected area has entries. }
 function EmptyArea: Boolean;
 begin
   if numuds=0 then begin
@@ -86,23 +91,25 @@ begin
   end else EmptyArea:=False
 end;
 
+{ Check IsImage for the caller and update Extension. }
 function IsImage(Name: TShortFileName): Boolean;
-var Directory, Stem, Extension: String;
+var Directory, Stem, Extension: String;  { Directory, stem and extension for IsImage }
 begin
   FSplit(Name,Directory,Stem,Extension);
   Extension:=UpString(Extension);
   IsImage:=(Extension='GIF') or (Extension='TGA') or (Extension='BMP')
 end;
 
+{ Update Header and ImageType during ImageRes. }
 function ImageRes(FileName: TImagePath): MStr;
 var
-  F: file of Char;
-  Ch: Char;
+  F: file of Char;  { File opened using FileName }
+  Ch: Char;  { Data read from F }
   I: LongInt;
-  Header: String;
-  Spare: Word;
-  Bits, Colors, Width, Height: LongInt;
-  ImageType: Byte;
+  Header: String;  { Header for ImageRes }
+  Spare: Word;  { Spare for ImageRes }
+  Bits, Colors, Width, Height: LongInt;  { Bits, colors, width and height for ImageRes }
+  ImageType: Byte;  { Image type for ImageRes }
 begin
   ImageRes:='';
   Header:='';
@@ -140,10 +147,11 @@ begin
   close(F)
 end;
 
+{ Update Lines during FileDetails. }
 procedure FileDetails(Entry: FileRec; ShowDescription: Boolean);
 var
-  Spare: array[1..768] of Byte;
-  Lines: Byte;
+  Spare: array[1..768] of Byte;  { Spare table for FileDetails }
+  Lines: Byte;  { Lines for FileDetails }
 begin
   Write(Txt10(1740,Entry.FileName,'',StrInt(Entry.OfWhat1),StrInt(Entry.OfWhat2),
           strlong(Entry.FileSize),StrInt(Entry.Points),StrInt(Entry.Downloaded),
@@ -163,14 +171,15 @@ begin
   Write(Txt(1749))
 end;
 
+{ Return Lines after calling ShowDesc. }
 function listfile(Index: Word; Entry: FileRec): Byte;
 var
-  Dot: Byte;
-  Value: String[15];
-  Marked: Boolean;
-  Spare: Byte;
-  KBytes: LongInt;
-  I, Lines: Byte;
+  Dot: Byte;  { Dot for listfile }
+  Value: String[15];  { Value for listfile }
+  Marked: Boolean;  { Marked flag for listfile }
+  Spare: Byte;  { Spare for listfile }
+  KBytes: LongInt;  { K bytes for listfile }
+  I, Lines: Byte;  { I and lines for listfile }
 begin
   listfile:=0;
   if bitset(CurrentUser.FileList[CurrentUser.CurList],3) and not ActiveArea.slowdrive
@@ -247,13 +256,15 @@ begin
   listfile:=Lines
 end;
 
+{ Write output for DashLine. }
 procedure DashLine;
 begin
   Write(Txt(3926))
 end;
 
+{ List header. }
 procedure ListHeader;
-var Spare: array[1..82] of Byte;
+var Spare: array[1..82] of Byte;  { Spare table for ListHeader }
 begin
   Write(Txt1(3928,ActiveArea.Name));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],1) then Write(Txt(3930));
@@ -268,13 +279,14 @@ begin
   Write(Txt1(3950,ActiveArea.Name))
 end;
 
+{ List files and update Lines. }
 procedure listfiles(First, Last: Integer; var Position: LongInt; Continuous: Boolean);
 var
-  I, Lines, BytesRead, Error: Word;
-  Entry: FileRec;
-  Buffer: array[1..15] of FileRec;
-  F: File;
-  Row: Byte;
+  I, Lines, BytesRead, Error: Word;  { I, lines, bytes read and error for listfiles }
+  Entry: FileRec;  { Working FileRec record }
+  Buffer: array[1..15] of FileRec;  { Data read from F }
+  F: File;  { File opened using ActiveArea.dataname }
+  Row: Byte;  { Row for listfiles }
 begin
   ListHeader;
   Lines:=Crt.WhereY;
@@ -315,12 +327,13 @@ begin
   DashLine
 end;
 
+{ Show area and update Continuous. }
 procedure ShowArea(Mode: Boolean);
 var
-  Spare, Count, Limit, First, Last: Integer;
-  Position: LongInt;
-  Continuous: Boolean;
-  Buffer: FileRec;
+  Spare, Count, Limit, First, Last: Integer;  { Spare, count, limit, first and last for ShowArea }
+  Position: LongInt;  { Position for ShowArea }
+  Continuous: Boolean;  { Continuous flag for ShowArea }
+  Buffer: FileRec;  { Working FileRec record }
 begin
   Reset(TFileEntries(UploadData));
   Count:=FileSize(TFileEntries(UploadData));
@@ -345,6 +358,7 @@ begin
   until (Last<=Position) or (Limit<Position) or UserBreak or hungupon
 end;
 
+{ Compute xpressed or hungupon for the caller. }
 function NewscanAborted: Boolean;
 begin
   if MasterSearchFlag then begin
@@ -358,9 +372,10 @@ begin
   end
 end;
 
+{ Find file name. }
 function FindFileName(Name: TShortFileName): Integer;
 var
-  Entry: FileRec;
+  Entry: FileRec;  { Working FileRec record }
   I: Integer;
 begin
   Name:=UpString(Name);
@@ -378,10 +393,11 @@ begin
   close(UploadData)
 end;
 
+{ Read the selected file number. }
 function getfilenum(Prompt: Integer): Integer;
 var
-  Index: Integer;
-  Spare: Word;
+  Index: Integer;  { Index from valu }
+  Spare: Word;  { Spare for getfilenum }
 begin
   getfilenum:=0;
   if Length(LastInput)>1 then LastInput:=Copy(LastInput,2,255)
@@ -406,10 +422,11 @@ begin
   else getfilenum:=Index
 end;
 
+{ Parse the selected range endpoint. }
 function GetRangeNum(Prompt: Integer): Integer;
 var
-  Index: Integer;
-  Spare: Word;
+  Index: Integer;  { Index from valu }
+  Spare: Word;  { Spare for GetRangeNum }
 begin
   GetRangeNum:=0;
   repeat
@@ -433,11 +450,12 @@ begin
   else GetRangeNum:=Index
 end;
 
+{ Call FileDetails from FileInfo. }
 procedure FileInfo(Area: Integer);
 var
-  Index, Count: Integer;
-  Entry: FileRec;
-  Spare: Word;
+  Index, Count: Integer;  { Index and count for FileInfo }
+  Entry: FileRec;  { Working FileRec record }
+  Spare: Word;  { Spare for FileInfo }
 begin
   Write(Txt(4010));
   Reset(TFileEntries(UploadData));
@@ -457,22 +475,24 @@ begin
   Write(Txt(4012))
 end;
 
+{ Check IsValidator for the caller. }
 function IsValidator: Boolean;
 begin
   IsValidator:=check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,CurrentFileConference.AdminAccess)
                     or issysop(22)
 end;
 
+{ Update FileName and CurrentUser.UdPoints during typefile. }
 procedure typefile;
 var
-  Index: Integer;
-  Entry: FileRec;
-  FileName: String[80];
-  F: File;
-  Spare: Word;
-  I, BytesRead: Word;
-  Buffer: array[1..512] of Char;
-  Directory, Stem, Extension: String;
+  Index: Integer;  { Index from FileSize }
+  Entry: FileRec;  { Working FileRec record }
+  FileName: String[80];  { File name from UpString }
+  F: File;  { File opened using FileName }
+  Spare: Word;  { Spare for typefile }
+  I, BytesRead: Word;  { I and bytes read for typefile }
+  Buffer: array[1..512] of Char;  { Data read from F }
+  Directory, Stem, Extension: String;  { Directory, stem and extension for typefile }
 begin
   Reset(TFileEntries(UploadData));
   Index:=FileSize(TFileEntries(UploadData));
@@ -523,8 +543,9 @@ begin
   Write(Txt(4020))
 end;
 
+{ Check the download size and points against caller limits. }
 function CanDownload(Rec: FileRec): Boolean;
-var Spare: array[1..258] of Byte;
+var Spare: array[1..258] of Byte;  { Spare table for CanDownload }
 begin
   CanDownload:=True;
   if not exist(Rec.Path+Rec.FileName) then begin
@@ -557,10 +578,11 @@ begin
   end
 end;
 
+{ Update User.CommPoints during PayUploader. }
 procedure PayUploader(Entry: FileRec; Points: Integer);
 var
-  User: UserRec;
-  Index: Integer;
+  User: UserRec;  { Data read from UFile }
+  Index: Integer;  { Record position for UFile }
 begin
   Index:=FindUserNumber(Entry.SentBy);
   if Index<1 then Write(Txt(3362))
@@ -578,15 +600,16 @@ begin
   end
 end;
 
+{ View archive and update FileName. }
 procedure ViewArchive(Area: Integer);
 var
-  Index: Integer;
-  Entry: FileRec;
-  SparePath: String[127];
-  FileName: String[80];
-  Spare: array[1..8] of Byte;
-  Format: Char;
-  Directory, Stem, Extension: String;
+  Index: Integer;  { Index from FileSize }
+  Entry: FileRec;  { Working FileRec record }
+  SparePath: String[127];  { Spare path for ViewArchive }
+  FileName: String[80];  { File name for ViewArchive }
+  Spare: array[1..8] of Byte;  { Spare table for ViewArchive }
+  Format: Char;  { Format for ViewArchive }
+  Directory, Stem, Extension: String;  { Directory, stem and extension for ViewArchive }
 begin
   Reset(TFileEntries(UploadData));
   Index:=FileSize(TFileEntries(UploadData));
@@ -636,11 +659,12 @@ begin
   Write(Txt(4008))
 end;
 
+{ Access SECURITY.DAT. }
 function DirAllowed(Dir: TImagePath): Boolean;
 var
-  F: Text;
-  Line: String;
-  MatchSubdirectory, Found: Boolean;
+  F: Text;  { File opened using Setup.Data_Dir }
+  Line: String;  { Line from UpString }
+  MatchSubdirectory, Found: Boolean;  { Match subdirectory and found flag for DirAllowed }
 begin
   Dir:=UpString(Dir);
   Found:=False;
@@ -672,10 +696,11 @@ begin
   end
 end;
 
+{ Update Error during AreaAllowed. }
 function AreaAllowed(Index: Byte): Boolean;
 var
-  Area: AreaRec;
-  Error: Word;
+  Area: AreaRec;  { Working AreaRec record }
+  Error: Word;  { Error from ResetFile }
 begin
   if (Index<1) or (Index>NumAreas) then begin
     AreaAllowed:=False;
@@ -694,23 +719,25 @@ begin
   end
 end;
 
+{ Retrieve destination and update Allowed. }
 procedure GetDestination(var Entry: TXferEntry; UseDefault: Boolean);
 var
-  Area: AreaRec;
-  Directory: String[80];
-  Stem: String[8];
-  Extension: String[3];
-  DefaultArea, Allowed, Index: Integer;
-  Error: Word;
-  Done: Boolean;
+  Area: AreaRec;  { Working AreaRec record }
+  Directory: String[80];  { Directory for GetDestination }
+  Stem: String[8];  { Stem for GetDestination }
+  Extension: String[3];  { File name suffix }
+  DefaultArea, Allowed, Index: Integer;  { Default area, allowed and index for GetDestination }
+  Error: Word;  { Error from ResetFile }
+  Done: Boolean;  { Signals completion of the loop }
 
+  { List upload areas and update Error. }
   procedure ListUploadAreas;
   var
     I: Integer;
-    Error: Word;
-    F: File;
-    FileCount: Integer;
-    Spare: Word;
+    Error: Word;  { Error from ResetFile }
+    F: File;  { File opened using Area.DataName }
+    FileCount: Integer;  { File count from FileSize }
+    Spare: Word;  { Spare for ListUploadAreas }
   begin
     FSplit(CurrentFileConference.DataFile,Directory,Stem,Extension);
     if exist(Directory+Stem+'XAU') then printfile(Directory+Stem+'XAU')
@@ -805,24 +832,27 @@ begin
   end
 end;
 
+{ Display the available file areas. }
 procedure listareas;
 var
-  Area: AreaRec;
+  Area: AreaRec;  { Working AreaRec record }
   I: Integer;
-  Error: Word;
-  F: File;
-  FileCount: Integer;
-  Spare: Byte;
-  Listed: Byte;
-  Detailed: Boolean;
-  Directory, Stem, Extension: String;
+  Error: Word;  { Error from ResetFile }
+  F: File;  { File opened using Area.DataName }
+  FileCount: Integer;  { File count from FileSize }
+  Spare: Byte;  { Spare for listareas }
+  Listed: Byte;  { Listed for listareas }
+  Detailed: Boolean;  { Detailed from GetYN }
+  Directory, Stem, Extension: String;  { Directory, stem and extension for listareas }
 
+  { List heading. }
   procedure ListHeading;
   begin
     if Detailed then Write(Txt(4028))
     else Write(Txt(4026))
   end;
 
+  { List separator. }
   procedure ListSeparator;
   begin
     Write(Txt(4030))
@@ -884,10 +914,11 @@ begin
   end
 end;
 
+{ Read the requested file area number. }
 function getareanum: Integer;
 var
-  Response: TShortFileName;
-  Index: Integer;
+  Response: TShortFileName;  { Response for getareanum }
+  Index: Integer;  { Index from valu }
 begin
   getareanum:=0;
   if (Length(LastInput)>1) and (LastInput[2]<>'?') then Response:=Copy(LastInput,2,255)
@@ -915,26 +946,29 @@ begin
   end
 end;
 
+{ Retrieve area. }
 procedure getarea;
 var
-  Index: Integer;
+  Index: Integer;  { Index for getarea }
 begin
   Index:=getareanum;
   if Index<>0 then setarea(Index);
   Write(Txt2(4036,StrInt(CurArea),ActiveArea.Name))
 end;
 
+{ Edit area and update Draft. }
 procedure EditArea(var Area: AreaRec);
 var
-  Draft: AreaRec;
-  Done: Boolean;
-  Choice: Char;
-  Spare: array[1..768] of Byte;
-  Error: Word;
+  Draft: AreaRec;  { Working AreaRec record }
+  Done: Boolean;  { Signals completion of the loop }
+  Choice: Char;  { Selected option }
+  Spare: array[1..768] of Byte;  { Spare table for EditArea }
+  Error: Word;  { Error from ResetFile }
 
+  { Show field and update Letter. }
   procedure ShowField(Field: Byte);
   var
-    Letter: Char;
+    Letter: Char;  { Letter for ShowField }
   begin
     if Field>5 then Exit;
     ansigotoxy(1,Field+8);
@@ -962,6 +996,7 @@ var
     Writeln
   end;
 
+  { Show editor. }
   procedure ShowEditor;
   var
     I: Byte;
@@ -972,6 +1007,7 @@ var
     Write(Txt1(1786,'Q'))
   end;
 
+  { Edit field using ansigotoxy. }
   procedure EditField(Field: Byte);
   begin
     if Field>5 then Exit;
@@ -1101,13 +1137,14 @@ begin
   end
 end;
 
+{ Build area and update OriginalArea. }
 function makearea: Boolean;
 var
-  Index, Count: Integer;
-  Error: Word;
-  Spare: array[1..82] of Byte;
-  Area: AreaRec;
-  OriginalArea: Integer;
+  Index, Count: Integer;  { Index and count for makearea }
+  Error: Word;  { Error from ResetFile }
+  Spare: array[1..82] of Byte;  { Spare table for makearea }
+  Area: AreaRec;  { Working AreaRec record }
+  OriginalArea: Integer;  { Original area for makearea }
 begin
   makearea:=False;
   Write(Txt(3842));
@@ -1159,10 +1196,11 @@ begin
   setarea(CurArea)
 end;
 
+{ Switch the current file area and optionally display it. }
 procedure setarea(Mode: Integer);
 var
-  Error: Word;
-  Area: AreaRec;
+  Error: Word;  { Error from ResetFile }
+  Area: AreaRec;  { Working AreaRec record }
 begin
   if (NumAreas<Mode) or (Mode<1) then begin
     Write(Txt(3848));
@@ -1193,6 +1231,7 @@ begin
   end
 end;
 
+{ Provide a placeholder entry point for FILEAREA. }
 procedure fileareadummy;
 var I: Integer;
 begin

@@ -1,3 +1,4 @@
+{ Transfer protocol selection and execution. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit PROTOCOL;
 
@@ -10,15 +11,15 @@ type
 
 
   TXferEntry = record
-    Rec: FileRec;
-    Base: String[80];
-    Number: Integer;
-    Area: Byte
+    Rec: FileRec;  { +0x00 Record in TXferEntry }
+    Base: String[80];  { Base in TXferEntry }
+    Number: Integer;  { Number in TXferEntry }
+    Area: Byte  { Area in TXferEntry }
   end;
   ReceiveText = function(Protocol: Char; Path, FileName: String): Boolean;
 
 var
-  Receive, Send: ReceiveText;
+  Receive, Send: ReceiveText;  { Receive and send }
 
 function CheckBadFiles(var Name: String): Boolean;
 function DupeScan(Lookup: ProtocolPath; Flag: Boolean): Boolean;
@@ -74,15 +75,16 @@ uses Dos, Crt, Vars, Modem, MainCore, Subs1, TitlePg, Windows, TermIO,
      SysAvail;
 
 var
-  BatchCount: Byte absolute Ovl16Flag;
-  UploadRecords: file of Records.FileRec absolute UploadData;
+  BatchCount: Byte absolute Ovl16Flag;  { Batch count in PROTOCOL }
+  UploadRecords: file of Records.FileRec absolute UploadData;  { File of Records.FileRec absolute UploadData records }
 
+{ Check bad files using invalid.ext. }
 function CheckBadFiles(var Name: String): Boolean;
 var
-  LocalName: String;
-  Policy: Text;
-  Blocked: Boolean;
-  Pattern: String[12];
+  LocalName: String;  { Local name for CheckBadFiles }
+  Policy: Text;  { File opened using Setup.Display_Dir }
+  Blocked: Boolean;  { Blocked flag for CheckBadFiles }
+  Pattern: String[12];  { Pattern for CheckBadFiles }
 begin
   { Preserve the public var parameter while using a private copy of its value. }
   asm
@@ -121,17 +123,18 @@ begin
   end
 end;
 
+{ Update Lookup and First during DupeScan. }
 function DupeScan(Lookup: ProtocolPath; Flag: Boolean): Boolean;
 var
-  EntryIndex, Reserved, Status: Integer;
-  Entry: Records.FileRec;
-  Found: Boolean;
-  First, Last, SavedArea, AreaIndex: Integer;
-  DirectoryFile: File;
-  Entries: array[1..15] of Records.FileRec;
-  BytesRead: Word;
-  Started: LongInt;
-  Areas: file of AreaRec absolute FileAreaData;
+  EntryIndex, Reserved, Status: Integer;  { Entry index, reserved and status for DupeScan }
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Found: Boolean;  { Indicates a matching entry }
+  First, Last, SavedArea, AreaIndex: Integer;  { First, last, saved area and area index for DupeScan }
+  DirectoryFile: File;  { File opened using ActiveArea.DataName }
+  Entries: array[1..15] of Records.FileRec;  { Data read from DirectoryFile }
+  BytesRead: Word;  { Bytes read for DupeScan }
+  Started: LongInt;  { Started for DupeScan }
+  Areas: file of AreaRec absolute FileAreaData;  { File of AreaRec absolute FileAreaData records }
 begin
   DupeScan := False;
   Found := False;
@@ -205,9 +208,10 @@ begin
   end
 end;
 
+{ Return Command after calling Copy. }
 function SubstParams(Command, FileSpec: String): String;
 var
-  Position: Integer;
+  Position: Integer;  { Position for SubstParams }
 begin
   if Command<>'' then
   begin
@@ -249,9 +253,10 @@ begin
   SubstParams := Command
 end;
 
+{ Update RestoreMainWindow during ProtocolScreen. }
 procedure ProtocolScreen(BeforeRun: Boolean);
 var
-  SavedWindow: array[1..6] of Byte;
+  SavedWindow: array[1..6] of Byte;  { Saved window table for ProtocolScreen }
 begin
   if BeforeRun then
   begin
@@ -267,6 +272,7 @@ begin
   end
 end;
 
+{ Run protocol and update Status. }
 procedure RunProtocol(var Status: Integer; Command, Params: String);
 begin
   killfile(DszLogPath);
@@ -280,9 +286,10 @@ begin
   Delay(1500)
 end;
 
+{ Return Denied after calling StrInt. }
 function RatioCheck: Boolean;
 var
-  Denied: Boolean;
+  Denied: Boolean;  { Denied flag for RatioCheck }
 begin
   if IsAuthor then
   begin
@@ -334,11 +341,12 @@ begin
   if Denied then Write(Txt(3324))
 end;
 
+{ Count files in the temporary directory. }
 function CountTempFiles: Integer;
 var
-  Entry: SearchRec;
-  Pattern: String[80];
-  Count: Integer;
+  Entry: SearchRec;  { Working SearchRec record }
+  Pattern: String[80];  { Pattern for CountTempFiles }
+  Count: Integer;  { Count for CountTempFiles }
 begin
   Pattern := Setup.Temp_Dir + '*.*';
   Count := 0;
@@ -352,9 +360,10 @@ begin
   CountTempFiles := Count
 end;
 
+{ Send the selected file and report transfer status. }
 function SendFile(Transfer: ProtoRec; Path, FileName: String): Integer;
 var
-  Status: Integer;
+  Status: Integer;  { Status for SendFile }
 begin
   AbortOutput := True;
   RunProtocol(Status,Setup.Main_Dir+Transfer.ProgName,
@@ -363,9 +372,10 @@ begin
   Delay(2000)
 end;
 
+{ Receive a file and report transfer status. }
 function ReceiveFile(Transfer: ProtoRec; Path: ProtocolPath): Integer;
 var
-  Status: Integer;
+  Status: Integer;  { Status for ReceiveFile }
 begin
   AbortOutput := True;
   RunProtocol(Status,Setup.Main_Dir+Transfer.ProgName,
@@ -373,6 +383,7 @@ begin
   ReceiveFile := Status
 end;
 
+{ Write output for ConnectOk. }
 function ConnectOk: Boolean;
 begin
   ConnectOk := False;
@@ -382,10 +393,11 @@ begin
     ConnectOk := True
 end;
 
+{ Remove a file from the batch queue. }
 procedure DelFromBatch(Index: Integer);
 var
   I: Integer;
-  Reserved: Records.FileRec;
+  Reserved: Records.FileRec;  { Reserved storage }
 begin
   if BatchCount<Index then Exit;
   { The original buffer cleanup reads the loop variable before the loop assigns it. }
@@ -396,10 +408,11 @@ begin
   Dec(BatchCount)
 end;
 
+{ Return Total. }
 function BatchSize: LongInt;
 var
-  Index: Byte;
-  Total: LongInt;
+  Index: Byte;  { Index into BatchFiles }
+  Total: LongInt;  { Total for BatchSize }
 begin
   BatchSize := 0;
   if BatchCount=0 then Exit;
@@ -409,10 +422,11 @@ begin
   BatchSize := Total
 end;
 
+{ Return Total. }
 function BatchPoints: Integer;
 var
-  Index: Byte;
-  Total: Integer;
+  Index: Byte;  { Index into BatchFiles }
+  Total: Integer;  { Total for BatchPoints }
 begin
   BatchPoints := 0;
   Total := 0;
@@ -423,9 +437,10 @@ begin
   BatchPoints := Total
 end;
 
+{ List batch and update BatchCount. }
 procedure ListBatch;
 var
-  Index: Integer;
+  Index: Integer;  { Index into BatchFiles }
 begin
   if BatchCount>50 then BatchCount := 0;
   if BatchCount=0 then Exit;
@@ -448,9 +463,10 @@ begin
   Write(Txt(3338))
 end;
 
+{ Check whether the file is already queued. }
 function InBatch(var Rec: Records.FileRec): Boolean;
 var
-  Entry: Records.FileRec;
+  Entry: Records.FileRec;  { Working Records.FileRec record }
 begin
   { Keep the established var declaration while taking the original stack copy. }
   asm
@@ -468,10 +484,11 @@ begin
     Setup.FreeDownloads or (CurrentUser.Level>Setup.UDExempt)
 end;
 
+{ Return Credit after calling cld. }
 function FileCost(var Rec: Records.FileRec): Integer;
 var
-  Entry: Records.FileRec;
-  Credit, Debit: LongInt;
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Credit, Debit: LongInt;  { Credit and debit for FileCost }
 begin
   { The public var declaration is shared with the file transfer unit. }
   asm
@@ -495,12 +512,14 @@ begin
   FileCost := Credit
 end;
 
+{ Update Name and LastInput during AddToBatch. }
 procedure AddToBatch(Flag: Boolean);
 var
-  Name: ProtocolPath;
-  Separator, Index, Last, First: Word;
-  Entry: Records.FileRec;
+  Name: ProtocolPath;  { Name for AddToBatch }
+  Separator, Index, Last, First: Word;  { Separator, index, last and first for AddToBatch }
+  Entry: Records.FileRec;  { Data read from UploadRecords }
 
+  { Add batch entry and update Base. }
   procedure AddBatchEntry(RecordNumber: Integer);
   begin
     if (RecordNumber<1) or (numuds<RecordNumber) then Exit;
@@ -621,26 +640,27 @@ begin
   until hungupon or (LastInput='')
 end;
 
+{ Return Successful after calling clearbreak. }
 function ProcessResult(Name: ProtocolPath; Entry: TXferEntry): Boolean;
 var
-  DszLog: Text;
-  LogLine, Fields: String[128];
-  ReservedField: ProtocolPath;
-  BytesText, PortText, ReservedPortField, CpsText, RetriesText: ProtocolPath;
-  ReservedFields: array[1..164] of Byte;
-  ReservedCode: Byte;
-  Code: Char;
-  Found: Boolean;
-  Percent: LongInt;
-  ReservedProgress: array[1..20] of Byte;
-  Progress: String[15];
-  Error, Position, ReservedPosition: Integer;
-  Directory, Stem, Extension: String;
-  Status: SystemCallsRec;
-  History: SystemHistoryRec;
-  DirectoryFile: file of Records.FileRec;
-  Successful, Partial, RemoveAfter: Boolean;
-  DirEntry, Rec: Records.FileRec;
+  DszLog: Text;  { File opened using DszLogPath }
+  LogLine, Fields: String[128];  { Log line and fields for ProcessResult }
+  ReservedField: ProtocolPath;  { Reserved storage }
+  BytesText, PortText, ReservedPortField, CpsText, RetriesText: ProtocolPath;  { Bytes text, port text, reserved port field, cps text and retries text for ProcessResult }
+  ReservedFields: array[1..164] of Byte;  { Reserved storage }
+  ReservedCode: Byte;  { Reserved storage }
+  Code: Char;  { Code for ProcessResult }
+  Found: Boolean;  { Indicates a matching entry }
+  Percent: LongInt;  { Percent from longvalu }
+  ReservedProgress: array[1..20] of Byte;  { Reserved storage }
+  Progress: String[15];  { Progress from strlong }
+  Error, Position, ReservedPosition: Integer;  { Error, position and reserved position for ProcessResult }
+  Directory, Stem, Extension: String;  { Directory, stem and extension for ProcessResult }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
+  DirectoryFile: file of Records.FileRec;  { File opened using Entry.Base }
+  Successful, Partial, RemoveAfter: Boolean;  { Successful, partial and remove after flag for ProcessResult }
+  DirEntry, Rec: Records.FileRec;  { Working Records.FileRec record }
 begin
   clearbreak;
   AbortOutput := True;
@@ -809,9 +829,10 @@ begin
       ' ('+Progress+'%)')
 end;
 
+{ Set file size and update Rec.FileSize. }
 procedure SetFileSize(var Rec: Records.FileRec);
 var
-  F: File;
+  F: File;  { File opened using MakePath }
 begin
   Rec.FileSize := -1;
   Assign(F,MakePath(Rec.Path,Rec.FileName));
@@ -825,6 +846,7 @@ begin
   end
 end;
 
+{ Append upload. }
 procedure AppendUpload(Rec: Records.FileRec);
 begin
   Reset(UploadRecords);
@@ -833,9 +855,10 @@ begin
   close(UploadRecords)
 end;
 
+{ Test archive and update FullName. }
 procedure TestArchive(var Rec: Records.FileRec);
 var
-  Directory, Stem, Extension, FullName: String;
+  Directory, Stem, Extension, FullName: String;  { Directory, stem, extension and full name for TestArchive }
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
@@ -872,9 +895,10 @@ begin
   DisposeScreen(1)
 end;
 
+{ Scan virus and update FullName. }
 procedure ScanVirus(var Rec: Records.FileRec);
 var
-  FullName, Directory, Stem, Extension, Command: String;
+  FullName, Directory, Stem, Extension, Command: String;  { Full name, directory, stem, extension and command for ScanVirus }
 begin
   ansicls;
   killfiles(Setup.Archive_Dir);
@@ -906,9 +930,10 @@ begin
   killfiles(Setup.Archive_Dir)
 end;
 
+{ Update FullName during CleanAds. }
 procedure CleanAds(var Rec: Records.FileRec);
 var
-  FullName, Directory, Stem, Extension, Reserved: String;
+  FullName, Directory, Stem, Extension, Reserved: String;  { Full name, directory, stem, extension and reserved for CleanAds }
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
@@ -925,9 +950,10 @@ begin
   DisposeScreen(1)
 end;
 
+{ Update FullName during CommentArchive. }
 procedure CommentArchive(var Rec: Records.FileRec);
 var
-  FullName, Directory, Stem, Extension, Reserved: String;
+  FullName, Directory, Stem, Extension, Reserved: String;  { Full name, directory, stem, extension and reserved for CommentArchive }
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
@@ -947,20 +973,22 @@ begin
   DisposeScreen(1)
 end;
 
+{ Read diz and update BeforeEntry. }
 function ReadDiz(var Rec: Records.FileRec; Name: String; Mode: Byte): Boolean;
 type
   BufferAddress = packed record
-    Offset, Segment: Word
+    Offset, Segment: Word  { +0x00 Offset and segment in BufferAddress }
   end;
 var
-  F: Text;
-  BeforeEntry, Found: Boolean;
-  Cursor, Buffer: MessageBytePtr;
-  Bytes, I, Position: Integer;
-  Line, Content: String;
-  Description: MsgIndexRec;
-  StartColumn: Integer;
+  F: Text;  { File opened using Name }
+  BeforeEntry, Found: Boolean;  { Before entry and found flag for ReadDiz }
+  Cursor, Buffer: MessageBytePtr;  { Cursor and buffer for ReadDiz }
+  Bytes, I, Position: Integer;  { Bytes, i and position for ReadDiz }
+  Line, Content: String;  { Line and content for ReadDiz }
+  Description: MsgIndexRec;  { Working MsgIndexRec record }
+  StartColumn: Integer;  { Start column for ReadDiz }
 
+  { Extract diz and update Cursor. }
   procedure ExtractDiz;
   var
     K: Integer;
@@ -1080,18 +1108,19 @@ begin
   end
 end;
 
+{ Import description text and update Cursor. }
 function ImportDescText(var Rec: Records.FileRec; Name: String): Boolean;
 type
   BufferAddress = packed record
-    Offset, Segment: Word
+    Offset, Segment: Word  { +0x00 Offset and segment in BufferAddress }
   end;
 var
-  Source: Text;
-  Buffer, Cursor: MessageBytePtr;
-  Entry: MsgIndexRec;
-  Position, Column, Bytes: LongInt;
-  Line: String;
-  Rows: Byte;
+  Source: Text;  { File opened using Name }
+  Buffer, Cursor: MessageBytePtr;  { Buffer and cursor for ImportDescText }
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Position, Column, Bytes: LongInt;  { Position, column and bytes for ImportDescText }
+  Line: String;  { Line for ImportDescText }
+  Rows: Byte;  { Rows for ImportDescText }
 begin
   Assign(Source,Name);
   Reset(Source);
@@ -1138,11 +1167,12 @@ begin
   ImportDescText := True
 end;
 
+{ Return Imported after calling killfile. }
 function GetDiz(var Rec: Records.FileRec; Mode: Integer): Boolean;
 var
   Choice: Byte;
-  Name, Reserved: String;
-  Imported: Boolean;
+  Name, Reserved: String;  { Name and reserved for GetDiz }
+  Imported: Boolean;  { Imported from ReadDiz }
 begin
   GetDiz := False;
   Imported := False;
@@ -1193,9 +1223,10 @@ begin
   GetDiz := Imported
 end;
 
+{ Process upload. }
 function ProcessUpload(var Rec: Records.FileRec; HaveDescription: Boolean): Boolean;
 var
-  Imported: Boolean;
+  Imported: Boolean;  { Imported flag for ProcessUpload }
 begin
   ProcessUpload := False;
   if Setup.Process then ProcessFiles(Rec,False);
@@ -1227,24 +1258,26 @@ begin
   ProcessUpload := True
 end;
 
+{ Add uploads using upload.DES. }
 procedure AddUploads(var Rec: Records.FileRec; Area: Integer; AddDescription: Boolean; Mode: Byte);
 var
-  DirectoryWithoutSlash, Extension: ProtocolPath;
-  Reserved: array[1..786] of Byte;
-  SavedArea: Byte;
-  DescriptionPath: ProtocolPath;
-  History: SystemHistoryRec;
-  Status: SystemCallsRec;
-  Proceed: Boolean;
-  ReservedBonus: Word;
-  Bonus: LongInt;
+  DirectoryWithoutSlash, Extension: ProtocolPath;  { Directory without slash and extension for AddUploads }
+  Reserved: array[1..786] of Byte;  { Reserved storage }
+  SavedArea: Byte;  { Saved area for AddUploads }
+  DescriptionPath: ProtocolPath;  { Description path for AddUploads }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  Proceed: Boolean;  { Proceed from GetYN }
+  ReservedBonus: Word;  { Reserved storage }
+  Bonus: LongInt;  { Bonus for AddUploads }
 
+  { Add upload using spool.up. }
   procedure AddUpload(Item: Records.FileRec; Destination: AreaRec; AddDescription: Boolean);
   var
-    SpoolItem: UploadSpoolRec;
-    Spool: file of UploadSpoolRec;
-    Error: Integer;
-    Bonus: LongInt;
+    SpoolItem: UploadSpoolRec;  { Data written to Spool }
+    Spool: file of UploadSpoolRec;  { File opened using Setup.Multi_Dir }
+    Error: Integer;  { Error from ResetFile }
+    Bonus: LongInt;  { Bonus for AddUpload }
   begin
     Write(Txt1(1711,Item.FileName));
     if copyfile(Item.Path+Item.FileName,Setup.Multi_Dir+Item.FileName,False,True) then
@@ -1397,15 +1430,16 @@ begin
   WriteHistory(History)
 end;
 
+{ Scan uploads and update Pattern. }
 procedure ScanUploads;
 var
-  ReservedFirst: array[1..20] of Byte;
-  Search: SearchRec;
-  Pattern: String[128];
-  Count: Byte;
-  ReservedCount: Integer;
-  ReservedText: String;
-  Entry: TXferEntry;
+  ReservedFirst: array[1..20] of Byte;  { Reserved storage }
+  Search: SearchRec;  { Working SearchRec record }
+  Pattern: String[128];  { Pattern for ScanUploads }
+  Count: Byte;  { Count for ScanUploads }
+  ReservedCount: Integer;  { Reserved storage }
+  ReservedText: String;  { Reserved storage }
+  Entry: TXferEntry;  { Entry for ScanUploads }
 begin
   Count := CountTempFiles;
   Write(Txt1(3376,StrInt(Count)));
@@ -1469,11 +1503,12 @@ begin
   if not Carrier then WriteSystemLog(15,15,'')
 end;
 
+{ Update Pattern during CarrierLoss. }
 procedure CarrierLoss;
 var
-  Pattern: String;
-  Count: Integer;
-  Entry: SearchRec;
+  Pattern: String;  { Pattern for CarrierLoss }
+  Count: Integer;  { Count for CarrierLoss }
+  Entry: SearchRec;  { Working SearchRec record }
 begin
   if not Carrier then
   begin
@@ -1492,9 +1527,10 @@ begin
   WriteSystemLog(15,16,StrInt(Count))
 end;
 
+{ Select protocol and update Choice. }
 procedure SelectProtocol(Mode: Byte; var Transfer: ProtoRec);
 var
-  Choice: Char;
+  Choice: Char;  { Selected option }
 begin
   repeat
     ListProtocols(Mode);
@@ -1510,17 +1546,18 @@ begin
     Transfer.Letter := 'Q'
 end;
 
+{ Update ReservedFlag and OldArea during BatchUpload. }
 procedure BatchUpload;
 var
-  Status, Count, Index, Found, Start: Integer;
-  ReservedFirst: array[1..262] of Byte;
-  TempPath: ProtocolPath;
-  ScratchRec: Records.FileRec;
-  Done, ReservedFlag: Boolean;
-  ReservedSecond: array[1..4] of Byte;
-  Transfer: ProtoRec;
-  OldArea: Byte;
-  HangUp: Boolean;
+  Status, Count, Index, Found, Start: Integer;  { Status, count, index, found and start for BatchUpload }
+  ReservedFirst: array[1..262] of Byte;  { Reserved storage }
+  TempPath: ProtocolPath;  { Temporary path for BatchUpload }
+  ScratchRec: Records.FileRec;  { Working Records.FileRec record }
+  Done, ReservedFlag: Boolean;  { Done and reserved flag flag for BatchUpload }
+  ReservedSecond: array[1..4] of Byte;  { Reserved storage }
+  Transfer: ProtoRec;  { Working ProtoRec record }
+  OldArea: Byte;  { Old area for BatchUpload }
+  HangUp: Boolean;  { Hang up from GetYN }
 begin
   Count := 0;
   Done := False;
@@ -1610,6 +1647,7 @@ begin
   if not hungupon then ApplyUserNotices(CurrentUser)
 end;
 
+{ Clear batch and update BatchCount. }
 procedure ClearBatch;
 begin
   Write(Txt1(3397,StrInt(BatchCount)));
@@ -1617,9 +1655,10 @@ begin
     BatchCount := 0
 end;
 
+{ Update LastInput during RemoveFromBatch. }
 procedure RemoveFromBatch;
 var
-  Index: Integer;
+  Index: Integer;  { Index from valu }
 begin
   if BatchCount>=1 then
   begin
@@ -1639,12 +1678,13 @@ begin
   end
 end;
 
+{ List protocols using PROTOCOL.DAT. }
 procedure ListProtocols(Mode: Byte);
 var
-  F: file of ProtoRec;
-  Entry: ProtoRec;
-  Path: ProtocolPath;
-  Reserved: Word;
+  F: file of ProtoRec;  { File opened using Path }
+  Entry: ProtoRec;  { Data read from F }
+  Path: ProtocolPath;  { Path for ListProtocols }
+  Reserved: Word;  { Reserved storage }
   Index: Integer;
 begin
   if exist(Setup.Display_Dir+'PROT'+StrInt(Mode)+'.BBS') then
@@ -1682,11 +1722,12 @@ begin
   end
 end;
 
+{ Access download.lst. }
 function PrepDownload: Boolean;
 var
-  TransferList: Text;
-  BatchList: file of FileNetBatchEntry;
-  Index: Integer;
+  TransferList: Text;  { File opened using Setup.Node_Dir }
+  BatchList: file of FileNetBatchEntry;  { File opened using Setup.Mail_Dir }
+  Index: Integer;  { Index into BatchFiles }
 begin
   PrepDownload := False;
   if BatchCount=0 then
@@ -1722,11 +1763,12 @@ begin
   end
 end;
 
+{ Test whether BatchCount = 0. }
 function DownloadResults: Boolean;
 var
-  Index: Integer;
-  Entry: Records.FileRec;
-  Points: Integer;
+  Index: Integer;  { Index into BatchFiles }
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Points: Integer;  { Points for DownloadResults }
 begin
   Points := 0;
   Write(Txt(3412));
@@ -1754,13 +1796,14 @@ begin
   DownloadResults := BatchCount=0
 end;
 
+{ Access download.lst. }
 procedure BatchDownload;
 var
-  IndexOrStatus: Integer;
-  Transfer: ProtoRec;
-  HangUp: Boolean;
-  Destination: String;
-  Completed: Boolean;
+  IndexOrStatus: Integer;  { Index or status from ReceiveFile }
+  Transfer: ProtoRec;  { Working ProtoRec record }
+  HangUp: Boolean;  { Hang up from GetYN }
+  Destination: String;  { Destination for BatchDownload }
+  Completed: Boolean;  { Completed from copyfile }
 begin
   if not PrepDownload then Exit;
   if LocalCall then
@@ -1823,12 +1866,13 @@ begin
   end
 end;
 
+{ Update HangUp and Status during BiDirectional. }
 procedure BiDirectional;
 var
-  Status: Integer;
-  HangUp: Boolean;
-  Transfer: ProtoRec;
-  Completed: Boolean;
+  Status: Integer;  { Status from ReceiveFile }
+  HangUp: Boolean;  { Hang up from GetYN }
+  Transfer: ProtoRec;  { Working ProtoRec record }
+  Completed: Boolean;  { Completed flag for BiDirectional }
 begin
   if not PrepDownload then Exit;
   if LocalCall and not IsAuthor then
@@ -1859,9 +1903,10 @@ begin
   end
 end;
 
+{ Call SelectProtocol from DownloadFile. }
 function DownloadFile(Protocol: Char; Path, FileName: ProtocolPath): Boolean;
 var
-  Transfer: ProtoRec;
+  Transfer: ProtoRec;  { Working ProtoRec record }
 begin
   DownloadFile := False;
   SelectProtocol(4,Transfer);
@@ -1869,10 +1914,11 @@ begin
     DownloadFile := (SendFile(Transfer,Path,FileName)=0) or True
 end;
 
+{ Test whether Status = 0. }
 function UploadFile(Protocol: Char; Path, FileName: ProtocolPath): Boolean;
 var
-  Transfer: ProtoRec;
-  Status, Reserved: Integer;
+  Transfer: ProtoRec;  { Working ProtoRec record }
+  Status, Reserved: Integer;  { Status and reserved for UploadFile }
 begin
   if not validfilename(FileName) then
   begin
@@ -1892,13 +1938,14 @@ begin
   end
 end;
 
+{ Update Path and Status during AttachFile. }
 procedure AttachFile(var Index: MsgIndexRec; Path: String);
 var
-  EntryType: Integer;
-  Copied: Boolean;
-  Directory, Stem, Extension: String[79];
-  Search: SearchRec;
-  Status: Integer;
+  EntryType: Integer;  { Entry type for AttachFile }
+  Copied: Boolean;  { Copied from copyfile }
+  Directory, Stem, Extension: String[79];  { Directory, stem and extension for AttachFile }
+  Search: SearchRec;  { Working SearchRec record }
+  Status: Integer;  { Status for AttachFile }
 begin
   if Path[Length(Path)]='\' then Path := Copy(Path,1,Length(Path)-1);
   FindFirst(Path,$3F,Search);
@@ -1953,13 +2000,14 @@ begin
   end
 end;
 
+{ Find protocol using PROTOCOL.DAT. }
 function FindProtocol(Mode: Byte; Code: Char; var Transfer: ProtoRec): Boolean;
 var
-  Item: ProtoRec;
-  Index: Byte;
-  F: file of ProtoRec;
-  Reserved: Boolean;
-  Status: Integer;
+  Item: ProtoRec;  { Data written to F }
+  Index: Byte;  { Record position for F }
+  F: file of ProtoRec;  { File opened using Setup.Node_Dir }
+  Reserved: Boolean;  { Reserved storage }
+  Status: Integer;  { Status from ResetFile }
 begin
   FindProtocol := False;
   Reserved := False;
@@ -1997,16 +2045,18 @@ begin
   end
 end;
 
+{ Restore batch using datestr. }
 procedure RestoreBatch;
 var
-  List: file of FileNetBatchEntry;
-  Entry: FileNetBatchEntry;
+  List: file of FileNetBatchEntry;  { File opened using Setup.Mail_Dir }
+  Entry: FileNetBatchEntry;  { Data read from List }
   Index: Integer;
 
+  { Add net file and update Item.Rec.Path. }
   function AddNetFile(Item: FileNetBatchEntry): Boolean;
   var
-    Directory: file of Records.FileRec;
-    ListedFile: Records.FileRec;
+    Directory: file of Records.FileRec;  { File opened using Item.Base }
+    ListedFile: Records.FileRec;  { Data read from Directory }
   begin
     AddNetFile := False;
     Assign(Directory,Item.Base+'.dir');
@@ -2067,9 +2117,10 @@ begin
   Erase(List)
 end;
 
+{ Provide a placeholder entry point for PROTOCOL. }
 procedure protocoldummy;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Reserved := 0
 end;

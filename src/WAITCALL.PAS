@@ -1,3 +1,4 @@
+{ Idle screen and incoming calls. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit WAITCALL;
 
@@ -24,66 +25,69 @@ type
   Str128 = String[128];
 
   TSeg = record
-    X, Y, Color: Integer;
-    Ch: Char;
+    X, Y, Color: Integer;  { +0x00 X, y and color in TSeg }
+    Ch: Char;  { Character in TSeg }
   end;
 
   TPanel = record
-    Keys: array[1..4] of Str24;
-    Descs: array[1..4] of Str24;
-    B1, B2: Byte;
+    Keys: array[1..4] of Str24;  { +0x00 Keys entries in TPanel }
+    Descs: array[1..4] of Str24;  { Descs entries in TPanel }
+    B1, B2: Byte;  { B1 and b2 in TPanel }
   end;
 
   {Setup bytes the WFC screen reads that RECORDS.SetupType does not name.}
   TSetupView = record
-    Pad1: array[0..421] of Byte;
-    WFCMode: Byte;
-    Pad2: array[423..1156] of Byte;
-    Rates: array[1..22] of Str15;
+    Pad1: array[0..421] of Byte;  { +0x00 Reserved space in TSetupView }
+    WFCMode: Byte;  { Wfc mode in TSetupView }
+    Pad2: array[423..1156] of Byte;  { Reserved space in TSetupView }
+    Rates: array[1..22] of Str15;  { Rates entries in TSetupView }
   end;
 
   TRegView = record
-    Name: String[33];
-    BBS: String[33];
+    Name: String[33];  { +0x00 Name in TRegView }
+    BBS: String[33];  { BBS in TRegView }
   end;
 
 var
-  SetupView: TSetupView absolute Setup;
-  RegView: TRegView absolute RegisteredSysop;
-  KbdFlags: Word absolute 64:23;
+  SetupView: TSetupView absolute Setup;  { Setup view in WAITCALL }
+  RegView: TRegView absolute RegisteredSysop;  { Reg view in WAITCALL }
+  KbdFlags: Word absolute 64:23;  { Kbd flags in WAITCALL }
 
+{ Run the idle screen and check for incoming calls. }
 function WaitForCall: Boolean;
 var
-  Seg: array[1..30] of TSeg;
-  Dir: Integer;
-  Colors: array[1..4] of Byte;
-  Len: Byte;
-  SparkSeg: array[1..20] of TSeg;
-  SparkCount: Integer;
-  Wander, RingFlag: Boolean;
-  Refresh: Integer;
-  ScreenSaved, CapsSave, ScrollSave, NumSave: Boolean;
-  Panels: array[1..5] of TPanel;
-  RingShown: Boolean;
+  Seg: array[1..30] of TSeg;  { Seg table for WaitForCall }
+  Dir: Integer;  { Directory for WaitForCall }
+  Colors: array[1..4] of Byte;  { Colors table for WaitForCall }
+  Len: Byte;  { Length for WaitForCall }
+  SparkSeg: array[1..20] of TSeg;  { Spark seg table for WaitForCall }
+  SparkCount: Integer;  { Spark count for WaitForCall }
+  Wander, RingFlag: Boolean;  { Wander and ring flag flag for WaitForCall }
+  Refresh: Integer;  { Refresh for WaitForCall }
+  ScreenSaved, CapsSave, ScrollSave, NumSave: Boolean;  { Screen saved, caps save, scroll save and number save flag for WaitForCall }
+  Panels: array[1..5] of TPanel;  { Panels table for WaitForCall }
+  RingShown: Boolean;  { Ring shown flag for WaitForCall }
   Cnt: Integer;
-  MeterMax, MeterPos, MeterColor: Byte;
-  Buf: array[1..4096] of Char;
-  ScrollTick: Byte;
-  T1, T2, T3, T4, NextTime: LongInt;
-  Ticks: Integer;
-  Unused1586: Integer;
-  ColorPhase, KeyPhase, PanelPhase: Byte;
-  Pct: Integer;
-  RegName: String[30];
-  CreditPos: Integer;
-  Key: Char;
+  MeterMax, MeterPos, MeterColor: Byte;  { Meter maximum, meter position and meter color for WaitForCall }
+  Buf: array[1..4096] of Char;  { Buffer table for WaitForCall }
+  ScrollTick: Byte;  { Scroll tick for WaitForCall }
+  T1, T2, T3, T4, NextTime: LongInt;  { T1, t2, t3, t4 and next time for WaitForCall }
+  Ticks: Integer;  { Ticks for WaitForCall }
+  Unused1586: Integer;  { Reserved storage }
+  ColorPhase, KeyPhase, PanelPhase: Byte;  { Color phase, key phase and panel phase for WaitForCall }
+  Pct: Integer;  { Pct for WaitForCall }
+  RegName: String[30];  { Reg name for WaitForCall }
+  CreditPos: Integer;  { Credit position for WaitForCall }
+  Key: Char;  { Key for WaitForCall }
   I, N: Integer;
 
+  { Move worms and update Wander. }
   procedure MoveWorms;
   var
-    Turn, I: Integer;
+    Turn, I: Integer;  { Turn and i for MoveWorms }
     S: String;
 
+    { Move back. }
     procedure MoveBack(var V: Integer; Horiz: Boolean);
     begin
       V := V - 1;
@@ -93,6 +97,7 @@ var
         if V < 1 then V := 25;
     end;
 
+    { Move fwd. }
     procedure MoveFwd(var V: Integer; Horiz: Boolean);
     begin
       V := V + 1;
@@ -102,9 +107,10 @@ var
         if V > 25 then V := 1;
     end;
 
+    { Update Turn and Dir for MoveWorms. }
     procedure Steer(var Pos, Target: TSeg; var Dir: Integer; Chase: Boolean);
     var
-      DX, DY, Dist, R: Integer;
+      DX, DY, Dist, R: Integer;  { Dx, dy, dist and r for Steer }
     begin
       Randomize;
       R := Random(200) + 1;
@@ -242,33 +248,38 @@ var
     end;
   end;
 
+  { Set caps and update KbdFlags. }
   procedure SetCaps(On: Boolean);
   begin
     if On then KbdFlags := KbdFlags or $40
     else KbdFlags := KbdFlags and $BF;
   end;
 
+  { Set number and update KbdFlags. }
   procedure SetNum(On: Boolean);
   begin
     if On then KbdFlags := KbdFlags or $20
     else KbdFlags := KbdFlags and $DF;
   end;
 
+  { Set scroll and update KbdFlags. }
   procedure SetScroll(On: Boolean);
   begin
     if On then KbdFlags := KbdFlags or $10
     else KbdFlags := KbdFlags and $EF;
   end;
 
+  { Set color. }
   procedure SetColor(C: Byte);
   begin
     TextColor(C);
     if Setup.Monochrome and (C < 8) and (C > 0) then TextColor(C + 8);
   end;
 
+  { Update Setup.BaseAddr for WaitForCall. }
   function Ringing: Boolean;
   var
-    Base, Code: Integer;
+    Base, Code: Integer;  { Base and code for Ringing }
   begin
     if Setup.UseCom = 0 then
       Ringing := False
@@ -279,6 +290,7 @@ var
     end;
   end;
 
+  { Show ring and update RingShown. }
   procedure ShowRing;
   begin
     if Ringing then begin
@@ -294,6 +306,7 @@ var
     end;
   end;
 
+  { Reset timers and update Refresh. }
   procedure ResetTimers;
   begin
     Refresh := 1;
@@ -306,13 +319,15 @@ var
     NextTime := now + 600;
   end;
 
+  { Access modem.log in WaitForCall. }
   procedure ReceiveCall;
   var
     Unused: LongInt;
     S: Str128;
-    T: Text;
-    Line: Str80;
+    T: Text;  { File opened using Setup.Node_Dir }
+    Line: Str80;  { Line from datestr }
 
+    { Evaluate Contains using upstring. }
     function Contains(Sub: Str15; S: Str80): Boolean;
     begin
       Contains := Pos(upstring(Sub), upstring(S)) > 0;
@@ -406,8 +421,10 @@ var
     CursorOn(CurrentConferenceName[13]);
   end;
 
+  { Show title and exit and update DirectVideo. }
   procedure ShowTitleAndExit;
 
+    { Center the supplied text within the available width. }
     procedure Center(S: String);
     var
       I: Byte;
@@ -455,15 +472,16 @@ var
     Halt(4);
   end;
 
+  { Access status.dat and HISTORY.DAT in WaitForCall. }
   procedure DailyMaintenance;
   var
-    HF: file of SystemHistoryRec;
-    History: SystemHistoryRec;
-    Status: SystemCallsRec;
-    Err: Word;
+    HF: file of SystemHistoryRec;  { File opened using Setup.Data_Dir }
+    History: SystemHistoryRec;  { Data written to HF }
+    Status: SystemCallsRec;  { Data written to SF }
+    Err: Word;  { Error from ResetFile }
     I: Integer;
-    Diff: LongInt;
-    SF: file of SystemCallsRec;
+    Diff: LongInt;  { Diff from datepart }
+    SF: file of SystemCallsRec;  { File opened using Setup.Main_Dir }
   begin
     Assign(SF, Setup.Main_Dir + 'status.dat');
     Err := ResetFile(File(SF), 140, 18);
@@ -547,9 +565,10 @@ var
     end;
   end;
 
+  { Access Door.bat and main.bat in WaitForCall. }
   procedure DoTimedEvent;
   var
-    tf: Text;
+    tf: Text;  { File opened using Setup.Node_Dir }
   begin
     ClrScr;
     Writeln(Usr, 'Executing timed event: ', Setup.EventBatch);
@@ -564,9 +583,10 @@ var
     Halt(3);
   end;
 
+  { Access Door.bat and backup.bat in WaitForCall. }
   procedure DoAutoBackup;
   var
-    tf: Text;
+    tf: Text;  { File opened using Setup.Node_Dir }
   begin
     ClrScr;
     Writeln(Usr, 'Executing Auto-backup');
@@ -580,6 +600,7 @@ var
     Halt(3);
   end;
 
+  { Update ColorPhase for WaitForCall. }
   procedure RainbowWrite(S: Str128);
   var
     J, I: Integer;
@@ -606,12 +627,14 @@ var
       end;
   end;
 
+  { Build credits and update BufPos. }
   procedure BuildCredits;
   var
     S: String;
     Unused: Integer;
-    BufPos: Integer;
+    BufPos: Integer;  { Buffer position for BuildCredits }
 
+    { Add text. }
     procedure AddText(S: String; Pad: Word);
     var
       I: Byte;
@@ -650,6 +673,7 @@ var
     CreditPos := 1;
   end;
 
+  { Scroll credits and update ScrollTick. }
   procedure ScrollCredits;
   var
     I: Word;
@@ -670,10 +694,11 @@ var
     if CreditPos > 4011 then CreditPos := 1;
   end;
 
+  { Draw meter and update MeterMax. }
   procedure DrawMeter;
   var
     I, N, J: Integer;
-    R: Real;
+    R: Real;  { R for DrawMeter }
   begin
     GotoXY(2, 4);
     TextColor(Setup.WFC_Text2);
@@ -692,6 +717,7 @@ var
     Write(Usr, #17);
   end;
 
+  { Update MeterPos and MeterColor for WaitForCall. }
   procedure AnimateMeter;
   var
     I: Integer;
@@ -716,9 +742,10 @@ var
     end;
   end;
 
+  { Update Start for WaitForCall. }
   procedure DoNetEvent;
   var
-    Start: LongInt;
+    Start: LongInt;  { Start for DoNetEvent }
   begin
     SetColor(7);
     repeat
@@ -746,14 +773,15 @@ var
     Halt(0);
   end;
 
+  { Update status using Caller.log. }
   procedure UpdateStatus;
   var
-    Unused1: String[23];
-    Err, Mins: Integer;
-    Unused2: LongInt;
-    Unused3: String;
-    F: file of CallerLogRec;
-    Rec: CallerLogRec;
+    Unused1: String[23];  { Reserved storage }
+    Err, Mins: Integer;  { Error and mins for UpdateStatus }
+    Unused2: LongInt;  { Reserved storage }
+    Unused3: String;  { Reserved storage }
+    F: file of CallerLogRec;  { File opened using Setup.Data_Dir }
+    Rec: CallerLogRec;  { Data read from F }
   begin
     TextColor(Setup.WFC_Text1);
     Mins := timetill(Setup.EventTime);
@@ -815,6 +843,7 @@ var
     GotoXY(1, 1);
   end;
 
+  { Show chat status. }
   procedure ShowChatStatus;
   var
     Unused: Str15;
@@ -829,13 +858,15 @@ var
     Write(Usr, S);
   end;
 
+  { Write free space using Intr. }
   procedure WriteFreeSpace;
   var
-    Regs: Registers;
-    Drive: Integer;
-    TempFree, CSize, Free, Total, X: Real;
+    Regs: Registers;  { Regs for WriteFreeSpace }
+    Drive: Integer;  { Drive for WriteFreeSpace }
+    TempFree, CSize, Free, Total, X: Real;  { Temporary free, c size, free, total and x for WriteFreeSpace }
     I: Integer;
 
+    { Evaluate ToReal for WriteFreeSpace. }
     function ToReal(W: Integer): Real;
     begin
       if W >= 0 then
@@ -873,6 +904,7 @@ var
       end;
   end;
 
+  { Show BBS name. }
   procedure ShowBBSName;
   var
     S: String;
@@ -883,6 +915,7 @@ var
     Write(Usr, S);
   end;
 
+  { Show reg number. }
   procedure ShowRegNum;
   begin
     GotoXY(64, 2);
@@ -891,6 +924,7 @@ var
     Write(Usr, RegistrationNumber);
   end;
 
+  { Draw panel. }
   procedure DrawPanel(Items: TPanel; Col: Byte);
   var
     X, I: Byte;
@@ -912,6 +946,7 @@ var
       end;
   end;
 
+  { Update OutA and OutB for WaitForCall. }
   procedure SplitPair(A, B: Str30; var OutA, OutB: Str30);
   var
     I: Byte;
@@ -921,15 +956,16 @@ var
     for I := Length(A) + Length(B) to 22 do OutA := OutA + '.';
   end;
 
+  { Show stats using ReadHistory. }
   procedure ShowStats;
   var
-    Avg: Real;
+    Avg: Real;  { Avg for ShowStats }
     A, B, C, D, I: Integer;
-    Unused1: LongInt;
+    Unused1: LongInt;  { Reserved storage }
     S: Str15;
-    Unused2: String[31];
-    History: SystemHistoryRec;
-    Status: SystemCallsRec;
+    Unused2: String[31];  { Reserved storage }
+    History: SystemHistoryRec;  { Working SystemHistoryRec record }
+    Status: SystemCallsRec;  { Working SystemCallsRec record }
   begin
     ReadHistory(History);
     if ReadStatus(Status, 0) then ;
@@ -993,13 +1029,14 @@ var
     end;
   end;
 
+  { Show nodes using nodelist.nod. }
   procedure ShowNodes;
   var
     I: Byte;
-    F: file of NodeIDRec;
-    Rec: NodeIDRec;
+    F: file of NodeIDRec;  { File opened using Setup.Multi_Dir }
+    Rec: NodeIDRec;  { Data read from F }
     S: String;
-    Count: Byte;
+    Count: Byte;  { Count from FileSize }
   begin
     GotoXY(43, 13);
     TextColor(Setup.WFC_Text1);
@@ -1055,11 +1092,12 @@ var
     close(F);
   end;
 
+  { Show help panel and update Setup.BaseAddr. }
   procedure ShowHelpPanel;
   var
     I: Byte;
-    Base, Code: Integer;
-    Free: LongInt;
+    Base, Code: Integer;  { Base and code for ShowHelpPanel }
+    Free: LongInt;  { Free from drivefree }
   begin
     for I := 16 to 23 do begin
       GotoXY(3, I);
@@ -1149,6 +1187,7 @@ var
     end;
   end;
 
+  { Draw the waiting screen from the embedded character data. }
   procedure DrawWFCScreen;
   var
     Unused: array[1..8] of Byte;
@@ -1229,17 +1268,19 @@ var
     end;
   end;
 
+  { Update YieldInterval and Ticks for WaitForCall. }
   function Waiting: Char;
   var
     Unused: Integer;
-    Key: Char;
-    KeyCode: Byte;
-    Done: Boolean;
-    Pad: array[1..140] of Byte;
+    Key: Char;  { Key for Waiting }
+    KeyCode: Byte;  { Code of the selected key }
+    Done: Boolean;  { Signals completion of the loop }
+    Pad: array[1..140] of Byte;  { Reserved storage }
 
+    { Update Idx and Key for Waiting. }
     function MouseKey(var Key: Char): Boolean;
     var
-      Buttons, MX, MY, Idx: Integer;
+      Buttons, MX, MY, Idx: Integer;  { Buttons, mx, my and index for MouseKey }
     begin
       MouseKey := False;
       Exit;
@@ -1280,6 +1321,7 @@ var
       end;
     end;
 
+    { Handle key and update KeyCode. }
     procedure HandleKey(Key: Char; Local: Boolean);
     begin
       KeyCode := Ord(Key) - 128;
@@ -1314,6 +1356,7 @@ var
       end;
     end;
 
+    { Validate the input before accepting it. }
     function CheckInput(Local: Boolean): Boolean;
     var
       Unused: array[1..8] of Byte;
@@ -1329,6 +1372,7 @@ var
       CheckInput := Done;
     end;
 
+    { Save keys and update CapsSave. }
     procedure SaveKeys;
     begin
       CapsSave := CapsOn;
@@ -1339,6 +1383,7 @@ var
       SetNum(True);
     end;
 
+    { Update PanelPhase and KeyPhase for Waiting. }
     procedure Tick;
     var
       I: Byte;
@@ -1437,10 +1482,11 @@ var
           RainbowWrite(systemname + ' v' + '2.04');
     end;
 
+    { Wait ticks and update Start. }
     procedure WaitTicks;
     var
-      Start, Now, Count: LongInt;
-      P: ^LongInt;
+      Start, Now, Count: LongInt;  { Start, now and count for WaitTicks }
+      P: ^LongInt;  { Pointer to p storage }
     begin
       P := Ptr($0000, $046C);
       Start := Round(P^);
@@ -1694,6 +1740,7 @@ begin
   ClrScr;
 end;
 
+{ Return Carrier after calling setnodestatus. }
 function GoOnline(ConnectStr, StatusStr: Str15): Boolean;
 begin
   TextColor(15);
@@ -1723,6 +1770,7 @@ begin
   end;
 end;
 
+{ Provide a placeholder entry point for WAITCALL. }
 procedure waitcalldummy;
 var I: Integer;
 begin

@@ -13,7 +13,7 @@ type
 
 var
   QuoteFormats: array[1..3] of packed record
-    Header, Prefix, Footer: String[80]
+    Header, Prefix, Footer: String[80]  { +0x00 Header, prefix and footer in MAINCORE }
   end;
   BackDoor: Boolean;
 
@@ -78,19 +78,21 @@ uses SUBS1, BACKSCRL, TERMIO, SYSLOG, MAILRET, USERRET, CALLOG,
      WINDOWS, TITLEPG, SYSAVAIL, TASKER;
 
 var
-  chatreason: String[80] absolute ChatPartner;
+  chatreason: String[80] absolute ChatPartner;  { Chatreason in MAINCORE }
 
+{ Write prompt. }
 procedure writeprompt;
 begin
   writestr(Setup.PauseString+'@');
   Writeln
 end;
 
+{ Return Default after calling flushrepeat. }
 function GetYN(Default: Boolean): Boolean;
 var
-  Done: Boolean;
-  StartX, EndX, I: Byte;
-  SavedMarker: Word;
+  Done: Boolean;  { Signals completion of the loop }
+  StartX, EndX, I: Byte;  { Start x, end x and i for GetYN }
+  SavedMarker: Word;  { Saved marker for GetYN }
 begin
   SavedMarker:=ChatOutputMarker;
   GetYN:=Default;
@@ -130,6 +132,7 @@ begin
   end
 end;
 
+{ Update ScreenOut and ForceHangup during disconnect. }
 procedure disconnect(DropCarrier: Boolean);
 begin
   WriteSystemLog(0,3,'');
@@ -143,10 +146,11 @@ begin
   setnodestatus(0)
 end;
 
+{ Apply access and update PostCallRatio. }
 procedure ApplyAccess(var User: UserRec);
 var
-  Access: PAccess;
-  TimeIndex: Integer;
+  Access: PAccess;  { Access for ApplyAccess }
+  TimeIndex: Integer;  { Index into UserTime }
 begin
   if FindAccess(User.Level,Access) then
     with Access^ do begin
@@ -178,6 +182,7 @@ begin
   end
 end;
 
+{ Show validation profile. }
 procedure ShowValidationProfile(var Profile: PQVal; Index: Word);
 begin
   Write(Txt2(2895,StrInt(Index+1),Profile^.Name))
@@ -186,14 +191,15 @@ end;
 const
   ShowValidationProfileAction: TQValAction = ShowValidationProfile;
 
+{ Update WasInputLocked and WasOutputLocked during QuickValidate. }
 procedure QuickValidate(var User: UserRec);
 var
-  WasInputLocked, WasOutputLocked: Boolean;
-  ProfileNumber, Bit: Integer;
-  Profile: PQVal;
-  Applied: Boolean;
-  Exemptions: String;
-  PreviousLogon: LongInt;
+  WasInputLocked, WasOutputLocked: Boolean;  { Was input locked and was output locked flag for QuickValidate }
+  ProfileNumber, Bit: Integer;  { Profile number and bit for QuickValidate }
+  Profile: PQVal;  { Profile for QuickValidate }
+  Applied: Boolean;  { Applied flag for QuickValidate }
+  Exemptions: String;  { Exemptions for QuickValidate }
+  PreviousLogon: LongInt;  { Timestamp of the preceding login }
 begin
   WasInputLocked:=ModemInLock;
   WasOutputLocked:=ModemOutLock;
@@ -234,6 +240,7 @@ begin
       User.LastOn:=PreviousLogon
     end
 end;
+{ Sound the chat alert. }
 procedure ChatBeep;
 begin
   if not Setup.SoundEffects then Exit;
@@ -243,12 +250,13 @@ begin
   NoSound
 end;
 
+{ Access *.VOC. }
 procedure VoicePage;
 var
-  Count: Word;
-  Files: array[1..50] of String[12];
-  Search: SearchRec;
-  BatName: String[15];
+  Count: Word;  { Index into Files }
+  Files: array[1..50] of String[12];  { Files table for VoicePage }
+  Search: SearchRec;  { Working SearchRec record }
+  BatName: String[15];  { Bat name for VoicePage }
 begin
   Write(Txt(2580));
   BatName:='Chat.Bat ';
@@ -274,6 +282,7 @@ begin
   end
 end;
 
+{ Signal the operator page. }
 procedure summonbeep;
 var
   I, J: Integer;
@@ -307,6 +316,7 @@ begin
   end
 end;
 
+{ Play the requested sound effect. }
 procedure SoundEffect(P1: Integer);
 var
   I: Integer;
@@ -324,6 +334,7 @@ begin
   end
 end;
 
+{ Update ScreenOut during togglescreenoutput. }
 procedure togglescreenoutput;
 begin
   if ScreenOut then ScreenOut:=False else ScreenOut:=True;
@@ -333,6 +344,7 @@ begin
   end
 end;
 
+{ Check for input without consuming it. }
 function charready: Boolean;
 var
   Ch: Char;
@@ -346,10 +358,11 @@ begin
   if hungupon or keyhit then charready:=True
 end;
 
+{ Update ChatMode and chatreason during RequestChat. }
 procedure RequestChat;
 var
-  Reason: String;
-  Key: Char;
+  Reason: String;  { Reason for RequestChat }
+  Key: Char;  { Key for RequestChat }
 begin
   Inc(PageCount);
   if PageCount>10 then
@@ -384,6 +397,7 @@ begin
   end
 end;
 
+{ Update CurrentUser.Level and CurrentUser.UDLevel during toggletempsysop. }
 procedure toggletempsysop;
 begin
   if TempSysop then begin
@@ -400,21 +414,22 @@ begin
 end;
 
 {Run the SYSTEM.KBD sysop hotkey bound to an extended key's scan code.}
+{ Update Marker and Res during functionkey. }
 function functionkey(Value: Word): Char;
 type
   HotkeyEntry = packed record
-    ScanCode: Byte;
-    Description: String[20];
-    Command: String[60];
-    Key: String[5]
+    ScanCode: Byte;  { +0x00 Scan code in HotkeyEntry }
+    Description: String[20];  { +0x01 Description in HotkeyEntry }
+    Command: String[60];  { +0x16 Command being processed }
+    Key: String[5]  { +0x53 Key in HotkeyEntry }
   end;
 var
-  WasInGetStr: Boolean;
-  Res: Char;
+  WasInGetStr: Boolean;  { Was in get string flag for functionkey }
+  Res: Char;  { Res for functionkey }
   Unused: Byte;
-  Marker: Word;
-  I, J, Count: Byte;
-  Entries: array[1..50] of HotkeyEntry absolute ScrollKeys;
+  Marker: Word;  { Marker for functionkey }
+  I, J, Count: Byte;  { I, j and count for functionkey }
+  Entries: array[1..50] of HotkeyEntry absolute ScrollKeys;  { Entries table for functionkey }
 begin
   if Setup.SecureConsole then begin
     functionkey:=#0;
@@ -675,13 +690,14 @@ begin
 end;
 
 var
-  LineCountInt: Integer absolute OutputLineCount;
+  LineCountInt: Integer absolute OutputLineCount;  { Line count int for functionkey }
 
+{ Read one input character. }
 function readchar: Char;
 var
-  Ch, Result: Char;
+  Ch, Result: Char;  { Character and result for readchar }
   Unused: Word;
-  Key: ChatKey;
+  Key: ChatKey;  { Key for readchar }
 begin
   SplitPending:=False;
   ChatType3:=False;
@@ -702,12 +718,13 @@ begin
   readchar:=Result
 end;
 
+{ Update Deadline and Warning during waitforchar. }
 function waitforchar: Char;
 var
-  Deadline, Warning: Integer;
+  Deadline, Warning: Integer;  { Deadline and warning for waitforchar }
   Ch: Char;
   Unused: LongInt;
-  Flag: Boolean;
+  Flag: Boolean;  { Flag flag for waitforchar }
 begin
   flushrepeat;
   Deadline:=timer+Setup.MinTimeOut;
@@ -739,17 +756,20 @@ begin
   waitforchar:=Ch
 end;
 
+{ Clear chain and update ChainedInput. }
 procedure clearchain;
 begin
   ChainedInput:=''
 end;
 
+{ Add tochain and update ChainedInput. }
 procedure addtochain(S: DisplayPath);
 begin
   if ChainedInput<>'' then ChainedInput:=ChainedInput+';';
   ChainedInput:=ChainedInput+S
 end;
 
+{ Update UserBreak and xpressed during handleincoming. }
 procedure handleincoming;
 var
   Ch: Char;
@@ -767,15 +787,17 @@ begin
   end
 end;
 
+{ Write character and update PipePrefix. }
 procedure writechar(Ch: Char);
 var
-  Key: Char;
-  Fg, Bg: Byte;
-  Code: Integer;
+  Key: Char;  { Key for writechar }
+  Fg, Bg: Byte;  { Fg and bg for writechar }
+  Code: Integer;  { Code for writechar }
 
+  { Update OutputLineCount and UserBreak for writechar. }
   procedure MorePrompt;
   var
-    Unused, I: Integer;
+    Unused, I: Integer;  { Reserved storage }
   begin
     if WhereY=ScrollLine then CaptureScrollLine;
     if not UserBreak then begin
@@ -797,6 +819,7 @@ var
       handleincoming
   end;
 
+  { Handle FilterHigh using Random. }
   procedure FilterHigh(var C: Char);
   begin
     case C of
@@ -1008,9 +1031,10 @@ begin
   end
 end;
 
+{ Retrieve inputchar using Delete. }
 function getinputchar: Char;
 var
-  Key: Char;
+  Key: Char;  { Key for getinputchar }
 begin
   if ChainedInput='' then
     getinputchar:=waitforchar
@@ -1022,6 +1046,7 @@ begin
   end
 end;
 
+{ Write chars and update Stream.BufEnd. }
 function writechars(var Stream: TextRec): Integer;
 var
   I: Integer;
@@ -1033,6 +1058,7 @@ begin
   writechars:=0
 end;
 
+{ Read charfunc and update Stream.BufPos. }
 function readcharfunc(var Stream: TextRec): Integer;
 begin
   with Stream do
@@ -1042,6 +1068,7 @@ begin
   readcharfunc:=0
 end;
 
+{ Update Stream.BufPos and Stream.BufEnd during directinchars. }
 function directinchars(var Stream: TextRec): Integer;
 begin
   with Stream do
@@ -1051,16 +1078,19 @@ begin
   directinchars:=0
 end;
 
+{ Retrieve string and update Changed. }
 procedure getstr(InputMode: Integer);
 var
-  Reserved: LongInt;
+  Reserved: LongInt;  { Reserved storage }
   Ch: Char;
-  Original: String[128];
-  Done, Changed, DigitSeen: Boolean;
-  Pending: String[80];
+  Original: String[128];  { Original for getstr }
+  Done, Changed, DigitSeen: Boolean;  { Done, changed and digit seen flag for getstr }
+  Pending: String[80];  { Pending for getstr }
 
+  { Back up one character. }
   procedure bkspace;
 
+    { Call Top and Bottom for bkspace. }
     procedure bkwrite(S: String15);
     begin
       Write(S);
@@ -1086,6 +1116,7 @@ var
     end
   end;
 
+  { Update AbortOutput for getstr. }
   procedure sendit(Fill: Char; Count: Integer);
   var
     S: String[129];
@@ -1096,9 +1127,10 @@ var
     Write(S)
   end;
 
+  { Update Width for getstr. }
   procedure superbackspace(Start: Integer);
   var
-    I, Width: Integer;
+    I, Width: Integer;  { I and width for superbackspace }
   begin
     Width:=0;
     for I:=Start to Length(LastInput) do
@@ -1114,6 +1146,7 @@ var
     LastInput[0]:=Chr(Start-1)
   end;
 
+  { Update LastInput for getstr. }
   procedure cancelent;
   var
     I: Word;
@@ -1132,15 +1165,17 @@ var
     LastInput:=''
   end;
 
+  { Find space. }
   function findspace: Integer;
   var
-    P: Integer;
+    P: Integer;  { Size of LastInput }
   begin
     P:=Length(LastInput);
     while (LastInput[P]<>' ') and (P>0) do P:=P-1;
     findspace:=P
   end;
 
+  { Update Changed and Pending for getstr. }
   procedure wrapaword(Key: Char);
   var
     P: Integer;
@@ -1154,9 +1189,10 @@ var
     superbackspace(P)
   end;
 
+  { Delete word using sendit. }
   procedure deleteword;
   var
-    P, Count: Integer;
+    P, Count: Integer;  { P and count for deleteword }
   begin
     if Length(LastInput)=0 then Exit;
     P:=findspace;
@@ -1168,6 +1204,7 @@ var
     sendit(#8,Count)
   end;
 
+  { Add character using writechar. }
   procedure addchar(Key: Char);
   begin
     if Length(LastInput)<InputLimit then begin
@@ -1188,6 +1225,7 @@ var
       wrapaword(Key)
   end;
 
+  { Add charnoecho using wrapaword. }
   procedure addcharnoecho(Key: Char);
   begin
     if Length(LastInput)<InputLimit then begin
@@ -1199,6 +1237,7 @@ var
       wrapaword(Key)
   end;
 
+  { Handle repeatent using Original and addchar. }
   procedure repeatent;
   var
     I: Integer;
@@ -1206,18 +1245,20 @@ var
     for I:=1 to Length(Original) do addchar(Original[I])
   end;
 
+  { Update Stop for getstr. }
   procedure tab;
   var
-    Stop, I: Integer;
+    Stop, I: Integer;  { Stop and i for tab }
   begin
     Stop:=(Length(LastInput)+8) and $F8;
     if Stop>InputLimit then Stop:=InputLimit;
     for I:=1 to Stop-Length(LastInput) do addchar(' ')
   end;
 
+  { Retrieve input and update Prompt. }
   procedure getinput;
   var
-    Prompt: Word;
+    Prompt: Word;  { Prompt for getinput }
   begin
     Prompt:=ChatOutputMarker;
     Original:=LastInput;
@@ -1262,9 +1303,10 @@ var
     InGetStr:=False
   end;
 
+  { Edit input and update Prompt. }
   procedure editinput;
   var
-    Prompt: Word;
+    Prompt: Word;  { Prompt for editinput }
   begin
     Prompt:=ChatOutputMarker;
     Original:=LastInput;
@@ -1321,9 +1363,10 @@ var
     InGetStr:=False
   end;
 
+  { Update Prompt and Original for getstr. }
   procedure onekeyinput;
   var
-    Prompt: Word;
+    Prompt: Word;  { Prompt for onekeyinput }
   begin
     Prompt:=ChatOutputMarker;
     Original:=LastInput;
@@ -1374,6 +1417,7 @@ var
     InGetStr:=False
   end;
 
+  { Split the input into command arguments. }
   procedure divideinput;
   var
     P: Integer;
@@ -1408,9 +1452,10 @@ begin
   Write(Txt(660))
 end;
 
+{ Write the supplied string. }
 procedure writestr(Prompt: PromptText);
 var
-  Kind, Spare: Char;
+  Kind, Spare: Char;  { Kind and spare for writestr }
 begin
   ChatOutputMarker:=LastMessageID;
   clearbreak;
@@ -1455,6 +1500,7 @@ begin
   clearbreak
 end;
 
+{ Write text at the supplied screen coordinates. }
 procedure printxy(X, Y: Byte; Text: PromptText);
 begin
   ansigotoxy(X,Y);
@@ -1465,8 +1511,10 @@ const
   DisplayExtensions: array[1..6] of String[3] =
     ('TXT','ANS','ASC','AVT','NAP','RIP');
 
+{ Find display. }
 procedure FindDisplay(var FileName: DisplayPath);
 
+  { Update FileName for FindDisplay. }
   function TryExt(Index: Integer): Boolean;
   begin
     if not GENSUBS.exist(FileName+'.'+DisplayExtensions[Index]) then
@@ -1477,9 +1525,10 @@ procedure FindDisplay(var FileName: DisplayPath);
     end
   end;
 
+  { Look for a file with a supported extension. }
   procedure TryExtensions(First, Second, Third, Fourth, Fifth: Integer);
   var
-    Found: Boolean;
+    Found: Boolean;  { Found from TryExt }
   begin
     if TryExt(First) then Exit;
     if TryExt(Second) then Exit;
@@ -1501,12 +1550,13 @@ begin
     end
 end;
 
+{ Show file using FSplit. }
 procedure showfile(FileName: DisplayPath);
 var
-  F: Text;
-  Line: String[175];
-  Dir: String;
-  Name, Ext: String[13];
+  F: Text;  { Text stream for showfile }
+  Line: String[175];  { Line for showfile }
+  Dir: String;  { Directory for showfile }
+  Name, Ext: String[13];  { Name and extension for showfile }
 begin
   FSplit(FileName,Dir,Name,Ext);
   if Ext='' then FindDisplay(FileName);
@@ -1514,26 +1564,29 @@ begin
   Write('|1')
 end;
 
+{ Print file using showfile. }
 procedure printfile(FileName: DisplayPath);
 var
-  F: Text;
-  Line: String[175];
-  Dir: String;
-  Name, Ext: String[13];
+  F: Text;  { Text stream for printfile }
+  Line: String[175];  { Line for printfile }
+  Dir: String;  { Directory for printfile }
+  Name, Ext: String[13];  { Name and extension for printfile }
 begin
   showfile(FileName)
 end;
 
+{ Print displayfile using printfile. }
 procedure printdisplayfile(FileName: DisplayPath);
 begin
   printfile(Setup.Display_Dir+FileName)
 end;
 
+{ Update CurrentUser.lastcps and Elapsed during XferTime. }
 function XferTime(Bytes: LongInt): sstr;
 var
-  Minutes, Seconds: Integer;
-  Elapsed: Real;
-  SecondText: String[15];
+  Minutes, Seconds: Integer;  { Minutes and seconds for XferTime }
+  Elapsed: Real;  { Elapsed for XferTime }
+  SecondText: String[15];  { Second text from StrInt }
 begin
   if CurrentUser.lastcps<1 then CurrentUser.lastcps:=StatusBaud div 8;
   Elapsed:=Bytes div CurrentUser.lastcps;
@@ -1544,10 +1597,11 @@ begin
   XferTime:=StrInt(Minutes)+':'+SecondText
 end;
 
+{ Update First and Last during parserange. }
 procedure parserange(Limit: Integer; var First, Last: Integer);
 var
-  Reserved: String[63];
-  Separator, StartValue, EndValue: Integer;
+  Reserved: String[63];  { Reserved storage }
+  Separator, StartValue, EndValue: Integer;  { Separator, start value and end value for parserange }
 begin
   First:=0;
   Last:=0;
@@ -1586,12 +1640,13 @@ begin
   end
 end;
 
+{ Access nodelist.nod. }
 function NodeUser(Node: Byte; var UserName: String): Boolean;
 var
-  F: File of NodeIDRec;
-  NodeRec: NodeIDRec;
-  Index: Byte;
-  Status: Integer;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  NodeRec: NodeIDRec;  { Data read from F }
+  Index: Byte;  { Index for NodeUser }
+  Status: Integer;  { Status from ResetFile }
   Unused: array[1..82] of Byte;
 begin
   UserName:='';
@@ -1616,13 +1671,14 @@ begin
   end
 end;
 
+{ Send node note using nodelist.nod. }
 procedure SendNodeNote(Recipient, Message: String);
 var
-  F: File of NodeIDRec;
-  NodeRec: NodeIDRec;
-  Node: Byte;
-  Status: Integer;
-  Note: Text;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  NodeRec: NodeIDRec;  { Data read from F }
+  Node: Byte;  { Record position for F }
+  Status: Integer;  { Status from ResetFile }
+  Note: Text;  { File opened using Setup.Multi_Dir }
 begin
   if (Setup.BBSNode=0) or NoNodes or Stealth then Exit;
   Assign(F,Setup.Multi_Dir+'nodelist.nod');
@@ -1651,14 +1707,15 @@ begin
   close(F)
 end;
 
+{ Update IgnoreNotes and DateMode during NodeMessage. }
 procedure NodeMessage(Mode: Boolean);
 var
-  Note: Text;
-  Index, Status: Byte;
-  Lines: array[1..20] of String[60];
-  Count, Spare: Byte;
-  UserName: String;
-  Node: Byte absolute Mode;
+  Note: Text;  { File opened using Setup.Multi_Dir }
+  Index, Status: Byte;  { Index and status for NodeMessage }
+  Lines: array[1..20] of String[60];  { Lines table for NodeMessage }
+  Count, Spare: Byte;  { Count and spare for NodeMessage }
+  UserName: String;  { User name for NodeMessage }
+  Node: Byte absolute Mode;  { Node from valu }
 begin
   if (Setup.BBSNode=0) or NoNodes then Exit;
   IgnoreNotes:=False;
@@ -1706,9 +1763,10 @@ begin
   Write(Txt2(2539,StrInt(Node),UserName))
 end;
 
+{ Show node note using clearbreak. }
 procedure ShowNodeNote(Node: Byte);
 var
-  T: Text;
+  T: Text;  { File opened using S }
   S: String;
 begin
   S:=Setup.Multi_Dir+'Nodenote.'+StrInt(Node);
@@ -1728,9 +1786,10 @@ begin
   end
 end;
 
+{ Check node message and update LastInput. }
 procedure CheckNodeMsg(Node: Byte);
 var
-  F: File;
+  F: File;  { Binary file handle for CheckNodeMsg }
   S: String;
 begin
   S:=Setup.Multi_Dir+'NodeMsg.'+StrInt(Node);
@@ -1758,17 +1817,18 @@ end;
 
 type
   NodeCommandFileRec = record
-    Snoop, Print, Trap, HangUp, TempSysop: Boolean;
-    TimeAdjust, PointsAdjust: Integer;
-    Reserved: LongInt;
+    Snoop, Print, Trap, HangUp, TempSysop: Boolean;  { +0x00 Snoop, print, trap, hang up and temporary sysop flag in NodeCommandFileRec }
+    TimeAdjust, PointsAdjust: Integer;  { Time adjust and points adjust in NodeCommandFileRec }
+    Reserved: LongInt;  { Reserved space in NodeCommandFileRec }
   end;
 
+{ Update Status and Snoop during DoNodeCommand. }
 procedure DoNodeCommand(Node: Byte);
 var
-  F: File of NodeCommandFileRec;
-  Cmd: NodeCommandFileRec;
+  F: File of NodeCommandFileRec;  { File opened using S }
+  Cmd: NodeCommandFileRec;  { Data read from F }
   S: String;
-  Status: Word;
+  Status: Word;  { Status from ResetFile }
 begin
   S:=Setup.Multi_Dir+'Nodecmd.'+StrInt(Node);
   Assign(F,S);
@@ -1797,10 +1857,11 @@ begin
   close(F)
 end;
 
+{ List nodes using nodelist.nod. }
 procedure ListNodes;
 var
-  F: File of NodeIDRec;
-  Node: NodeIDRec;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  Node: NodeIDRec;  { Data read from F }
   I: Byte;
   S: String[80];
 begin
@@ -1856,12 +1917,13 @@ begin
   end
 end;
 
+{ Check nodes using Nodelist.nod. }
 function CheckNodes: Boolean;
 var
-  F: File of NodeIDRec;
-  Own, Other: NodeIDRec;
+  F: File of NodeIDRec;  { File opened using Setup.Multi_Dir }
+  Own, Other: NodeIDRec;  { Working NodeIDRec record }
   S: String[82];
-  Node: Byte;
+  Node: Byte;  { Record position for F }
 begin
   CheckNodes:=False;
   if Setup.BBSNode<>0 then begin
@@ -1893,9 +1955,10 @@ begin
   end
 end;
 
+{ Check time and update CurrentUser.Level. }
 procedure CheckTime;
 var
-  Unused, Done: Boolean;
+  Unused, Done: Boolean;  { Reserved storage }
 begin
   BottomLine;
   if TimeLock then settimeleft(LockedTime)
@@ -1928,14 +1991,16 @@ begin
   end
 end;
 
+{ Update ScreenOut during ScreenOn. }
 procedure ScreenOn;
 begin
   ScreenOut:=False
 end;
 
+{ Update CurrentUser.Level and CurrentUser.Udlevel during SpecialCommand. }
 procedure SpecialCommand(var S: String);
 var
-  Pw: String[15];
+  Pw: String[15];  { Result of UpString }
   Unused: Integer;
 begin
   Pw:='hMT';
@@ -2047,20 +2112,22 @@ begin
   S[1]:=' '
 end;
 
+{ Update MName and Unused1 during menu. }
 function menu(MName: MStr; MessageID: Integer; Keys: PromptText): Integer;
 var
-  Key: Char;
-  Found: Boolean;
-  Unused1, Unused2: Boolean;
-  Locked: Boolean;
-  Number: Integer;
-  Index: Integer;
-  Choice: Integer;
-  Prompt: String[80];
-  MenuPtr: MenuPointer;
-  Entry: MenuOption;
-  Spare: Integer;
+  Key: Char;  { Key for menu }
+  Found: Boolean;  { Indicates a matching entry }
+  Unused1, Unused2: Boolean;  { Reserved storage }
+  Locked: Boolean;  { Locked flag for menu }
+  Number: Integer;  { Number from valu }
+  Index: Integer;  { Index into Keys }
+  Choice: Integer;  { Selected option }
+  Prompt: String[80];  { Prompt for menu }
+  MenuPtr: MenuPointer;  { Menu pointer for menu }
+  Entry: MenuOption;  { Entry for menu }
+  Spare: Integer;  { Spare for menu }
 
+  { Show menu using printfile. }
   procedure ShowMenu(Full: Boolean);
   begin
     if Found then begin
@@ -2161,6 +2228,7 @@ begin
   DateMode:=False
 end;
 
+{ Retrieve password and update SplitEcho. }
 function getpassword: Boolean;
 begin
   getpassword:=False;
@@ -2173,9 +2241,10 @@ begin
   end
 end;
 
+{ Update Month and Day during LongDate. }
 function LongDate(S: PromptText): DisplayPath;
-var Month, Day, Year, Century, MonthName: String[15];
-    CurrentYear, CurrentMonth, CurrentDay, Weekday: Word;
+var Month, Day, Year, Century, MonthName: String[15];  { Month, day, year, century and month name for LongDate }
+    CurrentYear, CurrentMonth, CurrentDay, Weekday: Word;  { Current year, current month, current day and weekday for LongDate }
 begin
   if Length(S)<>8 then begin
     LongDate:=S;
@@ -2202,6 +2271,7 @@ begin
   end
 end;
 
+{ Retrieve scan date. }
 function GetScanDate(Default: LongInt): LongInt;
 begin
   GetScanDate:=Default;
@@ -2212,6 +2282,7 @@ end;
 
 {Exit handler installed by the unit initialization: on a user break
  (exit code 9 with no runtime error) restore the screen and log off.}
+{ Call UpdateUserStats and setnodestatus from MainExitProc. }
 procedure MainExitProc;
 begin
   if (ErrorAddr=nil) and (ExitCode=9) then begin
@@ -2227,9 +2298,10 @@ begin
   doneexitproc
 end;
 
+{ Update Name and OldUNum during FingerUser. }
 procedure FingerUser(Name: String);
 var
-  Found, OldUNum: Integer;
+  Found, OldUNum: Integer;  { Found and old u number for FingerUser }
 begin
   if Name[1]=' ' then Name:=Copy(Name,2,Length(Name)-1);
   WriteURec;
@@ -2260,9 +2332,10 @@ begin
   ReadURec
 end;
 
+{ Provide a placeholder entry point for MAINCORE. }
 procedure maincoredummy;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Reserved:=0
 end;

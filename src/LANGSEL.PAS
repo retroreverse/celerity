@@ -10,15 +10,17 @@ procedure SelectLanguageAndMenu(LanguageChoice, MenuChoice: Integer);
 
 implementation
 
+{ Select language and menu using langfile.dat. }
 procedure SelectLanguageAndMenu(LanguageChoice, MenuChoice: Integer);
 var
-  Entry: LangRec;
-  Index: File of LangRec;
-  Err, Choice: Word;
-  ColorFile: File;
-  LastWritten: LongInt;
-  Colors: array[1..8] of Byte;
+  Entry: LangRec;  { Data written to Index }
+  Index: File of LangRec;  { File opened using Setup.Language_Dir }
+  Err, Choice: Word;  { Error and choice for SelectLanguageAndMenu }
+  ColorFile: File;  { File opened using Entry.LangPath }
+  LastWritten: LongInt;  { Last written for SelectLanguageAndMenu }
+  Colors: array[1..8] of Byte;  { Data read from ColorFile }
 
+  { List choices using language.bbs and menus.bbs. }
   procedure ListChoices(ListLanguage, ListMenus: Boolean);
   var
     I: Word;

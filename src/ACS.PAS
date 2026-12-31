@@ -12,15 +12,17 @@ implementation
 
 uses Dos, GENSUBS;
 
+{ Check access and update Expression. }
 function check_ACS(U: UserRec; Baud, Node, Minutes: Integer; Expression: String): Boolean;
 var
-  Term, Reduced: String;
-  First, Last, I, J: Integer;
-  C, Left, Right: Char;
-  B: Boolean;
-  OperatorText: String;
-  Comparison: Integer;
+  Term, Reduced: String;  { Term and reduced for check_ACS }
+  First, Last, I, J: Integer;  { First, last, i and j for check_ACS }
+  C, Left, Right: Char;  { C, left and right for check_ACS }
+  B: Boolean;  { Result of ArgStat }
+  OperatorText: String;  { Operator text for check_ACS }
+  Comparison: Integer;  { Comparison for check_ACS }
 
+  { Parse number. }
   function ParseNumber(S: String): LongInt;
   var N: LongInt; Error: Integer;
   begin
@@ -33,16 +35,18 @@ var
     if S='' then ParseNumber:=0
   end;
 
+  { Check bit. }
   function CheckBit(Mask, Bit: LongInt): Boolean;
   begin
     Bit:=LongInt(1) shl Bit;
     CheckBit:=((Bit and Mask) and Mask)=Bit
   end;
 
+  { Update Hours and Mins for check_ACS. }
   function SecondsOfDay: Real;
   var
-    Reg: Registers;
-    Hours, Mins, Seconds, Hundredths: Real;
+    Reg: Registers;  { Reg for SecondsOfDay }
+    Hours, Mins, Seconds, Hundredths: Real;  { Hours, mins, seconds and hundredths for SecondsOfDay }
   begin
     Reg.AX:=$2C00;
     MsDos(Reg);
@@ -53,8 +57,9 @@ var
     SecondsOfDay:=Hours*3600+Mins*60+Seconds+Hundredths/100
   end;
 
+  { Retrieve rest and update Term. }
   procedure GetRest;
-  var LastOperator: Integer;
+  var LastOperator: Integer;  { Last operator for GetRest }
   begin
     Term:='';
     First:=I;
@@ -94,15 +99,16 @@ var
     Last:=I
   end;
 
+  { Update BoolState and ValueText for check_ACS. }
   function ArgStat(S: String): Boolean;
   var
-    ValueText: String;
-    Year, Month, Day, DayOfWeek, Hour, Minute, Second, Sec100: Word;
-    Value: Integer;
-    BoolState, Res: Boolean;
-    Name, MinuteText: String;
-    Reserved: Integer;
-    TestValue: Integer;
+    ValueText: String;  { Value text for ArgStat }
+    Year, Month, Day, DayOfWeek, Hour, Minute, Second, Sec100: Word;  { Year through sec100 for ArgStat }
+    Value: Integer;  { Value from ParseNumber }
+    BoolState, Res: Boolean;  { Bool state and res flag for ArgStat }
+    Name, MinuteText: String;  { Name and minute text for ArgStat }
+    Reserved: Integer;  { Reserved storage }
+    TestValue: Integer;  { Test value for ArgStat }
   begin
     BoolState:=S[1]<>'!';
     if not BoolState then S:=Copy(S,2,Length(S)-1);

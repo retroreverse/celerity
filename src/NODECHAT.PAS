@@ -1,3 +1,4 @@
+{ Chat room files and inter-node messages. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit NODECHAT;
 
@@ -6,10 +7,10 @@ interface
 type
   TChatLine = String[80];
   TChatMailbox = packed record
-    Node: Byte;
-    Name: String[30];
-    Count: Byte;
-    Lines: array[1..10] of TChatLine
+    Node: Byte;  { +0x00 Node in TChatMailbox }
+    Name: String[30];  { +0x01 Name in TChatMailbox }
+    Count: Byte;  { +0x20 Count in TChatMailbox }
+    Lines: array[1..10] of TChatLine  { +0x21 Lines entries in TChatMailbox }
   end;
 
 function OpenShared(var F: File; RecSize: Word; Mode: Byte): Byte;
@@ -24,10 +25,11 @@ implementation
 
 uses CRT, TASKER, Vars, SUBS1, GENSUBS, MAINCORE, MODEM, CALLOG, TITLEPG, TERMIO, LANGTEXT;
 
+{ Return Error after calling TimeSlice. }
 function OpenShared(var F: File; RecSize: Word; Mode: Byte): Byte;
 var
-  Attempts, SavedMode: Byte;
-  Error: Word;
+  Attempts, SavedMode: Byte;  { Attempts and saved mode for OpenShared }
+  Error: Word;  { Error status }
 begin
   SavedMode:=FileMode;
   FileMode:=Mode;
@@ -47,33 +49,35 @@ begin
   OpenShared:=Error
 end;
 
+{ Update LastActivity and Input during ChatRoom. }
 procedure ChatRoom;
 type
   RoomRecord = packed record
-    Owner: String[30];
-    Nodes: array[1..10] of Byte;
-    Names: array[1..10] of String[30];
-    PrivateRoom: Boolean
+    Owner: String[30];  { +0x00 Owner in RoomRecord }
+    Nodes: array[1..10] of Byte;  { +0x1F Nodes entries in RoomRecord }
+    Names: array[1..10] of String[30];  { +0x29 Names entries in RoomRecord }
+    PrivateRoom: Boolean  { +0x15F Private room flag in RoomRecord }
   end;
   ChatPane = packed record
-    Node, Column, Row: Byte;
-    Line: TChatLine
+    Node, Column, Row: Byte;  { +0x00 Node, column and row in ChatPane }
+    Line: TChatLine  { +0x03 Line in ChatPane }
   end;
 var
-  Panes: array[1..10] of ChatPane;
-  PaneHeight, Occupied: Byte;
-  Room: RoomRecord;
+  Panes: array[1..10] of ChatPane;  { Panes table for ChatRoom }
+  PaneHeight, Occupied: Byte;  { Pane height and occupied for ChatRoom }
+  Room: RoomRecord;  { Room for ChatRoom }
   I: Byte;
-  Done: Boolean;
-  Ch: Char;
-  Input: TChatLine;
-  Key: ChatKey;
-  LastActivity: LongInt;
+  Done: Boolean;  { Signals completion of the loop }
+  Ch: Char;  { Result of functionkey }
+  Input: TChatLine;  { Input for ChatRoom }
+  Key: ChatKey;  { Key for ChatRoom }
+  LastActivity: LongInt;  { Last activity for ChatRoom }
 
+{ Read room and update Error. }
 procedure ReadRoom;
 var
-  F: File of RoomRecord;
-  Error: Byte;
+  F: File of RoomRecord;  { File opened using Setup.Multi_Dir }
+  Error: Byte;  { Error from OpenShared }
 begin
   Assign(F,Setup.Multi_Dir+'Chatroom.'+StrInt(NodeStatus.DirectPipe));
   Error:=OpenShared(File(F),SizeOf(RoomRecord),18);
@@ -89,10 +93,11 @@ begin
   end
 end;
 
+{ Write room and update Error. }
 procedure WriteRoom;
 var
-  F: File of RoomRecord;
-  Error: Byte;
+  F: File of RoomRecord;  { File opened using Setup.Multi_Dir }
+  Error: Byte;  { Error from OpenShared }
 begin
   Assign(F,Setup.Multi_Dir+'Chatroom.'+StrInt(NodeStatus.DirectPipe));
   Error:=OpenShared(File(F),SizeOf(RoomRecord),18);
@@ -107,10 +112,11 @@ begin
   end
 end;
 
+{ Pack room and update Error. }
 procedure PackRoom;
 var
-  F: File of RoomRecord;
-  Error, Slot, NextSlot: Byte;
+  F: File of RoomRecord;  { File opened using Setup.Multi_Dir }
+  Error, Slot, NextSlot: Byte;  { Error, slot and next slot for PackRoom }
 begin
   ReadRoom;
   Assign(F,Setup.Multi_Dir+'Chatroom.'+StrInt(NodeStatus.DirectPipe));
@@ -136,10 +142,11 @@ begin
   end
 end;
 
+{ Count participants in the chat room. }
 function CountRoom: Byte;
 var
-  Unused: File;
-  Slot, Count: Byte;
+  Unused: File;  { Binary file handle for CountRoom }
+  Slot, Count: Byte;  { Slot and count for CountRoom }
 begin
   PackRoom;
   ReadRoom;
@@ -150,9 +157,10 @@ begin
   Occupied:=Count
 end;
 
+{ Draw panes and update Rows. }
 procedure DrawPanes;
 var
-  Slot, Unused, Rows, Count: Byte;
+  Slot, Unused, Rows, Count: Byte;  { Slot, unused, rows and count for DrawPanes }
 begin
   ansicls;
   Count:=CountRoom;
@@ -178,10 +186,11 @@ begin
   end
 end;
 
+{ Show chat character and update Pane. }
 procedure ShowChatChar(NodeID: Byte; Ch: Char);
 var
-  Slot, CarryLength, Pane, Count, Unused: Byte;
-  Carry: TChatLine;
+  Slot, CarryLength, Pane, Count, Unused: Byte;  { Slot, carry length, pane, count and unused for ShowChatChar }
+  Carry: TChatLine;  { Carry for ShowChatChar }
 begin
   Count:=0;
   Pane:=0;
@@ -266,13 +275,14 @@ begin
   end
 end;
 
+{ Send chat chars and update AbortOutput. }
 procedure SendChatChars(NodeID: Byte; Value: String);
 var
-  Slot, I: Integer;
-  Unused: File;
-  F: File of Char;
-  Sender: Char;
-  Error: Byte;
+  Slot, I: Integer;  { Slot and i for SendChatChars }
+  Unused: File;  { Binary file handle for SendChatChars }
+  F: File of Char;  { File opened using Setup.Multi_Dir }
+  Sender: Char;  { Data written to F }
+  Error: Byte;  { Error from OpenShared }
 begin
   AbortOutput:=True;
   ReadRoom;
@@ -297,12 +307,13 @@ begin
       end
 end;
 
+{ Update AbortOutput and Error for ChatRoom. }
 procedure ReceiveChatChars;
 var
-  F: File of Char;
-  Sender, Key: Char;
+  F: File of Char;  { File opened using Setup.Multi_Dir }
+  Sender, Key: Char;  { Sender and key for ReceiveChatChars }
   I: Integer;
-  Error: Byte;
+  Error: Byte;  { Error from OpenShared }
 begin
   AbortOutput:=True;
   Assign(F,Setup.Multi_Dir+'dc'+StrInt(Setup.BBSNode)+'.'+StrInt(NodeStatus.DirectPipe));
@@ -326,11 +337,12 @@ begin
   end
 end;
 
+{ Update Line and Command for ChatRoom. }
 function ChatCommands: Boolean;
 var
-  Line: String;
+  Line: String;  { Line for ChatCommands }
   I: Byte;
-  Command: Char;
+  Command: Char;  { Command being processed }
   Unused: Word;
 begin
   ChatCommands:=False;
@@ -362,13 +374,15 @@ begin
   end
 end;
 
+{ Enter room and update Error. }
 procedure EnterRoom(RoomID: Byte);
 var
-  Attempts, Error: Byte;
-  F: File of RoomRecord;
+  Attempts, Error: Byte;  { Attempts and error for EnterRoom }
+  F: File of RoomRecord;  { File opened using Setup.Multi_Dir }
 
+{ Create room and update NodeStatus.DirectPipe. }
 function CreateRoom: Boolean;
-var Slot: Byte;
+var Slot: Byte;  { Index into Nodes }
 begin
   close(F);
   CreateRoom:=False;
@@ -443,8 +457,9 @@ begin
   SendChatChars(Setup.BBSNode,'[Entered Chat]'#13)
 end;
 
+{ Update Slot and NodeStatus.DirectPipe for ChatRoom. }
 procedure LeaveRoom;
-var Slot: Byte;
+var Slot: Byte;  { Index into Nodes }
 begin
   if hungupon then SendChatChars(Setup.BBSNode,'[Lost Carrier]'#13)
   else SendChatChars(Setup.BBSNode,'[Exited Chat]'#13);
@@ -507,8 +522,9 @@ begin
   LeaveRoom
 end;
 
+{ Write transcript using _chat.nd. }
 procedure WriteTranscript(Line: TChatLine);
-var Transcript: Text;
+var Transcript: Text;  { File opened using Setup.Node_Dir }
 begin
   Assign(Transcript, Setup.Node_Dir+Copy(Setup.Acronym+'___',1,3)+'_chat.nd'+StrInt(Setup.BBSNode));
   Append(Transcript);
@@ -518,11 +534,12 @@ begin
   close(Transcript)
 end;
 
+{ Read chat mail using Chat.dat. }
 procedure ReadChatMail;
 var
-  Mail: File of TChatMailbox;
-  Entry: TChatMailbox;
-  Unused, I: Byte;
+  Mail: File of TChatMailbox;  { File opened using Setup.Multi_Dir }
+  Entry: TChatMailbox;  { Data read from Mail }
+  Unused, I: Byte;  { Reserved storage }
 begin
   Assign(Mail,Setup.Multi_Dir+'Chat.dat');
   Reset(Mail);
@@ -540,11 +557,12 @@ begin
   close(Mail)
 end;
 
+{ Send chat line using Chat.dat. }
 procedure SendChatLine(Line: TChatLine; Silent: Boolean);
 var
-  Mail: File of TChatMailbox;
-  Entry: TChatMailbox;
-  Node, I: Byte;
+  Mail: File of TChatMailbox;  { File opened using Setup.Multi_Dir }
+  Entry: TChatMailbox;  { Data written to Mail }
+  Node, I: Byte;  { Node and i for SendChatLine }
 begin
   if Length(Line)<1 then Exit;
   if Line[1]=#8 then Exit;
@@ -595,14 +613,16 @@ begin
   WriteTranscript(Copy(OnlineName,1,16)+'>'+Line)
 end;
 
+{ Update PendingCommand and NodeChatPrompt during GroupChat. }
 procedure GroupChat;
 var
-  UnusedFile: File;
-  Done: Boolean;
+  UnusedFile: File;  { Binary file handle for GroupChat }
+  Done: Boolean;  { Signals completion of the loop }
   Unused: array[1..843] of Byte;
-  UnusedByte: Byte;
-  CommandSent, PendingCommand: Boolean;
+  UnusedByte: Byte;  { Reserved storage }
+  CommandSent, PendingCommand: Boolean;  { Command sent and pending command flag for GroupChat }
 
+{ Show chat help. }
 procedure ShowChatHelp;
 begin
   Writeln;
@@ -674,6 +694,7 @@ begin
   setnodestatus(4)
 end;
 
+{ Update IgnoreNotes during MultiChat. }
 procedure MultiChat;
 begin
   if Setup.BBSNode=0 then Exit;

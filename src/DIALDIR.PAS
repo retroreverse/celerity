@@ -9,21 +9,21 @@ uses Records, MAINCORE, SUBS1;
 
 type
   DialDirectoryRecord = packed record
-    Name: String[24];
-    Status: String[60];
-    Number: String[20];
-    DialType: Byte;
-    Software: String[8];
-    Rating: Word;
-    MaximumSpeed: String[5];
-    Area: Byte;
-    MNP, ZYX, PEP, HST, V32, V42, V42bis, V32bis, V32ter, VFC, V34, ISDN: Boolean;
-    ExtendedModemOptions: array[1..4] of Boolean;
-    Reserved: array[1..6] of Byte;
-    Speed336, Speed312, Speed288, Speed264, Speed240, Speed216,
-    Speed192, Speed168, Speed144, Speed9600, Speed2400, Speed1200: Boolean;
-    AddedBy: String[30];
-    AddedOn: LongInt
+    Name: String[24];  { +0x00 Name in DialDirectoryRecord }
+    Status: String[60];  { +0x19 Status in DialDirectoryRecord }
+    Number: String[20];  { +0x56 Number in DialDirectoryRecord }
+    DialType: Byte;  { +0x6B Dial type in DialDirectoryRecord }
+    Software: String[8];  { +0x6C Software in DialDirectoryRecord }
+    Rating: Word;  { +0x75 Rating in DialDirectoryRecord }
+    MaximumSpeed: String[5];  { +0x77 Maximum speed in DialDirectoryRecord }
+    Area: Byte;  { +0x7D Area in DialDirectoryRecord }
+    MNP, ZYX, PEP, HST, V32, V42, V42bis, V32bis, V32ter, VFC, V34, ISDN: Boolean;  { +0x7E Mnp through isdn flag in DialDirectoryRecord }
+    ExtendedModemOptions: array[1..4] of Boolean;  { +0x8A Extended modem options entries in DialDirectoryRecord }
+    Reserved: array[1..6] of Byte;  { +0x8E Reserved space in DialDirectoryRecord }
+    Speed336, Speed312, Speed288, Speed264, Speed240, Speed216,  { Speed336, speed312, speed288, speed264, speed240 and speed216 in DialDirectoryRecord }
+    Speed192, Speed168, Speed144, Speed9600, Speed2400, Speed1200: Boolean;  { Speed192 through speed1200 flag in DialDirectoryRecord }
+    AddedBy: String[30];  { +0xA0 Added by in DialDirectoryRecord }
+    AddedOn: LongInt  { +0xBF Added on in DialDirectoryRecord }
   end;
 
 procedure ReadDialEntry(var Entry: DialDirectoryRecord; Index: Word; FileName: DisplayPath);
@@ -42,8 +42,9 @@ implementation
 
 uses LANGTEXT, TERMIO, VARS, NEWUSER, CALLOG, GENSUBS;
 
+{ Read dial entry. }
 procedure ReadDialEntry(var Entry: DialDirectoryRecord; Index: Word; FileName: DisplayPath);
-var F: File of DialDirectoryRecord;
+var F: File of DialDirectoryRecord;  { File opened using FileName }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -52,8 +53,9 @@ begin
   close(F)
 end;
 
+{ Write dial entry. }
 procedure WriteDialEntry(Entry: DialDirectoryRecord; Index: Word; FileName: DisplayPath);
-var F: File of DialDirectoryRecord;
+var F: File of DialDirectoryRecord;  { File opened using FileName }
     Unused: Word;
 begin
   Assign(F,FileName);
@@ -64,8 +66,9 @@ begin
   close(F)
 end;
 
+{ Show BBS entry and update Protocols. }
 procedure ShowBBSEntry(Entry: DialDirectoryRecord; ShowStatus, ShowDetails: Boolean);
-var Protocols, Speeds: String;
+var Protocols, Speeds: String;  { Protocols and speeds for ShowBBSEntry }
 begin
   Write(Txt5(1425,Entry.Name,Entry.Number,Entry.Software,
                      strword(Entry.Rating),StrInt(Entry.Area)));
@@ -101,20 +104,23 @@ begin
   if ShowStatus then Write(Txt1(1375,Entry.Status))
 end;
 
+{ Show vmb entry. }
 procedure ShowVMBEntry(Entry: DialDirectoryRecord; ShowName: Boolean);
 begin
   Write(Txt2(1427,Entry.Name,Entry.Number));
   if ShowName then Write(Txt1(1375,Entry.Status))
 end;
 
+{ Show nua entry. }
 procedure ShowNUAEntry(Entry: DialDirectoryRecord; ShowName: Boolean);
 begin
   Write(Txt2(1429,Entry.Name,Entry.Number));
   if ShowName then Write(Txt1(1375,Entry.Status))
 end;
 
+{ Show dial entry using ReadDialEntry. }
 procedure ShowDialEntry(FileName: DisplayPath; Index: Word);
-var Entry: DialDirectoryRecord;
+var Entry: DialDirectoryRecord;  { Entry for ShowDialEntry }
 begin
   ReadDialEntry(Entry,Index,FileName);
   case Entry.DialType of
@@ -124,8 +130,9 @@ begin
   end
 end;
 
+{ Retrieve modem info and update Accepted. }
 procedure GetModemInfo(var Entry: DialDirectoryRecord);
-var Accepted: Boolean;
+var Accepted: Boolean;  { Accepted from GetYN }
 begin
   Accepted:=False;
   with Entry do begin
@@ -269,8 +276,9 @@ begin
   until (Accepted=True) or hungupon
 end;
 
+{ Add dial entry and update Entry.DialType. }
 procedure AddDialEntry(FileName: DisplayPath);
-var Entry: DialDirectoryRecord;
+var Entry: DialDirectoryRecord;  { Entry for AddDialEntry }
 begin
   ansicls;
   Write(Txt(1396));
@@ -342,10 +350,11 @@ begin
   end
 end;
 
+{ Delete dial entry and update Selected. }
 procedure DeleteDialEntry(FileName: DisplayPath);
-var Entry: DialDirectoryRecord;
-    F: File of DialDirectoryRecord;
-    Index, Selected: Integer;
+var Entry: DialDirectoryRecord;  { Data read from F }
+    F: File of DialDirectoryRecord;  { File opened using FileName }
+    Index, Selected: Integer;  { Index and selected for DeleteDialEntry }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -394,15 +403,16 @@ begin
   Write(Txt(500))
 end;
 
+{ List dial directory and update DialType. }
 procedure ListDialDir(FileName: DisplayPath);
 var
-  Index, Count: Word;
-  Entry: DialDirectoryRecord;
-  F: File of DialDirectoryRecord;
-  DialType: Byte;
-  ShowStatus, ShowDetails: Boolean;
+  Index, Count: Word;  { Index and count for ListDialDir }
+  Entry: DialDirectoryRecord;  { Entry for ListDialDir }
+  F: File of DialDirectoryRecord;  { File opened using FileName }
+  DialType: Byte;  { Dial type for ListDialDir }
+  ShowStatus, ShowDetails: Boolean;  { Show status and show details flag for ListDialDir }
   Unused: array[1..7] of Byte;
-  Lines: Byte;
+  Lines: Byte;  { Lines for ListDialDir }
 begin
   InitDialDir(FileName);
   if Setup.UseNuaVmb then begin
@@ -461,10 +471,11 @@ begin
   Write(Txt(1431))
 end;
 
+{ Initialize dial directory and update Error. }
 procedure InitDialDir(FileName: DisplayPath);
-var Entry: DialDirectoryRecord;
-    F: File of DialDirectoryRecord;
-    Error: Integer;
+var Entry: DialDirectoryRecord;  { Data written to F }
+    F: File of DialDirectoryRecord;  { File opened using FileName }
+    Error: Integer;  { Error status }
 begin
   Assign(F,FileName);
   Reset(F);

@@ -1,3 +1,4 @@
+{ File network sessions and replies. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILENET;
 
@@ -13,9 +14,10 @@ implementation
 uses Crt, Modem, GenSubs, TitlePg, Records, Vars, Dos, Subs1,
      ModemCmd, MsgBase, LangText, XferUtil, MainCore, Protocol, EditTyp;
 
+{ Update Key during AbortKey. }
 function AbortKey: Boolean;
 var
-  Key: Char;
+  Key: Char;  { Key for AbortKey }
 begin
   if KeyPressed then Key := ReadKey;
   if Key = #27 then AbortKey := True
@@ -24,11 +26,12 @@ begin
   else AbortKey := False
 end;
 
+{ Wait for the response to the request. }
 function WaitForReply(Expected: String): Boolean;
 var
-  Reply: String;
-  Done: Boolean;
-  Deadline: LongInt;
+  Reply: String;  { Reply for WaitForReply }
+  Done: Boolean;  { Signals completion of the loop }
+  Deadline: LongInt;  { Deadline for WaitForReply }
 begin
   Done := False;
   Deadline := now + 7500;
@@ -49,32 +52,34 @@ begin
   WaitForReply := Done
 end;
 
+{ Update NetName and Password during HostSession. }
 procedure HostSession;
 var
-  SendList: array[1..20] of String;
-  SendCount: Byte;
-  ReceiveList: array[1..20] of String;
-  ReceiveCount: Byte;
-  AccountName, ReceivePath, NetName, Password, DateText, ConfigPass, Line: String;
+  SendList: array[1..20] of String;  { Send list table for HostSession }
+  SendCount: Byte;  { Index into SendList }
+  ReceiveList: array[1..20] of String;  { Receive list table for HostSession }
+  ReceiveCount: Byte;  { Receive count for HostSession }
+  AccountName, ReceivePath, NetName, Password, DateText, ConfigPass, Line: String;  { Account name through line for HostSession }
   I: Integer;
-  Config: Text;
-  ProtocolName: String;
-  Transfer: ProtoRec;
+  Config: Text;  { File opened using Setup.Data_Dir }
+  ProtocolName: String;  { Protocol name for HostSession }
+  Transfer: ProtoRec;  { Working ProtoRec record }
   ReservedProtocol: Byte; { Preserves the temporary string layout. }
 
+  { Install caller files using SENDFILE.DIR and sendfile.des. }
   procedure InstallCallerFiles;
   var
-    SourceName, DestName: String[128];
-    ReservedBeforeEntry: array[1..130] of Byte;
-    Entry: Records.FileRec;
-    ReservedBeforeDrive: array[1..20] of Byte;
-    Drive: Char;
-    Error: Word;
-    ReservedSpace: Real;
-    MovedFile: File;
-    Mapping, Dir, Name, Ext: String;
+    SourceName, DestName: String[128];  { Source name and dest name for InstallCallerFiles }
+    ReservedBeforeEntry: array[1..130] of Byte;  { Reserved storage }
+    Entry: Records.FileRec;  { Data read from Index }
+    ReservedBeforeDrive: array[1..20] of Byte;  { Reserved storage }
+    Drive: Char;  { Drive for InstallCallerFiles }
+    Error: Word;  { Error from ResetFile }
+    ReservedSpace: Real;  { Reserved storage }
+    MovedFile: File;  { File opened using SourceName }
+    Mapping, Dir, Name, Ext: String;  { Mapping, directory, name and extension for InstallCallerFiles }
     I, J: Integer;
-    Dest, Index: File of Records.FileRec;
+    Dest, Index: File of Records.FileRec;  { File of Records.FileRec records }
   begin
     Assign(Index, Setup.Temp_Dir + 'SENDFILE.DIR');
     Reset(Index);
@@ -140,13 +145,14 @@ var
     end
   end;
 
+  { Build caller send list using xferlist.kau and recfiles.dir. }
   procedure BuildCallerSendList;
   var
-    Incoming, DescFile: File of Records.FileRec;
-    ListFile: Text;
+    Incoming, DescFile: File of Records.FileRec;  { File of Records.FileRec records }
+    ListFile: Text;  { File opened using Setup.Node_Dir }
     I, J: Integer;
-    Mapping, Dir, Name, Ext: String;
-    Entry: Records.FileRec;
+    Mapping, Dir, Name, Ext: String;  { Mapping, directory, name and extension for BuildCallerSendList }
+    Entry: Records.FileRec;  { Data read from Incoming }
   begin
     Assign(ListFile, Setup.Node_Dir + 'xferlist.kau');
     Rewrite(ListFile);
@@ -179,14 +185,15 @@ var
     Rename(DescFile, Setup.Temp_Dir + 'recfiles.des')
   end;
 
+  { Update Mapping and Error for HostSession. }
   procedure MergeCallerRequests;
   var
-    Mapping: String;
-    Host, Incoming, Dest: File of Records.FileRec;
-    Entry, Existing: Records.FileRec;
-    Error: Word;
+    Mapping: String;  { Mapping for MergeCallerRequests }
+    Host, Incoming, Dest: File of Records.FileRec;  { File of Records.FileRec records }
+    Entry, Existing: Records.FileRec;  { Working Records.FileRec record }
+    Error: Word;  { Error from ResetFile }
     I, J: Integer;
-    Seen: Boolean;
+    Seen: Boolean;  { Seen from UpString }
   begin
     Assign(Incoming, Setup.Temp_Dir + 'CALLFILE');
     Reset(Incoming);
@@ -228,14 +235,15 @@ var
     close(Incoming)
   end;
 
+  { Update Stamp and Area for HostSession. }
   procedure CollectCallerFileList(SourceName, Since: String);
   var
-    Host, Source: File of Records.FileRec;
-    Entry: Records.FileRec;
+    Host, Source: File of Records.FileRec;  { File of Records.FileRec records }
+    Entry: Records.FileRec;  { Data read from Source }
     I: Integer;
-    Error: Word;
-    Area: String;
-    Stamp: LongInt;
+    Error: Word;  { Error from ResetFile }
+    Area: String;  { Area from UpString }
+    Stamp: LongInt;  { Stamp from dateval }
   begin
     Stamp := dateval(Copy(Since, 1, 8));
     Area := UpString(Copy(SourceName, 1, Pos(';', SourceName) - 1));
@@ -353,34 +361,36 @@ begin
   InstallCallerFiles
 end;
 
+{ Call session and update SendCount. }
 procedure CallSession(Request: String);
 var
-  SendList: array[1..20] of String;
-  SendCount: Byte;
-  ReceiveList: array[1..20] of String;
-  ReceiveCount: Byte;
-  AccountName, ReceivePath, Reserved1, Reserved2, Reply, Password, Number, Line: String;
+  SendList: array[1..20] of String;  { Send list table for CallSession }
+  SendCount: Byte;  { Index into SendList }
+  ReceiveList: array[1..20] of String;  { Receive list table for CallSession }
+  ReceiveCount: Byte;  { Receive count for CallSession }
+  AccountName, ReceivePath, Reserved1, Reserved2, Reply, Password, Number, Line: String;  { Account name through line for CallSession }
   I: Integer;
-  Key: Char;
-  Config: Text;
-  ProtocolName: String;
-  Transfer: ProtoRec;
-  ReservedDate: Word;
-  DateStamp: LongInt;
+  Key: Char;  { Key for CallSession }
+  Config: Text;  { File opened using Setup.Data_Dir }
+  ProtocolName: String;  { Protocol name for CallSession }
+  Transfer: ProtoRec;  { Working ProtoRec record }
+  ReservedDate: Word;  { Reserved storage }
+  DateStamp: LongInt;  { Date stamp from dateval }
 
+  { Install host files using RECFILES.DIR and RECFILES.des. }
   procedure InstallHostFiles;
   var
-    SourceName, DestName: String[128];
-    ReservedBeforeEntry: array[1..130] of Byte;
-    Entry: Records.FileRec;
-    ReservedBeforeDrive: array[1..20] of Byte;
-    Drive: Char;
-    Error: Word;
-    ReservedSpace: Real;
-    MovedFile: File;
-    Mapping, Dir, Name, Ext: String;
+    SourceName, DestName: String[128];  { Source name and dest name for InstallHostFiles }
+    ReservedBeforeEntry: array[1..130] of Byte;  { Reserved storage }
+    Entry: Records.FileRec;  { Data read from Index }
+    ReservedBeforeDrive: array[1..20] of Byte;  { Reserved storage }
+    Drive: Char;  { Drive for InstallHostFiles }
+    Error: Word;  { Error from ResetFile }
+    ReservedSpace: Real;  { Reserved storage }
+    MovedFile: File;  { File opened using SourceName }
+    Mapping, Dir, Name, Ext: String;  { Mapping, directory, name and extension for InstallHostFiles }
     I, J: Integer;
-    Dest, Index: File of Records.FileRec;
+    Dest, Index: File of Records.FileRec;  { File of Records.FileRec records }
   begin
     Assign(Index, Setup.Temp_Dir + 'RECFILES.DIR');
     Reset(Index);
@@ -446,13 +456,14 @@ var
     end
   end;
 
+  { Build host send list using xferlist.kau and SENDFILE.dir. }
   procedure BuildHostSendList;
   var
-    Incoming, DescFile: File of Records.FileRec;
-    ListFile: Text;
+    Incoming, DescFile: File of Records.FileRec;  { File of Records.FileRec records }
+    ListFile: Text;  { File opened using Setup.Node_Dir }
     I, J: Integer;
-    Mapping, Dir, Name, Ext: String;
-    Entry: Records.FileRec;
+    Mapping, Dir, Name, Ext: String;  { Mapping, directory, name and extension for BuildHostSendList }
+    Entry: Records.FileRec;  { Data read from Incoming }
   begin
     Assign(ListFile, Setup.Node_Dir + 'xferlist.kau');
     Rewrite(ListFile);
@@ -485,14 +496,15 @@ var
     Rename(DescFile, Setup.Temp_Dir + 'SENDFILE.des')
   end;
 
+  { Update Mapping and Error for CallSession. }
   procedure MergeHostRequests;
   var
-    Mapping: String;
-    Host, Incoming, Dest: File of Records.FileRec;
-    Entry, Existing: Records.FileRec;
-    Error: Word;
+    Mapping: String;  { Mapping for MergeHostRequests }
+    Host, Incoming, Dest: File of Records.FileRec;  { File of Records.FileRec records }
+    Entry, Existing: Records.FileRec;  { Working Records.FileRec record }
+    Error: Word;  { Error from ResetFile }
     I, J: Integer;
-    Seen: Boolean;
+    Seen: Boolean;  { Seen from UpString }
   begin
     Assign(Incoming, Setup.Temp_Dir + 'HOSTFILE');
     Reset(Incoming);
@@ -534,14 +546,15 @@ var
     close(Incoming)
   end;
 
+  { Update Stamp and Area for CallSession. }
   procedure CollectHostFileList(SourceName, Since: String);
   var
-    Host, Source: File of Records.FileRec;
-    Entry: Records.FileRec;
+    Host, Source: File of Records.FileRec;  { File of Records.FileRec records }
+    Entry: Records.FileRec;  { Data read from Source }
     I: Integer;
-    Error: Word;
-    Area: String;
-    Stamp: LongInt;
+    Error: Word;  { Error from ResetFile }
+    Area: String;  { Area from UpString }
+    Stamp: LongInt;  { Stamp from dateval }
   begin
     Stamp := dateval(Copy(Since, 1, 8));
     Area := UpString(Copy(SourceName, 1, Pos(';', SourceName) - 1));
@@ -565,19 +578,21 @@ var
     close(Host)
   end;
 
+  { Update Reserved and Reply for CallSession. }
   function DialHost(Number: String): Boolean;
   var
-    ReservedBeforeReply: array[1..81] of Byte;
-    Reply: LongString;
-    Reserved, Attempts: Integer;
-    Padding: array[1..4] of Byte;
-    Deadline: LongInt;
-    Done: Boolean;
-    ReservedAfterDone: Byte;
+    ReservedBeforeReply: array[1..81] of Byte;  { Reserved storage }
+    Reply: LongString;  { Reply for DialHost }
+    Reserved, Attempts: Integer;  { Reserved storage }
+    Padding: array[1..4] of Byte;  { Reserved storage }
+    Deadline: LongInt;  { Deadline for DialHost }
+    Done: Boolean;  { Signals completion of the loop }
+    ReservedAfterDone: Byte;  { Reserved storage }
+    { Update Reply for DialHost. }
     function DialFailed: Boolean;
     var
-      Reply: String;
-      Reserved: Byte;
+      Reply: String;  { Reply for DialFailed }
+      Reserved: Byte;  { Reserved storage }
     begin
       DialFailed := False;
       Reply := '';

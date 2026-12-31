@@ -1,3 +1,4 @@
+{ File record maintenance. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit FILEUTIL;
 
@@ -39,6 +40,7 @@ type
   TFileEntries = file of FileRec;
   TAreaEntries = file of AreaRec;
 
+{ Append file record. }
 procedure AppendFileRec(Rec: FileRec);
 begin
   Reset(TFileEntries(UploadData));
@@ -47,10 +49,11 @@ begin
   close(UploadData)
 end;
 
+{ Delete file record using Truncate. }
 procedure DeleteFileRec(Area: Integer);
 var
   I: Integer;
-  Entry: FileRec;
+  Entry: FileRec;  { Working FileRec record }
 begin
   Reset(TFileEntries(UploadData));
   for I:=Area to FileSize(TFileEntries(UploadData)) do begin
@@ -64,8 +67,9 @@ begin
   close(UploadData)
 end;
 
+{ Look up the file size. }
 procedure getfsize(var Rec: FileRec);
-var F: File;
+var F: File;  { File opened using MakePath }
 begin
   Rec.FileSize:=-1;
   Assign(F,MakePath(Rec.Path,Rec.FileName));
@@ -77,21 +81,22 @@ begin
   end
 end;
 
+{ Move range and update First. }
 procedure MoveRange;
 var
-  First, Last, I, DestArea, OriginalArea: Integer;
-  SpareOriginal: Byte;
-  OriginalPath: String[128];
-  SpareSource: Byte;
-  SourceName: String[128];
-  SparePath: Byte;
-  DestName: String[128];
-  F: File;
-  SpareEntry: Byte;
-  Entry: FileRec;
-  Error: Word;
-  Copied, SpareFlag: Boolean;
-  SourceDescription: EditorPath;
+  First, Last, I, DestArea, OriginalArea: Integer;  { First, last, i, dest area and original area for MoveRange }
+  SpareOriginal: Byte;  { Spare original for MoveRange }
+  OriginalPath: String[128];  { Original path for MoveRange }
+  SpareSource: Byte;  { Spare source for MoveRange }
+  SourceName: String[128];  { Source name from MakePath }
+  SparePath: Byte;  { Spare path for MoveRange }
+  DestName: String[128];  { Dest name from MakePath }
+  F: File;  { File opened using SourceName }
+  SpareEntry: Byte;  { Spare entry for MoveRange }
+  Entry: FileRec;  { Working FileRec record }
+  Error: Word;  { Error from ResetFile }
+  Copied, SpareFlag: Boolean;  { Copied and spare flag flag for MoveRange }
+  SourceDescription: EditorPath;  { Source description for MoveRange }
 begin
   setarea(CurArea);
   Write(Txt(1922));
@@ -162,11 +167,12 @@ begin
   close(UploadData)
 end;
 
+{ Delete range and update First. }
 procedure DeleteRange;
 var
-  First, Last, I: Word;
-  Entry: FileRec;
-  Error: Word;
+  First, Last, I: Word;  { First, last and i for DeleteRange }
+  Entry: FileRec;  { Working FileRec record }
+  Error: Word;  { Error from ResetFile }
 begin
   Write(Txt(1940));
   Write(Txt(1942));
@@ -207,6 +213,7 @@ begin
   close(UploadData)
 end;
 
+{ Handle RangeCommand using issysop and writestr. }
 procedure RangeCommand;
 begin
   if not issysop(22) then Exit;
@@ -217,14 +224,15 @@ begin
   end
 end;
 
+{ Update KilobytesPerPoint and First during ReassignPoints. }
 procedure ReassignPoints(AllAreas: Boolean);
 var
   I, J: Integer;
-  Spare: Byte;
-  Entry: FileRec;
-  SparePath: String[127];
-  First, Last: Byte;
-  KilobytesPerPoint: LongInt;
+  Spare: Byte;  { Spare for ReassignPoints }
+  Entry: FileRec;  { Working FileRec record }
+  SparePath: String[127];  { Spare path for ReassignPoints }
+  First, Last: Byte;  { First and last for ReassignPoints }
+  KilobytesPerPoint: LongInt;  { Kilobytes per point from longvalu }
 begin
   Write(Txt(1954));
   writestr(Txt(1956)+'*');
@@ -257,14 +265,15 @@ begin
   Write(Txt(1965))
 end;
 
+{ Update Choice and DeleteAll during CleanOffline. }
 procedure CleanOffline(AllAreas: Boolean);
 var
   I, J: Integer;
-  Choice: Char;
-  Entry: FileRec;
-  Spare: String[127];
-  DeleteAll: Boolean;
-  Last, First: Byte;
+  Choice: Char;  { Selected option }
+  Entry: FileRec;  { Working FileRec record }
+  Spare: String[127];  { Spare for CleanOffline }
+  DeleteAll: Boolean;  { Delete all flag for CleanOffline }
+  Last, First: Byte;  { Last and first for CleanOffline }
   Unused: Byte;
 begin
   Write(Txt(1970));
@@ -297,14 +306,15 @@ begin
   end
 end;
 
+{ Update Choice and MoveAll during BackupOffline. }
 procedure BackupOffline(AllAreas: Boolean);
 var
   I, J: Integer;
-  Choice: Char;
-  Entry: FileRec;
-  Spare: String[127];
-  MoveAll: Boolean;
-  Last, First: Byte;
+  Choice: Char;  { Selected option }
+  Entry: FileRec;  { Working FileRec record }
+  Spare: String[127];  { Spare for BackupOffline }
+  MoveAll: Boolean;  { Move all flag for BackupOffline }
+  Last, First: Byte;  { Last and first for BackupOffline }
   Unused: Byte;
 begin
   Reset(TFileEntries(StartupFiles[2]));
@@ -350,15 +360,16 @@ begin
   end
 end;
 
+{ Update Choice and First during VerifyFiles. }
 procedure VerifyFiles(AllAreas: Boolean);
 var
   I, J: Integer;
-  Error: Word;
-  ActualSize: LongInt;
-  Choice: Char;
-  Entry: FileRec;
-  F: File;
-  Spare, First, Last, Tail: Byte;
+  Error: Word;  { Error from ResetFile }
+  ActualSize: LongInt;  { Actual size from FileSize }
+  Choice: Char;  { Selected option }
+  Entry: FileRec;  { Working FileRec record }
+  F: File;  { File opened using Entry.Path }
+  Spare, First, Last, Tail: Byte;  { Spare, first, last and tail for VerifyFiles }
 begin
   Write(Txt(2010));
   writestr(Txt(2013)+'*');
@@ -412,16 +423,17 @@ begin
   end
 end;
 
+{ Delete old files and update Cutoff. }
 procedure DeleteOldFiles(AllAreas: Boolean);
 var
   I, J: Integer;
-  Choice: Char;
-  Entry: FileRec;
-  Spare: String[127];
-  DeleteAll: Boolean;
-  First, Last: Byte;
-  SpareByte: Byte;
-  Cutoff: LongInt;
+  Choice: Char;  { Selected option }
+  Entry: FileRec;  { Working FileRec record }
+  Spare: String[127];  { Spare for DeleteOldFiles }
+  DeleteAll: Boolean;  { Delete all flag for DeleteOldFiles }
+  First, Last: Byte;  { First and last for DeleteOldFiles }
+  SpareByte: Byte;  { Spare byte for DeleteOldFiles }
+  Cutoff: LongInt;  { Cutoff from GetScanDate }
 begin
   Write(Txt(2030));
   Cutoff:=GetScanDate(now-$A00000);
@@ -458,18 +470,19 @@ begin
   end
 end;
 
+{ Update Prefix and Suffix during AreaDosCommand. }
 procedure AreaDosCommand(AllAreas: Boolean);
 var
   I, J: Integer;
-  Spare: Byte;
-  Entry: FileRec;
-  SparePath: String[127];
-  First, Last: Byte;
-  SparePrefix: Byte;
-  Prefix: String[80];
-  SpareSuffix: Byte;
-  Suffix: String[80];
-  SpareTail: Byte;
+  Spare: Byte;  { Spare for AreaDosCommand }
+  Entry: FileRec;  { Working FileRec record }
+  SparePath: String[127];  { Spare path for AreaDosCommand }
+  First, Last: Byte;  { First and last for AreaDosCommand }
+  SparePrefix: Byte;  { Spare prefix for AreaDosCommand }
+  Prefix: String[80];  { Prefix for AreaDosCommand }
+  SpareSuffix: Byte;  { Spare suffix for AreaDosCommand }
+  Suffix: String[80];  { Suffix for AreaDosCommand }
+  SpareTail: Byte;  { Spare tail for AreaDosCommand }
 begin
   Write(Txt(2050));
   writestr(Txt(2052)+'*');
@@ -492,12 +505,13 @@ begin
   end
 end;
 
+{ Update AllAreas and First during TouchFiles. }
 procedure TouchFiles(AllAreas: Boolean);
 var
   I, J: Integer;
-  Entry: FileRec;
-  F: File;
-  First, Last: Byte;
+  Entry: FileRec;  { Working FileRec record }
+  F: File;  { File opened using Entry.Path }
+  First, Last: Byte;  { First and last for TouchFiles }
 begin
   Write(Txt(2060));
   Write(Txt(2063));
@@ -524,12 +538,13 @@ begin
   end
 end;
 
+{ Find repeats and update First. }
 procedure FindRepeats(AllAreas: Boolean);
 var
   I, J: Integer;
-  Entry, NextEntry, SavedEntry: FileRec;
-  Spare: String[127];
-  First, Last: Byte;
+  Entry, NextEntry, SavedEntry: FileRec;  { Working FileRec record }
+  Spare: String[127];  { Spare for FindRepeats }
+  First, Last: Byte;  { First and last for FindRepeats }
 begin
   Write(Txt(2073));
   Write(Txt(2075));
@@ -564,13 +579,14 @@ begin
   end
 end;
 
+{ Update First and Last during Recompress. }
 procedure Recompress(AllAreas: Boolean);
 var
   I, J: Integer;
-  Entry: FileRec;
-  First, Last: Byte;
-  Directory, Name, Extension, SourceExtension: String;
-  BytesSaved: LongInt;
+  Entry: FileRec;  { Working FileRec record }
+  First, Last: Byte;  { First and last for Recompress }
+  Directory, Name, Extension, SourceExtension: String;  { Directory, name, extension and source extension for Recompress }
+  BytesSaved: LongInt;  { Bytes saved for Recompress }
 begin
   Write(Txt(2046));
   Write(Txt(2047));
@@ -632,16 +648,17 @@ begin
   Write(Txt2(2056,strlong(BytesSaved),SourceExtension))
 end;
 
+{ Convert iso and update First. }
 procedure ConvertISO;
 var
   I, J: Integer;
-  Entry: FileRec;
-  First, Last: Byte;
-  Directory, Name, Extension: String;
-  Spare: String[255];
-  Count: Word;
-  NewName: String;
-  F: File;
+  Entry: FileRec;  { Working FileRec record }
+  First, Last: Byte;  { First and last for ConvertISO }
+  Directory, Name, Extension: String;  { Directory, name and extension for ConvertISO }
+  Spare: String[255];  { Spare for ConvertISO }
+  Count: Word;  { Count for ConvertISO }
+  NewName: String;  { New name from ISOName }
+  F: File;  { File opened using Entry.Path }
 begin
   Write(Txt(3480));
   Write(Txt(3481));
@@ -685,23 +702,25 @@ begin
   Write(Txt1(3486,strlong(Count)))
 end;
 
+{ Export descs using files.bbs and descript.ion. }
 procedure ExportDescs;
 var
   I, J: Integer;
-  Entry: FileRec;
-  First, Last: Byte;
-  Spare: array[1..1024] of Byte;
-  Count: Word;
-  SpareTail: array[1..384] of Byte;
-  Mode: Byte;
-  ListName: String;
-  AllAreas: Boolean;
+  Entry: FileRec;  { Working FileRec record }
+  First, Last: Byte;  { First and last for ExportDescs }
+  Spare: array[1..1024] of Byte;  { Spare table for ExportDescs }
+  Count: Word;  { Count for ExportDescs }
+  SpareTail: array[1..384] of Byte;  { Spare tail table for ExportDescs }
+  Mode: Byte;  { Mode for ExportDescs }
+  ListName: String;  { List name for ExportDescs }
+  AllAreas: Boolean;  { All areas flag for ExportDescs }
   Unused: Byte;
 
+  { Export description and update Line. }
   procedure ExportDescription(Item: FileRec);
   var
-    F: Text;
-    Line: String;
+    F: Text;  { File opened using ListName }
+    Line: String;  { Line from GetDescLine }
   begin
     Line:=GetDescLine(Item.DescSize,Item.DescOffset,ActiveArea.dataname+'.des',1);
     Line:=Item.FileName+' '+Line;
@@ -763,22 +782,24 @@ begin
   Write(Txt1(3494,strlong(Count)))
 end;
 
+{ Update OriginalArea and SortBy during sortarea. }
 procedure sortarea(AllAreas: Boolean);
 var
-  Count, I, LeftIndex, RightIndex, Gap: Integer;
-  Error: Word;
-  Left, Right: FileRec;
-  SortBy: Char;
-  SpareKey: Byte;
-  LeftKey, RightKey: String[15];
-  Spare: array[1..32] of Byte;
-  RandomWeight: Word;
-  First, Last, Area, SpareArea, OriginalArea: Byte;
+  Count, I, LeftIndex, RightIndex, Gap: Integer;  { Count, i, left index, right index and gap for sortarea }
+  Error: Word;  { Error from ResetFile }
+  Left, Right: FileRec;  { Working FileRec record }
+  SortBy: Char;  { Sort by for sortarea }
+  SpareKey: Byte;  { Spare key for sortarea }
+  LeftKey, RightKey: String[15];  { Left key and right key for sortarea }
+  Spare: array[1..32] of Byte;  { Spare table for sortarea }
+  RandomWeight: Word;  { Random weight for sortarea }
+  First, Last, Area, SpareArea, OriginalArea: Byte;  { First, last, area, spare area and original area for sortarea }
 
+  { Pad the numeric fields to width. }
   function PadNumbers(Value: String): String;
   var
-    Tail: String;
-    DigitIndex, Pad: Byte;
+    Tail: String;  { Tail for PadNumbers }
+    DigitIndex, Pad: Byte;  { Digit index and pad for PadNumbers }
   begin
     DigitIndex:=Length(Value);
     repeat
@@ -794,6 +815,7 @@ var
     PadNumbers:=Value
   end;
 
+  { Read pair and update Left.FileName. }
   procedure ReadPair(LeftIndex, RightIndex: Integer; var Left, Right: FileRec);
   begin
     Seek(TFileEntries(UploadData),LeftIndex-1);
@@ -804,6 +826,7 @@ var
     Right.FileName:=UpString(Right.FileName)
   end;
 
+  { Write pair. }
   procedure WritePair(LeftIndex, RightIndex: Integer; Left, Right: FileRec);
   begin
     Seek(TFileEntries(UploadData),LeftIndex-1);
@@ -919,13 +942,14 @@ begin
   setarea(OriginalArea)
 end;
 
+{ Update Error during killarea. }
 procedure killarea;
 var
-  Area: AreaRec;
+  Area: AreaRec;  { Working AreaRec record }
   I: Integer;
-  SpareWord: Word;
-  Error: Word;
-  Spare: array[1..164] of Byte;
+  SpareWord: Word;  { Spare word for killarea }
+  Error: Word;  { Error from ResetFile }
+  Spare: array[1..164] of Byte;  { Spare table for killarea }
 begin
   Write(Txt2(1760,StrInt(CurArea),AreaTitle));
   if not GetYN(False) then Exit;
@@ -955,22 +979,23 @@ begin
   end
 end;
 
+{ Move file and update SourceDescription. }
 procedure movefile;
 var
-  SpareSource: Byte;
-  SourceName: String[128];
-  SpareDest: Byte;
-  DestName: String[128];
-  SparePath: Byte;
-  OriginalPath: String[128];
-  Entry: FileRec;
-  SpareEntry: array[1..20] of Byte;
-  Drive: Char;
-  MoveDisk, Copied: Boolean;
-  OriginalArea, DestArea, Index: Integer;
-  UnitSize: Real;
-  SourceDescription: EditorPath;
-  F: File;
+  SpareSource: Byte;  { Spare source for movefile }
+  SourceName: String[128];  { Source name from MakePath }
+  SpareDest: Byte;  { Spare dest for movefile }
+  DestName: String[128];  { Dest name from MakePath }
+  SparePath: Byte;  { Spare path for movefile }
+  OriginalPath: String[128];  { Original path for movefile }
+  Entry: FileRec;  { Working FileRec record }
+  SpareEntry: array[1..20] of Byte;  { Spare entry table for movefile }
+  Drive: Char;  { Drive for movefile }
+  MoveDisk, Copied: Boolean;  { Move disk and copied flag for movefile }
+  OriginalArea, DestArea, Index: Integer;  { Original area, dest area and index for movefile }
+  UnitSize: Real;  { Unit size for movefile }
+  SourceDescription: EditorPath;  { Source description for movefile }
+  F: File;  { File opened using SourceName }
 begin
   SourceDescription:=ActiveArea.dataname+'.des';
   OriginalArea:=CurArea;
@@ -1027,13 +1052,14 @@ begin
   DeleteFileRec(Index)
 end;
 
+{ Remove file and update FileName. }
 procedure removefile;
 var
-  SpareIndex, Index: Integer;
-  SparePath: Byte;
-  FileName: String[80];
-  Entry: FileRec;
-  Spare: array[1..1024] of Byte;
+  SpareIndex, Index: Integer;  { Spare index and index for removefile }
+  SparePath: Byte;  { Spare path for removefile }
+  FileName: String[80];  { File name from MakePath }
+  Entry: FileRec;  { Working FileRec record }
+  Spare: array[1..1024] of Byte;  { Spare table for removefile }
 begin
   Index:=getfilenum(1629);
   if Index=0 then Exit;
@@ -1062,11 +1088,12 @@ begin
   killfile(FileName)
 end;
 
+{ Update Other and Error during reorderareas. }
 procedure reorderareas;
 var
-  Count, I, Other: Integer;
-  Error: Word;
-  Area, OtherArea: AreaRec;
+  Count, I, Other: Integer;  { Count, i and other for reorderareas }
+  Error: Word;  { Error from ResetFile }
+  Area, OtherArea: AreaRec;  { Working AreaRec record }
 begin
   WriteSystemLog(16,9,'');
   Count:=NumAreas;
@@ -1108,12 +1135,13 @@ begin
   setarea(1)
 end;
 
+{ Check integrity and update Failed. }
 procedure CheckIntegrity(Index: Integer);
 var
-  Directory, Name, Extension, ArchiveName: String;
-  Failed: Boolean;
-  Entry: FileRec;
-  Position: Integer;
+  Directory, Name, Extension, ArchiveName: String;  { Directory, name, extension and archive name for CheckIntegrity }
+  Failed: Boolean;  { Failed from swapexecstatus }
+  Entry: FileRec;  { Working FileRec record }
+  Position: Integer;  { Position from getfilenum }
 begin
   Failed:=False;
   if Index=0 then Position:=getfilenum(1622) else Position:=Index;
@@ -1142,6 +1170,7 @@ begin
   DisposeScreen(1)
 end;
 
+{ Provide a placeholder entry point for FILEUTIL. }
 procedure fileutildummy;
 var I: Integer;
 begin

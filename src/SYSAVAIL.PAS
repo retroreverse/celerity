@@ -23,10 +23,11 @@ function CountUnvotedUsers: Word;
 
 implementation
 
+{ Read status using status.dat. }
 function ReadStatus(var Status: SystemCallsRec; Node: Byte): Boolean;
 var
-  F: File of SystemCallsRec;
-  Err: Word;
+  F: File of SystemCallsRec;  { File opened using Setup.Main_Dir }
+  Err: Word;  { Error from ResetFile }
   Count: Integer;
 begin
   FillChar(Status, SizeOf(Status), 0);
@@ -76,11 +77,12 @@ begin
   end
 end;
 
+{ Write status using status.dat. }
 procedure WriteStatus(var Status: SystemCallsRec; Node: Byte);
 var
-  F: File of SystemCallsRec;
-  Err: Word;
-  Count: Integer;
+  F: File of SystemCallsRec;  { File opened using Setup.Main_Dir }
+  Err: Word;  { Error from ResetFile }
+  Count: Integer;  { Count for WriteStatus }
 begin
   Assign(F, Setup.Main_Dir + 'status.dat');
   Err := 5;
@@ -101,11 +103,12 @@ begin
   end
 end;
 
+{ Read history using history.dat. }
 procedure ReadHistory(var History: SystemHistoryRec);
 var
-  F: File of SystemHistoryRec;
-  Err: Word;
-  Count: Integer;
+  F: File of SystemHistoryRec;  { File opened using Setup.Data_Dir }
+  Err: Word;  { Error from ResetFile }
+  Count: Integer;  { Count for ReadHistory }
 begin
   Assign(F, Setup.Data_Dir + 'history.dat');
   Count := 0;
@@ -121,11 +124,12 @@ begin
   Close(F)
 end;
 
+{ Write history using history.dat. }
 procedure WriteHistory(var History: SystemHistoryRec);
 var
-  F: File of SystemHistoryRec;
-  Err: Word;
-  Count: Integer;
+  F: File of SystemHistoryRec;  { File opened using Setup.Data_Dir }
+  Err: Word;  { Error from ResetFile }
+  Count: Integer;  { Count for WriteHistory }
 begin
   Assign(F, Setup.Data_Dir + 'history.dat');
   Count := 0;
@@ -141,22 +145,24 @@ begin
   Close(F)
 end;
 
+{ Return Status.TotalCalls. }
 function GetTotalCalls: LongInt;
 var
-  StatusFile: File of SystemCallsRec;
-  Status: SystemCallsRec;
-  Err: Word;
+  StatusFile: File of SystemCallsRec;  { File of SystemCallsRec records }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  Err: Word;  { Error for GetTotalCalls }
 begin
   if ReadStatus(Status, 0) then GetTotalCalls := Status.TotalCalls
   else GetTotalCalls := -1
 end;
 
+{ Count call using WriteStatus. }
 procedure CountCall;
 var
-  StatusFile: File of SystemCallsRec;
-  Status: SystemCallsRec;
-  Err: Word;
-  History: SystemHistoryRec;
+  StatusFile: File of SystemCallsRec;  { File of SystemCallsRec records }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  Err: Word;  { Error for CountCall }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
 begin
   if ReadStatus(Status, 0) then begin
     Inc(Status.TotalCalls);
@@ -167,10 +173,11 @@ begin
   WriteHistory(History)
 end;
 
+{ Check whether the operator is available. }
 function SysopIsAvail: Boolean;
 var
-  Status: SystemCallsRec;
-  ReadOk: Boolean;
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  ReadOk: Boolean;  { Read ok from ReadStatus }
 begin
   ReadOk := ReadStatus(Status, Setup.BBSNode);
   case Status.SysopAvailable of
@@ -180,11 +187,12 @@ begin
   end
 end;
 
+{ Format operator availability for display. }
 function SysopAvailStr: AvailabilityText;
 var
-  Status: SystemCallsRec;
-  Text: AvailabilityText;
-  ReadOk: Boolean;
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  Text: AvailabilityText;  { Text for SysopAvailStr }
+  ReadOk: Boolean;  { Read ok from ReadStatus }
 begin
   ReadOk := ReadStatus(Status, Setup.BBSNode);
   Text := 'Unknown';
@@ -203,10 +211,11 @@ begin
   SysopAvailStr := Text
 end;
 
+{ Toggle sysop avail and update ReadOk. }
 procedure ToggleSysopAvail;
 var
-  Status: SystemCallsRec;
-  ReadOk: Boolean;
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  ReadOk: Boolean;  { Read ok from ReadStatus }
 begin
   ReadOk := ReadStatus(Status, Setup.BBSNode);
   case Status.SysopAvailable of
@@ -218,12 +227,14 @@ begin
   WriteStatus(Status, Setup.BBSNode)
 end;
 
+{ Count users still awaiting a vote. }
 function CountUnvotedUsers: Word;
 var
-  F: File of NewUserVoteRec;
-  Vote: NewUserVoteRec;
-  Index, Count: Word;
+  F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+  Vote: NewUserVoteRec;  { Data read from F }
+  Index, Count: Word;  { Index and count for CountUnvotedUsers }
 
+  { Check for an existing vote by this user. }
   function AlreadyVoted: Boolean;
   var
     I: Integer;

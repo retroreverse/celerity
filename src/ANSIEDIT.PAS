@@ -1,3 +1,4 @@
+{ ANSI text editing and cursor movement. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit ANSIEDIT;
 
@@ -12,27 +13,31 @@ implementation
 
 uses Crt, MODEM, GENSUBS, TERMIO, LANGTEXT, VARS, SUBS1, MAINCORE, MSGBASE, WINDOWS;
 
+{ Edit the supplied text with ANSI cursor positioning. }
 function ansireedit(var M: MessageBuffer; Offset, Size: LongInt;
   Title, Addressee: String; Width: Byte): Boolean;
 type
   LinePtr = ^LongString;
 var
-  TopLine, CurLine, CX, CY, ScreenSize, Lines, RightMargin,
-    SavedX, SavedY, TopScreen, EditorStatus: Integer;
-  InsertMode, Done, AnsiMode: Boolean;
-  LineNo: Integer;
-  SavedEditorFlag: Boolean;
+  TopLine, CurLine, CX, CY, ScreenSize, Lines, RightMargin,  { Top line, current line, cx, cy, screen size, lines and right margin for ansireedit }
+    SavedX, SavedY, TopScreen, EditorStatus: Integer;  { Saved x, saved y, top screen and editor status for ansireedit }
+  InsertMode, Done, AnsiMode: Boolean;  { Insert mode, done and ANSI mode flag for ansireedit }
+  LineNo: Integer;  { Index into Text }
+  SavedEditorFlag: Boolean;  { Saved editor flag from bitset }
 
+{ Return the horizontal cursor position. }
 function CurX: Integer;
 begin
   CurX := WhereX
 end;
 
+{ Return the vertical cursor position. }
 function CurY: Integer;
 begin
   CurY := WhereY - TopScreen + 1
 end;
 
+{ Handle writevt52 using Carrier and SendChar. }
 procedure writevt52(S: LongString);
 var
   I: Integer;
@@ -41,12 +46,14 @@ begin
   for I := 1 to Length(S) do SendChar(S[I])
 end;
 
+{ Call ansigotoxy for ansireedit. }
 procedure MoveTo(X, Y: Integer);
 begin
   Y := Y + TopScreen - 1;
   ansigotoxy(X, Y)
 end;
 
+{ Save csr and update SavedX. }
 procedure savecsr;
 begin
   if AnsiMode then Write(DirectOut, #27'[s')
@@ -56,12 +63,14 @@ begin
   end
 end;
 
+{ Restore the saved cursor position. }
 procedure restorecsr;
 begin
   if AnsiMode then Write(DirectOut, #27'[u')
   else MoveTo(SavedX, SavedY)
 end;
 
+{ Call writevt52 for ansireedit. }
 procedure cmove(Code: Char; Count, DX, DY: Integer);
 var
   I: Integer;
@@ -78,55 +87,64 @@ begin
     end
 end;
 
+{ Move the editing cursor up. }
 procedure cup(N: Integer);
 begin
   cmove('A', N, 36, -2)
 end;
 
+{ Move the editing cursor down. }
 procedure cdn(N: Integer);
 begin
   cmove('B', N, 0, 1)
 end;
 
+{ Move the editing cursor left. }
 procedure clf(N: Integer);
 var
-  ReservedCount: Integer;
+  ReservedCount: Integer;  { Reserved storage }
 begin
   cmove('D', N, -1, 0)
 end;
 
+{ Move the editing cursor right. }
 procedure crg(N: Integer);
 begin
   cmove('C', N, 1, 0)
 end;
 
+{ Check spaces and update Line. }
 procedure checkspaces;
 var
-  Line: LinePtr;
+  Line: LinePtr;  { Line from Addr }
 begin
   Line := Addr(M.Text[CurLine]);
   while Line^[Length(Line^)] = ' ' do Line^[0] := Pred(Line^[0])
 end;
 
+{ Update Limit for ansireedit. }
 procedure checkcx;
 var
-  Limit: Integer;
+  Limit: Integer;  { Limit for checkcx }
 begin
   Limit := Length(M.Text[CurLine]) + 1;
   if CX > Limit then CX := Limit
 end;
 
+{ Handle computecy using CurLine and TopLine. }
 procedure computecy;
 begin
   CY := CurLine - TopLine + 1
 end;
 
+{ Update cpos using computecy. }
 procedure updatecpos;
 begin
   computecy;
   MoveTo(CX, CY)
 end;
 
+{ Insert above and update M.NumLines. }
 procedure insertabove;
 var
   I: Integer;
@@ -137,6 +155,7 @@ begin
   M.NumLines := M.NumLines + 1
 end;
 
+{ Delete this using checkcx. }
 procedure deletethis;
 var
   I: Integer;
@@ -151,17 +170,19 @@ begin
   checkcx
 end;
 
+{ Draw editor title using MoveTo. }
 procedure DrawEditorTitle;
 var
-  Reserved: array[1..260] of Byte;
+  Reserved: array[1..260] of Byte;  { Reserved storage }
 begin
   MoveTo(1, -2);
   Write(Txt(1315))
 end;
 
+{ Update TopLine and LineNo for ansireedit. }
 procedure fullrefresh;
 var
-  I, LineNo: Integer;
+  I, LineNo: Integer;  { I and line no for fullrefresh }
 begin
   ansicls;
   if TopLine < 1 then TopLine := 1;
@@ -178,9 +199,10 @@ begin
   updatecpos
 end;
 
+{ Update OldCurrent and OldTop for ansireedit. }
 procedure repos(ForceRefresh: Boolean);
 var
-  OldCurrent, OldTop: Integer;
+  OldCurrent, OldTop: Integer;  { Old current and old top for repos }
 begin
   checkspaces;
   OldCurrent := CurLine;
@@ -197,9 +219,10 @@ begin
   else fullrefresh
 end;
 
+{ Update LineNo for ansireedit. }
 procedure partrefresh;
 var
-  I, LineNo: Integer;
+  I, LineNo: Integer;  { I and line no for partrefresh }
 begin
   if TopLine < 1 then repos(True)
   else begin
@@ -214,6 +237,7 @@ begin
   end
 end;
 
+{ Scroll to the previous page. }
 procedure PageUp;
 begin
   checkspaces;
@@ -223,6 +247,7 @@ begin
   repos(True)
 end;
 
+{ Update CurLine and TopLine for ansireedit. }
 procedure pagedn;
 begin
   checkspaces;
@@ -232,17 +257,20 @@ begin
   repos(True)
 end;
 
+{ Update InsertMode for ansireedit. }
 procedure toggleins;
 begin
   InsertMode := not InsertMode
 end;
 
+{ Update TopLine for ansireedit. }
 procedure scrolldown;
 begin
   TopLine := CurLine - Lines + 2;
   repos(True)
 end;
 
+{ Update TopLine for ansireedit. }
 procedure ScrollUp;
 begin
   if TopLine < 1 then begin
@@ -256,9 +284,10 @@ begin
   end
 end;
 
+{ Update toeol using savecsr. }
 procedure updatetoeol;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   savecsr;
   Write(Copy(M.Text[CurLine], CX, 255));
@@ -266,10 +295,11 @@ begin
   restorecsr
 end;
 
+{ Update M.NumLines and LastColumn for ansireedit. }
 procedure DownLine;
 var
-  PastEnd: Boolean;
-  LastColumn: Integer;
+  PastEnd: Boolean;  { Past end flag for DownLine }
+  LastColumn: Integer;  { Last column for DownLine }
 begin
   checkspaces;
   if CurLine = MaxMessageSize then Exit;
@@ -284,6 +314,7 @@ begin
   end else ScrollUp
 end;
 
+{ Move to the start of the line. }
 procedure beginline;
 begin
   if CX = 1 then Exit;
@@ -292,11 +323,12 @@ begin
 end;
 
 {0988}
+{ Load text using MoveTo. }
 procedure LoadText;
 var
-  FileName: String;
-  SourceFile: Text;
-  Reserved: Word;
+  FileName: String;  { File name for LoadText }
+  SourceFile: Text;  { File opened using FileName }
+  Reserved: Word;  { Reserved storage }
 begin
   Exit;
   Write(Txt(1303));
@@ -322,15 +354,17 @@ end;
 procedure QuoteMessage(Mode: Byte); forward;
 
 {0E0F}
+{ Update Line and Wrapped for ansireedit. }
 procedure LetterKey(Key: Char);
 var
-  Line: LinePtr;
-  Wrapped: LongString;
-  I, OldX, ClearLine: Integer;
-  Ch, Command: Char;
-  Inserted, NeedsScroll, CommandDone, Confirmed: Boolean;
+  Line: LinePtr;  { Line from Addr }
+  Wrapped: LongString;  { Wrapped for LetterKey }
+  I, OldX, ClearLine: Integer;  { I, old x and clear line for LetterKey }
+  Ch, Command: Char;  { Character and command for LetterKey }
+  Inserted, NeedsScroll, CommandDone, Confirmed: Boolean;  { Inserted, needs scroll, command done and confirmed flag for LetterKey }
 
 {0A97}
+{ Call ScrollUp and MoveTo for LetterKey. }
 procedure scrollwwrap;
 begin
   if TopLine > 0 then begin
@@ -348,10 +382,11 @@ begin
 end;
 
   {0B65}
+  { Update Line and WordToMove for LetterKey. }
   procedure WrapFollowingLine(LineNo: Integer);
   var
-    WordToMove, Line: LongString;
-    BreakColumn, I: Integer;
+    WordToMove, Line: LongString;  { Word to move and line for WrapFollowingLine }
+    BreakColumn, I: Integer;  { Break column and i for WrapFollowingLine }
   begin
     if LineNo = MaxMessageSize then Exit else
       if LineNo = M.NumLines then Inc(M.NumLines);
@@ -492,6 +527,7 @@ end;
 {$I-}
 
 {1420}
+{ Call checkspaces and clf for ansireedit. }
 procedure Back;
 begin
   if CX = 1 then begin
@@ -508,6 +544,7 @@ begin
 end;
 
 {1497}
+{ Update CurLine and M.NumLines for ansireedit. }
 procedure fowrd;
 begin
   if CX > Length(M.Text[CurLine]) then begin
@@ -525,6 +562,7 @@ begin
 end;
 
 {1545}
+{ Call deletethis and partrefresh for ansireedit. }
 procedure del;
 begin
   if Length(M.Text[CurLine]) = 0 then begin
@@ -539,6 +577,7 @@ begin
 end;
 
 {15F0}
+{ Back up one character. }
 procedure bkspace;
 begin
   if Length(M.Text[CurLine]) = 0 then begin
@@ -559,9 +598,10 @@ begin
 end;
 
 {16AF}
+{ Update LastColumn for ansireedit. }
 procedure endline;
 var
-  LastColumn: Integer;
+  LastColumn: Integer;  { Last column for endline }
 begin
   LastColumn := Length(M.Text[CurLine]) + 1;
   if CX = LastColumn then Exit;
@@ -570,10 +610,11 @@ begin
 end;
 
 {16F2}
+{ Update LastColumn and PastEnd for ansireedit. }
 procedure UpLine;
 var
-  PastEnd: Boolean;
-  LastColumn: Integer;
+  PastEnd: Boolean;  { Past end flag for UpLine }
+  LastColumn: Integer;  { Last column for UpLine }
 begin
   checkspaces;
   if CurLine = 1 then Exit;
@@ -589,6 +630,7 @@ begin
 end;
 
 {178A}
+{ Emit a carriage return and line feed. }
 procedure crlf;
 begin
   beginline;
@@ -596,9 +638,10 @@ begin
 end;
 
 {17A1}
+{ Update Line for ansireedit. }
 function conword: Boolean;
 var
-  Line: LinePtr;
+  Line: LinePtr;  { Line from Addr }
 begin
   Line := Addr(M.Text[CurLine]);
   conword := False;
@@ -610,6 +653,7 @@ begin
 end;
 
 {1828}
+{ Move to the preceding word. }
 procedure WordLeft;
 begin
   repeat
@@ -629,6 +673,7 @@ begin
 end;
 
 {18B9}
+{ Advance to the next word. }
 procedure WordRight;
 begin
   repeat
@@ -648,11 +693,12 @@ begin
 end;
 
 {194E}
+{ Update Line and LastColumn for ansireedit. }
 procedure worddel;
 var
-  Line: LinePtr;
-  LastColumn: Byte;
-  StartColumn, Count: Integer;
+  Line: LinePtr;  { Line from Addr }
+  LastColumn: Byte;  { Last column for worddel }
+  StartColumn, Count: Integer;  { Start column and count for worddel }
 begin
   Line := Addr(M.Text[CurLine]);
   LastColumn := Length(Line^);
@@ -668,6 +714,7 @@ begin
 end;
 
 {19E7}
+{ Delete line using partrefresh. }
 procedure deleteline;
 begin
   if CurLine > 1 then deletethis;
@@ -675,6 +722,7 @@ begin
 end;
 
 {1A06}
+{ Insert line using insertabove. }
 procedure insertline;
 begin
   if M.NumLines >= MaxMessageSize then Exit;
@@ -684,9 +732,10 @@ begin
 end;
 
 {1A36}
+{ Call fullrefresh for ansireedit. }
 procedure help;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Write(Txt(1316));
   {$I-}
@@ -694,6 +743,7 @@ begin
 end;
 
 {1A6A}
+{ Split the current line at the cursor. }
 procedure breakline;
 begin
   if (M.NumLines >= MaxMessageSize) or (CY = Lines) or
@@ -705,9 +755,10 @@ begin
 end;
 
 {1B47}
+{ Update Column for ansireedit. }
 procedure JoinLines;
 var
-  Column: Integer;
+  Column: Integer;  { Column for JoinLines }
 begin
   if CurLine = M.NumLines then Exit;
   if Length(M.Text[CurLine]) + Length(M.Text[CurLine + 1]) > RightMargin then Exit;
@@ -721,9 +772,10 @@ begin
 end;
 
 {1C38}
+{ Update LastInput for ansireedit. }
 procedure CenterLine;
 var
-  Spaces: String[81];
+  Spaces: String[81];  { Spaces for CenterLine }
 begin
   FillChar(Spaces[1], 80, ' ');
   Delete(LastInput, 1, 1);
@@ -735,9 +787,10 @@ begin
 end;
 
 {1CC8}
+{ Update Key for ansireedit. }
 procedure userescape;
 var
-  Key: Char;
+  Key: Char;  { Key for userescape }
 begin
   repeat
     Key := getinputchar;
@@ -751,6 +804,7 @@ begin
 end;
 
 {1D20}
+{ Delete eol using ansiclreol. }
 procedure deleteeol;
 begin
   ansiclreol;
@@ -759,13 +813,14 @@ end;
 
 {$I+}
 {1D58}
+{ Update Mode and DisplayWidth for ansireedit. }
 procedure QuoteMessage;
 var
-  Quoted, Source: MessageBuffer;
-  I, First, Last: Byte;
-  Preview: LongString;
-  DisplayWidth, Count: Word;
-  Reserved: array[1..4] of Byte;
+  Quoted, Source: MessageBuffer;  { Quoted and source for QuoteMessage }
+  I, First, Last: Byte;  { I, first and last for QuoteMessage }
+  Preview: LongString;  { Preview for QuoteMessage }
+  DisplayWidth, Count: Word;  { Display width and count for QuoteMessage }
+  Reserved: array[1..4] of Byte;  { Reserved storage }
 begin
   if (Size < 0) or (Offset = 0) then begin
     WriteLn(Txt(1317));
@@ -839,9 +894,10 @@ begin
 end;
 
 {2540}
+{ Update NextColumn for ansireedit. }
 procedure Tab;
 var
-  NextColumn, Count, I: Integer;
+  NextColumn, Count, I: Integer;  { Next column, count and i for Tab }
 begin
   NextColumn := ((CX + 8) and 248) + 1;
   Count := NextColumn - CX;
@@ -853,12 +909,13 @@ begin
 end;
 
 {2624}
+{ Update AbortOutput and Key for ansireedit. }
 procedure macrocmds;
 var
-  Reserved1: Integer;
-  Key: Char;
+  Reserved1: Integer;  { Reserved storage }
+  Key: Char;  { Key for macrocmds }
   I: Integer;
-  Reserved2: array[1..4] of Byte;
+  Reserved2: array[1..4] of Byte;  { Reserved storage }
 begin
   clearbreak;
   AbortOutput := True;
@@ -879,16 +936,18 @@ begin
 end;
 
 {2BDA}
+{ Update AbortOutput and Command for ansireedit. }
 procedure Commands;
 var
-  Reserved: Integer;
-  Command: Char;
+  Reserved: Integer;  { Reserved storage }
+  Command: Char;  { Command being processed }
   I: Integer;
 
   {273B}
+  { Update AbortOutput for Commands. }
   function youaresure: Boolean;
   var
-    Reserved: array[1..2] of Byte;
+    Reserved: array[1..2] of Byte;  { Reserved storage }
   begin
     youaresure := False;
     MoveTo(36, -1);
@@ -901,6 +960,7 @@ var
   end;
 
   {27E2}
+  { Change status and update EditorStatus. }
   procedure ChangeStatus;
   begin
     MoveTo(36, -1);
@@ -914,6 +974,7 @@ var
   end;
 
   {2878}
+  { Save mes and update ansireedit. }
   procedure savemes;
   begin
     Done := True;
@@ -921,6 +982,7 @@ var
   end;
 
   {2891}
+  { Update M.NumLines for Commands. }
   procedure abortmes;
   begin
     if youaresure then begin
@@ -930,17 +992,19 @@ var
   end;
 
   {2A5F}
+  { Format text and update SourceLine. }
   procedure formattext;
   var
-    DestLine, SourceLine, Column: Integer;
-    TextLine, WordText, Source: LongString;
+    DestLine, SourceLine, Column: Integer;  { Dest line, source line and column for formattext }
+    TextLine, WordText, Source: LongString;  { Text line, word text and source for formattext }
     Ch: Char;
 
     {28C8}
+    { Update AllSpaces and TextLine for formattext. }
     procedure putword;
     var
       I: Integer;
-      AllSpaces: Boolean;
+      AllSpaces: Boolean;  { All spaces flag for putword }
     begin
       AllSpaces := True;
       for I := 1 to Length(WordText) do
@@ -1023,11 +1087,12 @@ begin
 end;
 
 {2D0C}
+{ Process key and update ChatOutputMarker. }
 procedure ProcessKey;
 var
-  Key, ReservedKey: Char;
-  Extended: Boolean;
-  ScanCode: Char;
+  Key, ReservedKey: Char;  { Key and reserved key for ProcessKey }
+  Extended: Boolean;  { Extended flag for ProcessKey }
+  ScanCode: Char;  { Scan code for ProcessKey }
 begin
   ChatOutputMarker := 2632;
   clearbreak;

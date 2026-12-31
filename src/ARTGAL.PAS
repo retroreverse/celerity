@@ -20,11 +20,12 @@ implementation
 
 uses Vars, PROTOCOL, CALLOG, SUBS1, GENSUBS, MAINCORE, LANGTEXT, TERMIO, DirTTT5;
 
+{ Update Error and Number during PlayArt. }
 procedure PlayArt(Number: Word; FileName: ArtPath);
 var
-  Entry: ArtRecord;
-  F: File of ArtRecord;
-  Error, Reserved: Word;
+  Entry: ArtRecord;  { Data read from F }
+  F: File of ArtRecord;  { File opened using FileName }
+  Error, Reserved: Word;  { Error and reserved for PlayArt }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -58,13 +59,14 @@ begin
   printfile(Setup.Art_Dir+Entry.FileName)
 end;
 
+{ List art and update AbortOutput. }
 procedure ListArt(FileName: ArtPath);
 var
-  I, Count, First, Last: Integer;
-  F: File of ArtRecord;
-  Reserved: Byte;
-  Entry: ArtRecord;
-  ListFlags: Byte;
+  I, Count, First, Last: Integer;  { I, count, first and last for ListArt }
+  F: File of ArtRecord;  { File opened using FileName }
+  Reserved: Byte;  { Reserved storage }
+  Entry: ArtRecord;  { Data read from F }
+  ListFlags: Byte;  { List flags for ListArt }
 begin
   WriteSystemLog(11,1,'');
   {$I+}
@@ -95,11 +97,12 @@ begin
   Write(Txt(1353))
 end;
 
+{ Delete art and update Number. }
 procedure DeleteArt(FileName: ArtPath);
 var
-  Entry: ArtRecord;
-  F: File of ArtRecord;
-  I, Number: Integer;
+  Entry: ArtRecord;  { Data read from F }
+  F: File of ArtRecord;  { File opened using FileName }
+  I, Number: Integer;  { I and number for DeleteArt }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -153,8 +156,9 @@ begin
   close(F)
 end;
 
+{ Add art entry using WriteSystemLog. }
 procedure AddArtEntry(var Entry: ArtRecord; FileName: ArtPath);
-var F: File of ArtRecord;
+var F: File of ArtRecord;  { File opened using FileName }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -165,11 +169,12 @@ begin
   WriteSystemLog(11,3,Entry.FileName)
 end;
 
+{ Update Entry.FileName and Entry.Descript during UploadArt. }
 procedure UploadArt(FileName: ArtPath);
 var
-  Entry: ArtRecord;
-  Reserved: array[1..110] of Byte;
-  DirectoryResult: Integer;
+  Entry: ArtRecord;  { Entry for UploadArt }
+  Reserved: array[1..110] of Byte;  { Reserved storage }
+  DirectoryResult: Integer;  { Directory result for UploadArt }
 begin
   if CurrentUser.Level<Setup.ArtGalleryLvl then Exit;
   if not LocalCall then begin
@@ -202,12 +207,13 @@ begin
   AddArtEntry(Entry,FileName)
 end;
 
+{ Update Error and Number during DownloadArt. }
 procedure DownloadArt(Number: Word; FileName: ArtPath);
 var
-  Entry: ArtRecord;
-  F: File of ArtRecord;
-  Successful: Boolean;
-  Error: Word;
+  Entry: ArtRecord;  { Data read from F }
+  F: File of ArtRecord;  { File opened using FileName }
+  Successful: Boolean;  { Successful from DownloadFile }
+  Error: Word;  { Error status }
 begin
   if LocalCall then Exit;
   Assign(F,FileName);
@@ -239,11 +245,12 @@ begin
   Successful:=DownloadFile('?',Setup.Art_Dir,Entry.FileName)
 end;
 
+{ Initialize art using CELERITY.AD. }
 procedure InitializeArt(FileName: ArtPath);
 var
-  F: File of ArtRecord;
-  Entry: ArtRecord;
-  Error: Word;
+  F: File of ArtRecord;  { File opened using FileName }
+  Entry: ArtRecord;  { Data written to F }
+  Error: Word;  { Error status }
 begin
   Assign(F,FileName);
   Reset(F);

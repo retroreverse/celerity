@@ -1,6 +1,7 @@
+{ File removal after operator confirmation. }
 var
-  FullPath: String[80];
-  Reserved: array[1..1298] of Byte;
+  FullPath: String[80];  { Directory and file name }
+  Reserved: array[1..1298] of Byte;  { Reserved storage }
 begin
   FullPath := MakePath(Entry.Path, Entry.FileName);
   Write(Txt($6D8));

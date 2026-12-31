@@ -10,8 +10,9 @@ implementation
 
 uses GENSUBS;
 
+{ Return Description. }
 function LogText(Menu, Subcommand: Integer): String;
-var Description: String;
+var Description: String;  { Description for LogText }
 begin
   Description:='No Entry: '+StrInt(Menu)+':'+StrInt(Subcommand);
   case Menu of

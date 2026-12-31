@@ -72,12 +72,12 @@ Type
     MenuPtr     = ^Nest_Menu;
 
     TopicRecord = record
-                        Name : MenuStr;
-                        Active: boolean;
-                        HotKey : char;
-                        RetCode : integer;
-                        Sub_Menu: MenuPtr;
-                        Next_Topic: TopicPtr;
+                        Name : MenuStr;  { +0x00 Name in TopicRecord }
+                        Active: boolean;  { Active flag in TopicRecord }
+                        HotKey : char;  { Hot key in TopicRecord }
+                        RetCode : integer;  { Ret code in TopicRecord }
+                        Sub_Menu: MenuPtr;  { Sub menu in TopicRecord }
+                        Next_Topic: TopicPtr;  { Next topic in TopicRecord }
                    end;
 
     Nest_Menu  = record
@@ -90,12 +90,12 @@ Type
 
   VAR
     {$IFNDEF VER50}
-    Nest_UserHook : pointer;
-    Nest_Despatcher: pointer;
+    Nest_UserHook : pointer;  { Pointer to nest user hook storage }
+    Nest_Despatcher: pointer;  { Pointer to nest despatcher storage }
     {$ENDIF}
-    N_fatal : Boolean;
-    N_Error : Integer;
-    NTTT    : N_Display;
+    N_fatal : Boolean;  { N fatal flag }
+    N_Error : Integer;  { N error in NESTTTT5 }
+    NTTT    : N_Display;  { Nttt in NESTTTT5 }
 
   Procedure Default_Settings;
   {$IFDEF VER50}
@@ -150,11 +150,12 @@ Type
 
 IMPLEMENTATION
 var
-  Despatcher_Assigned : boolean;
+  Despatcher_Assigned : boolean;  { Despatcher assigned flag }
 
+  { Update N_error and Msg during NestTTT_Error. }
   Procedure NestTTT_Error(No : byte);
   {Updates N_error and optionally displays error message then halts program}
-  var Msg : String;
+  var Msg : String;  { Message for NestTTT_Error }
   begin
       N_error := No;
       If N_fatal = true then
@@ -177,12 +178,14 @@ var
   end;
 
 {$F+}
+  { Update Finish during Empty_Despatcher. }
   Procedure Empty_Despatcher(Var Code: integer; var Finish:byte);
   {}
   begin
       Finish := Undefined;
   end; {of proc Empty_Despatcher}
 
+  { Leave the caller state unchanged in this empty hook. }
   Procedure No_Nest_Hook(var Ch : char; Code: Integer);
   {}
   begin
@@ -190,13 +193,16 @@ var
 {$F-}
 
    {$IFNDEF VER50}
+   { Handle CallFromNestUserHook using Nest_UserHook. }
    Procedure CallFromNestUserHook(var Ch:char; code:integer);
           Inline($FF/$1E/Nest_UserHook);
 
+   { Handle CallFromNestDespatcher using Nest_Despatcher. }
    Procedure CallFromNestDespatcher(Var Code: integer; var Finish:byte);
           Inline($FF/$1E/Nest_Despatcher);
    {$ENDIF}
 
+  { Update Despatcher_Assigned and LeftSide during Default_Settings. }
   Procedure Default_Settings;
   begin
       with NTTT do
@@ -242,6 +248,7 @@ var
   end;  {Default_Settings}
 
   {$IFDEF VER50}
+  { Update NTTT.Despatcher and Despatcher_Assigned during Assign_Despatcher. }
   Procedure Assign_Despatcher(D:Despatcher_Proc);
   begin
       NTTT.Despatcher := D;
@@ -249,6 +256,7 @@ var
   end;
   {$ENDIF}
 
+  { Initialize menu and update Title. }
   Procedure Initialize_Menu(var Menu:Nest_Menu;
                                 Tit: menuStr;
                                 Width: byte;
@@ -265,6 +273,7 @@ var
       end; {with}
   end; {of proc Initialize_Menu}
 
+  { Add topic and update N_Error. }
   Procedure Add_Topic(var Menu:Nest_Menu;
                           Nam : MenuStr;
                           Activ : boolean;
@@ -273,7 +282,7 @@ var
                           Sub: MenuPtr);
   {Adds a new topic to the menu.}
   var
-     TempPtr : TopicPtr;
+     TempPtr : TopicPtr;  { Temporary pointer for Add_Topic }
   begin
       If MaxAvail < SizeOf(TempPtr^) then
       begin
@@ -310,12 +319,13 @@ var
       Inc(Menu.Total_Topics);
   end; {of proc Add_Topic}
 
+  { Return TempPtr. }
   Function Pointer_to_Topic(Men:Nest_Menu;TopicNo:word): TopicPtr;
   {returns a pointer to the TopicNo'th entry in menu, or nil
    if greater than Total_Topics}    
   var    
      W       : word;    
-     TempPtr : TopicPtr;    
+     TempPtr : TopicPtr;      { Temporary pointer for Pointer_to_Topic }
   begin    
       with Men do
       begin    
@@ -331,6 +341,7 @@ var
       Pointer_to_Topic := TempPtr;    
   end; {of func Pointer_to_Topic}
 
+  { Update Name and Active during Modify_Topic. }
   Procedure Modify_Topic(var Menu:Nest_Menu;
                              TopicNo : word;
                              Nam : MenuStr;
@@ -339,7 +350,7 @@ var
                              Code : integer;
                              Sub: MenuPtr);
   {Changes all the settings for a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then 
@@ -357,11 +368,12 @@ var
       end; {with}
   end; {of proc Modify_Topic}
 
+  { Edit the menu topic name. }
   Procedure Modify_Topic_Name(var Menu:Nest_Menu;
                                   TopicNo : word;
                                   Nam : MenuStr);
   {Change title or name of a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then 
@@ -371,11 +383,12 @@ var
              TempPtr^.Active := false;
   end; {of proc Modify_Topic_Name}
 
+  { Edit the menu topic active. }
   Procedure Modify_Topic_Active(var Menu:Nest_Menu;
                                   TopicNo : word;
                                   Activ : Boolean);
   {Changes active status of a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then 
@@ -383,11 +396,12 @@ var
       TempPtr^.Active := Activ;
   end; {of proc Modify_Topic_Active}
 
+  { Edit the menu topic hot key. }
   Procedure Modify_Topic_HotKey(var Menu:Nest_Menu;
                                     TopicNo : word;
                                     HKey : char);
   {Changes Hotkey character of a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then
@@ -395,11 +409,12 @@ var
       TempPtr^.HotKey := HKey;
   end; {of proc Modify_Topic_HotKey}
 
+  { Edit the menu topic ret code. }
   Procedure Modify_Topic_RetCode(var Menu:Nest_Menu;
                                      TopicNo : word;
                                      Code : integer);
   {Changes Return code for a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then 
@@ -407,11 +422,12 @@ var
       TempPtr^.Retcode := Code;
   end; {of proc Modify_Topic_HotKey}
 
+  { Edit the menu topic sub menu. }
   Procedure Modify_Topic_SubMenu(var Menu:Nest_Menu;
                                      TopicNo : word;
                                      Sub : MenuPtr);
   {Changes Return code for a topic}
-  var TempPtr : TopicPtr;
+  var TempPtr : TopicPtr;  { Temporary pointer from Pointer_To_Topic }
   begin
       TempPtr := Pointer_To_Topic(Menu,TopicNo);
       If TempPtr = nil then
@@ -419,9 +435,10 @@ var
       TempPtr^.Sub_Menu := Sub;
   end; {of proc Modify_Topic_HotKey}
 
+  { Delete a topic and update Menu.First_Topic. }
   Procedure Delete_A_Topic(var Menu:Nest_Menu;TopicNo: word);
   {}
-  var TempPtrA,TempPtrB : TopicPtr;
+  var TempPtrA,TempPtrB : TopicPtr;  { Temporary pointer a and temporary pointer b for Delete_A_Topic }
   begin
       If TopicNo = 1 then
       begin
@@ -445,9 +462,10 @@ var
       Dec(Menu.Total_Topics);
   end; {of proc Delete_A_Topic}
 
+  { Delete all topics and update Menu.First_Topic. }
   Procedure Delete_All_Topics(var Menu:Nest_Menu);
   {}
-  var TempPtrA,TempPtrB : TopicPtr;
+  var TempPtrA,TempPtrB : TopicPtr;  { Temporary pointer a and temporary pointer b for Delete_All_Topics }
   begin
       TempPtrA := Menu.First_Topic;
       While (TempPtrA <> nil) do
@@ -462,36 +480,39 @@ var
       Menu.First_Topic := nil;
   end; {of proc Delete_All_Topics}
 
+  { Show nest and update Current_level. }
   Procedure Show_Nest(var Menu:Nest_Menu);
   Type
      LevelInfo = record
-                      Pick : word;
+                      Pick : word;  { +0x00 Pick in LevelInfo }
                       TheMenu : MenuPtr;     {link to menu}
                       X1   : integer;           {coords of saved screens}
-                      Y1   : integer;
-                      X2   : integer;
-                      Y2   : integer;
-                      TopPick : byte;
-                      HiPick  : byte;
+                      Y1   : integer;  { Y1 in LevelInfo }
+                      X2   : integer;  { X2 in LevelInfo }
+                      Y2   : integer;  { Y2 in LevelInfo }
+                      TopPick : byte;  { Top pick in LevelInfo }
+                      HiPick  : byte;  { Hi pick in LevelInfo }
                       Saved_Screen: Pointer; {location of saved screen}
                  end;
   Var
      I : word;
-     TempPtr : TopicPtr;
-     FinCode : byte;
-     Nest : array[1..Max_Levels] of LevelInfo;
-     Current_Level : byte;
-     LiveMenu : Nest_menu;
-     ChL : char;
-     Found,
-     Finished : boolean;
+     TempPtr : TopicPtr;  { Temporary pointer from Topic_Pointer }
+     FinCode : byte;  { Fin code for Show_Nest }
+     Nest : array[1..Max_Levels] of LevelInfo;  { Nest table for Show_Nest }
+     Current_Level : byte;  { Index into Nest }
+     LiveMenu : Nest_menu;  { Live menu for Show_Nest }
+     ChL : char;  { Character l for Show_Nest }
+     Found,  { Found for Show_Nest }
+     Finished : boolean;  { Finished flag for Show_Nest }
 
+      { Return the result of Pointer_to_Topic. }
       Function Topic_Pointer(TopicNo:word): TopicPtr;
       begin
           Topic_Pointer := Pointer_to_Topic(LiveMenu,TopicNo);
       end; {of func Topic_Pointer}
 
 
+      { Update LiveMenu.Visible_Lines for Show_Nest. }
       Procedure Compute_Coords(var LiveMenu:Nest_Menu);
       {determines X1,Y1,X2,Y2 for new menu}
       begin
@@ -597,6 +618,7 @@ var
           end; {With}
       end; {of proc Compute_Coords}
 
+      { Save screen using NestTTT_Error. }
       Procedure Save_Screen;
       {saved part of screen overlayed by menu}
       begin
@@ -612,6 +634,7 @@ var
           end;
       end; {of proc Save_Screen}
 
+      { Restore screen using NestTTT_Error. }
       Procedure Restore_Screen;
       {saved part of screen overlayed by menu}
       begin
@@ -627,6 +650,7 @@ var
           end;
       end; {of proc Restore_Screen}
 
+      { Update TopPick and HiPick for Show_Nest. }
       Procedure Compute_First_Active_Pick;
       {}
       var I : word;
@@ -648,11 +672,12 @@ var
           end; {with}
       end; {of proc Compute_First_Active_Pick}
 
+      { Update Biggest and LiveMenu.Topic_Width for Show_Nest. }
       Procedure Compute_Topic_Width(var Livemenu:Nest_Menu);
       {}
       var
         I : word;
-        W,Biggest : Byte;
+        W,Biggest : Byte;  { W and biggest for Compute_Topic_Width }
       begin
           Biggest := 0;
           For I := 1 To LiveMenu.Total_Topics do
@@ -666,6 +691,7 @@ var
           LiveMenu.Topic_Width := Biggest;
       end; {of proc Compute_Topic_Width}
 
+      { Write topic using Fastwrite. }
       Procedure Write_Topic(TopicNo:word;Hilight:boolean);
       {}
       var
@@ -712,6 +738,7 @@ var
          end;
       end; {of proc Write_Topic}
 
+      { Display all topics using Write_Topic. }
       Procedure Display_All_Topics;
       {}
       var I : Integer;
@@ -724,6 +751,7 @@ var
           end;
       end; {of proc Display_All_Topics}
 
+      { Display live menu using FBox. }
       Procedure Display_LiveMenu;
       {}
       begin
@@ -735,6 +763,7 @@ var
           Display_All_Topics;
       end; {of proc Display_LiveMenu}
 
+      { Advance the counter for Show_Nest. }
       Function Next_Pick_Down(Wrap:boolean): word;
       {}
       var P : word;
@@ -773,6 +802,7 @@ var
           end; {with}
       end; {of func Next_Pick_Down}
 
+      { Decrease the counter for Show_Nest. }
       Function Next_Pick_Up(Wrap:boolean): word;
       {}
       var P : word;
@@ -813,6 +843,7 @@ var
           end; {with}
       end; {of func Next_Pick_Up}
 
+      { Load menu and update LiveMenu. }
       Procedure Load_Menu(var NewMenu:Nest_Menu);
       {}
       begin
@@ -834,11 +865,12 @@ var
           Display_LiveMenu;
       end; {of proc Load_Menu;}
 
+      { Execute command and update Code. }
       Procedure Execute_Command;
       {}
       var
-         TempPtr : TopicPtr;
-         Code : integer;
+         TempPtr : TopicPtr;  { Temporary pointer from Topic_Pointer }
+         Code : integer;  { Code for Execute_Command }
       begin
           TempPtr := Topic_Pointer(Nest[Current_Level].HiPick);
           If TempPtr^.Sub_Menu <> nil then
@@ -882,9 +914,10 @@ var
           end;
       end; {of proc Execute_Command}
 
+     { Display more using Fastwrite. }
      Procedure Display_More;
      {}
-     var A : byte;
+     var A : byte;  { Result of attr }
      begin
          If LiveMenu.Visible_Lines < Livemenu.Total_Topics then
             with  Nest[Current_Level] do

@@ -1,3 +1,4 @@
+{ Private mail handling. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit EMAIL;
 
@@ -7,11 +8,11 @@ uses Records, EditTyp;
 
 type
   EmailText = packed record
-    Text: array[1..MaxMessageSize] of LongString;
-    LeftTo: MStr;
-    Title: LongString;
-    Anon: Boolean;
-    NumLines: Integer
+    Text: array[1..MaxMessageSize] of LongString;  { +0x00 Text entries in EmailText }
+    LeftTo: MStr;  { Left to in EmailText }
+    Title: LongString;  { Title in EmailText }
+    Anon: Boolean;  { Anon flag in EmailText }
+    NumLines: Integer  { Number of lines }
   end;
 
 
@@ -42,11 +43,12 @@ uses Vars, MsgBase, LangText, UserRet, GenSubs, Subs1, CalLog, MainCore, Protoco
 type
   PLongInt = ^LongInt;
 
+{ Export mail and update FileName. }
 procedure ExportMail(Entry: MsgIndexRec);
 var
-  Reserved: array[1..770] of Byte;
-  FileName: String;
-  StripControlLines: Boolean;
+  Reserved: array[1..770] of Byte;  { Reserved storage }
+  FileName: String;  { File name from abbreviate }
+  StripControlLines: Boolean;  { Strip control lines from GetYN }
 begin
   Write(Txt(4720));
   InputLimit := 12;
@@ -76,9 +78,10 @@ begin
     Write(Txt(4730))
 end;
 
+{ Display the mail header. }
 procedure MailHeader(Entry: MsgIndexRec);
 var
-  Reserved: array[1..6] of Byte;
+  Reserved: array[1..6] of Byte;  { Reserved storage }
 begin
   WriteSystemLog(12, 1, Entry.Author);
   if Entry.Anon and not issysop(5) then
@@ -91,9 +94,10 @@ begin
     Write(Txt2(1516, datestr(Entry.When), timestr(Entry.When)))
 end;
 
+{ Free mail list and update Link. }
 procedure FreeMailList;
 var
-  Link, Next: MailLinkPtr;
+  Link, Next: MailLinkPtr;  { Link and next for FreeMailList }
 begin
   Link := IncomingHead;
   while Link <> nil do begin
@@ -109,15 +113,16 @@ begin
   end
 end;
 
+{ Load mail list using mail.idx. }
 procedure LoadMailList(ShowCounts: Boolean);
 var
-  Index: File of MsgIndexRec;
-  Entry: MsgIndexRec;
-  IncomingTail, OutgoingTail, Previous: MailLinkPtr;
-  I, IncomingOrdinal: LongInt;
-  Reserved: Word;
-  Entries: LongInt;
-  Error: Byte;
+  Index: File of MsgIndexRec;  { File opened using Setup.Mail_Dir }
+  Entry: MsgIndexRec;  { Data written to Index }
+  IncomingTail, OutgoingTail, Previous: MailLinkPtr;  { Incoming tail, outgoing tail and previous for LoadMailList }
+  I, IncomingOrdinal: LongInt;  { I and incoming ordinal for LoadMailList }
+  Reserved: Word;  { Reserved storage }
+  Entries: LongInt;  { Entries from FileSize }
+  Error: Byte;  { Error from ResetFile }
 begin
   IncomingHead := nil;
   OutgoingHead := nil;
@@ -183,10 +188,11 @@ begin
                          StrInt(OutgoingCount), '', ''))
 end;
 
+{ List mail and update Head. }
 procedure listmail(Outgoing: Boolean);
 var
-  Head, Link: MailLinkPtr;
-  Entry: MsgIndexRec;
+  Head, Link: MailLinkPtr;  { Head and link for listmail }
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
   I: Word;
 begin
   if Outgoing then Head := OutgoingHead
@@ -225,9 +231,10 @@ begin
   Write(Txt(1521))
 end;
 
+{ Return the result of Word. }
 function MailPos(Index: Word; Outgoing: Boolean): Word;
 var
-  Link: MailLinkPtr;
+  Link: MailLinkPtr;  { Link for MailPos }
   I: Word;
 begin
   if Outgoing then Link := OutgoingHead
@@ -240,40 +247,43 @@ begin
   MailPos := Word(Link^.Position)
 end;
 
+{ Retrieve mail entry and update Position. }
 procedure GetMailEntry(Index: Word; var Entry: MsgIndexRec; Outgoing: Boolean);
 var
-  Position: Word;
+  Position: Word;  { Position from MailPos }
 begin
   Position := MailPos(Index, Outgoing);
   if ReadIndex(Position, Entry, Setup.Mail_Dir + 'mail.idx') <> 0 then
     Write(Txt(600))
 end;
 
+{ Send mail using mail.dat and mail.idx. }
 procedure sendmail(Subject, Recipient: MStr; Address: String; Feedback: Boolean);
 type
   RecipientPtr = ^RecipientLink;
   RecipientLink = record
-    Name: String[35];
-    Address: String[127];
-    Next: RecipientPtr
+    Name: String[35];  { +0x00 Name in RecipientLink }
+    Address: String[127];  { Address in RecipientLink }
+    Next: RecipientPtr  { Next in RecipientLink }
   end;
 var
-  Entry: MsgIndexRec;
-  Error: Word;
-  Reserved: array[1..6] of Byte;
-  UserNo: Integer;
-  Position: LongInt;
-  History: SystemHistoryRec;
-  TextFile: File;
-  TextPath: String;
-  UseAddress: Boolean;
-  First, Last, Previous: RecipientPtr;
-  User: UserRec;
-  I, Sent: Integer;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Error: Word;  { Error from ResetFile }
+  Reserved: array[1..6] of Byte;  { Reserved storage }
+  UserNo: Integer;  { User no for sendmail }
+  Position: LongInt;  { Position for sendmail }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
+  TextFile: File;  { File opened using TextPath }
+  TextPath: String;  { Text path from EditMessageFile }
+  UseAddress: Boolean;  { Use address flag for sendmail }
+  First, Last, Previous: RecipientPtr;  { First, last and previous for sendmail }
+  User: UserRec;  { Data read from UFile }
+  I, Sent: Integer;  { I and sent for sendmail }
 
+  { Update Name and Link for sendmail. }
   function AlreadyAdded(Name: String): Boolean;
   var
-    Link: RecipientPtr;
+    Link: RecipientPtr;  { Link for AlreadyAdded }
   begin
     AlreadyAdded := False;
     Name := UpString(Name);
@@ -284,6 +294,7 @@ var
     end
   end;
 
+  { Update Last and Previous for sendmail. }
   procedure addit(Name, NetAddress: String);
   begin
     if (Name <> '-') and (Name <> '') then begin
@@ -301,10 +312,11 @@ var
     end
   end;
 
+  { Retrieve recipients and update First. }
   function GetRecipients: Boolean;
   var
-    NetAddress, Name, SearchName: String;
-    Found: Boolean;
+    NetAddress, Name, SearchName: String;  { Net address, name and search name for GetRecipients }
+    Found: Boolean;  { Indicates a matching entry }
   begin
     First := nil;
     GetRecipients := False;
@@ -447,17 +459,18 @@ begin
     until Last^.Next = nil
 end;
 
+{ Copy mail using mail.idx and mail.dat. }
 procedure copymail(Recipient, Address, Subject, DataPath: String;
                         Size, Offset: LongInt; Forwarding: Boolean);
 var
-  Entry: MsgIndexRec;
-  Error: Word;
-  Reserved: array[1..6] of Byte;
-  UserNo: Integer;
-  Position: LongInt;
-  History: SystemHistoryRec;
-  TextFile: File;
-  TextPath: String;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Error: Word;  { Error from ResetFile }
+  Reserved: array[1..6] of Byte;  { Reserved storage }
+  UserNo: Integer;  { User no from LookupUser }
+  Position: LongInt;  { Position for copymail }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
+  TextFile: File;  { File opened using TextPath }
+  TextPath: String;  { Text path from EditMessageFile }
 begin
   FillChar(Entry, SizeOf(Entry), 0);
   Entry.LeftAddr := Address;
@@ -526,13 +539,14 @@ begin
   end
 end;
 
+{ Update UserNo and Entry.LeftTo during SystemMail. }
 procedure SystemMail(Recipient: MStr; Msg: EmailText);
 var
-  Entry: MsgIndexRec;
-  Reserved: Word;
-  Buffer: MessageBytePtr;
-  UserNo: Integer;
-  Position: LongInt;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Reserved: Word;  { Reserved storage }
+  Buffer: MessageBytePtr;  { Buffer for SystemMail }
+  UserNo: Integer;  { User no from LookupUser }
+  Position: LongInt;  { Position for SystemMail }
 begin
   FillChar(Entry, SizeOf(Entry), 0);
   UserNo := LookupUser(Recipient);
@@ -561,15 +575,16 @@ begin
   FreeMem(Buffer, Entry.Size)
 end;
 
+{ Update Forwarded and Recipient during forwardmail. }
 procedure forwardmail(Index: Word; Entry: MsgIndexRec);
 var
-  Forwarded: MsgIndexRec;
-  DestBuffer, SourceBuffer, DestCursor, SourceCursor: MessageBytePtr;
+  Forwarded: MsgIndexRec;  { Working MsgIndexRec record }
+  DestBuffer, SourceBuffer, DestCursor, SourceCursor: MessageBytePtr;  { Dest buffer, source buffer, dest cursor and source cursor for forwardmail }
   I, J: Word;
-  UserNo: Integer;
-  Recipient: MStr;
-  Header: LongString;
-  Position: LongInt;
+  UserNo: Integer;  { User no from LookupUser }
+  Recipient: MStr;  { Recipient for forwardmail }
+  Header: LongString;  { Header for forwardmail }
+  Position: LongInt;  { Position for forwardmail }
 begin
   FillChar(Forwarded, SizeOf(Forwarded), 0);
   Forwarded := Entry;
@@ -618,10 +633,11 @@ begin
   WriteSystemLog(12, 4, Forwarded.LeftTo)
 end;
 
+{ Mark read and update Link. }
 procedure MarkRead(Index: Word; var Entry: MsgIndexRec);
 var
   I: Word;
-  Link: MailLinkPtr;
+  Link: MailLinkPtr;  { Link for MarkRead }
 begin
   I := 1;
   Link := IncomingHead;
@@ -634,14 +650,15 @@ begin
   WriteIndex(Link^.Position, Entry, Setup.Mail_Dir + 'mail.idx')
 end;
 
+{ Return receipt using datestr. }
 procedure ReturnReceipt(Entry: MsgIndexRec);
 var
-  Receipt: MsgIndexRec;
-  Lines: array[1..4] of LongString;
-  I, J, Bytes: Word;
-  Buffer, Cursor: MessageBytePtr;
-  Line: LongString;
-  Position: LongInt;
+  Receipt: MsgIndexRec;  { Working MsgIndexRec record }
+  Lines: array[1..4] of LongString;  { Lines table for ReturnReceipt }
+  I, J, Bytes: Word;  { I, j and bytes for ReturnReceipt }
+  Buffer, Cursor: MessageBytePtr;  { Buffer and cursor for ReturnReceipt }
+  Line: LongString;  { Line for ReturnReceipt }
+  Position: LongInt;  { Position for ReturnReceipt }
 begin
   Receipt := Entry;
   Receipt.Title := '<< RETURN RECEIPT >>';
@@ -682,10 +699,11 @@ begin
   FreeMem(Buffer, Receipt.Size)
 end;
 
+{ Access mail.dat. }
 procedure readit(Index: Word; var Entry: MsgIndexRec; Outgoing: Boolean);
 var
-  Reserved: LongInt;
-  SendReceipt: Boolean;
+  Reserved: LongInt;  { Reserved storage }
+  SendReceipt: Boolean;  { Send receipt flag for readit }
 begin
   MailHeader(Entry);
   ShowMsgText(Entry, Setup.Mail_Dir + 'mail.dat', False);
@@ -719,12 +737,13 @@ begin
   Write(Txt(1548))
 end;
 
+{ Delete mail using mail.idx. }
 procedure deletemail(Index: Word; Entry: MsgIndexRec; Outgoing: Boolean);
 var
-  Position: LongInt;
+  Position: LongInt;  { Position from MailPos }
   I: Word;
-  Link, Previous: MailLinkPtr;
-  Attachment: File;
+  Link, Previous: MailLinkPtr;  { Link and previous for deletemail }
+  Attachment: File;  { File opened using Setup.Mail_Dir }
 begin
   Position := MailPos(Index, Outgoing);
   Entry.Deleted := True;
@@ -768,11 +787,12 @@ begin
 end;
 
 {$I+}
+{ Read mail and update Reserved. }
 procedure readmail(Index: Word);
 var
-  Entry: MsgIndexRec;
-  Count, Reserved: Word;
-  Outgoing: Boolean;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Count, Reserved: Word;  { Count and reserved for readmail }
+  Outgoing: Boolean;  { Outgoing flag for readmail }
 begin
   Reserved := 0;
   Index := FirstUnread;
@@ -820,12 +840,13 @@ begin
   else IncomingCount := Count
 end;
 
+{ Update Error and Recipient during SysopFeedback. }
 procedure SysopFeedback;
 var
   I: Integer;
-  Recipient: String;
-  User: UserRec;
-  Error: Integer;
+  Recipient: String;  { Recipient for SysopFeedback }
+  User: UserRec;  { Data read from UFile }
+  Error: Integer;  { Error from ResetFile }
 begin
   Write(Txt(1541));
   if exist(Setup.Display_Dir + 'sysoplst') then
@@ -864,9 +885,10 @@ begin
 end;
 
 {$I-}
+{ Call setnodestatus and sendmail from NewUserFeedback. }
 procedure NewUserFeedback;
 var
-  Reserved: array[1..898] of Byte;
+  Reserved: array[1..898] of Byte;  { Reserved storage }
 begin
   setnodestatus(21);
   if Setup.SendNUFeedBackTo <> '' then begin

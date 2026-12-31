@@ -43,8 +43,8 @@ const
     Store: @TAccessCollection.Store);
 
 var
-  AccessRegistered : Boolean;
-  AccessCollection : PAccessCollection;
+  AccessRegistered : Boolean;  { Access registered flag }
+  AccessCollection : PAccessCollection;  { Access collection in TVSTRM1 }
 
 implementation
 
@@ -62,6 +62,7 @@ begin
   S.Read(Access32, SizeOf(Access32));
 end;
 
+{ Write output for TAccess. }
 procedure TAccess.Store(var S : TStream);
 begin
   S.Write(Name, SizeOf(Name));
@@ -76,18 +77,20 @@ begin
   S.Write(Access32, SizeOf(Access32));
 end;
 
+{ Call RegisterType from RegisterAccess. }
 procedure RegisterAccess;
 begin
   RegisterType(RAccess);
   RegisterType(RAccessCollection);
 end;
 
+{ Look up the requested access entry. }
 function FindAccess(Level : Word; var A : PAccess) : Boolean;
 var
   S : TBufStream;
-  FileName : FNameStr;
+  FileName : FNameStr;  { File name for FindAccess }
   I : Word;
-  Found : Boolean;
+  Found : Boolean;  { Indicates a matching entry }
 begin
   if not AccessRegistered then begin
     RegisterAccess;

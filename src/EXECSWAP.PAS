@@ -66,12 +66,14 @@ implementation
   function DiskFree(Drive : Byte) : LongInt; external;
 
 
+  { Update ExitProc during ExecSwapExit. }
   procedure ExecSwapExit;
   begin
     ExitProc := ExecSwapSavedExit;
     ShutdownExecSwap;
   end;
 
+  { Update EmsAllocated and FileAllocated during ShutdownExecSwap. }
   procedure ShutdownExecSwap;
   begin
     if EmsAllocated then begin
@@ -84,6 +86,7 @@ implementation
   end;
 
   {$F-}
+  { Compute the distance between two pointers. }
   function PtrDiff(H, L : Pointer) : LongInt;
   type
     OS = record O, S : Word; end;   {Convenient typecast}
@@ -92,6 +95,7 @@ implementation
                (LongInt(OS(L).S) shl 4+OS(L).O);
   end;
 
+  { Initialize exec swap and update BytesSwapped. }
   function InitExecSwap(LastToSave : Pointer;
                         SwapFileName : String) : Boolean;
   const

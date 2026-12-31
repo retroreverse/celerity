@@ -11,7 +11,7 @@ type
   SysOpConferenceCode = String[15];
 
 var
-  VoteFile, BbsListFile, ArtFile, DoorFile, NewsFile: String[80];
+  VoteFile, BbsListFile, ArtFile, DoorFile, NewsFile: String[80];  { Vote file, BBS list file, art file, door file and news file }
 
 function ScanMsgBase(Path: EditorPath): Integer;
 function ScanConfBase(Entry: ConferenceRec): Integer;
@@ -67,12 +67,13 @@ type
   AreaEntries = File of AreaRec;
   FileEntries = File of Records.FileRec;
 
+{ Scan message base and update SkipNewscan. }
 function ScanMsgBase(Path: EditorPath): Integer;
 var
-  Choice, Ref: Integer;
-  Scan: QscanSlots;
-  Ok, Quit, Saved: Boolean;
-  Count: LongInt;
+  Choice, Ref: Integer;  { Choice and ref for ScanMsgBase }
+  Scan: QscanSlots;  { Scan for ScanMsgBase }
+  Ok, Quit, Saved: Boolean;  { Ok, quit and saved flag for ScanMsgBase }
+  Count: LongInt;  { Count from NumMsgs }
 begin
   if not SkipNewscan then begin
     if not Setup.UseTopTen or CurrentUser.SkipTopTen and Setup.UserTopTenDisable then else begin
@@ -237,16 +238,17 @@ begin
   ScanMsgBase := 0
 end;
 
+{ Scan conference base and update QscanFile. }
 function ScanConfBase(Entry: ConferenceRec): Integer;
 var
-  Choice, Ref: Integer;
-  Scan: QscanSlots;
-  Quit, Saved: Boolean;
-  Count: LongInt;
-  QscanFile: EditorPath;
-  D: DirStr;
-  N: NameStr;
-  E: ExtStr;
+  Choice, Ref: Integer;  { Choice and ref for ScanConfBase }
+  Scan: QscanSlots;  { Scan for ScanConfBase }
+  Quit, Saved: Boolean;  { Quit and saved flag for ScanConfBase }
+  Count: LongInt;  { Count for ScanConfBase }
+  QscanFile: EditorPath;  { Qscan file for ScanConfBase }
+  D: DirStr;  { D for ScanConfBase }
+  N: NameStr;  { N for ScanConfBase }
+  E: ExtStr;  { E for ScanConfBase }
 begin
   ScanConfBase := 0;
   FSplit(Entry.DataFile, D, N, E);
@@ -312,18 +314,19 @@ begin
   end
 end;
 
+{ Scan conference all and update Abort. }
 function ScanConfAll(Entry: ConferenceRec): Integer;
 var
-  Choice, Ref: Integer;
-  Scan: QscanSlots;
-  Quit, Abort, Saved: Boolean;
-  Total: LongInt;
-  QscanFile: EditorPath;
-  D: DirStr;
-  N: NameStr;
-  E: ExtStr;
-  Item: ConferenceRec;
-  Count, I, Unused: Integer;
+  Choice, Ref: Integer;  { Choice and ref for ScanConfAll }
+  Scan: QscanSlots;  { Scan for ScanConfAll }
+  Quit, Abort, Saved: Boolean;  { Quit, abort and saved flag for ScanConfAll }
+  Total: LongInt;  { Total for ScanConfAll }
+  QscanFile: EditorPath;  { Qscan file for ScanConfAll }
+  D: DirStr;  { D for ScanConfAll }
+  N: NameStr;  { N for ScanConfAll }
+  E: ExtStr;  { E for ScanConfAll }
+  Item: ConferenceRec;  { Working ConferenceRec record }
+  Count, I, Unused: Integer;  { Count, i and unused for ScanConfAll }
 begin
   ScanConfAll := 0;
   Abort := False;
@@ -400,11 +403,12 @@ begin
   if Abort then ScanConfAll := -1 else ScanConfAll := 0
 end;
 
+{ Scan all confs and update Abort. }
 function ScanAllConfs(Path: EditorPath): Integer;
 var
-  Item: ConferenceRec;
-  Count, I, Ref, Unused: Integer;
-  Abort: Boolean;
+  Item: ConferenceRec;  { Working ConferenceRec record }
+  Count, I, Ref, Unused: Integer;  { Count, i, ref and unused for ScanAllConfs }
+  Abort: Boolean;  { Set when the operation is interrupted }
 begin
   Abort := False;
   Count := NumConfItems(Path);
@@ -441,9 +445,10 @@ begin
   UpdateTopTen(2)
 end;
 
+{ Update VoteFile and BbsListFile during ExecCommand. }
 procedure ExecCommand(Cmd: String; Num: Integer; Param: String);
 var
-  Ch: Char;
+  Ch: Char;  { Result of UserEditor }
 begin
   if Copy(upstring(Cmd), 1, 3) = 'VOT' then begin
     Delete(Cmd, 1, 3);
@@ -630,10 +635,11 @@ begin
   end
 end;
 
+{ Test menus using ExecCommand. }
 procedure TestMenus;
 var
-  Cat, Param: String;
-  N: Integer;
+  Cat, Param: String;  { Cat and param for TestMenus }
+  N: Integer;  { Result of valu }
 begin
   repeat
     WriteLn('ALPHA FEATURE: Test new menu system.');
@@ -655,9 +661,10 @@ begin
   until hungupon
 end;
 
+{ Update Choice and NextMenu during votingbooth. }
 procedure votingbooth(FileName: String);
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('Voting Booth', 5230, 'VLSCDENQ');
@@ -677,9 +684,10 @@ begin
   until (Choice = 8) or hungupon
 end;
 
+{ Update Choice during rumors. }
 procedure rumors;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   if Setup.UseRumor then
     repeat
@@ -698,9 +706,10 @@ begin
     until (Choice = 6) or hungupon
 end;
 
+{ Update Choice and NextMenu during mainsysopcommands. }
 procedure mainsysopcommands;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   setnodestatus(17);
   repeat
@@ -733,9 +742,10 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Update Choice and NextMenu during bbslist. }
 procedure bbslist(FileName: MenuFilePath);
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   ansicls;
   repeat
@@ -756,9 +766,10 @@ begin
   until (Choice = 6) or hungupon
 end;
 
+{ Update Choice and NextMenu during AutoMsgMenu. }
 procedure AutoMsgMenu;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   if CurrentUser.Level < Setup.AutoMsgLvl then Exit;
   repeat
@@ -775,9 +786,10 @@ begin
     until (Choice = 4) or hungupon
 end;
 
+{ Update Choice and NextMenu during ArtMenu. }
 procedure ArtMenu(FileName: MenuFilePath);
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('Art Gallery', 5100, 'VULKDQ#');
@@ -797,10 +809,11 @@ begin
   until (Choice = 6) or hungupon
 end;
 
+{ Update Choice and NextMenu during doorsmenu. }
 procedure doorsmenu(FileName: MenuFilePath);
 var
-  Choice: Integer;
-  Reserved: array[1..200] of Byte;
+  Choice: Integer;  { Choice from menu }
+  Reserved: array[1..200] of Byte;  { Reserved storage }
 begin
   if (Vars.PostCallRatio > GetPCR) and (CurrentUser.Level < Setup.PCRExempt)
     and not CurrentUser.Exempt[1] then begin
@@ -826,10 +839,11 @@ begin
   until (Choice = 6) or hungupon
 end;
 
+{ Update LastInput during SysopExtras. }
 procedure SysopExtras;
 var
   Ch: Char;
-  Reserved: array[1..140] of Byte;
+  Reserved: array[1..140] of Byte;  { Reserved storage }
 begin
   if not issysop(4) then Exit;
   setnodestatus(17);
@@ -851,9 +865,10 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Update Choice and NextMenu during StatsMenu. }
 procedure StatsMenu;
 var
-  Unused, Choice: Integer;
+  Unused, Choice: Integer;  { Reserved storage }
 begin
   Write(Txt(2800));
   repeat
@@ -873,10 +888,11 @@ begin
   until (Choice = 7) or hungupon
 end;
 
+{ Update Choice and NextMenu during NewsMenu. }
 procedure NewsMenu(FileName: MenuFilePath; Since: LongInt);
 var
-  Choice: Integer;
-  D, N, E: String;
+  Choice: Integer;  { Choice from menu }
+  D, N, E: String;  { D, n and e for NewsMenu }
 begin
   if Since <> -1 then ScanNews(Since, FileName, True)
   else begin
@@ -902,10 +918,11 @@ begin
   end
 end;
 
+{ Update Choice and NextMenu during SysopDos. }
 procedure SysopDos;
 var
-  Choice: Integer;
-  StartDir: String[80];
+  Choice: Integer;  { Choice from menu }
+  StartDir: String[80];  { Directory active at startup }
 begin
   setnodestatus(17);
   GetDir(0, StartDir);
@@ -930,13 +947,14 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Update Quit and MinLevel during LevelScan. }
 procedure LevelScan;
 var
-  MinLevel, MaxLevel: Integer;
-  Number, Unused: Word;
-  User: UserRec;
-  Quit, UnusedFlag: Boolean;
-  Choice: Byte;
+  MinLevel, MaxLevel: Integer;  { Minimum level and maximum level for LevelScan }
+  Number, Unused: Word;  { Number and unused for LevelScan }
+  User: UserRec;  { Data read from UFile }
+  Quit, UnusedFlag: Boolean;  { Quit and unused flag flag for LevelScan }
+  Choice: Byte;  { Choice from menu }
 begin
   Quit := False;
   Write(Txt(4490));
@@ -1000,9 +1018,10 @@ begin
   until Quit or (Number > NumUsers - 1)
 end;
 
+{ Update Choice and NextMenu during NuvMenu. }
 procedure NuvMenu;
 var
-  Choice, Unused: Integer;
+  Choice, Unused: Integer;  { Choice and unused for NuvMenu }
 begin
   if CurrentUser.Level >= Setup.NuvLvl then begin
     Write(Txt(2892));
@@ -1022,11 +1041,12 @@ begin
   end
 end;
 
+{ Edit users and update CanEdit. }
 procedure EditUsers;
 var
-  Choice: Integer;
-  CanEdit: Boolean;
-  ResultKey: Char;
+  Choice: Integer;  { Choice from menu }
+  CanEdit: Boolean;  { Can edit from issysop }
+  ResultKey: Char;  { Result key from UserEditor }
 begin
   CanEdit := issysop(2);
   repeat
@@ -1083,10 +1103,11 @@ begin
   end
 end;
 
+{ Update Choice and NextMenu during newscanall. }
 procedure newscanall;
 label CheckDone;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('Global Newscan', 5350, 'CODUGQ#0');
@@ -1125,10 +1146,11 @@ begin
   until hungupon or (Choice = 6)
 end;
 
+{ Access gallery.art and BBSLIST.LST. }
 procedure MiscMenu;
 label CheckDone;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('Miscellaneous Functions', 5270, 'ABFGILNDOQMSUJ$%&.+V');
@@ -1162,9 +1184,10 @@ begin
   until hungupon or (Choice = 10)
 end;
 
+{ Update NodeStatus.Username and Choice during LocalMenu. }
 procedure LocalMenu;
 var
-  Choice: Byte;
+  Choice: Byte;  { Choice from menu }
   Unused: array[1..3] of Byte;
 begin
   NodeStatus.Username := OnlineName;
@@ -1202,10 +1225,11 @@ begin
   MainLevelActive := False
 end;
 
+{ Access Maindoor.dor and gallery.art. }
 procedure MainPrompt;
 label CheckDone;
 var
-  Choice, Unused: Integer;
+  Choice, Unused: Integer;  { Choice and unused for MainPrompt }
 begin
   repeat
     NodeStatus.Username := OnlineName;
@@ -1257,14 +1281,15 @@ begin
   until hungupon
 end;
 
+{ Update CurrentConfEntry and First during ConfSelect. }
 function ConfSelect(Code: SysOpConferenceCode): Integer;
 label Finished;
 var
-  Unused, Kind: Integer;
-  Reserved: array[1..902] of Byte;
-  ResultCode: Integer;
-  Scan: QscanSlots;
-  Saved, First: ConferenceRec;
+  Unused, Kind: Integer;  { Reserved storage }
+  Reserved: array[1..902] of Byte;  { Reserved storage }
+  ResultCode: Integer;  { Result code for ConfSelect }
+  Scan: QscanSlots;  { Scan for ConfSelect }
+  Saved, First: ConferenceRec;  { Working ConferenceRec record }
 begin
   ResultCode := 0;
   Saved := CurrentConfEntry;
@@ -1379,15 +1404,16 @@ Finished:
   ConfSelect := ResultCode
 end;
 
+{ Search messages and update UserBreak. }
 procedure SearchMsgs(Base: MsgBaseRec);
 var
-  Entry: MsgIndexRec;
-  Reserved: Word;
-  Status, Choice, Count: Integer;
-  Index: LongInt;
-  SearchType: Char;
-  Term: String;
-  Found: Boolean;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
+  Reserved: Word;  { Reserved storage }
+  Status, Choice, Count: Integer;  { Status, choice and count for SearchMsgs }
+  Index: LongInt;  { Index for SearchMsgs }
+  SearchType: Char;  { Search type for SearchMsgs }
+  Term: String;  { Term for SearchMsgs }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   UserBreak := False;
   Found := False;
@@ -1461,12 +1487,13 @@ begin
   end
 end;
 
+{ Update DataPathStack and MessageMenuActive during MsgMenu. }
 procedure MsgMenu(Path: EditorPath);
 var
-  Choice: Integer;
-  Ref: LongInt;
-  Reserved: Word;
-  Scan: QscanSlots;
+  Choice: Integer;  { Choice from menu }
+  Ref: LongInt;  { Ref from FindMsg }
+  Reserved: Word;  { Reserved storage }
+  Scan: QscanSlots;  { Scan for MsgMenu }
 begin
   UpdateTopTen(1);
   UpdateTopTen(2);
@@ -1544,10 +1571,11 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Enter conference and update CurrentConferenceFile. }
 procedure EnterConf(FileName: EditorPath);
 var
-  Choice, Status: Integer;
-  Edited: Boolean;
+  Choice, Status: Integer;  { Choice and status for EnterConf }
+  Edited: Boolean;  { Edited from AddConfItem }
 begin
   CurrentConferenceFile := FileName;
   IndexPathStack := nil;
@@ -1607,9 +1635,10 @@ begin
   Write(Txt(2379))
 end;
 
+{ Update Choice and NextMenu during GlobalMenu. }
 procedure GlobalMenu;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('Global Management', 5200, 'SPCVODZTQBAYIFX');
@@ -1636,9 +1665,10 @@ begin
   until (Choice = 9) or hungupon
 end;
 
+{ Update Choice and NextMenu during FileSysop. }
 procedure FileSysop;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   WriteSystemLog(15, 3, ActiveArea.Name);
   repeat
@@ -1684,9 +1714,10 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Update Ovl16Flag and Choice during batchmenu. }
 procedure batchmenu;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   if Byte(Ovl16Flag) > 50 then Ovl16Flag := False;
   Write(Txt(1615));
@@ -1705,11 +1736,12 @@ begin
   until hungupon or (Choice = 9)
 end;
 
+{ Update NextMenu and SavedArea during FileMenu. }
 procedure FileMenu;
 var
-  Choice: LongInt;
-  SavedArea: Integer;
-  Reserved: array[1..650] of Byte;
+  Choice: LongInt;  { Choice from menu }
+  SavedArea: Integer;  { Saved area for FileMenu }
+  Reserved: array[1..650] of Byte;  { Reserved storage }
 begin
   NextMenu := 0;
   repeat
@@ -1774,9 +1806,10 @@ begin
   until hungupon or (Choice = 9)
 end;
 
+{ Update CurrentFileConference and Error during XferSection. }
 function XferSection(Entry: ConferenceRec; Since: LongInt): Integer;
 var
-  Error: Integer;
+  Error: Integer;  { Error from ResetFile }
 begin
   XferSection := 0;
   setnodestatus(6);
@@ -1836,9 +1869,10 @@ begin
   end
 end;
 
+{ Update Choice and NextMenu during QwkMenu. }
 procedure QwkMenu;
 var
-  Choice: Integer;
+  Choice: Integer;  { Choice from menu }
 begin
   repeat
     Choice := menu('QWK Offline Manager', 5340, 'UOCDGQ');
@@ -1855,10 +1889,11 @@ begin
   until (Choice = 6) or hungupon
 end;
 
+{ Update OfferUnread and MessageOffset during emailmenu. }
 procedure emailmenu;
 var
-  Choice: Byte;
-  OfferUnread: Boolean;
+  Choice: Byte;  { Choice from menu }
+  OfferUnread: Boolean;  { Offer unread flag for emailmenu }
 begin
   setnodestatus(21);
   OfferUnread := True;
@@ -1894,13 +1929,14 @@ begin
   setnodestatus(SavedNodeActivity)
 end;
 
+{ Update Choice during MailRead. }
 procedure MailRead(UnreadOnly: Boolean);
 var
-  Entry: MsgIndexRec;
+  Entry: MsgIndexRec;  { Working MsgIndexRec record }
   Unused: array[1..10] of Byte;
-  Index: Word;
-  Choice, UnusedByte: Byte;
-  Done: Boolean;
+  Index: Word;  { Index for MailRead }
+  Choice, UnusedByte: Byte;  { Choice and unused byte for MailRead }
+  Done: Boolean;  { Signals completion of the loop }
 begin
   Done := False;
   if IncomingCount < 1 then begin
@@ -1954,10 +1990,11 @@ begin
   until Done or hungupon
 end;
 
+{ Update Choice and NextMenu during SysopEditFile. }
 procedure SysopEditFile(var Entry: Records.FileRec);
 var
-  Choice: Integer;
-  FileToRename: File;
+  Choice: Integer;  { Choice from menu }
+  FileToRename: File;  { File opened using MakePath }
 begin
   WriteSystemLog(16, 4, Entry.FileName);
   Write(Txt(2176));
@@ -2031,14 +2068,16 @@ begin
   Write(Txt(2199))
 end;
 
+{ Check ownership or validator access before editing the upload entry. }
 procedure EditMyFile;
 var
-  Entry: Records.FileRec;
-  Number, Choice: Integer;
-  FullPath: String[80];
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Number, Choice: Integer;  { Number and choice for EditMyFile }
+  FullPath: String[80];  { Full path from MakePath }
   Unused: Byte;
-  Sponsor: Boolean;
+  Sponsor: Boolean;  { Sponsor flag for EditMyFile }
 
+  { Confirm deletion, log the full path and remove the selected file. }
   procedure DeleteUserFile(Number: Integer; Entry: Records.FileRec);
   {$I MCDELETE.INC}
 
@@ -2090,18 +2129,20 @@ begin
   close(UploadData)
 end;
 
+{ Count files and update Quit. }
 procedure CountFiles(AllAreas: Boolean);
 var
-  Position: LongInt;
-  Unused, Count, First, Last, Previous, Back: Integer;
-  Continuous: Boolean;
-  Reserved: array[1..269] of Byte;
-  Quit: Boolean;
+  Position: LongInt;  { Position for CountFiles }
+  Unused, Count, First, Last, Previous, Back: Integer;  { Reserved storage }
+  Continuous: Boolean;  { Continuous flag for CountFiles }
+  Reserved: array[1..269] of Byte;  { Reserved storage }
+  Quit: Boolean;  { Quit flag for CountFiles }
 
+  { List commands and update Choice. }
   procedure ListCommands;
   var
-    Choice: Integer;
-    Done: Boolean;
+    Choice: Integer;  { Choice from menu }
+    Done: Boolean;  { Signals completion of the loop }
   begin
     repeat
       Done := False;
@@ -2162,23 +2203,25 @@ begin
   until (Position >= Last) or (Position > Count) or hungupon or Quit or UserBreak
 end;
 
+{ Update Selected and Continuous during BrowseFiles. }
 procedure BrowseFiles;
 var
-  Error: Integer;
-  Slot, Selected, Unused1, Unused2, Lines: Word;
-  Count: Integer;
-  Block, BytesRead: Word;
-  PreviousRow: Byte;
-  Entry: Records.FileRec;
-  Quit, Continuous: Boolean;
-  FileStamp: LongInt;
-  F: File;
-  Entries: array[1..20] of Records.FileRec;
+  Error: Integer;  { Error from ResetFile }
+  Slot, Selected, Unused1, Unused2, Lines: Word;  { Slot, selected, unused1, unused2 and lines for BrowseFiles }
+  Count: Integer;  { Count from FileSize }
+  Block, BytesRead: Word;  { Block and bytes read for BrowseFiles }
+  PreviousRow: Byte;  { Previous row for BrowseFiles }
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Quit, Continuous: Boolean;  { Quit and continuous flag for BrowseFiles }
+  FileStamp: LongInt;  { File stamp for BrowseFiles }
+  F: File;  { File opened using ActiveArea.DataName }
+  Entries: array[1..20] of Records.FileRec;  { Data read from F }
 
+  { Update LastInput and Choice for BrowseFiles. }
   procedure NewscanCommands;
   var
-    Choice: Integer;
-    Done: Boolean;
+    Choice: Integer;  { Choice from menu }
+    Done: Boolean;  { Signals completion of the loop }
     Unused: array[1..2] of Byte;
   begin
     repeat
@@ -2277,10 +2320,11 @@ begin
   end
 end;
 
+{ Update MasterSearchFlag and Error during newfiles. }
 procedure newfiles;
 var
-  Index, Error: Integer;
-  Area: AreaRec;
+  Index, Error: Integer;  { Index and error for newfiles }
+  Area: AreaRec;  { Working AreaRec record }
 begin
   MasterSearchFlag := False;
   for Index := 1 to NumAreas do begin
@@ -2306,20 +2350,23 @@ begin
   Write(Txt(1914))
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure ValidateFiles;
 var
-  Area, Number, UserNumber: Integer;
+  Area, Number, UserNumber: Integer;  { Area, number and user number for ValidateFiles }
   Unused: Byte;
-  Entry: Records.FileRec;
-  Uploader: UserRec;
-  NoFiles, StopScan: Boolean;
+  Entry: Records.FileRec;  { Working Records.FileRec record }
+  Uploader: UserRec;  { Working UserRec record }
+  NoFiles, StopScan: Boolean;  { No files and stop scan flag for ValidateFiles }
 
+  { Delete scan file and update NoFiles. }
   procedure DeleteScanFile(Number: Integer; Entry: Records.FileRec);
   {$I MCDELETE.INC}
 
+  { Validate file and update Credit. }
   procedure ValidateFile(Award: Integer);
   var
-    Credit: Integer;
+    Credit: Integer;  { Credit from valu }
   begin
     Credit := Award;
     Entry.Points := Award;
@@ -2359,10 +2406,11 @@ var
     close(UploadData)
   end;
 
+  { Scan area and update Number. }
   procedure ScanArea;
   var
-    Choice, Step: Integer;
-    NextFile: Boolean;
+    Choice, Step: Integer;  { Choice and step for ScanArea }
+    NextFile: Boolean;  { Next file flag for ScanArea }
   begin
     Number := 1;
     Step := 0;

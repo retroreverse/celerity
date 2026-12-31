@@ -78,10 +78,10 @@ const
 
 var
   {APro implementation vars, public here for the matcher}
-  UartExitSave : Pointer;
-  CommIntAddr : array[1..MaxApuartPort] of Pointer;
-  ISRInUse : array[1..MaxApuartPort] of Boolean;
-  ApUartI : Word;
+  UartExitSave : Pointer;  { Pointer to uart exit save storage }
+  CommIntAddr : array[1..MaxApuartPort] of Pointer;  { Comm int address table }
+  ISRInUse : array[1..MaxApuartPort] of Boolean;  { Isr in use table }
+  ApUartI : Word;  { Ap uart i in APUART }
 
 {#Z+}
 procedure CommInt1;
@@ -245,8 +245,8 @@ type
 
   {For buffer address calculations}
   OS = record
-      Ofs,
-      Seg : Word;
+      Ofs,  { Ofs in OS }
+      Seg : Word;  { Seg in OS }
     end;
 
 
@@ -272,19 +272,22 @@ procedure SendByte(P : PortRecPtr; C : Char); external;
 procedure NearCommTx(P: PortRecPtr); external;
 procedure NearSendByte(P: PortRecPtr; C: Char); external;
 
+{ Save the processor flags and disable interrupts. }
 procedure IntOff; inline($9C/$FA);      {PUSHF/CLI}
+{ Restore the saved processor flags. }
 procedure IntOn; inline($9D);           {POPF}
 
+{ Update AsyncStatus and OutBuff during uInitPortKeep. }
 procedure uInitPortKeep(var P : PortRecPtr; ComName : ComNameType;
                         InSize, OutSize : Word);
   {-APro uInitPortKeep}
   {-UART open port procedure (doesn't change line settings or DTR/RTS)}
 var
-  Found1 : Boolean;
-  Found2 : Boolean;
+  Found1 : Boolean;  { Found1 flag for uInitPortKeep }
+  Found2 : Boolean;  { Found2 flag for uInitPortKeep }
   I : Byte;
   J : Byte;
-  DTR, RTS : Boolean;
+  DTR, RTS : Boolean;  { DTR and rts flag for uInitPortKeep }
 label
   ErrorExit;
 begin
@@ -460,6 +463,7 @@ ErrorExit:
   end;
 end;
 
+{ Update Flags and ModemControl during uInitPort. }
 procedure uInitPort(var P : PortRecPtr; ComName : ComNameType;
                     Baud : LongInt;
                     Parity : ParityType; DataBits : DataBitType;
@@ -468,7 +472,7 @@ procedure uInitPort(var P : PortRecPtr; ComName : ComNameType;
   {-APro uInitPort}
   {-UART open port procedure}
 var
-  B : Boolean;
+  B : Boolean;  { Result of FlagIsSet }
 begin
   {Allocate record and buffers; init fields}
   uInitPortKeep(P, ComName, InSize, OutSize);
@@ -509,6 +513,7 @@ begin
   uSetModem(P, B, B);
 end;
 
+{ Update AsyncStatus and ModemControl during uDonePort. }
 procedure uDonePort(var P : PortRecPtr);
   {-APro uDonePort}
   {-Closes a communications port}
@@ -577,6 +582,7 @@ begin
   ActiveComPort[I] := Nil;
 end;
 
+{ Update AsyncStatus and PS2DetectMode during uSetUart. }
 procedure uSetUart(ComName : ComNameType; NewBase : Word;
                    NewIrq, NewVector : Byte);
   {-APro uSetUart}
@@ -603,6 +609,7 @@ begin
   if (ComName = Com3) or (ComName = Com4) then PS2DetectMode := PS2Ignore;
 end;
 
+{ Update AsyncStatus and Divisor during uSetLine. }
 procedure uSetLine(P : PortRecPtr; Baud : LongInt;
                    Parity : ParityType;
                    DataBits : DataBitType;
@@ -610,7 +617,7 @@ procedure uSetLine(P : PortRecPtr; Baud : LongInt;
   {-APro uSetLine}
   {-sets the UART and the port record with the new values}
 var
-  Divisor : Word;
+  Divisor : Word;  { Divisor for uSetLine }
   B : Byte;
 begin
   AsyncStatus := ecOk;
@@ -663,6 +670,7 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and Baud during uGetLine. }
 procedure uGetLine(P : PortRecPtr; var Baud : LongInt;
                    var Parity : ParityType;
                    var DataBits : DataBitType;
@@ -673,13 +681,13 @@ procedure uGetLine(P : PortRecPtr; var Baud : LongInt;
 const
   MaxIter = 30000;
 var
-  Divisor : Word;
-  SaveLC : Byte;
-  Bits : Byte;
+  Divisor : Word;  { Divisor for uGetLine }
+  SaveLC : Byte;  { Save lc for uGetLine }
+  Bits : Byte;  { Bits for uGetLine }
   LS : Byte;
-  Finished : Boolean;
-  DivL : Word;
-  DivH : Word;
+  Finished : Boolean;  { Finished flag for uGetLine }
+  DivL : Word;  { Div l for uGetLine }
+  DivH : Word;  { Div h for uGetLine }
   I : Word;
 begin
   AsyncStatus := ecOk;
@@ -760,6 +768,7 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and ModemControl during uSetModem. }
 procedure uSetModem(P : PortRecPtr; SetDTR, SetRTS : Boolean);
   {-APro uSetModem}
   {-sets the port record with the new values}
@@ -778,11 +787,12 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and Bits during uGetModem. }
 procedure uGetModem(P : PortRecPtr; var DTR, RTS : Boolean);
   {-APro uGetModem}
   {-Gets the DTR,RTS settings directly from the UART}
 var
-  Bits : Byte;
+  Bits : Byte;  { Bits for uGetModem }
 begin
   AsyncStatus := ecOk;
 
@@ -813,11 +823,12 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and Error during uGetChar. }
 procedure uGetChar(P : PortRecPtr; var C : Char);
   {-APro uGetChar}
   {-Returns the next received character}
 var
-  Error : Byte;
+  Error : Byte;  { Error status }
 begin
   AsyncStatus := ecOk;
   Error := 0;
@@ -894,12 +905,13 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and LongOfs during uPeekChar. }
 procedure uPeekChar(P : PortRecPtr; var C : Char; PeekAhead : Word);
   {-APro uPeekChar}
   {-Looks ahead PeekAhead chars (with 1 being the next character)}
 var
-  PeekPtr : BPtr;
-  LongOfs : LongInt;
+  PeekPtr : BPtr;  { Peek pointer for uPeekChar }
+  LongOfs : LongInt;  { Long ofs from OS }
 begin
   AsyncStatus := ecOk;
 
@@ -937,6 +949,7 @@ begin
   end;
 end;
 
+{ Update AsyncStatus and OutHead during uPutChar. }
 procedure uPutChar(P : PortRecPtr; C : Char);
   {-APro uPutChar}
   {-Adds char to xmit buffer}
@@ -974,6 +987,7 @@ begin
 
 end;
 
+{ Start serial transmission. }
 procedure uStartTransmitter(P : PortRecPtr);
   {-APro uStartTransmitter}
 begin
@@ -987,6 +1001,7 @@ begin
   end;
 end;
 
+{ Test whether InBuffCount > 0. }
 function uCharReady(P : PortRecPtr) : Boolean;
   {-APro uCharReady}
   {-Returns True if at least one char is in the input buffer}
@@ -995,6 +1010,7 @@ begin
     uCharReady := InBuffCount > 0;
 end;
 
+{ Test whether the transmitter is ready. }
 function uTransReady(P : PortRecPtr) : Boolean;
   {-APro uTransReady}
   {-Returns True if at least one space is avaialable in the output buffer}
@@ -1006,11 +1022,12 @@ begin
       uTransReady := (Port[BaseAddr+LSreg] and THREMask) = THREMask;
 end;
 
+{ Update AsyncStatus and LCR during uSendBreak. }
 procedure uSendBreak(P : PortRecPtr);
   {-APro uSendBreak}
   {-Sends a serial line break}
 var
-  LCR, LSR : Byte;
+  LCR, LSR : Byte;  { Lcr and lsr for uSendBreak }
 begin
   with P^ do begin
     AsyncStatus := ecOk;
@@ -1047,15 +1064,16 @@ begin
   end;
 end;
 
+{ Update IntMask and LineStatus during uActivatePort. }
 procedure uActivatePort(P : PortRecPtr; Restore : Boolean);
   {-APro uActivatePort}
   {-Turns on interrupts for this port}
 var
-  Irq : Byte;
-  TempIrq : Byte;
-  IrqMask : Byte;
-  PicOcw1 : Word;
-  Junk : Word;
+  Irq : Byte;  { Irq for uActivatePort }
+  TempIrq : Byte;  { Temporary irq for uActivatePort }
+  IrqMask : Byte;  { Irq mask for uActivatePort }
+  PicOcw1 : Word;  { Pic ocw1 for uActivatePort }
+  Junk : Word;  { Junk for uActivatePort }
 begin
   with P^ do begin
     {Assure no COM interrupts}
@@ -1127,14 +1145,15 @@ begin
   end;
 end;
 
+{ Update ModemControl and Junk during uDeactivatePort. }
 procedure uDeactivatePort(P : PortRecPtr; Restore : Boolean);
   {-APro uDeactivatePort}
   {-Turns off interrupts for this port}
 var
-  IrqMask : Byte;
-  Irq : Byte;
-  PicOcw1 : Word;
-  Junk : Byte;
+  IrqMask : Byte;  { Irq mask for uDeactivatePort }
+  Irq : Byte;  { Irq for uDeactivatePort }
+  PicOcw1 : Word;  { Pic ocw1 for uDeactivatePort }
+  Junk : Byte;  { Junk for uDeactivatePort }
 begin
   with P^ do begin
     {Assure no COM interrupts}
@@ -1187,6 +1206,7 @@ begin
   end;
 end;
 
+{ Save the current serial port state. }
 procedure uSavePort(P : PortRecPtr; var PSR);
   {-APro uSavePort}
   {-Saves the state of the UART into PSR}
@@ -1194,11 +1214,12 @@ begin
   SavePortState(P^.BaseAddr, PortSaveRec(PSR));
 end;
 
+{ Update LineStatus and ModemStatus during uRestorePort. }
 procedure uRestorePort(P : PortRecPtr; var PSR);
   {-APro uRestorePort}
   {-Restores the state of the UART from PSR}
 var
-  Junk : Byte;
+  Junk : Byte;  { Junk for uRestorePort }
 begin
   with P^ do begin
     RestorePortState(BaseAddr, PortSaveRec(PSR));
@@ -1215,6 +1236,7 @@ begin
   end;
 end;
 
+{ Update AsyncStatus during uGotError. }
 procedure uGotError(P : PortRecPtr; StatusCode : Word);
   {-APro uGotError}
   {-Called when an error occurs (GotError calls the optional ErrorHandler)}
@@ -1229,6 +1251,7 @@ begin
   end;
 end;
 
+{ Return LineStatus. }
 function uUpdateLineStatus(P : PortRecPtr) : Byte;
   {-APro uUpdateLineStatus}
   {-Returns line status register value}
@@ -1240,6 +1263,7 @@ begin
   end;
 end;
 
+{ Refresh the cached modem status. }
 function uUpdateModemStatus(P : PortRecPtr) : Byte;
   {-APro uUpdateModemStatus}
   {-Returns modem status register value}
@@ -1248,6 +1272,7 @@ begin
   uUpdateModemStatus := P^.ModemStatus;
 end;
 
+{ Update AsyncStatus and HWFTransMask during uHWFlowSet. }
 procedure uHWFlowSet(P : PortRecPtr; Enable : Boolean;
                      BufferFull, BufferResume : Word;
                      Options : Word);
@@ -1317,11 +1342,12 @@ begin
   end;
 end;
 
+{ Read the hardware flow control state. }
 function uHWFlowGet(P : PortRecPtr) : FlowState;
   {-APro uHWFlowGet}
   {-Returns hardware flow control state}
 var
-  FS : FlowState;
+  FS : FlowState;  { Fs for uHWFlowGet }
 begin
   with P^ do begin
     if (HWFRecHonor = 0) and (HWFTransHonor = 0) then
@@ -1338,6 +1364,7 @@ begin
   uHWFlowGet := FS;
 end;
 
+{ Update AsyncStatus and SWFState during uSWFlowSet. }
 procedure uSWFlowSet(P : PortRecPtr; Enable : Boolean;
                      BufferFull, BufferResume : Word;
                      Options : Word);
@@ -1366,11 +1393,12 @@ begin
   end;
 end;
 
+{ Read the software flow control state. }
 function uSWFlowGet(P : PortRecPtr) : FlowState;
   {-APro uSWFlowGet}
   {-Returns software flow control state}
 var
-  FS : FlowState;
+  FS : FlowState;  { Fs for uSWFlowGet }
 begin
   with P^ do begin
     if (SWFState  = 0) then
@@ -1387,6 +1415,7 @@ begin
   uSWFlowGet := FS;
 end;
 
+{ Update SWFGotXoff and SWFOnChar during uSWFlowCtl. }
 procedure uSWFlowCtl(P : PortRecPtr; OnChar, OffChar : Char;
                      Resume : Boolean);
   {-APro uSWFlowCtl}
@@ -1408,6 +1437,7 @@ begin
   end;
 end;
 
+{ Update InFree and OutFree during uBufferStatus. }
 procedure uBufferStatus(P : PortRecPtr;
                         var InFree, OutFree, InUsed, OutUsed : Word);
   {-APro uBufferStatus}
@@ -1421,6 +1451,7 @@ begin
   end;
 end;
 
+{ Update InTail and InBuffCount during uBufferFlush. }
 procedure uBufferFlush(P : PortRecPtr; FlushIn, FlushOut: Boolean);
   {-APro uBufferFlush}
   {-Flushes input/output buffers}
@@ -1462,6 +1493,7 @@ begin
   end;
 end;
 
+{ Update CheckIE and CheckIID during UartTest1. }
 function UartTest1(BaseAddr : Word) : Boolean;
   {-APro UartTest1}
   {-Passive read of IEreg, IIDreg and MCreg}
@@ -1470,9 +1502,9 @@ const
   BadIIDMask = $30;     {xx11xxxx}
   BadMCMask  = $E0;     {111xxxxx}
 var
-  CheckIE  : Byte;
-  CheckIID : Byte;
-  CheckMC  : Byte;
+  CheckIE  : Byte;  { Check ie for UartTest1 }
+  CheckIID : Byte;  { Check iid for UartTest1 }
+  CheckMC  : Byte;  { Check mc for UartTest1 }
 begin
   {Get registers and AND with bits that should be zero}
   CheckIE := Port[BaseAddr+IEreg] and BadIEMask;
@@ -1488,11 +1520,12 @@ begin
     UartTest1 := False;
 end;
 
+{ Update SaveIEreg during UartTest2. }
 function UartTest2(BaseAddr : Word) : Boolean;
   {-APro UartTest2}
   {-Can IE register be set to zero?}
 var
-  SaveIEreg : Byte;
+  SaveIEreg : Byte;  { Save i ereg for UartTest2 }
 begin
   SaveIEreg := Port[BaseAddr+IEreg];
   inline($EB/$00);
@@ -1506,16 +1539,17 @@ begin
 end;
 
 
+{ Update SaveScratch and Test during ClassifyUart. }
 function ClassifyUart(BaseAddr : Word; CheckUart : Boolean) : UartType;
   {-APro ClassifyUart}
   {-Returns the UartType for the uart at BaseAddr}
 const
   TestMask : Byte = $F0;         {Checks the existance of scratch register}
 var
-  IID : Byte;
-  Test : Byte;
-  SaveIID : Byte;
-  SaveScratch : Byte;
+  IID : Byte;  { Iid for ClassifyUart }
+  Test : Byte;  { Test for ClassifyUart }
+  SaveIID : Byte;  { Save iid for ClassifyUart }
+  SaveScratch : Byte;  { Save scratch for ClassifyUart }
 begin
   {If requested, check to see if uart exists at BaseAddr}
   if CheckUart then
@@ -1564,11 +1598,12 @@ begin
   end;
 end;
 
+{ Set fifo buffering and update LevelMask. }
 procedure SetFifoBuffering(BaseAddr : Word; Enable : Boolean; Level : Byte);
   {-APro SetFifoBuffering}
   {-Turns fifo buffering on/off for uart at BaseAddr}
 var
-  LevelMask : Byte;
+  LevelMask : Byte;  { Level mask for SetFifoBuffering }
 begin
   (* !!.03
   if ClassifyUart(BaseAddr, False) <> U16550A then
@@ -1599,11 +1634,12 @@ begin
   end;
 end;
 
+{ Update SaveIID during FifoStatus. }
 function FifoStatus(BaseAddr : Word) : Boolean;
   {-APro FifoStatus}
   {-Returns True if FIFO buffering is on for uart at BaseAddr}
 var
-  SaveIID : Byte;
+  SaveIID : Byte;  { Save iid for FifoStatus }
 begin
   SaveIID := Port[BaseAddr+IIDreg];
   if (SaveIID and $C0) = $C0 then
@@ -1612,6 +1648,7 @@ begin
     FifoStatus := False;
 end;
 
+{ Save port state using IntOff. }
 procedure SavePortState(BaseAddr : Word; var PSR : PortSaveRec);
   {-APro SavePortState}
   {-Save the state of the the uart at BaseAddr}
@@ -1658,6 +1695,7 @@ begin
   end;
 end;
 
+{ Restore port state using IntOff. }
 procedure RestorePortState(BaseAddr : Word; PSR : PortSaveRec);
   {-APro RestorePortState}
   {-Restore the communications chips to their previous state}
@@ -1714,6 +1752,7 @@ end;
 {!!.03 new}
 
 {$F+}
+{ Update ExitProc during UartExitProc. }
 procedure UartExitProc;
   {-APro UartExitProc}
   {-Exit procedure to restore the timer}
@@ -1723,6 +1762,7 @@ begin
 end;
 {$F-}
 
+{ Update InitPort and InitPortKeep during ActivateApUart. }
 procedure ActivateApUart;
   {-APro ActivateApUart}
   {-Registers this unit as the active "device layer"}

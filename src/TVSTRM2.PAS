@@ -41,8 +41,8 @@ const
     Store: @TQValCollection.Store);
 
 var
-  QValRegistered : Boolean;
-  QValCollection : PQValCollection;
+  QValRegistered : Boolean;  { Q val registered flag }
+  QValCollection : PQValCollection;  { Q val collection in TVSTRM2 }
 
 implementation
 
@@ -56,6 +56,7 @@ begin
   S.Read(QvalNote, SizeOf(QvalNote));
 end;
 
+{ Write output for TQVal. }
 procedure TQVal.Store(var S : TStream);
 begin
   S.Write(Name, SizeOf(Name));
@@ -67,6 +68,7 @@ begin
 end;
 
 {$F-}
+{ Call RegisterType from RegisterQVal. }
 procedure RegisterQVal;
 begin
   RegisterType(RQVal);
@@ -75,13 +77,14 @@ end;
 
 {$F+}
 
+{ List q vals using qval.dat. }
 procedure ListQVals(var Action : TQValAction);
 var
   S : TBufStream;
-  FileName : FNameStr;
+  FileName : FNameStr;  { File name for ListQVals }
   I : Word;
-  Found : Boolean;
-  Q : PQVal;
+  Found : Boolean;  { Indicates a matching entry }
+  Q : PQVal;  { Result of PQVal }
 begin
   if not QValRegistered then begin
     RegisterQVal;
@@ -104,11 +107,12 @@ begin
   end;
 end;
 
+{ Read the quick validation entry at the selected position. }
 function QValAt(Index : Word; var Q : PQVal) : Boolean;
 var
   S : TBufStream;
-  FileName : FNameStr;
-  Found : Boolean;
+  FileName : FNameStr;  { File name for QValAt }
+  Found : Boolean;  { Indicates a matching entry }
 begin
   if not QValRegistered then begin
     RegisterQVal;
@@ -128,15 +132,17 @@ begin
   QValAt := Found;
 end;
 
+{ Locate a matching quick validation entry. }
 function FindQVal(Name : String; var Q : PQVal) : Boolean;
 var
   S : TBufStream;
-  FileName : FNameStr;
+  FileName : FNameStr;  { File name for FindQVal }
   I : Integer;
-  Found : Boolean;
-  Item : PQVal;
+  Found : Boolean;  { Indicates a matching entry }
+  Item : PQVal;  { Item from PQVal }
 
   {$F-}
+  { Convert letters in the supplied string to uppercase. }
   function upstring (s:String):String;
   var cnt:word;
   begin

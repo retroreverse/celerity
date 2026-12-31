@@ -10,23 +10,23 @@ type
   MenuName = String[30];
   OptionPointer = ^MenuOption;
   MenuOption = packed record
-    Key: Char;
-    Caption: MenuName;
-    MessageConf, FileConf, MinLevel, MinXferLevel, SysopFlag, MinAge: Byte;
-    MinBaud: LongInt;
-    FunctionNumber: Integer;
-    Next: OptionPointer;
+    Key: Char;  { +0x00 Key in MenuOption }
+    Caption: MenuName;  { +0x01 Caption in MenuOption }
+    MessageConf, FileConf, MinLevel, MinXferLevel, SysopFlag, MinAge: Byte;  { Message conference through minimum age in MenuOption }
+    MinBaud: LongInt;  { Minimum baud in MenuOption }
+    FunctionNumber: Integer;  { Function number in MenuOption }
+    Next: OptionPointer;  { Next in MenuOption }
   end;
   MenuPointer = ^MenuSection;
   MenuSection = packed record
-    Name, Prompt: MenuName;
-    FileName: String[12];
-    MenuEntry, DisplayEntry: Integer;
-    Next: MenuPointer;
-    Options: OptionPointer;
+    Name, Prompt: MenuName;  { +0x00 Name and prompt in MenuSection }
+    FileName: String[12];  { File name in MenuSection }
+    MenuEntry, DisplayEntry: Integer;  { Menu entry and display entry in MenuSection }
+    Next: MenuPointer;  { Next in MenuSection }
+    Options: OptionPointer;  { Options in MenuSection }
   end;
 
-var MenuHead: MenuPointer;
+var MenuHead: MenuPointer;  { Menu head in CELMENU }
 
 procedure LoadMenus(var Head: MenuPointer);
 function IsSectionHeader(Line: String): Boolean;
@@ -41,8 +41,9 @@ implementation
 
 uses Vars, SUBS1, GENSUBS;
 
+{ Check CanUseOption for the caller and update Valid. }
 function CanUseOption(U: UserRec; Entry: MenuOption): Boolean;
-var Valid: Boolean;
+var Valid: Boolean;  { Valid flag for CanUseOption }
 begin
   Valid:=True;
   if (Entry.SysopFlag>0) and not flagset(Entry.SysopFlag,U.SysopFlags) then begin
@@ -68,18 +69,20 @@ begin
   CanUseOption:=True
 end;
 
+{ Check IsSectionHeader for the caller. }
 function IsSectionHeader(Line: String): Boolean;
 begin
   if (Pos('[',Line)<>0) and (Pos(']',Line)<>0) then IsSectionHeader:=True
   else IsSectionHeader:=False
 end;
 
+{ Parse option and update Status. }
 function ParseOption(Line: String; var Entry: MenuOption): Boolean;
 var
-  LineLength, First, Last, Reserved1, Number, I: Integer;
-  Baud: LongInt;
-  Reserved2, Status: Integer;
-  Reserved3: MenuName;
+  LineLength, First, Last, Reserved1, Number, I: Integer;  { Line length through i for ParseOption }
+  Baud: LongInt;  { Baud from longvalu }
+  Reserved2, Status: Integer;  { Reserved storage }
+  Reserved3: MenuName;  { Reserved storage }
 begin
   Status:=0;
   LineLength:=Length(Line);
@@ -120,20 +123,22 @@ begin
   else ParseOption:=True
 end;
 
+{ Load menus using CELMENU.INI. }
 procedure LoadMenus(var Head: MenuPointer);
 var
-  Menu: MenuSection;
-  Tail, NewMenu: MenuPointer;
-  Reserved: LongInt;
-  F: Text;
-  Error: Word;
+  Menu: MenuSection;  { Menu for LoadMenus }
+  Tail, NewMenu: MenuPointer;  { Tail and new menu for LoadMenus }
+  Reserved: LongInt;  { Reserved storage }
+  F: Text;  { File opened using Setup.Language_Dir }
+  Error: Word;  { Error status }
 
+  { Read menu and update Section.Options. }
   function ReadMenu(var Section: MenuSection): Boolean;
   var
-    Line: String;
-    EqualsAt: Integer;
-    Entry: MenuOption;
-    NewEntry, Tail: OptionPointer;
+    Line: String;  { Line from stripcomment }
+    EqualsAt: Integer;  { Equals at for ReadMenu }
+    Entry: MenuOption;  { Entry for ReadMenu }
+    NewEntry, Tail: OptionPointer;  { New entry and tail for ReadMenu }
   begin
     FillChar(Section,SizeOf(Section),0);
     Section.Options:=nil;
@@ -215,8 +220,9 @@ begin
   close(F)
 end;
 
+{ Find menu. }
 function FindMenu(Name: MenuName; var Menu: MenuPointer): Boolean;
-var P: MenuPointer; Done: Boolean;
+var P: MenuPointer; Done: Boolean;  { P for FindMenu }
 begin
   Done:=False;
   if MenuHead=nil then begin
@@ -237,6 +243,7 @@ begin
   until Done
 end;
 
+{ Pad the string on the right to the requested width. }
 function PadRight(S: String; Ch: Char; Width: Integer): String;
 var I: Integer;
 begin
@@ -245,15 +252,16 @@ begin
 end;
 
 {$I+}
+{ Display menu and update Title. }
 procedure DisplayMenu(Menu: MenuPointer);
 {The label preserves TP7's far-pointer reload on the prompt branch.}
 label CopyPrompt;
 var
-  Count, Width, Reserved, Extra, Center: Integer;
-  P: OptionPointer;
-  Line, Border: String[80];
-  Title: MenuName;
-  Pending: Boolean;
+  Count, Width, Reserved, Extra, Center: Integer;  { Count, width, reserved, extra and center for DisplayMenu }
+  P: OptionPointer;  { P for DisplayMenu }
+  Line, Border: String[80];  { Line and border for DisplayMenu }
+  Title: MenuName;  { Title for DisplayMenu }
+  Pending: Boolean;  { Pending flag for DisplayMenu }
 begin
   if Menu^.Prompt<>'' then begin
     CopyPrompt: Title:=Menu^.Prompt
@@ -302,8 +310,9 @@ begin
 end;
 {$I-}
 
+{ Find option and update Entry. }
 function FindOption(Key: Char; Menu: MenuPointer; var Entry: MenuOption): Boolean;
-var P: OptionPointer; Found: Boolean;
+var P: OptionPointer; Found: Boolean;  { P for FindOption }
 begin
   Found:=False;
   P:=Menu^.Options;

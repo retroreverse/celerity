@@ -1,3 +1,4 @@
+{ Startup checks and session initialization. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit INIT;
 
@@ -11,9 +12,9 @@ type
   ConfigMessage = String[128];
 
 var
-  InitIndex: Integer;
-  Direct: Text absolute DirectOut;
-  NumberStrings: MessageParameters absolute VARS.Params;
+  InitIndex: Integer;  { Init index in INIT }
+  Direct: Text absolute DirectOut;  { Direct in INIT }
+  NumberStrings: MessageParameters absolute VARS.Params;  { Number strings in INIT }
 
 procedure CheckVersionExpiry;
 procedure ParseHotkey(KeyName: String; var KeyCode: Word);
@@ -39,6 +40,7 @@ uses MSGBASE, NEWUSER, DIALDIR, ONELINER, DOORS, USEREDIT, MAINMENU, NUV,
      INIT16, TOP10,
      FILEXFER, CONFEDIT, MENUCMD, ERRMSGS, EMPTY10, FILENET, EMPTY08;
 
+{ Check version expiry using resettimeout. }
 procedure CheckVersionExpiry;
 begin
   resettimeout;
@@ -52,11 +54,12 @@ begin
   end
 end;
 
+{ Parse hotkey and update KeyName. }
 procedure ParseHotkey(KeyName: String; var KeyCode: Word);
 var
-  Modifier, FunctionNumber, ScanCode: Byte;
+  Modifier, FunctionNumber, ScanCode: Byte;  { Modifier, function number and scan code for ParseHotkey }
   Code: packed record
-    ScanCode, Extended: Byte
+    ScanCode, Extended: Byte  { +0x00 Scan code and extended in INIT }
   end absolute KeyCode;
 begin
   KeyName:=UpString(KeyName);
@@ -193,20 +196,21 @@ begin
   Code.ScanCode:=ScanCode
 end;
 
+{ Load hotkeys using SYSTEM.KBD. }
 procedure LoadHotkeys;
 type
   HotkeyEntry = packed record
-      ScanCode: Byte;
-      Description: String[20];
-      Command: String[60];
-      Key: String[5]
+      ScanCode: Byte;  { +0x00 Scan code in HotkeyEntry }
+      Description: String[20];  { +0x01 Description in HotkeyEntry }
+      Command: String[60];  { +0x16 Command being processed }
+      Key: String[5]  { +0x53 Key in HotkeyEntry }
     end;
 var
-  Reserved: Word;
-  F: Text;
-  Line: String;
-  KeyCode: Word;
-  Entries: array[1..50] of HotkeyEntry absolute ScrollKeys;
+  Reserved: Word;  { Reserved storage }
+  F: Text;  { File opened using Setup.Main_Dir }
+  Line: String;  { Line for LoadHotkeys }
+  KeyCode: Word;  { Code of the selected key }
+  Entries: array[1..50] of HotkeyEntry absolute ScrollKeys;  { Entries table for LoadHotkeys }
 begin
   FillChar(ScrollKeys[1],50*SizeOf(ScrollKeyRec),0);
   ScrollKeyCount:=0;
@@ -276,17 +280,20 @@ begin
   close(F)
 end;
 
+{ Validate configuration and update Errors. }
 procedure ValidateConfiguration;
 var
-  Errors, LevelIndex: Integer;
-  ValidTimes: Boolean;
+  Errors, LevelIndex: Integer;  { Errors and level index for ValidateConfiguration }
+  ValidTimes: Boolean;  { Valid times flag for ValidateConfiguration }
 
+  { Return the result of UpString. }
   function NormalizePath(Path: String): String;
   begin
     if Path[Length(Path)]<>'\' then Path:=Path+'\';
     NormalizePath:=UpString(Path)
   end;
 
+  { Update Errors for ValidateConfiguration. }
   procedure ReportError(Message: ConfigMessage);
   begin
     if Errors=0 then WriteLn(Usr,'Configuration Errors:');
@@ -294,10 +301,11 @@ var
     WriteLn(Usr,Errors,'. ',Message)
   end;
 
+  { Check directory and update Path. }
   procedure CheckDirectory(Path, Description: TextName);
   var
-    Found: SearchRec;
-    ErrorCode: Integer;
+    Found: SearchRec;  { Working SearchRec record }
+    ErrorCode: Integer;  { Error code for CheckDirectory }
   begin
     if Path[Length(Path)]='\' then Path:=Copy(Path,1,Length(Path)-1);
     FindFirst(Path,AnyFile,Found);
@@ -314,12 +322,14 @@ var
     end
   end;
 
+  { Check range using ReportError. }
   procedure CheckRange(Value, Minimum, Maximum: Integer; Description: TextName);
   begin
     if (Value<Minimum) or (Value>Maximum) then
       ReportError('Bad '+Description+' value: '+strint(Value))
   end;
 
+  { Check name using ReportError. }
   procedure CheckName(Description, Value: String);
   begin
     if Length(Value)<3 then begin
@@ -328,11 +338,13 @@ var
     end
   end;
 
+  { Call LocateProgram for ValidateConfiguration. }
   procedure LocateArchivers;
 
+    { Update Path for LocateArchivers. }
     procedure LocateProgram(Name: String; var Path: String);
     var
-      Found: String;
+      Found: String;  { Found from FSearch }
     begin
       if Path='' then Exit;
       if exist(Path) then Exit;
@@ -421,12 +433,13 @@ begin
   LoadSetup
 end;
 
+{ Load quote formats using Quote.fmt. }
 procedure LoadQuoteFormats;
 var
-  F: Text;
-  FieldIndex, FormatIndex: Word;
-  Line: String[128];
-  Fields: array[1..3,1..3] of String[80] absolute QuoteFormats;
+  F: Text;  { File opened using Setup.Display_Dir }
+  FieldIndex, FormatIndex: Word;  { Field index and format index for LoadQuoteFormats }
+  Line: String[128];  { Line for LoadQuoteFormats }
+  Fields: array[1..3,1..3] of String[80] absolute QuoteFormats;  { Fields table for LoadQuoteFormats }
 begin
   QuoteFormats[1].Header:='';
   QuoteFormats[1].Prefix:='|2->|1';
@@ -457,13 +470,14 @@ begin
   end
 end;
 
+{ Initialize user file and update ErrorCode. }
 procedure InitializeUserFile;
 var
-  Header: UserRec;
-  ErrorCode, Reserved: Integer;
-  PendingKey: Char;
-  ReservedName: String[30];
-  StartMinute: Integer;
+  Header: UserRec;  { Data written to UFile }
+  ErrorCode, Reserved: Integer;  { Error code and reserved for InitializeUserFile }
+  PendingKey: Char;  { Pending key for InitializeUserFile }
+  ReservedName: String[30];  { Reserved storage }
+  StartMinute: Integer;  { Start minute for InitializeUserFile }
 begin
   Assign(UFile,Setup.Main_Dir+'USERS');
   ErrorCode:=ResetFile(File(UFile),SizeOf(UserRec),2);
@@ -496,6 +510,7 @@ begin
   close(UFile)
 end;
 
+{ Open direct output and update Stream.Handle. }
 function OpenDirectOutput(var Stream: TextRec): Integer;
 begin
   Stream.Handle:=1;
@@ -505,6 +520,7 @@ begin
   OpenDirectOutput:=0
 end;
 
+{ Close direct output and update Stream.Handle. }
 function CloseDirectOutput(var Stream: TextRec): Integer;
 begin
   Stream.Handle:=0;
@@ -514,33 +530,38 @@ begin
   CloseDirectOutput:=0
 end;
 
+{ Evaluate IgnoreTextIO for INIT. }
 function IgnoreTextIO(var Stream: TextRec): Integer;
 begin
   IgnoreTextIO:=0
 end;
 
+{ Initialize files using xferlist.kau and Nodelist.nod. }
 procedure InitializeFiles(UpgradeFiles: Boolean);
 var
-  Reserved, I: Integer;
-  CommandInterpreter: String;
-  ReservedStreams: array[1..512] of Byte;
-  NetworkLog: File;
-  ReservedStatus: Word;
-  Status: SystemCallsRec;
+  Reserved, I: Integer;  { Reserved storage }
+  CommandInterpreter: String;  { Command interpreter from GetEnv }
+  ReservedStreams: array[1..512] of Byte;  { Reserved storage }
+  NetworkLog: File;  { File opened using Setup.Node_Dir }
+  ReservedStatus: Word;  { Reserved storage }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
 
+  { Clear file and update F.Handle. }
   procedure ClearFile(var Stream);
-  var F: Dos.FileRec absolute Stream;
+  var F: Dos.FileRec absolute Stream;  { F for ClearFile }
   begin
     F.Handle:=0;
     F.Name[0]:=#0
   end;
 
+  { Prepare system log and update Setup.Node_Dir. }
   procedure PrepareSystemLog;
 
+    { Call Truncate for PrepareSystemLog. }
     procedure TrimSystemLog;
     var
-      Count, I: Integer;
-      Entry: LogRec;
+      Count, I: Integer;  { Count and i for TrimSystemLog }
+      Entry: LogRec;  { Data read from SystemLogFile }
     begin
       Write(Usr,'Auto-deleting System Log - please stand by ... ');
       Reset(SystemLogFile);
@@ -572,11 +593,12 @@ var
     if FileSize(SystemLogFile)>1000 then TrimSystemLog
   end;
 
+  { Prepare top ten using topten.dat. }
   procedure PrepareTopTen;
   var
-    F: File of TopTenRec;
-    Entry: TopTenRec;
-    Category, Place: Byte;
+    F: File of TopTenRec;  { File opened using Setup.Data_Dir }
+    Entry: TopTenRec;  { Data written to F }
+    Category, Place: Byte;  { Category and place for PrepareTopTen }
   begin
     if not exist(Setup.Data_Dir+'topten.dat') then begin
       Assign(F,Setup.Data_Dir+'topten.dat');
@@ -692,11 +714,13 @@ begin
   BackDoor:=False
 end;
 
+{ Evaluate StartupCheck for INIT. }
 function StartupCheck: Boolean;
 begin
   StartupCheck:=True
 end;
 
+{ Write startup banner. }
 procedure WriteStartupBanner;
 begin
   WriteLn(Usr,#13#13#13);
@@ -706,6 +730,7 @@ begin
   WriteLn(Usr)
 end;
 
+{ Set up the file name for subsequent I/O. }
 procedure AssignName(var Stream: Text; NewName: TextName);
 begin
   with TextRec(Stream) do begin
@@ -714,10 +739,11 @@ begin
   end
 end;
 
+{ Install text streams and update StartupVideoSegment. }
 procedure InstallTextStreams(Mode: Byte);
 var
-  Reg: Registers;
-  Reserved: Word;
+  Reg: Registers;  { Reg for InstallTextStreams }
+  Reserved: Word;  { Reserved storage }
 begin
   Reg.AH:=$0F;
   Intr($10,Reg);

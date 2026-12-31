@@ -1,3 +1,4 @@
+{ Screen mode and cursor control. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit CURSOR;
 
@@ -11,8 +12,9 @@ procedure GetScreenMode(var Mode : char);
 
 implementation
 
+{ Hide the cursor. }
 procedure CursorOff(Mode : char);
-var Regs : Registers;
+var Regs : Registers;  { Regs for CursorOff }
 begin
     FillChar(Regs,SizeOf(Regs),0);
     Regs.AH := 1;
@@ -21,8 +23,9 @@ begin
     Intr($10,Regs);
 end;
 
+{ Make the cursor visible. }
 procedure CursorOn(Mode : char);
-var Regs : Registers;
+var Regs : Registers;  { Regs for CursorOn }
 begin
     FillChar(Regs,SizeOf(Regs),0);
     Regs.CH := 6;
@@ -36,8 +39,9 @@ begin
     Intr($10,Regs);
 end;
 
+{ Read the active video mode. }
 procedure GetScreenMode(var Mode : char);
-var Regs : Registers;
+var Regs : Registers;  { Regs for GetScreenMode }
 begin
     FillChar(Regs,SizeOf(Regs),0);
     Regs.AH := $0F;

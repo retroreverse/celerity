@@ -1,3 +1,4 @@
+{ Resident BIOS initialization stub. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit BIOSINIT;
 
@@ -9,6 +10,7 @@ procedure Res07Stub;
 
 implementation
 
+{ Handle Res07Stub for BIOSINIT. }
 procedure Res07Stub;
 var I : integer;
 begin

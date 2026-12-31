@@ -8,15 +8,15 @@ type ScriptNames = array[1..4] of String[12];
      ScriptPositions = array[1..4] of LongInt;
 
 var
-  ScriptFiles: ScriptNames;
-  ReturnPositions: ScriptPositions;
-  ReturnLabels: array[1..6] of String[20];
-  IncludeDepth, ReturnDepth, LoopDepth: Byte;
-  ScriptFile: File;
-  ScriptError: Boolean;
-  ScriptBuffer: array[1..512] of Char;
-  BufferCount, BufferIndex: Integer;
-  NextPosition: LongInt;
+  ScriptFiles: ScriptNames;  { Script files in INFOSCR }
+  ReturnPositions: ScriptPositions;  { Return positions in INFOSCR }
+  ReturnLabels: array[1..6] of String[20];  { Return labels table }
+  IncludeDepth, ReturnDepth, LoopDepth: Byte;  { Include depth, return depth and loop depth }
+  ScriptFile: File;  { Binary file handle }
+  ScriptError: Boolean;  { Script error flag }
+  ScriptBuffer: array[1..512] of Char;  { Script buffer table }
+  BufferCount, BufferIndex: Integer;  { Buffer count and buffer index }
+  NextPosition: LongInt;  { Next position in INFOSCR }
 
 procedure FillInfBuffer;
 function InfMatch(Left, Right: String): Boolean;
@@ -36,8 +36,9 @@ implementation
 
 uses Crt, Dos, Vars, GenSubs, Subs1, MainCore, LangText, TermIO;
 
+{ Fill inf buffer and update Status. }
 procedure FillInfBuffer;
-var Status: Word;
+var Status: Word;  { Status from ResetFile }
 begin
   Status:=ResetFile(ScriptFile,1,2);
   if Status<>0 then begin
@@ -53,6 +54,7 @@ begin
   end
 end;
 
+{ Evaluate InfMatch using Left and UpCase. }
 function InfMatch(Left, Right: String): Boolean;
 var I: Byte;
 begin
@@ -62,10 +64,11 @@ begin
   else InfMatch:=False
 end;
 
+{ Test whether IOResult = 0. }
 function OpenInfAnswers(Path: String; CreateIfMissing: Boolean): Boolean;
 var
-  F: File;
-  Status: Integer;
+  F: File;  { File opened using Path }
+  Status: Integer;  { Status for OpenInfAnswers }
 begin
   Status:=IOResult;
   Assign(F,Path);
@@ -82,12 +85,14 @@ begin
   close(F)
 end;
 
+{ Show inf file using CelTextFile. }
 procedure ShowInfFile(Path: String);
-var Reserved: array[1..130] of Byte;
+var Reserved: array[1..130] of Byte;  { Reserved storage }
 begin
   CelTextFile(Path,0)
 end;
 
+{ Evaluate InfKey using waitforchar. }
 function InfKey: Char;
 var Ch: Char;
 begin
@@ -96,13 +101,15 @@ begin
   InfKey:=Ch
 end;
 
+{ Update Last and Capitalize during InfInput. }
 function InfInput(Mask: String): String;
 var
-  Last, Index: Byte;
+  Last, Index: Byte;  { Last and index for InfInput }
   Ch: Char;
-  Answer: String;
-  Capitalize: Boolean;
+  Answer: String;  { Answer for InfInput }
+  Capitalize: Boolean;  { Capitalize flag for InfInput }
 
+  { Write output for InfInput. }
   procedure InfBackspace(Position: Integer);
   begin
     if Position=0 then begin
@@ -116,6 +123,7 @@ var
     end
   end;
 
+  { Handle editing using InfBackspace. }
   function HandleEditing(Key: Char): Boolean;
   begin
     if Key=#13 then begin
@@ -213,9 +221,10 @@ begin
   InfInput:=Answer
 end;
 
+{ Return Command. }
 function NextInfToken: String;
 var
-  Command: String;
+  Command: String;  { Command being processed }
   Unused: Boolean;
 begin
   Unused:=False;
@@ -229,11 +238,12 @@ begin
   NextInfToken:=Command
 end;
 
+{ Find inf label and update NextPosition. }
 function FindInfLabel(LabelName: String): Boolean;
 var
   Ch: Char;
-  Token, Name: String;
-  Found: Boolean;
+  Token, Name: String;  { Token and name for FindInfLabel }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   Found:=False;
   NextPosition:=0;
@@ -256,18 +266,19 @@ begin
   else FindInfLabel:=False
 end;
 
+{ Update Status and Width during InfCommand. }
 procedure InfCommand(Command: String);
 var
-  Key: Char;
-  Token, Mask: String;
-  Index, Status, Unused: Integer;
-  Question: String;
-  Width: Integer;
-  Answer: String;
-  Number, NumberError: Integer;
-  Yes: Boolean;
-  LastAnswer: String;
-  TempText: Text;
+  Key: Char;  { Data written to TempText }
+  Token, Mask: String;  { Token and mask for InfCommand }
+  Index, Status, Unused: Integer;  { Index, status and unused for InfCommand }
+  Question: String;  { Question for InfCommand }
+  Width: Integer;  { Horizontal extent }
+  Answer: String;  { Answer from InfInput }
+  Number, NumberError: Integer;  { Number and number error for InfCommand }
+  Yes: Boolean;  { Yes flag for InfCommand }
+  LastAnswer: String;  { Last answer for InfCommand }
+  TempText: Text;  { File opened using Setup.Node_Dir }
 begin
   if IOResult=0 then;
   Assign(TempText,Setup.Node_Dir+'tempform.$$$');
@@ -617,6 +628,7 @@ begin
   close(TempText)
 end;
 
+{ Initialize inf and update IncludeDepth. }
 procedure InitInf;
 begin
   FillChar(ScriptFiles,SizeOf(ScriptFiles),0);
@@ -628,8 +640,9 @@ begin
   ScriptError:=False
 end;
 
+{ Push inf and update Status. }
 function PushInf(Path: String): Boolean;
-var Status: Integer;
+var Status: Integer;  { Status from ResetFile }
 begin
   if IOResult<>0 then;
   if IncludeDepth=4 then begin
@@ -668,8 +681,9 @@ begin
   end
 end;
 
+{ Run inf using FillInfBuffer. }
 procedure RunInf;
-var Reserved: array[1..514] of Byte;
+var Reserved: array[1..514] of Byte;  { Reserved storage }
 begin
   repeat
     FillInfBuffer;
@@ -681,12 +695,13 @@ begin
   until (BufferCount<512) or ScriptError or hungupon
 end;
 
+{ Update Status during Infoscript. }
 procedure Infoscript(Path: String);
 var
-  UnusedFile: File;
-  Status: Integer;
-  TempFile, Answers: File;
-  TempText: Text;
+  UnusedFile: File;  { Binary file handle for Infoscript }
+  Status: Integer;  { Status from ResetFile }
+  TempFile, Answers: File;  { Binary file handle for Infoscript }
+  TempText: Text;  { File opened using Setup.Node_Dir }
 begin
   InitInf;
   if not PushInf(Path) then begin

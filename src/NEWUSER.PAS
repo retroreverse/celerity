@@ -1,3 +1,4 @@
+{ New user questionnaire and account setup. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit NEWUSER;
 
@@ -8,7 +9,7 @@ uses Records;
 type FormHandle = String[30];
      PhoneNumber = String[15];
 
-var SysopApplication: Boolean;
+var SysopApplication: Boolean;  { Sysop application flag }
 
 procedure ShowInfAnswers(Form: Byte; Handle: FormHandle);
 procedure ViewInfAnswers(Form: Byte; Handle: FormHandle);
@@ -42,23 +43,24 @@ uses Crt, Vars, SUBS1, GENSUBS, LANGTEXT, MAINCORE, USERRET, CALLOG,
      EMAIL, PROTOCOL, ARCLIST, INFOSCR, SYSAVAIL, ABOUT, TERMIO, INIT, MODEM;
 
 type ApplicationSettings = packed record
-  Prefix: array[1..5076] of Byte;
-  ApplicationPassword: String[30];
-  Reserved: array[1..2291] of Byte;
-  LowSpeedMask, HighSpeedMask: Word
+  Prefix: array[1..5076] of Byte;  { +0x00 Prefix entries in ApplicationSettings }
+  ApplicationPassword: String[30];  { +0x13D4 Application password in ApplicationSettings }
+  Reserved: array[1..2291] of Byte;  { +0x13F3 Reserved space in ApplicationSettings }
+  LowSpeedMask, HighSpeedMask: Word  { +0x1CE6 Low speed mask and high speed mask in ApplicationSettings }
 end;
 
-var ApplicationSetup: ApplicationSettings absolute Setup;
+var ApplicationSetup: ApplicationSettings absolute Setup;  { Application setup in NEWUSER }
 
+{ Show inf answers and update EndOfAnswers. }
 procedure ShowInfAnswers(Form: Byte; Handle: FormHandle);
 var
-  Script: File;
-  I, Count: Word;
-  Buffer: array[1..256] of Char;
-  Answers: Text;
-  Line: String;
-  Spare: Word;
-  EndOfAnswers: Boolean;
+  Script: File;  { File opened using Setup.Display_Dir }
+  I, Count: Word;  { I and count for ShowInfAnswers }
+  Buffer: array[1..256] of Char;  { Data read from Script }
+  Answers: Text;  { File opened using Setup.Display_Dir }
+  Line: String;  { Line for ShowInfAnswers }
+  Spare: Word;  { Spare for ShowInfAnswers }
+  EndOfAnswers: Boolean;  { End of answers flag for ShowInfAnswers }
 begin
   clearbreak;
   EndOfAnswers:=False;
@@ -96,11 +98,12 @@ begin
   Write('|1')
 end;
 
+{ View inf answers using ShowInfAnswers. }
 procedure ViewInfAnswers(Form: Byte; Handle: FormHandle);
 var
-  Answers: Text;
-  Line: String;
-  Spare: Word;
+  Answers: Text;  { File opened using Setup.Display_Dir }
+  Line: String;  { Line for ViewInfAnswers }
+  Spare: Word;  { Spare for ViewInfAnswers }
 begin
   if not InfAnswered(Form,Handle) then Exit;
   Write(Txt2(2340,StrInt(Form),Handle));
@@ -124,10 +127,11 @@ begin
   end
 end;
 
+{ Use Assign for InfAnswered. }
 function InfAnswered;
 var
-  Answers: Text;
-  Line: String;
+  Answers: Text;  { File opened using Setup.Display_Dir }
+  Line: String;  { Line for InfAnswered }
 begin
   InfAnswered:=False;
   Assign(Answers,Setup.Display_Dir+'INFO'+StrInt(Form)+'.ANW');
@@ -140,10 +144,11 @@ begin
   close(Answers)
 end;
 
+{ Delete inf answers using Erase. }
 procedure DeleteInfAnswers(Form: Byte; Handle: String);
 var
-  Answers, Temp: Text;
-  Line: String;
+  Answers, Temp: Text;  { Text stream for DeleteInfAnswers }
+  Line: String;  { Line for DeleteInfAnswers }
 begin
   Assign(Answers,Setup.Display_Dir+'INFO'+StrInt(Form)+'.ANW');
   Assign(Temp,Setup.Display_Dir+'INFO'+StrInt(Form)+'.TMP');
@@ -169,9 +174,10 @@ begin
   Rename(Temp,Setup.Display_Dir+'INFO'+StrInt(Form)+'.ANW')
 end;
 
+{ Call DeleteInfAnswers and Infoscript from DoInfoForm. }
 procedure DoInfoForm(Form: Byte);
-var Spare: Word;
-    SpareBuffer: String;
+var Spare: Word;  { Spare for DoInfoForm }
+    SpareBuffer: String;  { Spare buffer for DoInfoForm }
 begin
   if IOResult<>0 then;
   if not exist(Setup.Display_Dir+'INFO'+StrInt(Form)+'.inf') then Exit;
@@ -180,11 +186,13 @@ begin
   CurrentUser.InfoForms[Form]:=1
 end;
 
+{ Update Required and LastInput during InfoFormMenu. }
 procedure InfoFormMenu;
 var
-  Required, Selection: Byte;
-  Done: Boolean;
+  Required, Selection: Byte;  { Required and selection for InfoFormMenu }
+  Done: Boolean;  { Signals completion of the loop }
 
+  { List forms using exist. }
   procedure ListForms;
   var I: Byte;
   begin
@@ -203,11 +211,12 @@ var
     Write(Txt(2351))
   end;
 
+  { Count the required entries. }
   function CountRequired(Quiet: Boolean): Byte;
   var
-    I, Count: Byte;
-    First: Boolean;
-    Spare: Word;
+    I, Count: Byte;  { I and count for CountRequired }
+    First: Boolean;  { First flag for CountRequired }
+    Spare: Word;  { Spare for CountRequired }
   begin
     First:=True;
     Count:=0;
@@ -248,9 +257,10 @@ begin
   until Done or hungupon
 end;
 
+{ Check the telephone number format. }
 function validphone(Number: PhoneNumber): Boolean;
 var Unused: Integer;
-    Spare: array[1..6] of Byte;
+    Spare: array[1..6] of Byte;  { Spare table for validphone }
 begin
   validphone:=False;
   Unused:=1;
@@ -276,6 +286,7 @@ begin
     validphone:=True
 end;
 
+{ Update UNum during HangupFile. }
 procedure HangupFile(Name: PhoneNumber);
 begin
   printfile(Setup.Display_Dir+Name);
@@ -284,11 +295,12 @@ begin
   disconnect(False)
 end;
 
+{ Count voters for this topic. }
 function NumVoters(Votes: NuvSet): Integer;
 var
   I: Integer;
-  Spare: Integer;
-  Count: Byte;
+  Spare: Integer;  { Spare for NumVoters }
+  Count: Byte;  { Count for NumVoters }
 begin
   Count:=0;
   for I:=1 to 100 do
@@ -296,12 +308,13 @@ begin
   NumVoters:=Count
 end;
 
+{ Show nuv status using USERVOTE.DAT. }
 procedure ShowNuvStatus(Handle: FormHandle);
 var
   I: Integer;
-  F: File of NewUserVoteRec;
-  Vote: NewUserVoteRec;
-  Found: Boolean;
+  F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+  Vote: NewUserVoteRec;  { Data read from F }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then Exit;
   Assign(F,Setup.Data_Dir+'USERVOTE.DAT');
@@ -319,11 +332,13 @@ begin
       StrInt(NumVoters(Vote.VoteNo)),StrInt(Setup.YesVote),StrInt(Setup.NoVote),''))
 end;
 
+{ Update Required during RequiredForms. }
 procedure RequiredForms;
 var
-  Required: Boolean;
+  Required: Boolean;  { Required flag for RequiredForms }
   I: Byte;
 
+  { Evaluate RequiredForm using Setup and InfoName. }
   function RequiredForm(Form: Byte): Boolean;
   begin
     RequiredForm:=False;
@@ -344,14 +359,15 @@ begin
   if Required then InfoFormMenu
 end;
 
+{ Access FILE.LST and File.lst. }
 procedure ValidationUpload;
 var
-  Spare: array[1..110] of Byte;
-  Name: PhoneNumber;
-  Received: Boolean;
-  SourceName, Description: String[80];
-  F: Text;
-  Uploaded, Moved: Boolean;
+  Spare: array[1..110] of Byte;  { Spare table for ValidationUpload }
+  Name: PhoneNumber;  { Name for ValidationUpload }
+  Received: Boolean;  { Received from UploadFile }
+  SourceName, Description: String[80];  { Source name and description for ValidationUpload }
+  F: Text;  { File opened using Setup.Node_Dir }
+  Uploaded, Moved: Boolean;  { Uploaded and moved flag for ValidationUpload }
 begin
   Uploaded:=False;
   repeat
@@ -394,13 +410,15 @@ begin
   until Uploaded or hungupon
 end;
 
+{ Validate the supplied real name. }
 function ValidRealName(RealName: FormHandle): Boolean;
-var Spare: Integer;
+var Spare: Integer;  { Spare for ValidRealName }
 begin
   ValidRealName:=True;
   if Length(RealName)<6 then ValidRealName:=False
 end;
 
+{ Return the result of capitalize. }
 function GetRealName: FormHandle;
 begin
   repeat
@@ -409,13 +427,15 @@ begin
   GetRealName:=capitalize(LastInput)
 end;
 
+{ Compute the caller's age. }
 function UserAge: Byte;
 begin
   UserAge:=(now-CurrentUser.BirthDate) div $2000000
 end;
 
+{ Read the gender selection. }
 function GetGender: Boolean;
-var Gender: Char;
+var Gender: Char;  { Gender for GetGender }
 begin
   InputLimit:=1;
   writestr(Txt(3034)+'*');
@@ -425,8 +445,9 @@ begin
   else GetGender:=False
 end;
 
+{ Return Date. }
 function GetBirthDate: LongInt;
-var Date: LongInt;
+var Date: LongInt;  { Date from dateval }
 begin
   repeat
     writestr(Txt1(3036,datestr(now))+'*');
@@ -436,12 +457,13 @@ begin
   GetBirthDate:=Date
 end;
 
+{ Access USERVOTE.DAT and uservote.dat. }
 procedure AddToNuv(Handle: FormHandle; UserID: LongInt);
 var
-  Position, I: Integer;
-  F: File of NewUserVoteRec;
-  Vote: NewUserVoteRec;
-  Found: Boolean;
+  Position, I: Integer;  { Position and i for AddToNuv }
+  F: File of NewUserVoteRec;  { File opened using Setup.Data_Dir }
+  Vote: NewUserVoteRec;  { Data written to F }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
     Assign(F,Setup.Data_Dir+'uservote.dat');
@@ -473,11 +495,12 @@ begin
   close(F)
 end;
 
+{ Search the blacklist for a match. }
 function inblacklist(Handle: FormHandle): Boolean;
 var
-  F: Text;
-  Line: String[80];
-  Found: Boolean;
+  F: Text;  { File opened using Setup.Display_Dir }
+  Line: String[80];  { Line for inblacklist }
+  Found: Boolean;  { Indicates a matching entry }
 begin
   inblacklist:=False;
   Found:=False;
@@ -493,8 +516,9 @@ begin
   inblacklist:=Found
 end;
 
+{ Access Blacklst.BBS. }
 function validusername(Handle: FormHandle): Boolean;
-var Spare: Integer;
+var Spare: Integer;  { Spare for validusername }
 begin
   validusername:=True;
   if Length(Handle)<1 then validusername:=False
@@ -514,6 +538,7 @@ begin
     if (valu(Handle)=0) and (Length(Handle)>0) then validusername:=True
 end;
 
+{ Access Feedback.BBS. }
 procedure RequiredFeedback;
 begin
   if exist(Setup.Display_Dir+'Feedback.BBS') then
@@ -522,8 +547,9 @@ begin
   NewUserFeedback
 end;
 
+{ Access DOCS.ZIP. }
 procedure OfferDocs;
-var Sent: Boolean;
+var Sent: Boolean;  { Sent from DownloadFile }
 begin
   if not exist(Setup.Main_Dir+Copy(Setup.Acronym+'____',1,4)+'DOCS.ZIP') then Exit;
   Write(Txt(3044));
@@ -531,12 +557,13 @@ begin
   Sent:=DownloadFile('?',Setup.Main_Dir,Copy(Setup.Acronym+'____',1,4)+'DOCS.ZIP')
 end;
 
+{ Retrieve new user and update CurrentUser.SavedTermEmul. }
 function GetNewUser: Boolean;
 var
-  Existing, I: Integer;
-  Spare: array[1..86] of Byte;
-  Status: SystemCallsRec;
-  History: SystemHistoryRec;
+  Existing, I: Integer;  { Existing and i for GetNewUser }
+  Spare: array[1..86] of Byte;  { Spare table for GetNewUser }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
 begin
   if Setup.Private and not SysopApplication then begin
     GetNewUser:=False;
@@ -777,6 +804,7 @@ begin
   UNum:=0
 end;
 
+{ Access Private.BBS and Newuser.Bye. }
 procedure DoNewUser;
 begin
   WriteSystemLog(21,11,'');
@@ -845,8 +873,9 @@ begin
   if CurrentUser.Level>=Setup.LogonLvl then Write(Txt(3098))
 end;
 
+{ Create user and update SavedUser. }
 procedure CreateUser;
-var SavedUser: Integer;
+var SavedUser: Integer;  { Saved user for CreateUser }
 begin
   Write(Txt(3100));
   WriteURec;

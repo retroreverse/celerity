@@ -9,10 +9,10 @@ uses Records, EditTyp;
 
 type
   PostDetails = packed record
-    Recipient: String[30];
-    Address: String[127];
-    Subject: String[80];
-    Anonymous: Boolean
+    Recipient: String[30];  { +0x00 Recipient in PostDetails }
+    Address: String[127];  { +0x1F Address in PostDetails }
+    Subject: String[80];  { +0x9F Subject in PostDetails }
+    Anonymous: Boolean  { +0xF0 Anonymous flag in PostDetails }
   end;
 
 procedure LinkReply(Position: LongInt; Index: MsgIndexRec; Child: LongInt);
@@ -39,13 +39,14 @@ implementation
 
 uses Vars, MSGBASE, GENSUBS, SUBS1, SYSAVAIL, USERRET, LANGTEXT, MAINCORE, CALLOG, TITLEPG, PROTOCOL, MSGIO, ACS, EMAIL;
 
+{ Link the reply to its parent message. }
 procedure LinkReply(Position: LongInt; Index: MsgIndexRec; Child: LongInt);
 var
-  NextIndex: MsgIndexRec;
-  FoundPosition, Count, ScanPosition: LongInt;
-  F: File of MsgIndexRec;
-  Found: Boolean;
-  Error: Byte;
+  NextIndex: MsgIndexRec;  { Data read from F }
+  FoundPosition, Count, ScanPosition: LongInt;  { Found position, count and scan position for LinkReply }
+  F: File of MsgIndexRec;  { File opened using CurrentBase.IndexPath }
+  Found: Boolean;  { Indicates a matching entry }
+  Error: Byte;  { Error from ResetFile }
 begin
   if Index.Child = -1 then begin
     Index.Child := Child;
@@ -73,8 +74,9 @@ begin
   end
 end;
 
+{ Update Base.CurrentMsgCount during DecMsgCount. }
 procedure DecMsgCount(Count: Integer; var Base: MsgBaseRec; Path: EditorPath);
-var Saved: Boolean;
+var Saved: Boolean;  { Saved from WriteBase }
 begin
   if Base.CurrentMsgCount > 0 then begin
     Base.CurrentMsgCount := Base.CurrentMsgCount - Count;
@@ -82,18 +84,20 @@ begin
   end
 end;
 
+{ Advance the counter for IncMsgCount. }
 procedure IncMsgCount(var Base: MsgBaseRec; Path: EditorPath);
-var Saved: Boolean;
+var Saved: Boolean;  { Saved from WriteBase }
 begin
   Inc(Base.CurrentMsgCount);
   Saved := WriteBase(Base, Path)
 end;
 
+{ Show message header and update LastId. }
 procedure ShowMsgHeader(Index: MsgIndexRec; Position: LongInt);
 var
-  LastId: LongInt;
-  Base: MsgBaseRec;
-  UnusedScratch: array[1..82] of Byte;
+  LastId: LongInt;  { Last ID for ShowMsgHeader }
+  Base: MsgBaseRec;  { Working MsgBaseRec record }
+  UnusedScratch: array[1..82] of Byte;  { Reserved storage }
 begin
   if (Index.Size < 0) or (Index.Offset < 0) or Index.Deleted then Exit;
   if ReadBase(Base, CurrentAreaPath) then LastId := Base.CurMsgRefID
@@ -114,12 +118,13 @@ begin
     Write(Txt5(4702, 'Unknown', 'Unknown', Setup.AnonymousStr, '', ''))
 end;
 
+{ Find message and update LostFile. }
 function FindMsg(RefId: LongInt; Base: MsgBaseRec): LongInt;
 var
-  Index: MsgIndexRec;
-  Low, Mid, High: LongInt;
-  LostFile: Boolean;
-  Error: Integer;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Low, Mid, High: LongInt;  { Low, mid and high for FindMsg }
+  LostFile: Boolean;  { Lost file flag for FindMsg }
+  Error: Integer;  { Error from ReadIndex }
 begin
   LostFile := False;
   High := NumMsgs(Base.IndexPath);
@@ -140,11 +145,12 @@ begin
   end else FindMsg := -1
 end;
 
+{ Return Index.MsgRefId. }
 function LastMsgId(Base: MsgBaseRec): LongInt;
 var
-  Index: MsgIndexRec;
-  Count: Integer;
-  Error: Byte;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Count: Integer;  { Count for LastMsgId }
+  Error: Byte;  { Error from ReadIndex }
 begin
   LastMsgId := 0;
   Count := Integer(NumMsgs(Base.IndexPath));
@@ -154,23 +160,25 @@ begin
   end
 end;
 
+{ Return Index.MsgRefId. }
 function FirstMsgId(Base: MsgBaseRec): LongInt;
 var
-  Index: MsgIndexRec;
-  Count: Integer;
-  Error: Byte;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Count: Integer;  { Count for FirstMsgId }
+  Error: Byte;  { Error from ReadIndex }
 begin
   FirstMsgId := 0;
   Error := ReadIndex(0, Index, Base.IndexPath);
   FirstMsgId := Index.MsgRefId
 end;
 
+{ List messages and update Lines. }
 procedure ListMsgs(Start, Count: Integer; Base: MsgBaseRec);
 var
-  Index: MsgIndexRec;
-  Key: Char;
-  Error, Lines: Integer;
-  Heading: Boolean;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Key: Char;  { Key for ListMsgs }
+  Error, Lines: Integer;  { Error and lines for ListMsgs }
+  Heading: Boolean;  { Heading flag for ListMsgs }
 begin
   Lines := 0;
   Heading := True;
@@ -214,12 +222,13 @@ begin
   Write(Txt(4719))
 end;
 
+{ List messages and update Position. }
 procedure ListMessages(Base: MsgBaseRec);
 var
-  Index: MsgIndexRec;
-  Position, UnusedPosition, Count: Integer;
-  Error: Byte;
-  UnusedScratch: array[1..7] of Byte;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Position, UnusedPosition, Count: Integer;  { Position, unused position and count for ListMessages }
+  Error: Byte;  { Error from ReadIndex }
+  UnusedScratch: array[1..7] of Byte;  { Reserved storage }
 begin
   Write(Txt(4710));
   Count := Integer(NumMsgs(Base.IndexPath));
@@ -239,13 +248,14 @@ begin
   end
 end;
 
+{ Update Error during NextMsg. }
 function NextMsg(var Position: LongInt): Boolean;
 var
-  Index: MsgIndexRec;
-  Count: LongInt;
-  Found: Boolean;
-  Error: Integer;
-  UnusedScratch: array[1..58] of Byte;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Count: LongInt;  { Count from NumMsgs }
+  Found: Boolean;  { Indicates a matching entry }
+  Error: Integer;  { Error from ReadIndex }
+  UnusedScratch: array[1..58] of Byte;  { Reserved storage }
 begin
   Count := NumMsgs(CurrentBase.IndexPath);
   Found := False;
@@ -283,12 +293,13 @@ begin
   end
 end;
 
+{ Update Error during PrevMsg. }
 function PrevMsg(var Position: LongInt): Boolean;
 var
-  Index: MsgIndexRec;
-  Count: LongInt;
-  Found: Boolean;
-  Error: Integer;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Count: LongInt;  { Count from NumMsgs }
+  Found: Boolean;  { Indicates a matching entry }
+  Error: Integer;  { Error from ReadIndex }
 
 begin
   Count := NumMsgs(CurrentBase.IndexPath);
@@ -326,16 +337,17 @@ begin
   end
 end;
 
+{ Export message and update RefId. }
 procedure ExportMsg(Position: LongInt; Base: MsgBaseRec);
 var
-  UnusedState: array[1..16] of Byte;
-  RefId: LongInt;
-  Index, UnusedIndex: MsgIndexRec;
-  HaveId: Boolean;
-  UnusedFlag: Boolean;
-  Append: Boolean;
-  UnusedByte: Byte;
-  FileName: String;
+  UnusedState: array[1..16] of Byte;  { Reserved storage }
+  RefId: LongInt;  { Ref ID from longvalu }
+  Index, UnusedIndex: MsgIndexRec;  { Working MsgIndexRec record }
+  HaveId: Boolean;  { Have ID flag for ExportMsg }
+  UnusedFlag: Boolean;  { Reserved storage }
+  Append: Boolean;  { Append from GetYN }
+  UnusedByte: Byte;  { Reserved storage }
+  FileName: String;  { File name from abbreviate }
 begin
   if not Base.AllowDnload then Exit;
   Write(Txt(4720));
@@ -388,14 +400,15 @@ begin
   end
 end;
 
+{ Edit message and update RefId. }
 procedure EditMsg(Position: LongInt; Base: MsgBaseRec);
 var
-  UnusedState: array[1..16] of Byte;
-  RefId: LongInt;
-  Index, UnusedIndex: MsgIndexRec;
-  HaveId: Boolean;
-  UnusedByte: Byte;
-  UnusedFileName: String;
+  UnusedState: array[1..16] of Byte;  { Reserved storage }
+  RefId: LongInt;  { Ref ID from longvalu }
+  Index, UnusedIndex: MsgIndexRec;  { Working MsgIndexRec record }
+  HaveId: Boolean;  { Have ID flag for EditMsg }
+  UnusedByte: Byte;  { Reserved storage }
+  UnusedFileName: String;  { Reserved storage }
 begin
   Write(Txt(4758));
   if ReadIndex(Position, Index, Base.IndexPath) = 0 then RefId := Index.MsgRefId;
@@ -426,14 +439,15 @@ begin
   WriteSystemLog(17, 31, Index.Title)
 end;
 
+{ Delete message and update RefId. }
 procedure DeleteMsg(Position: LongInt; Base: MsgBaseRec; FromPurge: Boolean);
 var
-  ChildPosition, ParentPosition, PreviousPosition, FollowingPosition, RefId: LongInt;
-  Index, RelatedIndex: MsgIndexRec;
-  HaveId, UnusedFlag: Boolean;
-  Error: Byte;
-  UnusedByte: Byte;
-  Count: LongInt;
+  ChildPosition, ParentPosition, PreviousPosition, FollowingPosition, RefId: LongInt;  { Child position, parent position, previous position, following position and ref ID for DeleteMsg }
+  Index, RelatedIndex: MsgIndexRec;  { Working MsgIndexRec record }
+  HaveId, UnusedFlag: Boolean;  { Have ID and unused flag flag for DeleteMsg }
+  Error: Byte;  { Error from ReadIndex }
+  UnusedByte: Byte;  { Reserved storage }
+  Count: LongInt;  { Count from NumMsgs }
 begin
   if not FromPurge then Write(Txt($127B))
   else Write(Txt(4732));
@@ -504,11 +518,12 @@ begin
   WriteSystemLog(17, 28, Index.Title)
 end;
 
+{ Update LostFile and Left during PurgeMsgs. }
 procedure PurgeMsgs(Count: Integer; var Base: MsgBaseRec; Path: EditorPath);
 var
-  LostFile: Boolean;
-  Index: MsgIndexRec;
-  Position, Left, Total: LongInt;
+  LostFile: Boolean;  { Lost file flag for PurgeMsgs }
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  Position, Left, Total: LongInt;  { Position, left and total for PurgeMsgs }
 begin
   LostFile := False;
   Left := Count;
@@ -525,10 +540,11 @@ begin
   DecMsgCount(Count - Left, Base, Path)
 end;
 
+{ Retrieve post details and update DefaultText. }
 function GetPostDetails(var Details: PostDetails; Base: MsgBaseRec; KeepSubject: Boolean): Boolean;
 var
-  DefaultText: String[71];
-  UnusedValue: Word;
+  DefaultText: String[71];  { Default text for GetPostDetails }
+  UnusedValue: Word;  { Reserved storage }
 begin
   if KeepSubject then DefaultText := Details.Subject else DefaultText := '';
   InputLimit := 30;
@@ -554,10 +570,11 @@ begin
   end
 end;
 
+{ Count post using WriteStatus. }
 procedure CountPost;
 var
-  Status: SystemCallsRec;
-  History: SystemHistoryRec;
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
 begin
   if ReadStatus(Status, Setup.BBSNode) then begin
     Inc(Status.TotalMessages);
@@ -575,18 +592,19 @@ begin
   WriteHistory(History)
 end;
 
+{ Update CurrentAreaPath and Details.Recipient during ReplyMsg. }
 procedure ReplyMsg(Position: LongInt; Path: EditorPath);
 var
-  Index, Original: MsgIndexRec;
-  UnusedHeaderWord: Word;
-  Details: PostDetails;
-  UnusedDetailsBytes: array[1..6] of Byte;
-  NewPosition: LongInt;
-  Error: Word;
-  RemoveCount: Integer;
-  FileName: EditorPath;
-  F: File;
-  Credit: Integer;
+  Index, Original: MsgIndexRec;  { Working MsgIndexRec record }
+  UnusedHeaderWord: Word;  { Reserved storage }
+  Details: PostDetails;  { Details for ReplyMsg }
+  UnusedDetailsBytes: array[1..6] of Byte;  { Reserved storage }
+  NewPosition: LongInt;  { New position for ReplyMsg }
+  Error: Word;  { Error from ResetFile }
+  RemoveCount: Integer;  { Remove count for ReplyMsg }
+  FileName: EditorPath;  { File name from EditMessageFile }
+  F: File;  { File opened using FileName }
+  Credit: Integer;  { Credit for ReplyMsg }
 begin
   if not exist(Path) then begin
     Write(Txt(4744));
@@ -670,18 +688,19 @@ begin
   end
 end;
 
+{ Update CurrentAreaPath and FileName during PostMsg. }
 procedure PostMsg(Path: EditorPath);
 var
-  Index: MsgIndexRec;
-  UnusedHeaderWord: Word;
-  Details: PostDetails;
-  UnusedDetailsBytes: array[1..2] of Byte;
-  NewPosition: LongInt;
-  Error: Word;
-  RemoveCount: Integer;
-  F: File;
-  FileName: EditorPath;
-  Credit: Integer;
+  Index: MsgIndexRec;  { Working MsgIndexRec record }
+  UnusedHeaderWord: Word;  { Reserved storage }
+  Details: PostDetails;  { Details for PostMsg }
+  UnusedDetailsBytes: array[1..2] of Byte;  { Reserved storage }
+  NewPosition: LongInt;  { New position for PostMsg }
+  Error: Word;  { Error from ResetFile }
+  RemoveCount: Integer;  { Remove count for PostMsg }
+  F: File;  { File opened using FileName }
+  FileName: EditorPath;  { File name from EditMessageFile }
+  Credit: Integer;  { Credit for PostMsg }
 begin
   if CurrentUser.Level < Setup.PostLevel then Exit;
   if not check_ACS(CurrentUser, Integer(StatusBaud), Setup.BBSNode, TimeLeft,

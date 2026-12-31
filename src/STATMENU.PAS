@@ -20,18 +20,19 @@ const
   MasterSearchFlag: Boolean = False; { DS:042A }
 
 var
-  TransferScore: LongInt;
-  StatReserved: Word;
+  TransferScore: LongInt;  { Transfer score in STATMENU }
+  StatReserved: Word;  { Stat reserved in STATMENU }
 
 implementation
 
+{ Show login statistics and update ReadOK. }
 procedure ShowLoginStatistics;
 var
-  PreviousCaller: String;
-  Total: LongInt;
-  ReadOK: Boolean;
-  Status: SystemCallsRec;
-  History: SystemHistoryRec;
+  PreviousCaller: String;  { Previous caller for ShowLoginStatistics }
+  Total: LongInt;  { Total for ShowLoginStatistics }
+  ReadOK: Boolean;  { Read ok from ReadStatus }
+  Status: SystemCallsRec;  { Working SystemCallsRec record }
+  History: SystemHistoryRec;  { Working SystemHistoryRec record }
 begin
   ReadOK:=ReadStatus(Status,0);
   ReadHistory(History);
@@ -41,9 +42,10 @@ begin
     timestr(PreviousLogon),StrInt(LoginStat5),getlastcaller(1)))
 end;
 
+{ Show transfer statistics and update TransferScore. }
 procedure ShowTransferStatistics;
 var
-  SavedUserStats: array[1..264] of Byte;
+  SavedUserStats: array[1..264] of Byte;  { Saved user stats table for ShowTransferStatistics }
 begin
   TransferScore:=Integer(CurrentUser.Uploads_All);
   TransferScore:=TransferScore*100;
@@ -54,13 +56,15 @@ begin
   Write(Txt(3755))
 end;
 
+{ Show default user stats. }
 procedure ShowDefaultUserStats;
 var
-  SavedUserStats: array[1..260] of Byte;
+  SavedUserStats: array[1..260] of Byte;  { Saved user stats table for ShowDefaultUserStats }
 begin
   Write(Txt(3765))
 end;
 
+{ Show transfer policy using StrInt. }
 procedure ShowTransferPolicy;
 begin
   if Setup.UseFPS and (Setup.Commission>0) then
@@ -71,14 +75,16 @@ begin
   else Write(Txt(3780))
 end;
 
+{ Show stat file using showfile. }
 procedure ShowStatFile(FileName: DisplayPath);
 begin
   showfile(FileName)
 end;
 
+{ Show user statistics using ansicls. }
 procedure ShowUserStatistics;
 var
-  SavedCursor: array[1..8] of Byte;
+  SavedCursor: array[1..8] of Byte;  { Saved cursor table for ShowUserStatistics }
 begin
   ansicls;
   if exist(Setup.Display_Dir+'yourstat') then ShowStatFile('yourstat')
@@ -86,11 +92,12 @@ begin
   movexy(1,19)
 end;
 
+{ Apply user notices and update FileName. }
 procedure ApplyUserNotices(var U: UserRec);
 var
-  FileName, Line: String;
-  F: Text;
-  Amount: LongInt;
+  FileName, Line: String;  { File name and line for ApplyUserNotices }
+  F: Text;  { File opened using FileName }
+  Amount: LongInt;  { Amount from longvalu }
 begin
   FileName:=Setup.Mail_Dir+strlong(U.UserID)+'.not';
   if not exist(FileName) then Exit;

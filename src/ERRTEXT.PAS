@@ -8,6 +8,7 @@ procedure ErrorMessage(Code : Word);
 
 implementation
 
+{ Write a line for ErrorMessage. }
 procedure ErrorMessage(Code : Word);
 begin
   case Code of

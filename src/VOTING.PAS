@@ -29,6 +29,7 @@ implementation
 
 uses Vars, MAINCORE, LANGTEXT, CALLOG, GENSUBS;
 
+{ Update Ballot during uservote. }
 function uservote(User: UserRec; Ballot: Byte): Byte;
 var Unused: Word;
 begin
@@ -37,6 +38,7 @@ begin
   else uservote:=(User.VoteData[Ballot-8] and $F0) div 15
 end;
 
+{ Set uservote and update Choice. }
 procedure setuservote(var User: UserRec; Ballot, Choice: Byte);
 begin
   if Choice>15 then Choice:=15;
@@ -47,8 +49,9 @@ begin
     User.VoteData[Ballot-8]:=(User.VoteData[Ballot-8] and $0F)+(Choice shl 4)
 end;
 
+{ Count voting topics. }
 function numtopics(FileName: String): Byte;
-var BallotFile: File of BallotRec;
+var BallotFile: File of BallotRec;  { File opened using FileName }
 begin
   Assign(BallotFile,FileName);
   Reset(BallotFile);
@@ -56,9 +59,10 @@ begin
   close(BallotFile)
 end;
 
+{ Clear votes using setuservote. }
 procedure clearvotes(Ballot: Byte);
 var I: Integer;
-    User: UserRec;
+    User: UserRec;  { Data read from UFile }
 begin
   Reset(UFile);
   for I:=0 to FileSize(UFile)-1 do begin
@@ -71,6 +75,7 @@ begin
   close(UFile)
 end;
 
+{ List topic. }
 procedure listtopic(Ballot: BallotRec; Number: Byte);
 begin
   Write(Txt2(4300,StrInt(Number),Ballot.Title));
@@ -80,9 +85,10 @@ begin
     Write(Txt(4304))
 end;
 
+{ List topics using listtopic. }
 procedure listtopics(FileName: String);
-var F: File of BallotRec;
-    Ballot: BallotRec;
+var F: File of BallotRec;  { File opened using FileName }
+    Ballot: BallotRec;  { Data read from F }
     I: Byte;
 begin
   Assign(F,FileName);
@@ -103,6 +109,7 @@ begin
   Write(Txt(4310))
 end;
 
+{ Write curtopic using StrInt. }
 procedure writecurtopic(Ballot: BallotRec);
 var I: Integer;
 begin
@@ -112,9 +119,10 @@ begin
     Write(Txt2(4332,StrInt(I),Ballot.Choices[I]))
 end;
 
+{ Edit ballot and update Choice. }
 procedure editballot(var Ballot: BallotRec);
-var Done: Boolean;
-    Choice: Integer;
+var Done: Boolean;  { Signals completion of the loop }
+    Choice: Integer;  { Choice from valu }
 begin
   Done:=False;
   repeat
@@ -148,9 +156,10 @@ begin
   until Done or hungupon
 end;
 
+{ Add topic and update Ballot.Title. }
 procedure addtopic(FileName: String);
-var Ballot, Existing: BallotRec;
-    F: File of BallotRec;
+var Ballot, Existing: BallotRec;  { Working BallotRec record }
+    F: File of BallotRec;  { File opened using FileName }
     I: Byte;
 begin
   Write(Txt(4312));
@@ -183,10 +192,11 @@ begin
   Write(Txt(4314))
 end;
 
+{ Update Number and Ballot.Title during deltopic. }
 procedure deltopic(FileName: String);
-var Number, I: Byte;
-    F: File of BallotRec;
-    Ballot: BallotRec;
+var Number, I: Byte;  { Number and i for deltopic }
+    F: File of BallotRec;  { File opened using FileName }
+    Ballot: BallotRec;  { Data read from F }
 begin
   Write(Txt(4316));
   writestr(Txt1(4318,StrInt(numtopics(FileName)))+'*');
@@ -210,10 +220,11 @@ begin
   clearvotes(Number)
 end;
 
+{ Edit topic and update Number. }
 procedure edittopic(FileName: String);
-var Number, Unused: Byte;
-    F: File of BallotRec;
-    Ballot: BallotRec;
+var Number, Unused: Byte;  { Number and unused for edittopic }
+    F: File of BallotRec;  { File opened using FileName }
+    Ballot: BallotRec;  { Data read from F }
 begin
   Write(Txt(4320));
   writestr(Txt1(4322,StrInt(numtopics(FileName)))+'*');
@@ -231,10 +242,11 @@ begin
   end
 end;
 
+{ Add choice using WriteSystemLog. }
 procedure addchoice(Ballot: BallotRec; Number: Byte; FileName: String);
-var I, Choice: Integer;
+var I, Choice: Integer;  { I and choice for addchoice }
     Unused: String;
-    F: File of BallotRec;
+    F: File of BallotRec;  { File opened using FileName }
 begin
   for I:=15 downto 1 do
     if Ballot.Choices[I]='' then Choice:=I;
@@ -251,6 +263,7 @@ begin
   setuservote(CurrentUser,Number,Choice)
 end;
 
+{ Retrieve vote using setuservote. }
 procedure getvote(Ballot: BallotRec; Number: Byte; FileName: String);
 var I: Integer;
 begin
@@ -272,10 +285,11 @@ begin
   end
 end;
 
+{ Select topic and update Number. }
 procedure selecttopic(FileName: String);
-var Unused, Number: Word;
-    Ballot: BallotRec;
-    F: File of BallotRec;
+var Unused, Number: Word;  { Reserved storage }
+    Ballot: BallotRec;  { Data read from F }
+    F: File of BallotRec;  { File opened using FileName }
 begin
   repeat
     writestr(Txt1(4350,StrInt(numtopics(FileName)))+'*');
@@ -298,10 +312,11 @@ begin
   until hungupon or (Number=0)
 end;
 
+{ Update Number during voteonmandatory. }
 procedure voteonmandatory(FileName: String);
-var Unused, Number: Word;
-    Ballot: BallotRec;
-    F: File of BallotRec;
+var Unused, Number: Word;  { Reserved storage }
+    Ballot: BallotRec;  { Data read from F }
+    F: File of BallotRec;  { File opened using FileName }
 begin
   Write(Txt(4352));
   for Number:=1 to numtopics(FileName) do begin
@@ -318,16 +333,18 @@ begin
   end
 end;
 
+{ Update Number during voteresults. }
 procedure voteresults(FileName: String);
-var Number: Byte;
-    F: File of BallotRec;
-    Ballot: BallotRec;
+var Number: Byte;  { Record position for F }
+    F: File of BallotRec;  { File opened using FileName }
+    Ballot: BallotRec;  { Data read from F }
 
+  { Show results and update Total. }
   procedure ShowResults(Ballot: BallotRec; Number: Byte);
   var I: Word;
-      User: UserRec;
-      Total: Word;
-      Counts: array[0..15] of Word;
+      User: UserRec;  { Data read from UFile }
+      Total: Word;  { Total for ShowResults }
+      Counts: array[0..15] of Word;  { Counts table for ShowResults }
   begin
     Total:=0;
     for I:=0 to 15 do Counts[I]:=0;

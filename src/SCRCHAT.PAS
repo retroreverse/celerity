@@ -14,8 +14,8 @@ const
   LowercaseLetters: array['A'..'Z'] of Char = 'abcdefghijklmnopqrstuvwxyz';
 
 var
-  ChatScriptFile: Text;
-  ChatScriptPath: String[80];
+  ChatScriptFile: Text;  { Text stream }
+  ChatScriptPath: String[80];  { Chat script path in SCRCHAT }
 
 procedure ListenHook1;
 procedure ListenHook2;
@@ -24,67 +24,73 @@ procedure ScriptedChat(ScriptNumber: Byte);
 
 implementation
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure ListenHook1;
 begin
 end;
 
+{ Leave the caller state unchanged in this empty hook. }
 procedure ListenHook2;
 begin
 end;
 
+{ Run chat script and update MyLines.Last. }
 procedure RunChatScript;
 type
   ScriptLine = String[80];
   ScriptLinePtr = ^ScriptLine;
   KeywordLink = record
-    Key: String[25];
-    Response: Integer;
+    Key: String[25];  { +0x00 Key in KeywordLink }
+    Response: Integer;  { Response in KeywordLink }
   end;
   ResponseList = record
-    Count: Integer;
-    Last: Integer;
-    Lines: array[0..20] of ScriptLinePtr;
+    Count: Integer;  { +0x00 Count in ResponseList }
+    Last: Integer;  { Last in ResponseList }
+    Lines: array[0..20] of ScriptLinePtr;  { Lines entries in ResponseList }
   end;
 var
-  Line: String;
-  Done: Boolean;
-  Keyword: String;
-  Input: String;
-  CurResponse: Integer;
+  Line: String;  { Line for RunChatScript }
+  Done: Boolean;  { Signals completion of the loop }
+  Keyword: String;  { Keyword for RunChatScript }
+  Input: String;  { Input for RunChatScript }
+  CurResponse: Integer;  { Current response for RunChatScript }
   I: Integer;
-  LinkIndex: Integer;
-  Links: array[1..200] of KeywordLink;
-  Found: Boolean;
-  LinkCount: Integer;
-  MatchPos: Integer;
-  MyLines: ResponseList;
-  Remembered: String;
-  NoMatchLines: ResponseList;
-  NoInput: Boolean;
-  NoInputLines: ResponseList;
-  Rest: String;
-  Punctuation: set of Char;
-  Pick: Integer;
-  Reply: String;
-  ResponseCount: Integer;
-  Responses: array[1..200] of ResponseList;
+  LinkIndex: Integer;  { Link index for RunChatScript }
+  Links: array[1..200] of KeywordLink;  { Links table for RunChatScript }
+  Found: Boolean;  { Indicates a matching entry }
+  LinkCount: Integer;  { Link count for RunChatScript }
+  MatchPos: Integer;  { Index into Responses }
+  MyLines: ResponseList;  { My lines for RunChatScript }
+  Remembered: String;  { Remembered for RunChatScript }
+  NoMatchLines: ResponseList;  { No match lines for RunChatScript }
+  NoInput: Boolean;  { No input flag for RunChatScript }
+  NoInputLines: ResponseList;  { No input lines for RunChatScript }
+  Rest: String;  { Rest for RunChatScript }
+  Punctuation: set of Char;  { Punctuation for RunChatScript }
+  Pick: Integer;  { Pick for RunChatScript }
+  Reply: String;  { Reply for RunChatScript }
+  ResponseCount: Integer;  { Response count for RunChatScript }
+  Responses: array[1..200] of ResponseList;  { Responses table for RunChatScript }
   Unused: Integer;
-  StartLines: ResponseList;
-  SwapCount: Integer;
-  SwapFrom: array[1..24] of String[12];
-  SwapTo: array[1..24] of String[12];
-  RestLen: Byte;
+  StartLines: ResponseList;  { Start lines for RunChatScript }
+  SwapCount: Integer;  { Swap count for RunChatScript }
+  SwapFrom: array[1..24] of String[12];  { Swap from table for RunChatScript }
+  SwapTo: array[1..24] of String[12];  { Swap to table for RunChatScript }
+  RestLen: Byte;  { Rest length for RunChatScript }
 
+  { Right-align text in the target field. }
   function Right(S: String; Count: Integer): String;
   begin
     Right:=Copy(S,Length(S)-Count+1,Count);
   end;
 
+  { Update Key for RunChatScript. }
   procedure Say(S: String);
-  var Unused2: Integer;
-      Key: Char;
+  var Unused2: Integer;  { Reserved storage }
+      Key: Char;  { Key for Say }
       I: Integer;
 
+    { Write output for Say. }
     procedure TypeChar(Ch: Char);
     begin
       Delay(Random(75)+130);
@@ -117,11 +123,13 @@ var
     Writeln
   end;
 
+  { Load script and update LineNumber. }
   procedure LoadScript;
-  var Skip: Boolean;
-      LineNumber: Integer;
-      Command: Char;
+  var Skip: Boolean;  { Skip flag for LoadScript }
+      LineNumber: Integer;  { Line number for LoadScript }
+      Command: Char;  { Command being processed }
 
+    { Update LineNumber and Line for LoadScript. }
     procedure NextLine;
     begin
       repeat
@@ -133,6 +141,7 @@ var
       until Line[1]<>';'
     end;
 
+    { Add swap and update SwapCount. }
     procedure AddSwap;
     begin
       if SwapCount<>24 then begin
@@ -148,6 +157,7 @@ var
       end
     end;
 
+    { Add link and update LinkCount. }
     procedure AddLink;
     begin
       if LinkCount<>200 then begin
@@ -158,6 +168,7 @@ var
       end else Done:=True
     end;
 
+    { Add line. }
     procedure AddLine(var List: ResponseList);
     begin
       with List do
@@ -168,6 +179,7 @@ var
         end else Done:=True
     end;
 
+    { Add response and update ResponseCount. }
     procedure AddResponse;
     begin
       with Responses[CurResponse] do begin
@@ -223,16 +235,17 @@ var
     if Done then Write(Usr,TxtUsr1(45,StrInt(LineNumber)))
   end;
 
+  { Update Input and Leaving for RunChatScript. }
   procedure Listen;
   var J: Byte;
-      Returns: Byte;
-      Key: ChatKey;
+      Returns: Byte;  { Returns for Listen }
+      Key: ChatKey;  { Key for Listen }
       Ch: Char;
-      LocalKey: Boolean;
-      Leaving: Boolean;
-      Finished: Boolean;
-      Idle: Word;
-      Typed: String[80];
+      LocalKey: Boolean;  { Local key flag for Listen }
+      Leaving: Boolean;  { Leaving flag for Listen }
+      Finished: Boolean;  { Finished flag for Listen }
+      Idle: Word;  { Idle for Listen }
+      Typed: String[80];  { Typed for Listen }
   begin
     ListenHook1;
     ListenHook2;
@@ -331,6 +344,7 @@ var
     end
   end;
 
+  { Find keyword. }
   procedure FindKeyword;
   var P: Integer;
   begin
@@ -351,6 +365,7 @@ var
       Rest:=' '+Right(Input,Length(Input)-Length(Keyword)-MatchPos+1)+' '
   end;
 
+  { Update MatchPos and Rest for RunChatScript. }
   procedure SwapWords;
   var T: Integer;
   begin
@@ -373,6 +388,7 @@ var
     if Keyword='MY ' then Remembered:=Rest
   end;
 
+  { Update Pick and Reply for RunChatScript. }
   procedure Respond(var List: ResponseList; var Subject: String);
   begin
     with List do begin
@@ -394,6 +410,7 @@ var
     end
   end;
 
+  { Update Line and CurResponse for RunChatScript. }
   procedure Answer;
   begin
     Writeln;
@@ -441,9 +458,10 @@ begin
       for I:=1 to Count do Dispose(Lines[I-1])
 end;
 
+{ Update ModemInLock and ModemOutLock during ScriptedChat. }
 procedure ScriptedChat(ScriptNumber: Byte);
 var Unused: Byte;
-    Key: Char;
+    Key: Char;  { Key for ScriptedChat }
 begin
   Randomize;
   ModemInLock:=True;

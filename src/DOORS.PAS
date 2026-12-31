@@ -25,10 +25,11 @@ implementation
 
 uses Dos, Vars, DROPFILE, CALLOG, USERRET, SUBS1, ACS, GENSUBS, MAINCORE, LANGTEXT, TERMIO;
 
+{ Execute door using setnodestatus. }
 procedure ExecuteDoor(Door: DoorRecord);
 var
-  Reserved: array[1..168] of Byte;
-  ExitStatus: Word;
+  Reserved: array[1..168] of Byte;  { Reserved storage }
+  ExitStatus: Word;  { Exit status for ExecuteDoor }
 begin
   setnodestatus(12);
   UpdateUserStats(False);
@@ -49,13 +50,15 @@ begin
   setnodestatus(4)
 end;
 
+{ Print door entry. }
 procedure PrintDoorEntry(Door: DoorRecord; Number: Byte);
 begin
   Write(Txt5(1507,StrInt(Number),Door.Name,'',StrInt(Door.NumUsed),''))
 end;
 
+{ Count configured doors. }
 function DoorCount(FileName: DoorPath): Byte;
-var F: File of DoorRecord;
+var F: File of DoorRecord;  { File opened using FileName }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -63,12 +66,13 @@ begin
   close(F)
 end;
 
+{ List doors using FSplit. }
 procedure ListDoors(FileName: DoorPath);
 var
-  F: File of DoorRecord;
-  Door: DoorRecord;
+  F: File of DoorRecord;  { File opened using FileName }
+  Door: DoorRecord;  { Data read from F }
   I: Byte;
-  Directory, BaseName, Extension: String;
+  Directory, BaseName, Extension: String;  { Directory, base name and extension for ListDoors }
 begin
   FSplit(FileName,Directory,BaseName,Extension);
   if exist(Directory+BaseName+'.DAL') then
@@ -94,11 +98,12 @@ begin
   end
 end;
 
+{ Open door and update Number. }
 procedure OpenDoor(SelectedDoor: Byte; FileName: DoorPath);
 var
-  Number: Byte;
-  F: File of DoorRecord;
-  Door: DoorRecord;
+  Number: Byte;  { Record position for F }
+  F: File of DoorRecord;  { File opened using FileName }
+  Door: DoorRecord;  { Data read from F }
 begin
   if CurrentUser.HelpLevel>=2 then ListDoors(FileName);
   Number:=SelectedDoor;
@@ -127,8 +132,9 @@ begin
   end else close(F)
 end;
 
+{ Execute external and update Door.Name. }
 procedure ExecuteExternal(CommandLine: DoorPath);
-var Door: DoorRecord;
+var Door: DoorRecord;  { Door for ExecuteExternal }
 begin
   Door.Name:='<External>';
   Door.Access:='';
@@ -140,6 +146,7 @@ begin
   ExecuteDoor(Door)
 end;
 
+{ Show door options using ansicls. }
 procedure ShowDoorOptions(Door: DoorRecord);
 begin
   ansicls;
@@ -157,8 +164,9 @@ begin
   Write(Txt1(1492,StrInt(Door.NumUsed)))
 end;
 
+{ Edit door and update Door.Name. }
 procedure EditDoor(var Door: DoorRecord);
-var Done: Boolean;
+var Done: Boolean;  { Signals completion of the loop }
 begin
   Done:=False;
   repeat
@@ -196,11 +204,12 @@ begin
   until Done or hungupon
 end;
 
+{ Change door and update Number. }
 procedure ChangeDoor(FileName: DoorPath);
 var
-  Number, Reserved: Byte;
-  F: File of DoorRecord;
-  Door: DoorRecord;
+  Number, Reserved: Byte;  { Number and reserved for ChangeDoor }
+  F: File of DoorRecord;  { File opened using FileName }
+  Door: DoorRecord;  { Data read from F }
 begin
   writestr(Txt1(1464,StrInt(DoorCount(FileName)))+'*');
   Number:=valu(LastInput);
@@ -218,11 +227,12 @@ begin
   WriteSystemLog(9,2,Door.Name)
 end;
 
+{ Create door using door.bat. }
 procedure CreateDoor(FileName: DoorPath);
 var
-  Door: DoorRecord;
-  F: File of DoorRecord;
-  Reserved, Error: Word;
+  Door: DoorRecord;  { Data written to F }
+  F: File of DoorRecord;  { File opened using FileName }
+  Reserved, Error: Word;  { Reserved storage }
 begin
   Write(Txt(1503));
   if not GetYN(False) then Exit;
@@ -245,11 +255,12 @@ begin
   WriteSystemLog(9,4,Door.Name)
 end;
 
+{ Delete door and update Number. }
 procedure DeleteDoor(FileName: DoorPath);
 var
-  Number, I: Byte;
-  F: File of DoorRecord;
-  Door: DoorRecord;
+  Number, I: Byte;  { Number and i for DeleteDoor }
+  F: File of DoorRecord;  { File opened using FileName }
+  Door: DoorRecord;  { Data read from F }
 begin
   repeat
     writestr(Txt1(1357,StrInt(DoorCount(FileName)))+'*');

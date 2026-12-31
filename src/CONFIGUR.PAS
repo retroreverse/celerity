@@ -1,3 +1,4 @@
+{ Interactive configuration editor. }
 {$A+,B-,D-,E-,F+,G+,I-,L-,N-,O+,P-,Q-,R-,S-,T-,V-,X+}
 unit CONFIGUR;
 
@@ -37,6 +38,7 @@ const
   ColorNames: array[0..8] of String[7] =
     ('Black', 'Blue', 'Green', 'Cyan', 'Red', 'Magenta', 'Brown', 'White', 'Yellow');
 
+{ Clear prompt using ansigotoxy. }
 procedure ClearPrompt;
 var
   Row: Byte;
@@ -47,10 +49,12 @@ begin
   end
 end;
 
+{ List config and update CurrentUser.CurList. }
 procedure ListConfig;
 var
-  Selected: Integer;
+  Selected: Integer;  { Selected for ListConfig }
 
+  { Show list screen using ansicls. }
   procedure ShowListScreen;
   begin
     ansicls;
@@ -76,9 +80,10 @@ var
     WriteLn('|5ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ');
   end;
 
+  { Show field. }
   procedure ShowField(Field: Byte; Header: Boolean);
   var
-    Reserved: array[1..16] of Byte;
+    Reserved: array[1..16] of Byte;  { Reserved storage }
   begin
     if Header then begin
       case Field of
@@ -104,6 +109,7 @@ var
       end
   end;
 
+  { Show sample and update Field. }
   procedure ShowSample;
   var
     Field: Byte;
@@ -134,9 +140,10 @@ var
         ShowField(Field,False)
   end;
 
+  { Show toggle using ansigotoxy. }
   procedure ShowToggle(Field: Byte);
   var
-    Row: Byte;
+    Row: Byte;  { Row for ShowToggle }
   begin
     case Field of
       1: Row:=4;
@@ -163,6 +170,7 @@ var
     end
   end;
 
+  { Show toggles and update Field. }
   procedure ShowToggles;
   var
     Field: Byte;
@@ -170,6 +178,7 @@ var
     for Field:=0 to 9 do ShowToggle(Field)
   end;
 
+  { Evaluate FieldWidth using Field. }
   function FieldWidth(Field: Byte): Byte;
   begin
     case Field of
@@ -185,9 +194,10 @@ var
     end
   end;
 
+  { Return Width. }
   function LineWidth: Integer;
   var
-    Field, Width: Byte;
+    Field, Width: Byte;  { Field and width for LineWidth }
   begin
     Width:=5;
     for Field:=0 to 9 do
@@ -196,6 +206,7 @@ var
     LineWidth:=Width
   end;
 
+  { Show width using printxy. }
   procedure ShowWidth;
   begin
     if 79-LineWidth>0 then
@@ -204,6 +215,7 @@ var
     printxy(71,13,'|4'+StrInt(FieldWidth(Selected))+' ')
   end;
 
+  { Toggle field using bitset. }
   procedure ToggleField(Field: Byte);
   begin
     if (LineWidth+FieldWidth(Field)<=79) or
@@ -217,10 +229,11 @@ var
     end
   end;
 
+  { Edit list and update LastInput. }
   function EditList: Boolean;
   var
-    Choice: Char;
-    Reserved, Previous: Integer;
+    Choice: Char;  { Selected option }
+    Reserved, Previous: Integer;  { Reserved storage }
   begin
     EditList:=True;
     ansigotoxy(1,22);
@@ -248,13 +261,15 @@ var
     end
   end;
 
+  { Select list and update LastInput. }
   procedure SelectList;
   var
-    Choice: Char;
+    Choice: Char;  { Selected option }
 
+    { List menu and update Field. }
     procedure ListMenu;
     var
-      Reserved, Field: Byte;
+      Reserved, Field: Byte;  { Reserved storage }
     begin
       Write('[F]  Filename       (8)  ');
       if bitset(CurrentUser.FileList[CurrentUser.CurList],1) then WriteLn('Yes')
@@ -346,10 +361,12 @@ begin
   end
 end;
 
+{ Update Choice during PersonalInfo. }
 procedure PersonalInfo;
 var
-  Choice: Char;
+  Choice: Char;  { Selected option }
 
+  { Show personal using ansicls. }
   procedure ShowPersonal;
   begin
     ansicls;
@@ -367,6 +384,7 @@ var
     WriteLn
   end;
 
+  { Change age and update CurrentUser.Age. }
   procedure ChangeAge;
   begin
     ansigotoxy(21,5);
@@ -377,6 +395,7 @@ var
     Write('|3',CurrentUser.Age,'   ')
   end;
 
+  { Change address using ansigotoxy. }
   procedure ChangeAddress;
   begin
     ansigotoxy(21,6);
@@ -395,6 +414,7 @@ var
     ansiclreol
   end;
 
+  { Change note and update CurrentUser.Note. }
   procedure ChangeNote;
   begin
     ansigotoxy(21,8);
@@ -406,6 +426,7 @@ var
     ansiclreol
   end;
 
+  { Change signature and update CurrentUser.Signature. }
   procedure ChangeSignature;
   begin
     ansigotoxy(21,9);
@@ -417,6 +438,7 @@ var
     ansiclreol
   end;
 
+  { Change password and update CurrentUser.Password. }
   procedure changepassword;
   begin
     ansigotoxy(21,10);
@@ -447,10 +469,12 @@ begin
   WriteURec
 end;
 
+{ Toggle options and update LastInput. }
 procedure ToggleOptions;
 var
-  Choice: Char;
+  Choice: Char;  { Selected option }
 
+  { Show option using printxy. }
   procedure ShowOption(Key: Char);
   begin
     case Key of
@@ -481,6 +505,7 @@ var
     end
   end;
 
+  { Show options using ShowOption. }
   procedure ShowOptions;
   begin
     ShowOption('C');
@@ -497,6 +522,7 @@ var
     ShowOption('R')
   end;
 
+  { Call ansicls and sendrepeat for ToggleOptions. }
   procedure OptionsScreen;
   begin
     ansicls;
@@ -562,11 +588,13 @@ begin
   until (UpCase(Choice)='Q') or hungupon
 end;
 
+{ Build attribute. }
 function MakeAttr(Foreground, Background: Integer; Bright, Blink: Boolean): Byte;
 begin
   MakeAttr:=Foreground+(Byte(Bright) shl 3)+(Background shl 4)+(Byte(Blink) shl 7)
 end;
 
+{ Update Foreground and Bright during SplitAttr. }
 procedure SplitAttr(Attr: Byte; var Foreground, Background: Integer; var Bright, Blink: Boolean);
 begin
   Foreground:=Attr and 7;
@@ -575,11 +603,12 @@ begin
   Blink:=(Attr and 128)=128
 end;
 
+{ Show color and update Description. }
 procedure showcolor(Attr: Byte);
 var
-  Foreground, Background: Integer;
-  Bright, Blink: Boolean;
-  Description: String[30];
+  Foreground, Background: Integer;  { Foreground and background for showcolor }
+  Bright, Blink: Boolean;  { Bright and blink flag for showcolor }
+  Description: String[30];  { Description for showcolor }
 begin
   Description:='';
   SplitAttr(Attr, Foreground, Background, Bright, Blink);
@@ -602,9 +631,10 @@ begin
   for Foreground:=Length(Description) to 24 do Write(' ')
 end;
 
+{ Convert the color selection to an attribute. }
 function colorval(Name: TColorPrompt): Integer;
 var
-  Index: Integer;
+  Index: Integer;  { Index into ColorNames }
 begin
   colorval:=-1;
   if match(Name,'None') then colorval:=0
@@ -617,23 +647,26 @@ begin
       end
 end;
 
+{ Call ansigotoxy from badcolor. }
 procedure badcolor;
 var
-  Reserved: Integer;
+  Reserved: Integer;  { Reserved storage }
 begin
   ansigotoxy(1,22);
   WriteLn('Invalid color!  Valid colors are:');
   Write('Black, |BBlue, |GGreen, |CCyan, |RRed, |MMagenta, |yBrown, |WWhite, and |YYellow|1.')
 end;
 
+{ Retrieve attrib and update Bright. }
 procedure getattrib(Prompt: TColorPrompt; var Attr: Byte);
 var
-  Foreground, Background: Integer;
-  Bright, Blink: Boolean;
+  Foreground, Background: Integer;  { Foreground and background for getattrib }
+  Bright, Blink: Boolean;  { Bright and blink flag for getattrib }
 
+  { Read color and update Selected. }
   procedure ReadColor(var Color: Integer; Name: TColorPrompt);
   var
-    Selected: Integer;
+    Selected: Integer;  { Selected from colorval }
   begin
     repeat
       ansigotoxy(1,21);
@@ -667,6 +700,7 @@ begin
   end
 end;
 
+{ Update CurrentUser.SavedTermEmul and TerminalEmulation during emulation. }
 procedure emulation;
 begin
   WriteSystemLog(3,9,'');
@@ -692,9 +726,10 @@ begin
   CurrentUser.TermCharacter:=setbitl(CurrentUser.TermCharacter,4,GetYN(True))
 end;
 
+{ Retrieve displaylen and update Lines. }
 procedure getdisplaylen;
 var
-  Lines: Integer;
+  Lines: Integer;  { Lines from valu }
 begin
   WriteLn('Current display length is: |3',CurrentUser.DisplayLen);
   writestr('Enter new display length:');
@@ -708,6 +743,7 @@ begin
   setscreen(10)
 end;
 
+{ Write colorstr using tab. }
 procedure writecolorstr(Prompt: TColorPrompt; Attr: Byte);
 begin
   if UserBreak then Exit;
@@ -716,9 +752,10 @@ begin
   ansicolor(CurrentUser.Color[3])
 end;
 
+{ Show macros using ansicls. }
 procedure showmacros;
 var
-  Index: Byte;
+  Index: Byte;  { Index into Macro }
 begin
   ansicls;
   WriteLn;
@@ -728,9 +765,10 @@ begin
   WriteLn('|1')
 end;
 
+{ Retrieve macros using showmacros. }
 procedure getmacros;
 var
-  Index: Byte;
+  Index: Byte;  { Index from valu }
 begin
   repeat
     showmacros;
@@ -752,6 +790,7 @@ begin
   until (Index=0) or hungupon
 end;
 
+{ Access MAIN.CNF and GFILE.CNF. }
 procedure configurenewscan;
 begin
   Write(Txt(1578));
@@ -778,6 +817,7 @@ begin
   until (UpCase(LastInput[1])='0') or hungupon
 end;
 
+{ Update CurrentUser.HelpLevel during yourstatus. }
 procedure yourstatus;
 begin
   ansicls;
@@ -838,6 +878,7 @@ begin
   if CurrentUser.FileList[CurrentUser.CurList]=0 then WriteLn('|7Make sure you configure your file listing!')
 end;
 
+{ Show thing and update CurrentUser.HelpLevel. }
 procedure showthing(Choice: Char);
 begin
   case Choice of
@@ -900,6 +941,7 @@ begin
   end
 end;
 
+{ Call showthing from showit. }
 procedure showit;
 begin
   showthing('A');
@@ -916,6 +958,7 @@ begin
   showthing('8')
 end;
 
+{ Update OutputLineCount during ConfigScreen. }
 procedure ConfigScreen;
 begin
   ansicls;
@@ -951,10 +994,11 @@ begin
   OutputLineCount:=0
 end;
 
+{ Update HasEmulation and LastInput during configure. }
 procedure configure;
 var
-  Choice: Char;
-  HasEmulation: Boolean;
+  Choice: Char;  { Selected option }
+  HasEmulation: Boolean;  { Has emulation flag for configure }
 begin
   HasEmulation:=TerminalEmulation>0;
   if HasEmulation then ConfigScreen;
@@ -1002,9 +1046,10 @@ begin
   BottomLine
 end;
 
+{ Provide a placeholder entry point for CONFIGUR. }
 procedure configurdummy;
 var
-  Reserved: Word;
+  Reserved: Word;  { Reserved storage }
 begin
   Reserved:=0
 end;

@@ -8,14 +8,14 @@ uses Crt, Overlay, Records, Vars, InitOvr, SYSAVAIL, TITLEPG, GENSUBS;
 
 type
   WindowRec = record
-    X1, Y1, X2, Y2, CX, CY, Color: Byte
+    X1, Y1, X2, Y2, CX, CY, Color: Byte  { +0x00 X1 through color in WindowRec }
   end;
 
 var
-  Winds: array [0..3] of WindowRec;
-  SavedMode: Word;
-  Split, InUse: Integer;
-  TopActive: Boolean;
+  Winds: array [0..3] of WindowRec;  { Working array [0..3] of WindowRec record }
+  SavedMode: Word;  { Saved mode in WINDOWS }
+  Split, InUse: Integer;  { Split and in use }
+  TopActive: Boolean;  { Top active flag }
 
 procedure ResetWindows;
 procedure InitWind(N, NX1, NY1, NX2, NY2, NColor: Byte);
@@ -32,6 +32,7 @@ procedure BottomLine;
 
 implementation
 
+{ Reset windows and update CheckBreak. }
 procedure ResetWindows;
 begin
   CheckBreak:=False;
@@ -44,6 +45,7 @@ begin
   TopActive:=False
 end;
 
+{ Initialize wind and update color. }
 procedure initwind (n,nx1,ny1,nx2,ny2,ncolor:byte);
 begin
   with winds[n] do begin
@@ -57,6 +59,7 @@ begin
   end
 end;
 
+{ Initialize winds and update SplitMode. }
 procedure InitWinds;
 begin
   ResetWindows;
@@ -70,6 +73,7 @@ begin
   Bottom
 end;
 
+{ Retrieve coor and update color. }
 procedure getcoor;
 begin
   with winds[inuse] do begin
@@ -81,6 +85,7 @@ begin
   end
 end;
 
+{ Update inuse during usewind. }
 procedure usewind (n:byte);
 begin
   getcoor;
@@ -93,43 +98,50 @@ begin
   end
 end;
 
+{ Call usewind from wholescreen. }
 procedure wholescreen;
 begin
   usewind (0)
 end;
 
+{ Call usewind from bottom. }
 procedure bottom;
 begin
   usewind (2)
 end;
 
+{ Update TopActive during top. }
 procedure top;
 begin
   usewind (1);
   TopActive:=True
 end;
 
+{ Select aux window using UseWind. }
 procedure SelectAuxWindow;
 begin
   UseWind(4)
 end;
 
+{ Select main window using UseWind. }
 procedure SelectMainWindow;
 begin
   UseWind(2)
 end;
 
+{ Set outlock and update modemoutlock. }
 procedure setoutlock (b:boolean);
 begin
   modemoutlock:=b;
   if inuse=2 then usewind (2)
 end;
 
+{ Update RestoreMainWindow and OldWindow during BottomLine. }
 procedure BottomLine;
 var
-  Baud: String;
-  SavedAttr, OldWindow, Row: Byte;
-  Megabytes: Real;
+  Baud: String;  { Serial connection speed }
+  SavedAttr, OldWindow, Row: Byte;  { Saved attribute, old window and row for BottomLine }
+  Megabytes: Real;  { Megabytes for BottomLine }
 begin
   if TimeLock then settimeleft(LockedTime)
   else if SubLock then settimeleft(SubLockedTime);

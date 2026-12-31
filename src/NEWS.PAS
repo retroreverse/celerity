@@ -22,6 +22,7 @@ implementation
 
 uses Dos, Vars, DirTTT5, MSGIO, PROTOCOL, CALLOG, SUBS1, ACS, GENSUBS, MAINCORE, LANGTEXT;
 
+{ Display news entry and update AbortOutput. }
 procedure DisplayNewsEntry(Entry: NewsRecord);
 begin
   Write(Txt5(4520,Entry.Author,Entry.Origin,
@@ -32,11 +33,12 @@ begin
   WriteSystemLog(4,4,Entry.FileName)
 end;
 
+{ Read news and update Error. }
 procedure ReadNews(Number: Word; FileName: NewsPath);
 var
-  Entry: NewsRecord;
-  F: File of NewsRecord;
-  Reserved1, Reserved2, Error: Word;
+  Entry: NewsRecord;  { Data read from F }
+  F: File of NewsRecord;  { File opened using FileName }
+  Reserved1, Reserved2, Error: Word;  { Reserved storage }
 begin
   Assign(F,FileName);
   Error:=ResetFile(File(F),SizeOf(NewsRecord),2);
@@ -64,12 +66,13 @@ begin
     DisplayNewsEntry(Entry)
 end;
 
+{ Scan news and update Pause. }
 procedure ScanNews(Since: LongInt; FileName: NewsPath; Pause: Boolean);
 var
-  Entry: NewsRecord;
-  F: File of NewsRecord;
+  Entry: NewsRecord;  { Data read from F }
+  F: File of NewsRecord;  { File opened using FileName }
   I: Integer;
-  Error: Word;
+  Error: Word;  { Error from ResetFile }
 begin
   Pause:=True;
   Assign(F,FileName);
@@ -89,14 +92,15 @@ begin
   close(F)
 end;
 
+{ List news and update AbortOutput. }
 procedure ListNews(FileName: NewsPath);
 var
-  I, Count, First, Last: Integer;
-  F: File of NewsRecord;
-  Entry: NewsRecord;
-  Reserved: Word;
-  Error: Word;
-  PathPart, NamePart, ExtPart: String;
+  I, Count, First, Last: Integer;  { I, count, first and last for ListNews }
+  F: File of NewsRecord;  { File opened using FileName }
+  Entry: NewsRecord;  { Data read from F }
+  Reserved: Word;  { Reserved storage }
+  Error: Word;  { Error from ResetFile }
+  PathPart, NamePart, ExtPart: String;  { Path part, name part and extension part for ListNews }
 begin
   FSplit(FileName,PathPart,NamePart,ExtPart);
   WriteSystemLog(4,2,FileName);
@@ -124,11 +128,12 @@ begin
   end
 end;
 
+{ Delete news and update Number. }
 procedure DeleteNews(FileName: NewsPath);
 var
-  Entry: NewsRecord;
-  F: File of NewsRecord;
-  I, Number: Integer;
+  Entry: NewsRecord;  { Data read from F }
+  F: File of NewsRecord;  { File opened using FileName }
+  I, Number: Integer;  { I and number for DeleteNews }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -177,8 +182,9 @@ begin
   close(F)
 end;
 
+{ Add news entry using WriteSystemLog. }
 procedure AddNewsEntry(var Entry: NewsRecord; FileName: NewsPath);
-var F: File of NewsRecord;
+var F: File of NewsRecord;  { File opened using FileName }
 begin
   Assign(F,FileName);
   Reset(F);
@@ -189,12 +195,13 @@ begin
   WriteSystemLog(4,1,Entry.FileName)
 end;
 
+{ Update Entry.FileName and Entry.Descript during UploadNews. }
 procedure UploadNews(FileName: NewsPath);
 var
-  Entry: NewsRecord;
-  Reserved: array[1..110] of Byte;
-  DirectoryResult: Integer;
-  PathPart, NamePart, ExtPart: String;
+  Entry: NewsRecord;  { Entry for UploadNews }
+  Reserved: array[1..110] of Byte;  { Reserved storage }
+  DirectoryResult: Integer;  { Directory result for UploadNews }
+  PathPart, NamePart, ExtPart: String;  { Path part, name part and extension part for UploadNews }
 begin
   if not LocalCall then begin
     writestr(Txt(1370)+'*');
@@ -233,11 +240,12 @@ begin
   AddNewsEntry(Entry,FileName)
 end;
 
+{ Write news and update Entry.FileName. }
 procedure WriteNews(FileName: NewsPath);
 var
-  Entry: NewsRecord;
-  Reserved: array[1..112] of Byte;
-  EditedFile: String;
+  Entry: NewsRecord;  { Entry for WriteNews }
+  Reserved: array[1..112] of Byte;  { Reserved storage }
+  EditedFile: String;  { Edited file from EditMessageFile }
 begin
   writestr(Txt(4528)+'*');
   Entry.FileName:=LastInput;
@@ -263,12 +271,13 @@ begin
   AddNewsEntry(Entry,FileName)
 end;
 
+{ Change news and update Error. }
 procedure ChangeNews(FileName: NewsPath);
 var
-  Entry: NewsRecord;
-  F: File of NewsRecord;
-  Number: Integer;
-  Reserved1, Reserved2, Error: Word;
+  Entry: NewsRecord;  { Data read from F }
+  F: File of NewsRecord;  { File opened using FileName }
+  Number: Integer;  { Record position for F }
+  Reserved1, Reserved2, Error: Word;  { Reserved storage }
 begin
   Assign(F,FileName);
   Error:=ResetFile(File(F),SizeOf(NewsRecord),2);
