@@ -36,9 +36,9 @@ type
 
   {Setup bytes the WFC screen reads that RECORDS.SetupType does not name.}
   TSetupView = record
-    Pad1: array[0..$1A5] of Byte;
+    Pad1: array[0..421] of Byte;
     WFCMode: Byte;
-    Pad2: array[$1A7..$484] of Byte;
+    Pad2: array[423..1156] of Byte;
     Rates: array[1..22] of Str15;
   end;
 
@@ -50,7 +50,7 @@ type
 var
   SetupView: TSetupView absolute Setup;
   RegView: TRegView absolute RegisteredSysop;
-  KbdFlags: Word absolute $40:$17;
+  KbdFlags: Word absolute 64:23;
 
 function WaitForCall: Boolean;
 var
@@ -451,7 +451,7 @@ var
     Writeln(Usr, '様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様');
     ansicolor(8);
     setnodestatus(1);
-    Write(Output, TxtUsr($19));
+    Write(Output, TxtUsr(25));
     Halt(4);
   end;
 
@@ -466,7 +466,7 @@ var
     SF: file of SystemCallsRec;
   begin
     Assign(SF, Setup.Main_Dir + 'status.dat');
-    Err := ResetFile(File(SF), $8C, $12);
+    Err := ResetFile(File(SF), 140, 18);
     if Err = 2 then begin
       Rewrite(SF);
       Status.CallsToday := 0;
@@ -484,7 +484,7 @@ var
         Inc(I);
         Delay(10);
         close(SF);
-        Err := ResetFile(File(SF), $8C, $12);
+        Err := ResetFile(File(SF), 140, 18);
       until Err = 0;
     Seek(SF, 0);
     Read(SF, Status);
@@ -897,8 +897,8 @@ var
   begin
     case Col of
       $FF: X := 3;
-      $FE: X := 29;
-      $FD: X := 55;
+      254: X := 29;
+      253: X := 55;
     else
       X := Col;
     end;
@@ -1249,16 +1249,16 @@ var
           Idx := MX div 8;
           Idx := Idx - 7;
           case Idx of
-            1: Key := #$3B;
-            2: Key := #$3C;
-            3: Key := #$3D;
-            4: Key := #$3E;
-            5: Key := #$3F;
-            6: Key := #$40;
-            7: Key := #$41;
-            8: Key := #$42;
-            9: Key := #$43;
-            10: Key := #$44;
+            1: Key := #59;
+            2: Key := #60;
+            3: Key := #61;
+            4: Key := #62;
+            5: Key := #63;
+            6: Key := #64;
+            7: Key := #65;
+            8: Key := #66;
+            9: Key := #67;
+            10: Key := #68;
             11: begin
                   ToggleSysopAvail;
                   ShowChatStatus;
@@ -1272,7 +1272,7 @@ var
             13: NextTime := now;
           end;
           if (Idx > 0) and (Idx < 11) then begin
-            Key := Chr(Ord(Key) + $80);
+            Key := Chr(Ord(Key) + 128);
             Done := True;
             MouseKey := True;
           end;
@@ -1282,21 +1282,21 @@ var
 
     procedure HandleKey(Key: Char; Local: Boolean);
     begin
-      KeyCode := Ord(Key) - $80;
+      KeyCode := Ord(Key) - 128;
       case KeyCode of
-        $1E: begin
+        30: begin
                ToggleSysopAvail;
                if not Local then ShowChatStatus;
              end;
-        $23: begin
+        35: begin
                Inc(SetupView.WFCMode);
                if SetupView.WFCMode > 2 then SetupView.WFCMode := 0;
                LoadSetup;
                ShowHelpPanel;
              end;
-        $1F: NextTime := now;
-        $42: SetOffHook(False);
-        $3F: begin
+        31: NextTime := now;
+        66: SetOffHook(False);
+        63: begin
                SetOffHook(False);
                if not Setup.SecureConsole then ShowUtilityLauncher(CurrentUser);
                SetOffHook(True);
@@ -1574,27 +1574,27 @@ begin
     if Setup.SecureConsole and (Ord(Key) - $80 <> $44) then
       Writeln(Output, 'Secure Console!')
     else
-      case Ord(Key) - $80 of
-        $20: begin
+      case Ord(Key) - 128 of
+        32: begin
                SetOffHook(False);
                CursorOn(CurrentConferenceName[13]);
                execcomcom;
                CursorOff(CurrentConferenceName[13]);
                SetOffHook(True);
              end;
-        $3B: NextTime := now;
-        $3C: begin
+        59: NextTime := now;
+        60: begin
                GotoXY(62, 23);
                Write(Usr, 'Exiting         ');
                ShowTitleAndExit;
              end;
-        $3D: begin
+        61: begin
                GotoXY(62, 23);
                Write(Usr, 'Carrier On       ');
                RingFlag := True;
                sendmodemstr('ATA|', True);
              end;
-        $3E: begin
+        62: begin
                if Setup.OffHookSysop then SetOffHook(False);
                ScreenOut := True;
                ModemInLock := True;
@@ -1608,21 +1608,21 @@ begin
                InstantLogon := True;
                Break;
              end;
-        $3F: begin
+        63: begin
                SetOffHook(False);
                ShowUtilityLauncher(CurrentUser);
                SetOffHook(True);
              end;
-        $40: begin
+        64: begin
                ClrScr;
-               Halt($7C);
+               Halt(124);
              end;
-        $41: begin
+        65: begin
                ClrScr;
-               Halt($7D);
+               Halt(125);
              end;
-        $42: SetOffHook(False);
-        $43: begin
+        66: SetOffHook(False);
+        67: begin
                ClrScr;
                ScreenOut := True;
                SetOffHook(False);
@@ -1649,7 +1649,7 @@ begin
                setnodestatus(2);
                ClrScr;
              end;
-        $44: begin
+        68: begin
                if Setup.OffHookSysop then SetOffHook(False);
                LocalLogin := Setup.autologin;
                InstantLogon := False;
@@ -1663,17 +1663,17 @@ begin
                StatusBaud := 0;
                Break;
              end;
-        $68: begin
+        104: begin
                ClrScr;
                CallSession('TEST');
              end;
-        $69: begin
+        105: begin
                ClrScr;
                SetOffHook(False);
                SetOffHook(True);
              end;
         $6A, $6C, $6D, $6E, $6F, $70: ;
-        $71: begin
+        113: begin
                if Setup.OffHookSysop then SetOffHook(False);
                ScreenOut := True;
                ModemInLock := True;

@@ -195,7 +195,7 @@ var
         Write(#27'[K')
       end;
     ansigotoxy(1,13);
-    Write(Txt5($5A2,systemname,'2.04',
+    Write(Txt5(1442,systemname,'2.04',
       timestr(now),OnlineName,RegisteredSysop))
   end;
 
@@ -318,11 +318,11 @@ begin
   clearbreak;
   AbortOutput:=True;
   SavedOutputMarker:=ChatOutputMarker;
-  Write(Txt($5A8));
+  Write(Txt(1448));
   ChatMode:=False;
   if UseSplitChat then SplitChat else SimpleChat;
   clearbreak;
-  Write(Txt($5A9));
+  Write(Txt(1449));
   setnodestatus(SavedNodeActivity);
   settimeleft(SavedMinutes);
   ChatOutputMarker:=SavedOutputMarker;

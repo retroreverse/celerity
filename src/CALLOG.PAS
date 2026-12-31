@@ -164,9 +164,9 @@ end;
 procedure EchoLog(Menu, Subcommand: Integer; Parameter: UpStr);
 type
   PrintLogSetup = packed record
-    Prefix: array[1..$47C] of Byte;
+    Prefix: array[1..1148] of Byte;
     Target: String[30];
-    Tail: array[1..SizeOf(SetupType)-$47C-31] of Byte;
+    Tail: array[1..SizeOf(SetupType)-1148-31] of Byte;
   end;
 var
   Position: Integer;
@@ -237,8 +237,8 @@ begin
     4: IOErrorText:='Too many open files';
     5: IOErrorText:='File access denied';
     6: IOErrorText:='Invalid file handle';
-    $A2: IOErrorText:='Sharing conflict';
-    $F3: IOErrorText:='Out of files';
+    162: IOErrorText:='Sharing conflict';
+    243: IOErrorText:='Out of files';
     else IOErrorText:='Unknown:'+StrInt(Code)
   end
 end;

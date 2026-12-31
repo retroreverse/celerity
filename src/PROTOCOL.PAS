@@ -136,7 +136,7 @@ begin
   DupeScan := False;
   Found := False;
   Lookup := UpString(trim(Lookup));
-  Write(Txt1($0CE5,Lookup));
+  Write(Txt1(3301,Lookup));
   if Flag then
   begin
     DupeScan := DupeCheck(Lookup);
@@ -165,9 +165,9 @@ begin
     if ActiveArea.ScanThisArea or not Flag then
     begin
       if not check_ACS(CurrentUser,StatusBaud,Setup.BbsNode,TimeLeft,ActiveArea.AccessCode) then
-        Write(Txt1($0CE4,Lookup))
+        Write(Txt1(3300,Lookup))
       else
-        Write(Txt2($0CE6,Lookup,ActiveArea.Name));
+        Write(Txt2(3302,Lookup,ActiveArea.Name));
       EntryIndex := 0;
       Assign(DirectoryFile,ActiveArea.DataName+'.dir');
       Status := ResetFile(DirectoryFile,1,2);
@@ -179,20 +179,20 @@ begin
           if SameName(Lookup,Entry.FileName) then
           begin
             if check_ACS(CurrentUser,StatusBaud,Setup.BbsNode,TimeLeft,ActiveArea.AccessCode) then
-              Write(Txt1($0CE8,ActiveArea.Name))
+              Write(Txt1(3304,ActiveArea.Name))
             else
-              Write(Txt1($0CE8,''));
+              Write(Txt1(3304,''));
             Found := True
           end;
           Inc(EntryIndex)
         until Found or (Word(EntryIndex*SizeOf(Entry))>=BytesRead) or (EntryIndex=15)
       until (BytesRead=0) or Found;
       close(DirectoryFile);
-      Write(Txt($0CEA))
+      Write(Txt(3306))
     end
   end;
   Started := now-Started;
-  Write(Txt1($0CEC,StrInt(Started)));
+  Write(Txt1(3308,StrInt(Started)));
   if Found then
   begin
     DupeScan := Found;
@@ -256,7 +256,7 @@ begin
   if BeforeRun then
   begin
     WholeScreen;
-    Write(TxtUsr1($019A,timestr(now)))
+    Write(TxtUsr1(410,timestr(now)))
   end
   else
   begin
@@ -296,27 +296,27 @@ begin
   begin
     if CurrentUser.KToday>DailyDownloadLimit then
     begin
-      Write(Txt1($0CF0,strword(DailyDownloadLimit)));
+      Write(Txt1(3312,strword(DailyDownloadLimit)));
       Denied := True
     end;
     if not ActiveArea.NoRatio then
     begin
       if (UploadDownloadRatio>0) and (CurrentUser.Level<Setup.UDExempt) and
          not CurrentUser.Exempt[2] and (LongInt(UploadDownloadRatio+5)>GetUDR) then
-        Write(Txt($0CF2));
+        Write(Txt(3314));
       if (CurrentUser.Level<Setup.UDExempt) and (UploadDownloadRatio>0) and
          not CurrentUser.Exempt[2] and (LongInt(UploadDownloadRatio)>GetUDR) then
       begin
-        Write(Txt1($0CF4,strlong(GetPCR)));
+        Write(Txt1(3316,strlong(GetPCR)));
         Denied := True
       end;
       if (CurrentUser.Level<Setup.GenExempt) and (GeneralRatio>0) and
          not CurrentUser.Exempt[3] and (LongInt(GeneralRatio+5)>GetRatio) then
-        Write(Txt($0CF6));
+        Write(Txt(3318));
       if (CurrentUser.Level<Setup.GenExempt) and (GeneralRatio>0) and
          not CurrentUser.Exempt[3] and (LongInt(GeneralRatio)>GetRatio) then
       begin
-        Write(Txt2($0CF8,
+        Write(Txt2(3320,
           StrInt((GeneralRatio+(LongInt(GeneralRatio)-GetUDR)-GetPCR)*
             (CurrentUser.SpareLongs[17] div 100)),
           StrInt((GeneralRatio+(LongInt(GeneralRatio)-GetUDR)-GetPCR)*
@@ -327,11 +327,11 @@ begin
   end;
   if not ActiveArea.Download then
   begin
-    Write(Txt($0CFA));
+    Write(Txt(3322));
     Denied := True
   end;
   RatioCheck := Denied;
-  if Denied then Write(Txt($0CFC))
+  if Denied then Write(Txt(3324))
 end;
 
 function CountTempFiles: Integer;
@@ -377,7 +377,7 @@ function ConnectOk: Boolean;
 begin
   ConnectOk := False;
   if True and not Carrier then
-    Write(Txt($0CFE))
+    Write(Txt(3326))
   else
     ConnectOk := True
 end;
@@ -429,23 +429,23 @@ var
 begin
   if BatchCount>50 then BatchCount := 0;
   if BatchCount=0 then Exit;
-  Write(Txt($0D02));
-  Write(Txt($0D04));
+  Write(Txt(3330));
+  Write(Txt(3332));
   for Index := 1 to BatchCount do
     if Setup.UseFPS or ((BatchFiles[Index].Points<>0) and not BatchFiles[Index].Free) then
-      Write(Txt5($0D06,StrInt(Index),BatchFiles[Index].Name,
+      Write(Txt5(3334,StrInt(Index),BatchFiles[Index].Name,
         strlong(BatchFiles[Index].Points),strlong(BatchFiles[Index].Size),
         XferTime(BatchFiles[Index].Size)))
     else
-      Write(Txt5($0D06,StrInt(Index),BatchFiles[Index].Name,'Free',
+      Write(Txt5(3334,StrInt(Index),BatchFiles[Index].Name,'Free',
         strlong(BatchFiles[Index].Size),XferTime(BatchFiles[Index].Size)));
   if Setup.UseFPS or (BatchPoints<>0) then
-    Write(Txt5($0D08,strlong(BatchPoints),
+    Write(Txt5(3336,strlong(BatchPoints),
       strlong(BatchSize),XferTime(BatchSize),'',''))
   else
-    Write(Txt5($0D08,'Free',strlong(BatchSize),
+    Write(Txt5(3336,'Free',strlong(BatchSize),
       XferTime(BatchSize),strlong(BatchSize div 1024),''));
-  Write(Txt($0D0A))
+  Write(Txt(3338))
 end;
 
 function InBatch(var Rec: Records.FileRec): Boolean;
@@ -506,7 +506,7 @@ var
     if (RecordNumber<1) or (numuds<RecordNumber) then Exit;
     if BatchCount>=50 then
     begin
-      Write(Txt($0D0C));
+      Write(Txt(3340));
       Exit
     end;
     WriteLn;
@@ -522,7 +522,7 @@ var
       if KbAllowed((BatchSize+Entry.FileSize) div 1024) then Exit;
       if LongInt(UploadDownloadRatio)>FileCost(Entry) then
       begin
-        Write(Txt1($0CF4,strlong(
+        Write(Txt1(3316,strlong(
           Trunc(CurrentUser.SpareLongs[17]+
             ((BatchSize+Entry.FileSize) div 1024)*(UploadDownloadRatio/100))-
           CurrentUser.SpareLongs[16])));
@@ -538,11 +538,11 @@ var
       Area := CurArea;
       if ActiveArea.FreeArea then Free := True
     end;
-    Write(Txt5($0D0E,Entry.FileName,StrInt(BatchCount),
+    Write(Txt5(3342,Entry.FileName,StrInt(BatchCount),
       strlong(BatchPoints),strlong(BatchSize),XferTime(BatchSize)));
     if ActiveArea.slowdrive then
     begin
-      Write(Txt($0679));
+      Write(Txt(1657));
       if copyfile(BatchFiles[BatchCount].Path+BatchFiles[BatchCount].Name,
          Setup.Buffer_Dir+BatchFiles[BatchCount].Name,False,False) then
         BatchFiles[BatchCount].Path := Setup.Buffer_Dir;
@@ -554,12 +554,12 @@ begin
   if ((Setup.SystemType=1) or (Setup.SystemType=2)) and
      withintime(Setup.TimeRestStart,Setup.TimeRestEnd) then
   begin
-    Write(Txt2($0D10,Setup.TimeRestStart,Setup.TimeRestEnd));
+    Write(Txt2(3344,Setup.TimeRestStart,Setup.TimeRestEnd));
     Exit
   end;
   if BatchCount>=50 then
   begin
-    Write(Txt($0D0C));
+    Write(Txt(3340));
     Exit
   end;
   if RatioCheck then Exit;
@@ -573,8 +573,8 @@ begin
     begin
       Name := '';
       repeat
-        writestr(Txt($0D14)+'*');
-        if LastInput[1]='?' then Write(Txt($0D12));
+        writestr(Txt(3348)+'*');
+        if LastInput[1]='?' then Write(Txt(3346));
         if LastInput[1]='/' then ShowArea(False)
         else if LastInput<>'' then Name := LastInput
         else if LastInput='' then Name := 'Q'
@@ -617,7 +617,7 @@ begin
     end
     else
       for Index := First to Last do AddBatchEntry(Index);
-    Write(Txt($0D15))
+    Write(Txt(3349))
   until hungupon or (LastInput='')
 end;
 
@@ -627,12 +627,12 @@ var
   LogLine, Fields: String[128];
   ReservedField: ProtocolPath;
   BytesText, PortText, ReservedPortField, CpsText, RetriesText: ProtocolPath;
-  ReservedFields: array[1..$A4] of Byte;
+  ReservedFields: array[1..164] of Byte;
   ReservedCode: Byte;
   Code: Char;
   Found: Boolean;
   Percent: LongInt;
-  ReservedProgress: array[1..$14] of Byte;
+  ReservedProgress: array[1..20] of Byte;
   Progress: String[15];
   Error, Position, ReservedPosition: Integer;
   Directory, Stem, Extension: String;
@@ -721,16 +721,16 @@ begin
   if not Found then ProcessResult := False;
   case Code of
     'Z','R','S','H','h':
-      Write(Txt5($D16,Rec.FileName,BytesText,CpsText,'',''));
+      Write(Txt5(3350,Rec.FileName,BytesText,CpsText,'',''));
     'E':
       if Partial then
-        Write(Txt5($D19,Rec.FileName,BytesText,CpsText,Progress,''))
+        Write(Txt5(3353,Rec.FileName,BytesText,CpsText,Progress,''))
       else
-        Write(Txt5($D18,Rec.FileName,BytesText,CpsText,Progress,''));
+        Write(Txt5(3352,Rec.FileName,BytesText,CpsText,Progress,''));
     'L':
-      Write(Txt5($D1A,Rec.FileName,BytesText,CpsText,'',''));
+      Write(Txt5(3354,Rec.FileName,BytesText,CpsText,'',''));
     'Q':
-      Write(Txt5($D1C,Rec.FileName,BytesText,CpsText,Progress,''))
+      Write(Txt5(3356,Rec.FileName,BytesText,CpsText,Progress,''))
   end;
   ProcessResult := Successful;
   if Successful and (longvalu(BytesText)>0) then
@@ -745,9 +745,9 @@ begin
     end;
     if (Rec.Points=0) or not Setup.UseFPS or InBatch(Rec) or
        (not Partial and IsFailed(Rec.Path+Rec.FileName)) then
-      Write(Txt($D1E))
+      Write(Txt(3358))
     else
-      Write(Txt1($D20,StrInt(Rec.Points)));
+      Write(Txt1(3360,StrInt(Rec.Points)));
     if not Partial then
     begin
       if Setup.Commission>0 then
@@ -760,7 +760,7 @@ begin
       ProcessResult := False;
     if Partial and IsFailed(Rec.Path+Rec.FileName) then
     begin
-      Write(Txt($D58));
+      Write(Txt(3416));
       WriteSystemLog(15,6,Rec.FileName+' '+BytesText+' from '+strlong(Rec.FileSize)+
         ' ('+Progress+'%)');
       Exit
@@ -799,7 +799,7 @@ begin
       Write(DirectoryFile,DirEntry)
     end;
     close(DirectoryFile);
-    Write(Txt($D58));
+    Write(Txt(3416));
     WriteSystemLog(15,5,MakePath(Rec.Path,Rec.FileName));
     if RemoveAfter and not IsFailed(Rec.Path+Rec.FileName) then
       AddFailed(Rec.Path+Rec.FileName)
@@ -839,14 +839,14 @@ var
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
-  Write(Txt5($0FE0,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
+  Write(Txt5(4064,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
   SaveScreen(1);
   if Extension='.ZIP' then
   begin
     if swapexecstatus(Setup.PKUnzip_Path,FullName+' -t')<>0 then
     begin
       killfile(Rec.Path+Rec.FileName);
-      Write(Txt1($0FD2,Rec.FileName));
+      Write(Txt1(4050,Rec.FileName));
       WriteSystemLog(24,0,FullName)
     end
   end
@@ -855,7 +855,7 @@ begin
     if swapexecstatus(Setup.Arj_Path,'t '+FullName)<>0 then
     begin
       killfile(Rec.Path+Rec.FileName);
-      Write(Txt1($0FD2,Rec.FileName));
+      Write(Txt1(4050,Rec.FileName));
       WriteSystemLog(24,0,FullName)
     end
   end
@@ -864,7 +864,7 @@ begin
     if swapexecstatus(Setup.Lha_Path,'t '+FullName+' /m1')<>0 then
     begin
       killfile(Rec.Path+Rec.FileName);
-      Write(Txt1($0FD2,Rec.FileName));
+      Write(Txt1(4050,Rec.FileName));
       WriteSystemLog(24,0,FullName)
     end
   end;
@@ -880,7 +880,7 @@ begin
   killfiles(Setup.Archive_Dir);
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
-  Write(Txt5($0FE2,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
+  Write(Txt5(4066,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
   SaveScreen(1);
   if Extension='.ZIP' then
     swapexecute(Setup.PKUnzip_Path,FullName+' '+Setup.Archive_Dir+' -o',0)
@@ -900,7 +900,7 @@ begin
   if swapexecstatus(Setup.Virus_Path,Command)<>0 then
   begin
     killfile(Rec.Path+Rec.FileName);
-    Write(Txt1($0FD4,Rec.FileName));
+    Write(Txt1(4052,Rec.FileName));
     WriteSystemLog(24,1,FullName)
   end;
   killfiles(Setup.Archive_Dir)
@@ -912,7 +912,7 @@ var
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
-  Write(Txt5($0FE6,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
+  Write(Txt5(4070,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
   SaveScreen(1);
   if Extension='.ZIP' then
     swapexecute(Setup.PKZip_Path,' -d @'+Setup.Data_Dir+'delete.ads '+FullName,0)
@@ -931,7 +931,7 @@ var
 begin
   FullName := UpString(Rec.Path+Rec.FileName);
   FSplit(FullName,Directory,Stem,Extension);
-  Write(Txt5($0FE8,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
+  Write(Txt5(4072,Directory,Stem,Copy(Extension,2,Length(Extension)-1),'',''));
   SaveScreen(1);
   if Extension='.ZIP' then
     swapexecute(GetEnv('COMSPEC'),'/c '+Setup.PKZip_Path+' '+FullName+
@@ -976,7 +976,7 @@ var
       end;
       if Mode=0 then
       begin
-        Write(Txt($0D26));
+        Write(Txt(3366));
         if not GetYN(True) then
         begin
           FreeMem(Buffer,8192);
@@ -986,7 +986,7 @@ var
         end
       end
     end;
-    Write(Txt($0D28));
+    Write(Txt(3368));
     Rec.DescOffset := 0;
     Rec.DescSize := 0;
     Description.Size := Bytes-1;
@@ -1173,10 +1173,10 @@ begin
            (Rec.DescSize<>0) then
         begin
           printfile(Setup.Node_Dir+Name);
-          Write(Txt($0D26));
+          Write(Txt(3366));
           if not GetYN(True) then Exit
         end;
-        Write(Txt($0D28));
+        Write(Txt(3368));
         if exist(Setup.DDD_Path) then
         begin
           SwapVectors;
@@ -1230,7 +1230,7 @@ end;
 procedure AddUploads(var Rec: Records.FileRec; Area: Integer; AddDescription: Boolean; Mode: Byte);
 var
   DirectoryWithoutSlash, Extension: ProtocolPath;
-  Reserved: array[1..$312] of Byte;
+  Reserved: array[1..786] of Byte;
   SavedArea: Byte;
   DescriptionPath: ProtocolPath;
   History: SystemHistoryRec;
@@ -1246,7 +1246,7 @@ var
     Error: Integer;
     Bonus: LongInt;
   begin
-    Write(Txt1($6AF,Item.FileName));
+    Write(Txt1(1711,Item.FileName));
     if copyfile(Item.Path+Item.FileName,Setup.Multi_Dir+Item.FileName,False,True) then
       Item.Path := Setup.Multi_Dir;
     FillChar(SpoolItem,SizeOf(SpoolItem),0);
@@ -1257,7 +1257,7 @@ var
     Assign(Spool,Setup.Multi_Dir+'spool.up');
     repeat
       close(Spool);
-      Error := ResetFile(File(Spool),SizeOf(SpoolItem),$12);
+      Error := ResetFile(File(Spool),SizeOf(SpoolItem),18);
       if Error=2 then
       begin
         close(Spool);
@@ -1272,13 +1272,13 @@ var
     begin
       Bonus := Item.FileSize div CurrentUser.lastcps;
       Bonus := (Bonus div 60)*(Setup.ULpercent div 100);
-      Write(Txt1($694,StrInt(Bonus)));
+      Write(Txt1(1684,StrInt(Bonus)));
       settimeleft(TimeLeft+Bonus);
       Error := (Setup.ULpercent div 100)*Item.FileSize div 1024;
       if DailyDownloadLimit+Error<65000 then
       begin
         DailyDownloadLimit := DailyDownloadLimit+Error;
-        Write(Txt2($6B0,StrInt(Error),strlong(DailyDownloadLimit)))
+        Write(Txt2(1712,StrInt(Error),strlong(DailyDownloadLimit)))
       end
     end
   end;
@@ -1287,7 +1287,7 @@ begin
   if Rec.Path[Length(Rec.Path)]<>'\' then Rec.Path := Rec.Path+'\';
   if not CheckBadFiles(Rec.FileName) then
   begin
-    Write(Txt($D23));
+    Write(Txt(3363));
     if Rec.Path<>Setup.Temp_Dir then Exit;
     killfile(Rec.Path+Rec.FileName);
     Exit
@@ -1301,10 +1301,10 @@ begin
   Extension := Copy(Rec.FileName,Length(Rec.FileName)-3,4);
   if not exist(Rec.Path+Rec.FileName) then Exit;
   Extension := UpString(Extension);
-  Write(Txt1($D2A,Rec.FileName));
+  Write(Txt1(3370,Rec.FileName));
   if AddDescription and DupeScan(Rec.FileName,ActiveArea.ScanAllAreas) then
   begin
-    Write(Txt($D2C));
+    Write(Txt(3372));
     if Rec.Path<>Setup.Temp_Dir then Exit;
     killfile(Rec.Path+Rec.FileName);
     Exit
@@ -1319,7 +1319,7 @@ begin
   case Mode of
     0: Proceed := True;
     1: begin
-         Write(Txt1($6B1,Rec.FileName));
+         Write(Txt1(1713,Rec.FileName));
          Proceed := GetYN(True)
        end;
     2: Proceed := True
@@ -1329,21 +1329,21 @@ begin
   if not exist(Rec.Path+Rec.FileName) then Exit;
   if Mode=1 then
   begin
-    Write(Txt($6AB));
+    Write(Txt(1707));
     Proceed := GetYN(True)
   end
   else
     Proceed := True;
   if (Rec.DescSize=0) and Carrier then
   begin
-    Write(Txt1($D2F,Rec.FileName));
+    Write(Txt1(3375,Rec.FileName));
     GetDescription(Rec,False);
     if Rec.DescSize>0 then
       CopyMsgData(Rec.DescSize,Rec.DescOffset,DescriptionPath,ActiveArea.dataname+'.DES')
   end;
   if Proceed then
   begin
-    Write(Txt($D2E));
+    Write(Txt(3374));
     if copyfile(Rec.Path+Rec.FileName,ActiveArea.XmodemDir+Rec.FileName,False,True) then
       Rec.Path := ActiveArea.XmodemDir;
     if Rec.Path[Length(Rec.Path)]<>'\' then Rec.Path := Rec.Path+'\'
@@ -1370,13 +1370,13 @@ begin
   begin
     Bonus := Rec.FileSize div CurrentUser.lastcps;
     Bonus := (Bonus div 60)*(Setup.ULpercent div 100);
-    Write(Txt1($694,StrInt(Bonus)));
+    Write(Txt1(1684,StrInt(Bonus)));
     settimeleft(TimeLeft+Bonus);
     Bonus := (Setup.ULpercent div 100)*Rec.FileSize div 1024;
     if DailyDownloadLimit+Bonus<65000 then
     begin
       DailyDownloadLimit := DailyDownloadLimit+Bonus;
-      Write(Txt2($6B0,StrInt(Bonus),strlong(DailyDownloadLimit)))
+      Write(Txt2(1712,StrInt(Bonus),strlong(DailyDownloadLimit)))
     end
   end;
   if ReadStatus(Status,0) then
@@ -1408,7 +1408,7 @@ var
   Entry: TXferEntry;
 begin
   Count := CountTempFiles;
-  Write(Txt1($0D30,StrInt(Count)));
+  Write(Txt1(3376,StrInt(Count)));
   Pattern := Setup.Temp_Dir+'*.*';
   ReservedCount := 0;
   FindFirst(Pattern,$17,Search);
@@ -1422,7 +1422,7 @@ begin
       if Carrier then
       begin
         clearbreak;
-        Write(Txt1($0D32,Entry.Rec.FileName));
+        Write(Txt1(3378,Entry.Rec.FileName));
         GetDestination(Entry,not Carrier);
         Entry.Rec.SentBy := OnlineName;
         Entry.Rec.When := now;
@@ -1460,7 +1460,7 @@ begin
         GetDestination(Entry,True);
         NotifyUser(#7+Entry.Rec.FileName,OnlineName);
         SetOffHook(False);
-        Write(TxtUsr($01A4))
+        Write(TxtUsr(420))
       end;
       AddUploads(Entry.Rec,Entry.Area,True,0)
     end;
@@ -1478,7 +1478,7 @@ begin
   if not Carrier then
   begin
     SetOffHook(False);
-    Write(TxtUsr($01A4))
+    Write(TxtUsr(420))
   end;
   Exit;
   Pattern := Setup.Temp_Dir+'*.*';
@@ -1498,7 +1498,7 @@ var
 begin
   repeat
     ListProtocols(Mode);
-    writestr(Txt1($0672,CurrentUser.DefProto)+'*');
+    writestr(Txt1(1650,CurrentUser.DefProto)+'*');
     if LastInput='' then
       Choice := UpCase(CurrentUser.DefProto)
     else
@@ -1529,24 +1529,24 @@ begin
   if BatchCount>0 then Exit;
   if not (ActiveArea.upload and check_ACS(CurrentUser,StatusBaud,Setup.BbsNode,TimeLeft,CurrentFileConference.PostAccess)) then
   begin
-    Write(Txt($0D34));
+    Write(Txt(3380));
     Exit
   end;
   if timetillevent<30 then
   begin
-    Write(Txt($0D36));
+    Write(Txt(3382));
     Exit
   end;
   killfile(DszLogPath);
-  Write(Txt1($0D38,ActiveArea.Name));
+  Write(Txt1(3384,ActiveArea.Name));
   OldArea := CurArea;
   repeat
     Inc(Count);
     InputLimit := 12;
-    writestr(Txt1($0D3A,StrInt(Count))+'*');
+    writestr(Txt1(3386,StrInt(Count))+'*');
     if (LastInput<>'') and not CheckBadFiles(LastInput) then
     begin
-      Write(Txt($0D23));
+      Write(Txt(3363));
       Dec(Count)
     end
     else if (LastInput<>'') and CheckBadFiles(LastInput) then
@@ -1556,7 +1556,7 @@ begin
       setarea(BatchFiles[Count].Area);
       if (Length(BatchFiles[Count].Name)>0) and DupeScan(BatchFiles[Count].Name,ActiveArea.ScanAllAreas) then
       begin
-        Write(Txt($0D3C));
+        Write(Txt(3388));
         Dec(Count)
       end
       else if Length(BatchFiles[Count].Name)>0 then
@@ -1585,7 +1585,7 @@ begin
   SelectProtocol(1,Transfer);
   if Transfer.Letter='Q' then Exit;
   if (Count=0) and (BatchCount>0) then ClearBatch;
-  Write(Txt($0CEE));
+  Write(Txt(3310));
   HangUp := GetYN(False);
   Start := timer;
   Status := ReceiveFile(Transfer,TempPath);
@@ -1596,8 +1596,8 @@ begin
   end;
   CarrierLoss;
   Found := CountTempFiles;
-  if Count>Found then Write(Txt($0D40));
-  if Count<Found then Write(Txt($0D42));
+  if Count>Found then Write(Txt(3392));
+  if Count<Found then Write(Txt(3394));
   for Index := 1 to Count do
     if exist(Setup.Temp_Dir+BatchFiles[Index].Name) then
     begin
@@ -1612,7 +1612,7 @@ end;
 
 procedure ClearBatch;
 begin
-  Write(Txt1($0D45,StrInt(BatchCount)));
+  Write(Txt1(3397,StrInt(BatchCount)));
   if GetYN(True) then
     BatchCount := 0
 end;
@@ -1624,7 +1624,7 @@ begin
   if BatchCount>=1 then
   begin
     repeat
-      writestr(Txt1($0D46,StrInt(BatchCount))+'*');
+      writestr(Txt1(3398,StrInt(BatchCount))+'*');
       if LastInput[1]='?' then
       begin
         ListBatch;
@@ -1653,18 +1653,18 @@ begin
   begin
     case Mode of
       0: ;
-      1: Write(Txt($0D6D));
-      2: Write(Txt($0D6E));
-      3: Write(Txt($0D6F));
-      4: Write(Txt($0D70));
-      5: Write(Txt($0D71))
+      1: Write(Txt(3437));
+      2: Write(Txt(3438));
+      3: Write(Txt(3439));
+      4: Write(Txt(3440));
+      5: Write(Txt(3441))
     end;
     Path := Setup.Node_Dir+'PROTOCOL.DAT';
     Assign(F,Path);
     Reset(F);
     if IOResult<>0 then
     begin
-      Write(Txt($0D4A));
+      Write(Txt(3402));
       close(F);
       Exit
     end
@@ -1674,10 +1674,10 @@ begin
       begin
         Read(F,Entry);
         if Entry.Class=Mode then
-          Write(Txt2($0D4C,Entry.Letter,Entry.Desc))
+          Write(Txt2(3404,Entry.Letter,Entry.Desc))
       end;
       close(F);
-      Write(Txt($0D4E))
+      Write(Txt(3406))
     end
   end
 end;
@@ -1693,7 +1693,7 @@ begin
   begin
     killfile(Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.LST');
     killfile(Setup.Node_Dir+'download.lst');
-    Write(Txt($0D50));
+    Write(Txt(3408));
     Exit
   end;
   if TimeAllowed(BatchSize) then Exit;
@@ -1713,7 +1713,7 @@ begin
   PrepDownload := True;
   if TempSysop then
   begin
-    Write(Txt($0D52));
+    Write(Txt(3410));
     CurrentUser.Level := RegularLevel;
     CurrentUser.UDLevel := RegularXferLevel;
     TempSysop := False;
@@ -1729,10 +1729,10 @@ var
   Points: Integer;
 begin
   Points := 0;
-  Write(Txt($0D54));
+  Write(Txt(3412));
   AbortOutput := True;
   clearbreak;
-  Write(Txt($0D56));
+  Write(Txt(3414));
   for Index := 1 to BatchCount do
   begin
     { The original reads the previous iteration's entry before loading this one. }
@@ -1742,11 +1742,11 @@ begin
       TXferEntry(BatchFiles[Index])) then
       BatchFiles[Index].Name := ''
     else
-      Write(Txt($0D5A))
+      Write(Txt(3418))
   end;
   for Index := BatchCount downto 1 do
     if BatchFiles[Index].Name='' then DelFromBatch(Index);
-  Write(Txt($0D5C));
+  Write(Txt(3420));
   killfile(DszLogPath);
   if PrepDownload then;
   WriteURec;
@@ -1778,10 +1778,10 @@ begin
       end
       else
       begin
-        Write(Txt1($0D5F,BatchFiles[IndexOrStatus].Name));
+        Write(Txt1(3423,BatchFiles[IndexOrStatus].Name));
         if GetYN(True) then
         begin
-          writestr(Txt2($0D60,BatchFiles[IndexOrStatus].Name,Destination)+'*');
+          writestr(Txt2(3424,BatchFiles[IndexOrStatus].Name,Destination)+'*');
           if LastInput<>'' then Destination := LastInput;
           if Destination[Length(Destination)]<>'\' then Destination := Destination+'\';
           Completed := copyfile(BatchFiles[IndexOrStatus].Path+BatchFiles[IndexOrStatus].Name,
@@ -1794,7 +1794,7 @@ begin
         end
         else
         begin
-          Write(Txt1($0D5E,BatchFiles[IndexOrStatus].Name));
+          Write(Txt1(3422,BatchFiles[IndexOrStatus].Name));
           if GetYN(False) then
             printfile(MakePath(BatchFiles[IndexOrStatus].Path,BatchFiles[IndexOrStatus].Name))
         end
@@ -1806,9 +1806,9 @@ begin
     ListBatch;
     SelectProtocol(2,Transfer);
     if Transfer.Letter='Q' then Exit;
-    Write(Txt($0CEE));
+    Write(Txt(3310));
     HangUp := GetYN(False);
-    Write(Txt($067A));
+    Write(Txt(1658));
     IndexOrStatus := ReceiveFile(Transfer,Setup.Node_Dir+'download.lst');
     ModemInLock := False;
     Completed := DownloadResults;
@@ -1818,7 +1818,7 @@ begin
       SetOffHook(False)
     end
     else if not Completed then
-      Write(Txt($0682));
+      Write(Txt(1666));
     if CountTempFiles>0 then ScanUploads
   end
 end;
@@ -1833,15 +1833,15 @@ begin
   if not PrepDownload then Exit;
   if LocalCall and not IsAuthor then
   begin
-    Write(Txt($01AE));
+    Write(Txt(430));
     Exit
   end;
   ListBatch;
   SelectProtocol(5,Transfer);
   if Transfer.Letter='Q' then Exit;
-  Write(Txt($0CEE));
+  Write(Txt(3310));
   HangUp := GetYN(False);
-  Write(Txt($0D62));
+  Write(Txt(3426));
   Status := ReceiveFile(Transfer,Setup.Node_Dir+'download.lst');
   ModemInLock := False;
   Completed := DownloadResults;
@@ -1851,10 +1851,10 @@ begin
     SetOffHook(False)
   end
   else if not Completed then
-    Write(Txt($0682));
+    Write(Txt(1666));
   if CountTempFiles>0 then
   begin
-    Write(Txt($0D64));
+    Write(Txt(3428));
     ScanUploads
   end
 end;
@@ -1876,7 +1876,7 @@ var
 begin
   if not validfilename(FileName) then
   begin
-    Write(Txt($0690));
+    Write(Txt(1680));
     UploadFile := False
   end
   else
@@ -1932,7 +1932,7 @@ begin
   begin
     WriteLn;
     InputLimit := 12;
-    writestr(Txt($0D68)+'*');
+    writestr(Txt(3432)+'*');
     Index.FileName := LastInput;
     if Path[Length(Path)]<>'\' then Path := Path+'\';
     if Length(Index.FileName)>0 then
@@ -1940,11 +1940,11 @@ begin
       if not UploadFile('?',Path,Index.FileName) then
       begin
         Index.FileName := '';
-        Write(Txt($0D6A))
+        Write(Txt(3434))
       end
       else
       begin
-        Write(Txt($0D6C));
+        Write(Txt(3436));
         WriteSystemLog(12,7,Index.FileName)
       end
     end
@@ -2022,7 +2022,7 @@ var
         if (ListedFile.Path<>Item.Rec.Path) and
            exist(ListedFile.Path+ListedFile.FileName) then
         begin
-          Write(Txt($0679));
+          Write(Txt(1657));
           if copyfile(ListedFile.Path+ListedFile.FileName,
             Setup.Buffer_Dir+ListedFile.FileName,False,False) then
           begin
@@ -2040,7 +2040,7 @@ begin
   if not exist(Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.LST') then Exit;
   Assign(List,Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.LST');
   Reset(List);
-  Write(Txt5($0DC2,
+  Write(Txt5(3522,
     datestr(filetime(Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.LST')),
     timestr(filetime(Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.LST')),
     strlong(FileSize(List)),'',''));
@@ -2056,12 +2056,12 @@ begin
     Read(List,Entry);
     if AddNetFile(Entry) then
     begin
-      Write(Txt1($0DC6,Entry.Name));
+      Write(Txt1(3526,Entry.Name));
       Inc(BatchCount);
       BatchFiles[BatchCount]:=Entry
     end
     else
-      Write(Txt1($0DC4,Entry.Name))
+      Write(Txt1(3524,Entry.Name))
   end;
   close(List);
   Erase(List)

@@ -65,9 +65,9 @@ var
   procedure InstallCallerFiles;
   var
     SourceName, DestName: String[128];
-    ReservedBeforeEntry: array[1..$82] of Byte;
+    ReservedBeforeEntry: array[1..130] of Byte;
     Entry: Records.FileRec;
-    ReservedBeforeDrive: array[1..$14] of Byte;
+    ReservedBeforeDrive: array[1..20] of Byte;
     Drive: Char;
     Error: Word;
     ReservedSpace: Real;
@@ -94,21 +94,21 @@ var
       DestName := MakePath(ReceivePath, Entry.FileName);
       Drive := UpCase(DestName[1]);
       if DiskFree(Ord(Drive) - 64) < Entry.FileSize then begin
-        Write(Txt1($734, streal(Entry.FileSize - ReservedSpace)));
+        Write(Txt1(1844, streal(Entry.FileSize - ReservedSpace)));
         Exit
       end else if DiskFree(Ord(Drive) - 64) = -1 then begin
-        Write(Txt($730));
+        Write(Txt(1840));
         Exit
       end;
       if UpCase(SourceName[1]) = UpCase(DestName[1]) then begin
-        Write(Txt2($736, SourceName, DestName));
+        Write(Txt2(1846, SourceName, DestName));
         Assign(MovedFile, SourceName);
         Rename(MovedFile, DestName)
       end else begin
-        Write(Txt2($738, SourceName, DestName));
+        Write(Txt2(1848, SourceName, DestName));
         if copyfile(SourceName, DestName, True, True) then killfile(SourceName)
         else begin
-          Write(Txt($73A));
+          Write(Txt(1850));
           Exit
         end
       end;
@@ -371,9 +371,9 @@ var
   procedure InstallHostFiles;
   var
     SourceName, DestName: String[128];
-    ReservedBeforeEntry: array[1..$82] of Byte;
+    ReservedBeforeEntry: array[1..130] of Byte;
     Entry: Records.FileRec;
-    ReservedBeforeDrive: array[1..$14] of Byte;
+    ReservedBeforeDrive: array[1..20] of Byte;
     Drive: Char;
     Error: Word;
     ReservedSpace: Real;
@@ -400,21 +400,21 @@ var
       DestName := MakePath(ReceivePath, Entry.FileName);
       Drive := UpCase(DestName[1]);
       if DiskFree(Ord(Drive) - 64) < Entry.FileSize then begin
-        Write(Txt1($734, streal(Entry.FileSize - ReservedSpace)));
+        Write(Txt1(1844, streal(Entry.FileSize - ReservedSpace)));
         Exit
       end else if DiskFree(Ord(Drive) - 64) = -1 then begin
-        Write(Txt($730));
+        Write(Txt(1840));
         Exit
       end;
       if UpCase(SourceName[1]) = UpCase(DestName[1]) then begin
-        Write(Txt2($736, SourceName, DestName));
+        Write(Txt2(1846, SourceName, DestName));
         Assign(MovedFile, SourceName);
         Rename(MovedFile, DestName)
       end else begin
-        Write(Txt2($738, SourceName, DestName));
+        Write(Txt2(1848, SourceName, DestName));
         if copyfile(SourceName, DestName, True, True) then killfile(SourceName)
         else begin
-          Write(Txt($73A));
+          Write(Txt(1850));
           Exit
         end
       end;
@@ -567,7 +567,7 @@ var
 
   function DialHost(Number: String): Boolean;
   var
-    ReservedBeforeReply: array[1..$51] of Byte;
+    ReservedBeforeReply: array[1..81] of Byte;
     Reply: LongString;
     Reserved, Attempts: Integer;
     Padding: array[1..4] of Byte;

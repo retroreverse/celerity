@@ -33,25 +33,25 @@ var
     cld
   @next:
     lodsb
-    cmp al,$1B
+    cmp al,27
     jne @fg
     xor ah,$80
     jmp @advance
   @fg:
-    cmp al,$10
+    cmp al,16
     jae @control
     and ah,$70
     db $0A,$E0          {OR AH,AL}
     jmp @advance
   @control:
-    cmp al,$18
+    cmp al,24
     je @newline
     jae @space
-    sub al,$10
-    db $02,$C0          {ADD AL,AL}
-    db $02,$C0          {ADD AL,AL}
-    db $02,$C0          {ADD AL,AL}
-    db $02,$C0          {ADD AL,AL}
+    sub al,16
+    db 2,192          {ADD AL,AL}
+    db 2,192          {ADD AL,AL}
+    db 2,192          {ADD AL,AL}
+    db 2,192          {ADD AL,AL}
     and ah,$8F
     db $0A,$E0          {OR AH,AL}
     jmp @advance
@@ -60,7 +60,7 @@ var
     db $8B,$FA          {MOV DI,DX}
     jmp @advance
   @space:
-    cmp al,$19
+    cmp al,25
     jne @repeat
     lodsb
     push cx
@@ -70,7 +70,7 @@ var
     jmp @fill
     nop
   @repeat:
-    cmp al,$1A
+    cmp al,26
     jne @put
     lodsb
     dec cx

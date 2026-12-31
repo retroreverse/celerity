@@ -1729,7 +1729,7 @@ type anystr=string[128];
 var
 
     UserFile: userfiletype;
-    ScreenAddr : ScreenType absolute $B800:$0000;
+    ScreenAddr : ScreenType absolute $B800:0;
 
 
 

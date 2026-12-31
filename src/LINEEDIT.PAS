@@ -25,8 +25,8 @@ var
     Done:=False;
     EditMode:=False;
     CurrentLine:=M.NumLines+1;
-    Write(Txt($0A32));
-    Write(Txt($0A35));
+    Write(Txt(2610));
+    Write(Txt(2613));
     for I:=1 to Byte(M.NumLines) do Writeln(M.Text[I])
   end;
 
@@ -52,14 +52,14 @@ var
 
   function getlinenum(Action: MStr): Boolean;
   begin
-    writestr(Txt1($0A38,Action));
+    writestr(Txt1(2616,Action));
     FirstLine:=valu(LastInput);
     LastLine:=FirstLine;
     if (FirstLine>=1) and (FirstLine<=M.NumLines) then
       getlinenum:=True
     else begin
       getlinenum:=False;
-      Write(Txt($0A3B))
+      Write(Txt(2619))
     end
   end;
 
@@ -95,13 +95,13 @@ var
 
   function userissure: Boolean;
   begin
-    Write(Txt($0A3E));
+    Write(Txt(2622));
     userissure:=GetYN(False)
   end;
 
   procedure topofmsg;
   begin
-    Write(Txt($0A41))
+    Write(Txt(2625))
   end;
 
   procedure abortmes;
@@ -113,7 +113,7 @@ var
   begin
     if M.NumLines<1 then topofmsg
     else begin
-      Write(Txt($0A45));
+      Write(Txt(2629));
       CurrentLine:=CurrentLine-1;
       dellines(CurrentLine,CurrentLine)
     end
@@ -121,7 +121,7 @@ var
 
   procedure continuemes;
   begin
-    Write(Txt($0A48));
+    Write(Txt(2632));
     CurrentLine:=M.NumLines+1;
     EditMode:=False
   end;
@@ -130,7 +130,7 @@ var
   begin
     if not getrange then Exit;
     if (FirstLine=1) and (LastLine=M.NumLines) then begin
-      Write(Txt($0A3E));
+      Write(Txt(2622));
       if not GetYN(False) then Exit
     end;
     dellines(FirstLine,LastLine)
@@ -149,7 +149,7 @@ var
     LineEditorInput:=False;
     InputLimit:=Width;
     PreserveLeadingSpaces:=True;
-    writestr(Txt1($0A4D,M.Text[FirstLine]));
+    writestr(Txt1(2637,M.Text[FirstLine]));
     if Length(LastInput)<>0 then M.Text[FirstLine]:=LastInput;
     continuemes
   end;
@@ -164,14 +164,14 @@ var
     Quoted: MessageBuffer;
   begin
     if (Size<0) or (Offset=0) then begin
-      Writeln(Txt($525));
+      Writeln(Txt(1317));
       Exit
     end;
     if (Mode<1) or (Mode>3) then Mode:=1;
     LoadMsg(Size,Offset,Title,Quoted,Boolean(Mode));
     DisplayWidth:=80;
     if Quoted.NumLines=0 then begin
-      Write(Txt($525));
+      Write(Txt(1317));
       Exit
     end;
     Source:=Quoted;
@@ -183,11 +183,11 @@ var
       Writeln(Copy(Preview,1,Count))
     end;
     Writeln;
-    Write(Txt($527));
-    writestr(Txt($528)+'*');
+    Write(Txt(1319));
+    writestr(Txt(1320)+'*');
     First:=valu(LastInput);
     if (First<1) or (First>Source.NumLines) then Exit;
-    writestr(Txt($529)+'*');
+    writestr(Txt(1321)+'*');
     Last:=valu(LastInput);
     if Last>Source.NumLines then Last:=Source.NumLines;
     if Last=0 then Last:=First;
@@ -245,7 +245,7 @@ var
     if msgisblank then Exit;
     parserange(M.NumLines,First,Last);
     if First=0 then Exit;
-    Write(Txt($0A50));
+    Write(Txt(2640));
     ShowNumbers:=GetYN(False);
     for I:=First to Last do begin
       if ShowNumbers then Writeln(I,':');
@@ -262,7 +262,7 @@ var
       setbreak;
       InputLimit:=Width;
       LineEditorInput:=False;
-      writestr(Txt($0A53)+'*')
+      writestr(Txt(2643)+'*')
     end else Delete(LastInput,1,1);
     while (Length(LastInput)>0) and (LastInput[1]=' ') do Delete(LastInput,1,1);
     if Length(LastInput)=0 then Exit;
@@ -274,7 +274,7 @@ var
   procedure clearmes;
   begin
     if userissure then begin
-      Write(Txt($0A32));
+      Write(Txt(2610));
       M.NumLines:=0;
       CurrentLine:=1
     end
@@ -308,7 +308,7 @@ var
         for I:=1 to Column-1 do Write(' ');
         for I:=1 to SearchLength do Write('^');
         Writeln;
-        Write(Txt($0A57));
+        Write(Txt(2647));
         if not GetYN(True) then Exit
       end;
       replace
@@ -316,14 +316,14 @@ var
 
   begin
     if msgisblank then Exit;
-    writestr(Txt($0A5A)+'*');
+    writestr(Txt(2650)+'*');
     if Length(LastInput)=0 then Exit;
     SearchText:=UpString(LastInput);
     SearchLength:=Length(LastInput);
-    writestr(Txt($0A5D)+'*');
+    writestr(Txt(2653)+'*');
     Replacement:=LastInput;
     if Length(LastInput)>25 then Exit;
-    Write(Txt($0A60));
+    Write(Txt(2656));
     Ask:=GetYN(True);
     MaxColumn:=Length(Line^)-SearchLength+1;
     for LineNumber:=1 to M.NumLines do begin
@@ -336,21 +336,21 @@ var
         MaxColumn:=Length(Line^)-SearchLength+1
       end
     end;
-    Write(Txt($0A63))
+    Write(Txt(2659))
   end;
 
   procedure savemes;
   begin
     Done:=True;
     if M.NumLines<>0 then begin
-      Write(Txt($0A66));
+      Write(Txt(2662));
       linereedit:=True
     end
   end;
 
   procedure edithelp;
   begin
-    Write(Txt($0A33));
+    Write(Txt(2611));
     EditMode:=True
   end;
 
@@ -386,29 +386,29 @@ var
   begin
     editcommand;
     while EditMode and not Done do begin
-      writestr(Txt($0A69)+'*');
+      writestr(Txt(2665)+'*');
       if hungupon then Done:=True else editcommand
     end
   end;
 
   procedure getline;
   begin
-    ChatOutputMarker:=$0A48;
+    ChatOutputMarker:=2632;
     setbreak;
     LastInput:='/E';
     if M.NumLines=MaxMessageSize then begin
-      Write(Txt($0A6D));
+      Write(Txt(2669));
       Exit
     end;
     if hungupon then Exit;
     if M.NumLines>=MaxMessageSize-5 then
-      Write(Txt1($0A70,StrInt(MaxMessageSize-M.NumLines)));
+      Write(Txt1(2672,StrInt(MaxMessageSize-M.NumLines)));
     if M.NumLines+1<CurrentLine then CurrentLine:=M.NumLines+1;
     InputLimit:=Width;
     getstr(1);
     if LastInput=^H then begin
       if CurrentLine>1 then begin
-        Write(Txt($0A73));
+        Write(Txt(2675));
         CurrentLine:=CurrentLine-1;
         ChainedInput:=M.Text[CurrentLine];
         dellines(CurrentLine,CurrentLine)

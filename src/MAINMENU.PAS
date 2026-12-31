@@ -40,7 +40,7 @@ var Source: String;
     Copied: Boolean;
 begin
   if CurrentUser.Level>=Setup.AutoMsgLvl then begin
-    Write(Txt($B5E));
+    Write(Txt(2910));
     if GetYN(True) then begin
       Source:=EditMessageFile(False,True,0,0,'','');
       if Source<>'' then Copied:=copyfile(Source,Setup.Data_Dir+'auto.msg',True,False)
@@ -68,15 +68,15 @@ procedure offtcs;
 var I: Byte;
     Reserved: array[1..164] of Byte;
 begin
-  Write(Txt2($B68,Setup.LongName,Setup.ShortName));
+  Write(Txt2(2920,Setup.LongName,Setup.ShortName));
   InputLimit:=1;
-  writestr(Txt($B6A)+'@');
+  writestr(Txt(2922)+'@');
   if UpCase(LastInput[1])='Y' then begin
-    Write(Txt($B6D));
+    Write(Txt(2925));
     printfile(Setup.Display_Dir+'GoodBye');
     for I:=0 to 255 do Write(#0);
     disconnect(False)
-  end else Write(Txt($B70))
+  end else Write(Txt(2928))
 end;
 
 procedure listusers;
@@ -84,10 +84,10 @@ var I, First, Last, Line, Reserved: Integer;
     U: UserRec;
 begin
   if CurrentUser.Level<Setup.ListUserLvl then Exit;
-  Write(Txt($B7C));
+  Write(Txt(2940));
   parserange(NumUsers,First,Last);
   if First=0 then Exit;
-  Write(Txt($B7E));
+  Write(Txt(2942));
   Line:=WhereY;
   if UserBreak then Exit;
   Reset(UFile);
@@ -95,16 +95,16 @@ begin
     Seek(UFile,I);
     Read(UFile,U);
     if Line mod (CurrentUser.DisplayLen-1)=0 then begin
-      Write(Txt($B7F));
+      Write(Txt(2943));
       Line:=1
     end;
     if (Length(U.Handle)>0) and ((U.Level>0) or issysop(3)) then begin
       Inc(Line);
       if Pos(Copy(U.PhoneNum,1,3),Setup.LocalCodes)>0 then
-        Write(Txt10($B80,StrInt(I),U.Handle,Copy(U.PhoneNum+'   ',1,3),
+        Write(Txt10(2944,StrInt(I),U.Handle,Copy(U.PhoneNum+'   ',1,3),
           datestr(U.LastOn),StrInt(U.Level),U.Note,U.PrivNote,U.InterNetName,U.DataPhone,U.PhoneNum))
       else
-        Write(Txt10($B81,StrInt(I),U.Handle,Copy(U.PhoneNum+'   ',1,3),
+        Write(Txt10(2945,StrInt(I),U.Handle,Copy(U.PhoneNum+'   ',1,3),
           datestr(U.LastOn),StrInt(U.Level),U.Note,U.PrivNote,U.InterNetName,U.DataPhone,U.PhoneNum));
       if UserBreak then begin
         close(UFile);
@@ -113,22 +113,22 @@ begin
     end
   end;
   close(UFile);
-  Write(Txt($B84))
+  Write(Txt(2948))
 end;
 
 procedure delerrlog;
 begin
-  Write(Txt($B86));
+  Write(Txt(2950));
   if not GetYN(True) then Exit;
   killfile(Setup.Node_Dir+'error.log');
   WriteSystemLog(2,2,'');
-  Write(Txt($B88))
+  Write(Txt(2952))
 end;
 
 procedure readerrlog;
 begin
   if exist(Setup.Node_Dir+'Error.log') then printfile(Setup.Node_Dir+'Error.log')
-  else Write(Txt($B8A));
+  else Write(Txt(2954));
   delerrlog
 end;
 
@@ -170,21 +170,21 @@ var Position: Integer;
       Text:=Copy(Text,1,Marker-1)+Entry.Param+Copy(Text,Marker+1,255);
     TimeText:=timestr(Entry.When);
     if First then
-      Write(Txt5($B92,Text,datestr(Entry.When),timestr(Entry.When),'',''))
+      Write(Txt5(2962,Text,datestr(Entry.When),timestr(Entry.When),'',''))
     else if LastTime<>TimeText then begin
       LastTime:=TimeText;
-      Write(Txt5($B91,Text,datestr(Entry.When),TimeText,'',''))
+      Write(Txt5(2961,Text,datestr(Entry.When),TimeText,'',''))
     end else
-      Write(Txt5($B90,Text,datestr(Entry.When),TimeText,'',''))
+      Write(Txt5(2960,Text,datestr(Entry.When),TimeText,'',''))
   end;
 
 begin
   LastTime:='';
-  Write(Txt($B94));
+  Write(Txt(2964));
   WriteSystemLog(2,6,'');
   Position:=Setup.BbsNode;
   if Setup.BbsNode<>0 then begin
-    writestr(Txt1($B95,StrInt(Setup.BbsNode))+'*');
+    writestr(Txt1(2965,StrInt(Setup.BbsNode))+'*');
     if valu(LastInput)<>0 then Position:=valu(LastInput);
     if LastInput='' then Position:=Setup.BbsNode
   end;
@@ -204,11 +204,11 @@ NextGroup:
   FindGroupStart;
   if Position=-1 then begin
     close(F);
-    Write(Txt($B98));
+    Write(Txt(2968));
     if not GetYN(False) then Exit;
     Rewrite(F);
     close(F);
-    Write(Txt($B99));
+    Write(Txt(2969));
     WriteSystemLog(2,7,OnlineName);
     goto Finished
   end;
@@ -225,19 +225,19 @@ NextGroup:
   repeat
     LastInput[1]:='-';
     LastInput[0]:=#0;
-    writestr(Txt($B96)+'*');
+    writestr(Txt(2966)+'*');
     OutputLineCount:=0;
-    if LastInput[1]='?' then Write(Txt($B97));
+    if LastInput[1]='?' then Write(Txt(2967));
     if UpCase(LastInput[1])='R' then Position:=NextPosition;
   until (UpCase(LastInput[1])<>'?') or hungupon;
   if UpCase(LastInput[1])='Q' then Position:=0;
   if not xpressed and not hungupon then goto NextGroup;
   close(F);
-  Write(Txt($B98));
+  Write(Txt(2968));
   if not GetYN(False) then Exit;
   Rewrite(F);
   close(F);
-  Write(Txt($B99));
+  Write(Txt(2969));
   WriteSystemLog(2,7,OnlineName);
 Finished:
 end;
@@ -249,7 +249,7 @@ var First, I: Integer;
     History: SystemHistoryRec;
 begin
   if CurrentUser.Level<Setup.SysHistLvl then Exit;
-  Write(Txt($B9A));
+  Write(Txt(2970));
   Assign(F,Setup.Data_Dir+'HISTORY.DAT');
   I:=0;
   Status:=ResetFile(File(F),SizeOf(History),2);
@@ -259,7 +259,7 @@ begin
     close(F);
     Status:=ResetFile(File(F),SizeOf(History),2)
   until (Status=0) or (I>3000);
-  writestr(Txt1($B9C,StrInt(FileSize(F)))+'*');
+  writestr(Txt1(2972,StrInt(FileSize(F)))+'*');
   if (valu(LastInput)=0) or (UpCase(LastInput[1])='Q') then begin
     close(F);
     Exit
@@ -267,27 +267,27 @@ begin
   First:=FileSize(F)-valu(LastInput)+1;
   if First<0 then First:=0;
   if First>=FileSize(F)-1 then First:=FileSize(F)-1;
-  Write(Txt($B9E));
+  Write(Txt(2974));
   for I:=FileSize(F) downto First do begin
     Seek(F,I-1);
     Read(F,History);
-    Write(Txt10($BA0,StrInt(History.DayNumber),History.Date,StrInt(History.Calls),
+    Write(Txt10(2976,StrInt(History.DayNumber),History.Date,StrInt(History.Calls),
       StrInt(History.Posts),StrInt(History.Email),StrInt(History.Uploads),
       StrInt(History.Downloads),StrInt(History.NewUsers),StrInt(History.Temp1),StrInt(History.Temp2)))
   end;
   close(F);
-  Write(Txt($BA2));
+  Write(Txt(2978));
   Writeln
 end;
 
 procedure showsystemstatus;
 begin
   Reset(UFile);
-  Write(Txt1($5BC,StrInt(FileSize(UFile)-1)));
+  Write(Txt1(1468,StrInt(FileSize(UFile)-1)));
   close(UFile);
-  Write(Txt1($5BD,strlong(GetTotalCalls)));
-  Write(Txt2($5BE,timestr(now),datestr(now)));
-  Write(Txt($5C2))
+  Write(Txt1(1469,strlong(GetTotalCalls)));
+  Write(Txt2(1470,timestr(now),datestr(now)));
+  Write(Txt(1474))
 end;
 
 procedure SetCalls;
@@ -295,7 +295,7 @@ var Status: SystemCallsRec;
 begin
   if not issysop(4) then Exit;
   if not ReadStatus(Status,0) then Exit;
-  writestr(Txt1($BA4,strlong(Status.TotalCalls))+'*');
+  writestr(Txt1(2980,strlong(Status.TotalCalls))+'*');
   if LastInput<>'' then Status.TotalCalls:=longvalu(LastInput);
   WriteStatus(Status,0)
 end;
@@ -305,7 +305,7 @@ var Status: SystemCallsRec;
 begin
   if not ReadStatus(Status,0) then Exit;
   if not issysop(4) then Exit;
-  writestr(Txt1($BA6,strlong(Status.TotalDaysUp))+'*');
+  writestr(Txt1(2982,strlong(Status.TotalDaysUp))+'*');
   if longvalu(LastInput)>0 then begin
     Status.TotalDaysUp:=longvalu(LastInput);
     WriteStatus(Status,0)
@@ -316,11 +316,11 @@ procedure TruncUsers;
 begin
   if not issysop(4) then Exit;
   Reset(UFile);
-  writestr(Txt1($BA8,strlong(FileSize(UFile)))+'*');
+  writestr(Txt1(2984,strlong(FileSize(UFile)))+'*');
   if valu(LastInput)>0 then begin
     Seek(UFile,valu(LastInput)+1);
     Truncate(UFile);
-    Write(Txt1($BAA,strlong(FileSize(UFile))))
+    Write(Txt1(2986,strlong(FileSize(UFile))))
   end;
   close(UFile)
 end;
@@ -331,8 +331,8 @@ var Minutes: Integer;
     DT: DateTime;
 begin
   if not issysop(4) then Exit;
-  Write(Txt2($BAE,timestr(now),datestr(now)));
-  writestr(Txt($BB0)+'*');
+  Write(Txt2(2990,timestr(now),datestr(now)));
+  writestr(Txt(2992)+'*');
   if LastInput<>'' then begin
     Minutes:=TimeLeft;
     UnpackTime(timeval(LastInput),DT);
@@ -340,23 +340,23 @@ begin
     R.CL:=DT.Min;
     R.DH:=0;
     R.DL:=0;
-    R.AH:=$2D;
+    R.AH:=45;
     Intr($21,R);
-    if R.AL=$FF then Write(Txt($BB2));
+    if R.AL=$FF then Write(Txt(2994));
     settimeleft(Minutes)
   end;
-  writestr(Txt($BB4)+'*');
+  writestr(Txt(2996)+'*');
   if LastInput<>'' then begin
     UnpackTime(dateval(LastInput),DT);
     R.DL:=DT.Day;
     R.DH:=DT.Month;
     R.CX:=DT.Year;
-    R.AH:=$2B;
+    R.AH:=43;
     Intr($21,R);
-    if R.AL=$FF then Write(Txt($BB6))
+    if R.AL=$FF then Write(Txt(2998))
   end;
   WriteSystemLog(2,4,'');
-  Write(Txt2($BAE,timestr(now),datestr(now)))
+  Write(Txt2(2990,timestr(now),datestr(now)))
 end;
 
 procedure DriveLine(Drive: Byte; Total, Used, Free: Real);
@@ -374,7 +374,7 @@ begin
   else if Free<2147483647.0 then FreeText:=strlong(Trunc(Free/1024.0))+'M';
   DriveText:=Chr(Drive+Ord('A'));
   if Drive=$FF then DriveText:='All';
-  Write(Txt5($AC1,DriveText,TotalText,UsedText,FreeText,''))
+  Write(Txt5(2753,DriveText,TotalText,UsedText,FreeText,''))
 end;
 
 procedure diskcalcs;
@@ -412,7 +412,7 @@ begin
     close(F)
   end;
   if (CurrentUser.Level<Setup.SyStatLvl) and not IsAuthor then Exit;
-  Write(Txt($AC7));
+  Write(Txt(2759));
   for I:=2 to 24 do
     if Drives[I].Total>0.0 then begin
       DriveLine(I,Drives[I].Total,Drives[I].Used,Drives[I].Total-Drives[I].Used);
@@ -433,7 +433,7 @@ begin
       end
     end;
   DriveLine($FF,GrandTotal,GrandUsed,GrandFree);
-  Write(Txt($ACA))
+  Write(Txt(2762))
 end;
 
 procedure SystemInfo;
@@ -448,19 +448,19 @@ begin
   if Status.TotalDaysUp>0 then CallsPerDay:=Status.TotalCalls div Status.TotalDaysUp
   else CallsPerDay:=Status.TotalCalls;
   Writeln;
-  Write(Txt($AD2));
-  Write(Txt5($AD5,systemname,'2.04R',LongDate('05/17/96'),'',''));
-  Write(Txt5($AD8,'0.60','CelToScn','0.0',Setup.NetNode,StrInt(Setup.HubNum)));
-  Write(Txt2($ADB,timestr(now),datestr(now)));
-  Write(Txt2($ADF,RegisteredSysop,RegistrationNumber));
+  Write(Txt(2770));
+  Write(Txt5(2773,systemname,'2.04R',LongDate('05/17/96'),'',''));
+  Write(Txt5(2776,'0.60','CelToScn','0.0',Setup.NetNode,StrInt(Setup.HubNum)));
+  Write(Txt2(2779,timestr(now),datestr(now)));
+  Write(Txt2(2783,RegisteredSysop,RegistrationNumber));
   if Setup.BbsNode>0 then
-    Write(Txt2($AE2,StrInt(Setup.BbsNode),Setup.NodeName));
-  Write(Txt2($AE5,StrInt(History.Calls),strlong(Status.TotalCalls)));
-  Write(Txt2($AE8,StrInt(Status.TotalDaysUp),streal(CallsPerDay)));
+    Write(Txt2(2786,StrInt(Setup.BbsNode),Setup.NodeName));
+  Write(Txt2(2789,StrInt(History.Calls),strlong(Status.TotalCalls)));
+  Write(Txt2(2792,StrInt(Status.TotalDaysUp),streal(CallsPerDay)));
   if Setup.BaseAddr[1]<>'$' then Setup.BaseAddr:='$'+Setup.BaseAddr;
   Val(Setup.BaseAddr,BaseAddress,Error);
-  Write(Txt1($AEB,'Async Professional'));
-  Write(Txt5($AEE,UartTypeString[ClassifyUart(BaseAddress,True)],
+  Write(Txt1(2795,'Async Professional'));
+  Write(Txt5(2798,UartTypeString[ClassifyUart(BaseAddress,True)],
     strlong(Setup.InBuffer),strlong(Setup.OutBuffer),
     strlong(SentBytes),strlong(ReceivedBytes)))
 end;

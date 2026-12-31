@@ -165,7 +165,7 @@ Procedure DelayKey(Time : integer);
 Implementation
 
 var
-   Key_Status_Bits : word absolute $0040:$0017;
+   Key_Status_Bits : word absolute 64:23;
 
 {$IFNDEF VER50}
    Procedure Call_Idle_Hook;

@@ -82,12 +82,12 @@ begin
     0,1,2,3,7: TextMode(Mode);
     10: if Setup.AdjustDisplay and Setup.UseEGA then begin
           if CurrentUser.DisplayLen>25 then
-            if Setup.Monochrome then TextMode($102) else TextMode($103)
+            if Setup.Monochrome then TextMode(258) else TextMode(259)
           else
             if Setup.Monochrome then TextMode(2) else TextMode(3)
         end else
           if Setup.UseEGA and Setup.Monochrome then TextMode($102)
-          else if Setup.UseEGA then TextMode($103)
+          else if Setup.UseEGA then TextMode(259)
           else if Setup.Monochrome then TextMode(7)
           else TextMode(3);
     11: if Setup.Monochrome then TextMode(7) else TextMode(3);

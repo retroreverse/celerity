@@ -939,11 +939,11 @@ var
   Choice: Byte;
 begin
   Quit := False;
-  Write(Txt($118A));
+  Write(Txt(4490));
   InputLimit := 3;
-  writestr(Txt($118B) + '*');
+  writestr(Txt(4491) + '*');
   MinLevel := valu(LastInput);
-  writestr(Txt($118C) + '*');
+  writestr(Txt(4492) + '*');
   MaxLevel := valu(LastInput);
   if MinLevel > MaxLevel then Exit;
   Number := 0;
@@ -962,7 +962,7 @@ begin
       end;
       case Choice of
         1: begin
-          Write(Txt1($118D, User.Handle));
+          Write(Txt1(4493, User.Handle));
           if GetYN(False) then begin
             DelMail(User.Handle);
             FillChar(User, SizeOf(User), 0);
@@ -1044,7 +1044,7 @@ begin
       3: if CanEdit then TransferUser;
       4: begin
         if TempSysop then begin
-          Write(Txt($D52));
+          Write(Txt(3410));
           CurrentUser.Level := RegularLevel;
           CurrentUser.UDLevel := RegularXferLevel;
           TempSysop := False
@@ -1071,7 +1071,7 @@ begin
     Write('Load original user?  ');
     if GetYN(True) then begin
       if TempSysop then begin
-        Write(Txt($D52));
+        Write(Txt(3410));
         CurrentUser.Level := RegularLevel;
         CurrentUser.UDLevel := RegularXferLevel;
         TempSysop := False
@@ -1089,13 +1089,13 @@ var
   Choice: Integer;
 begin
   repeat
-    Choice := menu('Global Newscan', $14E6, 'CODUGQ#0');
+    Choice := menu('Global Newscan', 5350, 'CODUGQ#0');
     if Choice > 99 then begin
       NextMenu := Choice;
       goto CheckDone
     end;
     if Choice in [3..5] then begin
-      writestr(Txt1($3EC, StrInt(CurrentUser.Dummy2)) + '*');
+      writestr(Txt1(1004, StrInt(CurrentUser.Dummy2)) + '*');
       if (valu(LastInput) > 0) and (valu(LastInput) < 11) then
         CurrentUser.Dummy2 := valu(LastInput)
       else if LastInput = '0' then CurrentUser.Dummy2 := 0
@@ -1111,12 +1111,12 @@ begin
       4: ConfigQwkScan;
       5: begin
         SysopScan := True;
-        Write(Txt($3EE));
+        Write(Txt(1006));
         if (ScanAllConfs(Setup.Conf_Dir + 'main.cnf') <> -1)
           and (ScanAllConfs(Setup.Conf_Dir + 'gfile.cnf') <> -1)
           and (ScanAllConfs(Setup.Conf_Dir + 'private.cnf') <> -1)
           and (ScanAllConfs(Setup.Conf_Dir + 'xfer.cnf') <> -1) then;
-        Write(Txt($3F7));
+        Write(Txt(1015));
         SysopScan := False
       end;
       6: ;
@@ -1131,7 +1131,7 @@ var
   Choice: Integer;
 begin
   repeat
-    Choice := menu('Miscellaneous Functions', $1496, 'ABFGILNDOQMSUJ$%&.+V');
+    Choice := menu('Miscellaneous Functions', 5270, 'ABFGILNDOQMSUJ$%&.+V');
     if Choice > 99 then begin
       NextMenu := Choice;
       goto CheckDone
@@ -1174,7 +1174,7 @@ begin
     ansiclreol;
     RandomOneLiner;
     setnodestatus(4);
-    Choice := menu('Main Level', $14A0, 'MBXTGZECYOK/Q%!DPJ=-^');
+    Choice := menu('Main Level', 5280, 'MBXTGZECYOK/Q%!DPJ=-^');
     case Choice of
       1: MiscMenu;
       2: EnterConf(Setup.Conf_Dir + 'main.cnf');
@@ -1214,7 +1214,7 @@ begin
     ansigotoxy(1, CurrentUser.DisplayLen);
     ansiclreol;
     RandomOneLiner;
-    Choice := menu('Main Menu', $14AA, 'ABCDEFG=IJKLMNOPQRSTUWVXYZ$-%!&./');
+    Choice := menu('Main Menu', 5290, 'ABCDEFG=IJKLMNOPQRSTUWVXYZ$-%!&./');
     if Choice > 99 then begin
       NextMenu := Choice;
       goto CheckDone
@@ -1279,7 +1279,7 @@ begin
   else begin
     if CurrentUser.HelpLevel >= 2 then Kind := ListConference(CurrentConferenceFile, True);
     repeat
-      writestr(Txt1($95C, First.Name) + '*');
+      writestr(Txt1(2396, First.Name) + '*');
       if LastInput = '?' then Kind := ListConference(CurrentConferenceFile, True)
     until (LastInput <> '?') or hungupon
   end;
@@ -1309,7 +1309,7 @@ begin
   Kind := JoinConference(LastInput);
   if Kind = -1 then ResultCode := -1
   else begin
-    Write(Txt1($1232, CurrentConfEntry.Name));
+    Write(Txt1(4658, CurrentConfEntry.Name));
     WriteSystemLog(17, 20, CurrentConfEntry.Name);
     SubLock := False;
     case Kind of
@@ -1348,7 +1348,7 @@ begin
           if CurrentBase.TimeStopped then begin
             if not SubLock then SubLockedTime := TimeLeft;
             SubLock := True;
-            Write(Txt($1293))
+            Write(Txt(4755))
           end;
           if ScanCurrentMsg < 0 then
             if ScanCurrentMsg = -1 then ScanCurrentMsg := NewScanRec(Scan, QscanRecNo, CurrentBase.QscanPath)
@@ -1360,7 +1360,7 @@ begin
           if CurrentBase.TimeStopped then begin
             if not SubLock then SubLockedTime := TimeLeft;
             SubLock := True;
-            Write(Txt($1293))
+            Write(Txt(4755))
           end;
           MsgMenu(CurrentAreaPath)
         end
@@ -1392,21 +1392,21 @@ begin
   UserBreak := False;
   Found := False;
   AbortOutput := False;
-  writestr(Txt($1292) + '*');
+  writestr(Txt(4754) + '*');
   SearchType := UpCase(LastInput[1]);
   if SearchType in ['A', 'C', 'P', 'T', 'Y'] then begin
     if SearchType = 'C' then begin
-      writestr(Txt($1294) + '*');
+      writestr(Txt(4756) + '*');
       Term := LastInput;
       WriteSystemLog(17, 30, Base.Name + ' for ' + LastInput)
     end;
     if SearchType = 'A' then begin
-      writestr(Txt($1291) + '*');
+      writestr(Txt(4753) + '*');
       Term := LastInput;
       WriteSystemLog(17, 30, Base.Name + ' author: ' + LastInput)
     end;
     if SearchType = 'T' then begin
-      writestr(Txt($128F) + '*');
+      writestr(Txt(4751) + '*');
       Term := LastInput;
       WriteSystemLog(17, 30, Base.Name + ' title: ' + LastInput)
     end;
@@ -1430,7 +1430,7 @@ begin
         Inc(Entry.TimesRead);
         WriteIndex(Index, Entry, Base.IndexPath);
         repeat
-          Choice := menu('Message Search', $14D2, 'QAPLR_KD/FE');
+          Choice := menu('Message Search', 5330, 'QAPLR_KD/FE');
           if Choice > 99 then begin
             NextMenu := Choice;
             Exit
@@ -1449,7 +1449,7 @@ begin
               8: ExportMsg(Index, Base);
               9: MultiChat;
               10: begin
-                Write(Txt2($126B, StrInt(Index), StrInt(Index + 20)));
+                Write(Txt2(4715, StrInt(Index), StrInt(Index + 20)));
                 ListMsgs(Index, Index + 20, Base)
               end;
               11: EditMsg(Index, Base)
@@ -1491,7 +1491,7 @@ begin
   ScanPrevMsg := 0;
   repeat
     setnodestatus(5);
-    Choice := menu('Message Forum', $1482, 'QAPLMR_-KDN/FSE#');
+    Choice := menu('Message Forum', 5250, 'QAPLMR_-KDN/FSE#');
     if Choice > 99 then begin
       NextMenu := Choice;
       setnodestatus(SavedNodeActivity);
@@ -1508,7 +1508,7 @@ begin
         7: if NextMsg(ScanCurrentMsg) then begin
           ScanPrevMsg := ScanCurrentMsg;
           Inc(ScanCurrentMsg)
-        end else Write(Txt2($1261, strlong(LastMsgId(CurrentBase)),
+        end else Write(Txt2(4705, strlong(LastMsgId(CurrentBase)),
           strlong(FirstMsgId(CurrentBase))));
         8: begin
           Dec(ScanCurrentMsg, 2);
@@ -1522,7 +1522,7 @@ begin
         11: Ref := ScanMsgBase(CurrentAreaPath);
         12: MultiChat;
         13: begin
-          Write(Txt2($126B, StrInt(ScanCurrentMsg), StrInt(ScanCurrentMsg + 20)));
+          Write(Txt2(4715, StrInt(ScanCurrentMsg), StrInt(ScanCurrentMsg + 20)));
           ListMsgs(ScanCurrentMsg, ScanCurrentMsg + 20, CurrentBase)
         end;
         14: SearchMsgs(CurrentBase);
@@ -1556,11 +1556,11 @@ begin
   case Status of
     0: ;
     -1: begin
-      Write(Txt($971));
+      Write(Txt(2417));
       Exit
     end;
     -2: begin
-      Write(Txt($971));
+      Write(Txt(2417));
       if issysop(20) then begin
         if not AddConfItem(CurrentConferenceFile) then Exit
         else if FirstConfItem <> 0 then Exit
@@ -1576,7 +1576,7 @@ begin
         repeat
           setnodestatus(5);
           if Status = -3 then Status := ConfSelect('');
-          Choice := menu('Conference Menu', $148C, 'QCAMDS');
+          Choice := menu('Conference Menu', 5260, 'QCAMDS');
           if Choice > 99 then begin
             NextMenu := Choice;
             setnodestatus(SavedNodeActivity);
@@ -1604,7 +1604,7 @@ begin
     end
   until (Status = -5) or hungupon;
   setnodestatus(SavedNodeActivity);
-  Write(Txt($94B))
+  Write(Txt(2379))
 end;
 
 procedure GlobalMenu;
@@ -1612,7 +1612,7 @@ var
   Choice: Integer;
 begin
   repeat
-    Choice := menu('Global Management', $1450, 'SPCVODZTQBAYIFX');
+    Choice := menu('Global Management', 5200, 'SPCVODZTQBAYIFX');
     if Choice > 99 then begin
       NextMenu := Choice;
       Exit
@@ -1643,8 +1643,8 @@ begin
   WriteSystemLog(15, 3, ActiveArea.Name);
   repeat
     setnodestatus(18);
-    Write(Txt5($83D, drivespace(ActiveArea.XmodemDir), ActiveArea.Name, StrInt(CurArea), '', ''));
-    Choice := menu('File Sponsor', $145A, 'AEDFLKRNSMUOPCW*XBIVZJQG-=+TY');
+    Write(Txt5(2109, drivespace(ActiveArea.XmodemDir), ActiveArea.Name, StrInt(CurArea), '', ''));
+    Choice := menu('File Sponsor', 5210, 'AEDFLKRNSMUOPCW*XBIVZJQG-=+TY');
     if Choice > 99 then begin
       NextMenu := Choice;
       Exit
@@ -1715,11 +1715,11 @@ begin
   repeat
     if CurrentUser.UseFloatPrompt then begin
       ansigotoxy(1, CurrentUser.DisplayLen);
-      Write(Txt2($84D, ActiveArea.Name, StrInt(CurArea)));
+      Write(Txt2(2125, ActiveArea.Name, StrInt(CurArea)));
       ansiclreol
-    end else Write(Txt2($84D, ActiveArea.Name, StrInt(CurArea)));
+    end else Write(Txt2(2125, ActiveArea.Name, StrInt(CurArea)));
     SavedArea := CurArea;
-    Choice := menu('Transfers', $1464, 'UDLFYA*SQ%NVHZWETRCB+XIOJMP/G');
+    Choice := menu('Transfers', 5220, 'UDLFYA*SQ%NVHZWETRCB+XIOJMP/G');
     if Choice > 99 then begin
       NextMenu := Choice;
       setnodestatus(SavedNodeActivity);
@@ -1788,7 +1788,7 @@ begin
   if Error = 2 then begin
     close(FileAreaData);
     Rewrite(AreaEntries(FileAreaData));
-    Write(Txt($845));
+    Write(Txt(2117));
     ActiveArea.XmodemDir := Setup.Data_Dir + '\';
     if issysop(20) and not SysopScan and not makearea then begin
       CloseXfer;
@@ -1799,7 +1799,7 @@ begin
   Read(AreaEntries(FileAreaData), ActiveArea);
   close(FileAreaData);
   if not check_ACS(CurrentUser, StatusBaud, Setup.BBSNode, TimeLeft, ActiveArea.AccessCode) then begin
-    Write(Txt($847));
+    Write(Txt(2119));
     writeprompt;
     CloseXfer;
     Exit
@@ -1807,7 +1807,7 @@ begin
   CurAreaName := ActiveArea.Name;
   if (Setup.SystemType <> 1) and (Vars.PostCallRatio > GetPCR)
     and (CurrentUser.Level < Setup.PCRExempt) and not CurrentUser.Exempt[1] then begin
-    Write(Txt2($84A, StrInt(GetPCR), StrInt(Vars.PostCallRatio)));
+    Write(Txt2(2122, StrInt(GetPCR), StrInt(Vars.PostCallRatio)));
     writeprompt;
     CloseXfer;
     Exit
@@ -1862,10 +1862,10 @@ var
 begin
   setnodestatus(21);
   OfferUnread := True;
-  Write(Txt($609));
+  Write(Txt(1545));
   LoadMailList(True);
   if (UnreadCount > 0) and OfferUnread then begin
-    Write(Txt($60A));
+    Write(Txt(1546));
     if GetYN(True) then begin
       OfferUnread := False;
       MailRead(True)
@@ -1874,7 +1874,7 @@ begin
   repeat
     MessageOffset := 0;
     MessageSize := 0;
-    Choice := menu('Electronic Mail', $139C, 'VSFRLQZ');
+    Choice := menu('Electronic Mail', 5020, 'VSFRLQZ');
     case Choice of
       1: readmail(0);
       2: sendmail('', '', '', True);
@@ -1885,7 +1885,7 @@ begin
         LoadMailList(True)
       end;
       7: begin
-        Write(Txt($60B));
+        Write(Txt(1547));
         if GetYN(False) then DelMail(OnlineName)
       end
     end
@@ -1904,7 +1904,7 @@ var
 begin
   Done := False;
   if IncomingCount < 1 then begin
-    Write(Txt($602));
+    Write(Txt(1538));
     Exit
   end;
   if UnreadOnly then Index := FirstUnread else Index := 1;
@@ -1913,7 +1913,7 @@ begin
   GetMailEntry(Index, Entry, False);
   readit(Index, Entry, False);
   repeat
-    Choice := menu('Scan Mail', $1392, 'RFSANQL#_D');
+    Choice := menu('Scan Mail', 5010, 'RFSANQL#_D');
     case Choice of
       1: copymail(Entry.Author, Entry.AuthorAddr, Entry.Title,
         Setup.Mail_Dir + 'mail.dat', Entry.Size, Entry.Offset, True);
@@ -1927,7 +1927,7 @@ begin
       end;
       4: readit(Index, Entry, False);
       5,9: begin
-        Write(Txt($604));
+        Write(Txt(1540));
         if not GetYN(False) then begin
           deletemail(Index, Entry, False);
           Dec(Index)
@@ -1947,7 +1947,7 @@ begin
           Index := Abs(Choice);
           GetMailEntry(Index, Entry, False);
           readit(Index, Entry, False)
-        end else Write(Txt($619))
+        end else Write(Txt(1561))
       end
     end;
     if Index > IncomingCount then Done := True
@@ -1960,10 +1960,10 @@ var
   FileToRename: File;
 begin
   WriteSystemLog(16, 4, Entry.FileName);
-  Write(Txt($880));
+  Write(Txt(2176));
   FileDetails(Entry, True);
   repeat
-    Choice := menu('Extended Edit', $1414, 'QUFNRLVTDM');
+    Choice := menu('Extended Edit', 5140, 'QUFNRLVTDM');
     if Choice > 99 then begin
       NextMenu := Choice;
       Exit
@@ -1971,64 +1971,64 @@ begin
     case Choice of
       1: ;
       2: begin
-        writestr(Txt1($883, Entry.SentBy) + '*');
+        writestr(Txt1(2179, Entry.SentBy) + '*');
         if LastInput[0] <> #0 then Entry.SentBy := LastInput
       end;
       3: begin
-        Write(Txt($886));
+        Write(Txt(2182));
         Entry.FreeFile := GetYN(Entry.FreeFile)
       end;
       4: begin
-        Write(Txt($889));
+        Write(Txt(2185));
         Entry.NewFile := GetYN(Entry.NewFile)
       end;
       5: begin
-        writestr(Txt($73C) + '*');
+        writestr(Txt(1852) + '*');
         if match(LastInput, Entry.FileName) then Entry.FileName := LastInput
         else if LastInput[0] > #0 then
           if validfilename(LastInput) then begin
-            if exist(MakePath(Entry.Path, LastInput)) then Write(Txt($73E))
+            if exist(MakePath(Entry.Path, LastInput)) then Write(Txt(1854))
             else begin
               Assign(FileToRename, MakePath(Entry.Path, Entry.FileName));
               Rename(FileToRename, MakePath(Entry.Path, LastInput));
               if IOResult = 0 then begin
                 Entry.FileName := LastInput;
-                Write(Txt($740))
-              end else Write(Txt($742))
+                Write(Txt(1856))
+              end else Write(Txt(1858))
             end
-          end else Write(Txt($744))
+          end else Write(Txt(1860))
       end;
       6: begin
-        writestr(Txt1($88D, Entry.Path) + '*');
+        writestr(Txt1(2189, Entry.Path) + '*');
         if LastInput[0] <> #0 then Entry.Path := LastInput;
         if Entry.Path[Length(Entry.Path)] <> '\' then Entry.Path := Entry.Path + '\'
       end;
       7: begin
-        writestr(Txt1($890, StrInt(Entry.Points)) + '*');
+        writestr(Txt1(2192, StrInt(Entry.Points)) + '*');
         if LastInput[0] <> #0 then Entry.Points := longvalu(LastInput)
       end;
       8: begin
-        writestr(Txt1($893, StrInt(Entry.Downloaded)) + '*');
+        writestr(Txt1(2195, StrInt(Entry.Downloaded)) + '*');
         if LastInput[0] <> #0 then Entry.Downloaded := valu(LastInput)
       end;
       9: begin
-        Write(Txt($896));
+        Write(Txt(2198));
         if GetYN(True) then Entry.WhenRated := now
       end;
       10: begin
-        writestr(Txt($894) + '*');
+        writestr(Txt(2196) + '*');
         if LastInput[0] <> #0 then begin
           if LastInput[Length(LastInput)] <> '\' then LastInput := LastInput + '\';
           if copyfile(Entry.Path + Entry.FileName, LastInput + Entry.FileName, True, True) then
             Entry.Path := LastInput
-          else Write(Txt($895))
+          else Write(Txt(2197))
         end
       end
     else
       FileDetails(Entry, True)
     end
   until (Choice = 1) or hungupon;
-  Write(Txt($897))
+  Write(Txt(2199))
 end;
 
 procedure EditMyFile;
@@ -2043,7 +2043,7 @@ var
   {$I MCDELETE.INC}
 
 begin
-  Number := getfilenum($662);
+  Number := getfilenum(1634);
   if Number = 0 then Exit;
   Reset(FileEntries(UploadData));
   Seek(FileEntries(UploadData), Number - 1);
@@ -2052,14 +2052,14 @@ begin
   FullPath := MakePath(Entry.Path, Entry.FileName);
   Sponsor := IsValidator;
   if (Entry.SentBy <> CurrentUser.Handle) and not Sponsor then begin
-    Write(Txt($748));
+    Write(Txt(1864));
     Exit
   end;
   WriteSystemLog(15, 13, Entry.FileName);
   repeat
-    Write(Txt($87F));
+    Write(Txt(2175));
     FileDetails(Entry, Sponsor);
-    Choice := menu('User File Editor', $141E, 'QKDVFEPSX');
+    Choice := menu('User File Editor', 5150, 'QKDVFEPSX');
     if Choice > 99 then begin
       NextMenu := Choice;
       Exit
@@ -2105,7 +2105,7 @@ var
   begin
     repeat
       Done := False;
-      Choice := menu('File Listing', $1446, 'QNAD+IZE!TXKB_#');
+      Choice := menu('File Listing', 5190, 'QNAD+IZE!TXKB_#');
       if Choice < 0 then begin
         First := -Choice - 1;
         if First < 0 then First := 0;
@@ -2146,8 +2146,8 @@ begin
   Quit := False;
   Continuous := False;
   Count := numuds;
-  if Count = 1 then Write(Txt1($77C, '1'))
-  else Write(Txt1($77E, StrInt(Count)));
+  if Count = 1 then Write(Txt1(1916, '1'))
+  else Write(Txt1(1918, StrInt(Count)));
   parserange(Count, First, Last);
   if First = 0 then Exit;
   Position := 0;
@@ -2184,7 +2184,7 @@ var
     repeat
       Done := False;
       LastInput := '_';
-      Choice := menu('File Newscan', $143C, 'QSAD+IZE!TX_NK');
+      Choice := menu('File Newscan', 5180, 'QSAD+IZE!TX_NK');
       if Choice > 99 then begin
         NextMenu := Choice;
         Exit
@@ -2296,14 +2296,14 @@ begin
     if check_ACS(CurrentUser, StatusBaud, Setup.BBSNode, TimeLeft, Area.AccessCode) then begin
       if NewscanAborted then Exit;
       setarea(Index);
-      Write(Txt2($850, StrInt(Index), ActiveArea.Name));
+      Write(Txt2(2128, StrInt(Index), ActiveArea.Name));
       if NewscanAborted then Exit;
       if MasterSearchFlag then Exit;
       BrowseFiles;
       if MasterSearchFlag then Exit
     end
   end;
-  Write(Txt($77A))
+  Write(Txt(1914))
 end;
 
 procedure ValidateFiles;
@@ -2329,16 +2329,16 @@ var
     Award := Award * Setup.UploadFactor;
     if Award > -2 then begin
       UserNumber := FindUserNumber(Entry.SentBy);
-      if UserNumber = 0 then Write(Txt1($754, Entry.SentBy))
+      if UserNumber = 0 then Write(Txt1(1876, Entry.SentBy))
       else begin
         Credit := Award;
         NotifyUser(#8 + Entry.FileName, Entry.SentBy);
         NotifyUser(#1 + strlong(Entry.FileSize), Entry.SentBy);
         if Setup.UseFPS then begin
-          writestr(Txt2($756, Entry.SentBy, StrInt(Award)) + '*');
+          writestr(Txt2(1878, Entry.SentBy, StrInt(Award)) + '*');
           if LastInput[0] = #0 then Credit := Award
           else Credit := valu(LastInput);
-          Write(Txt2($758, Entry.SentBy, StrInt(Credit)));
+          Write(Txt2(1880, Entry.SentBy, StrInt(Credit)));
           Entry.PtsGiven := Credit;
           NotifyUser(#3 + StrInt(Entry.PtsGiven), Entry.SentBy)
         end;
@@ -2378,7 +2378,7 @@ var
         NextFile := False;
         repeat
           FileDetails(Entry, True);
-          Choice := menu('Sysop FileScan', $1432, 'EMSVZ0QK#');
+          Choice := menu('Sysop FileScan', 5170, 'EMSVZ0QK#');
           LastInput := ' ' + StrInt(Number);
           if Choice < 0 then begin
             ValidateFile(-Choice);
@@ -2399,7 +2399,7 @@ var
               3: NextFile := True;
               4: begin
                 if Setup.UseFPS and (Setup.PointVal > 0) then begin
-                  writestr(Txt1($6A4,
+                  writestr(Txt1(1700,
                     strlong(Entry.FileSize div 1024 div Setup.PointVal * 1024)) + '*');
                   if LastInput[0] = #0 then LastInput := strlong(Entry.FileSize div 1024 div Setup.PointVal)
                 end else LastInput := '0';
@@ -2430,7 +2430,7 @@ begin
   NoFiles := True;
   WriteSystemLog(16, 1, '');
   if IsValidator then begin
-    Write(Txt($75A));
+    Write(Txt(1882));
     if GetYN(True) then begin
       StopScan := False;
       for Area := 1 to NumAreas do begin
@@ -2440,7 +2440,7 @@ begin
       end
     end else ScanArea
   end else ScanArea;
-  if NoFiles then Write(Txt($75C))
+  if NoFiles then Write(Txt(1884))
 end;
 
 begin

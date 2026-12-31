@@ -42,9 +42,9 @@ uses Crt, Vars, SUBS1, GENSUBS, LANGTEXT, MAINCORE, USERRET, CALLOG,
      EMAIL, PROTOCOL, ARCLIST, INFOSCR, SYSAVAIL, ABOUT, TERMIO, INIT, MODEM;
 
 type ApplicationSettings = packed record
-  Prefix: array[1..$13D4] of Byte;
+  Prefix: array[1..5076] of Byte;
   ApplicationPassword: String[30];
-  Reserved: array[1..$8F3] of Byte;
+  Reserved: array[1..2291] of Byte;
   LowSpeedMask, HighSpeedMask: Word
 end;
 
@@ -76,7 +76,7 @@ begin
       close(Script);
       TextClose(Answers);
       close(Answers);
-      Write(TxtUsr1($46,'Infoscript Display'));
+      Write(TxtUsr1(70,'Infoscript Display'));
       Exit
     end;
     repeat
@@ -103,7 +103,7 @@ var
   Spare: Word;
 begin
   if not InfAnswered(Form,Handle) then Exit;
-  Write(Txt2($924,StrInt(Form),Handle));
+  Write(Txt2(2340,StrInt(Form),Handle));
   if exist(Setup.Display_Dir+'INFO'+StrInt(Form)+'.IDF') then
     ShowInfAnswers(Form,Handle)
   else begin
@@ -188,19 +188,19 @@ var
   procedure ListForms;
   var I: Byte;
   begin
-    Write(Txt($926));
+    Write(Txt(2342));
     for I:=1 to 5 do
       if (Setup.InfoMax[I]>=CurrentUser.Level) and (Setup.InfoLvl[I]<=CurrentUser.Level) and
          (Length(Setup.InfoName[I])<>0) and
          exist(Setup.Display_Dir+'Info'+StrInt(I)+'.INF') then begin
-        Write(Txt2($929,StrInt(I),Setup.InfoName[I]));
-        if InfAnswered(I,CurrentUser.Handle) then Write(Txt($92A))
-        else Write(Txt($92B));
-        if Setup.ForceForm[I] then Write(Txt($92C))
-        else Write(Txt($92D));
-        Write(Txt($92E))
+        Write(Txt2(2345,StrInt(I),Setup.InfoName[I]));
+        if InfAnswered(I,CurrentUser.Handle) then Write(Txt(2346))
+        else Write(Txt(2347));
+        if Setup.ForceForm[I] then Write(Txt(2348))
+        else Write(Txt(2349));
+        Write(Txt(2350))
       end;
-    Write(Txt($92F))
+    Write(Txt(2351))
   end;
 
   function CountRequired(Quiet: Boolean): Byte;
@@ -232,7 +232,7 @@ begin
   repeat
     Required:=CountRequired(False);
     LastInput:='?';
-    writestr(Txt($935)+'*');
+    writestr(Txt(2357)+'*');
     Selection:=valu(LastInput);
     if Selection>5 then Selection:=0;
     if UpCase(LastInput[1])='Q' then Selection:=20;
@@ -243,7 +243,7 @@ begin
     if UpCase(LastInput[1])='?' then ListForms;
     if Selection=20 then begin
       if CountRequired(True)<1 then Done:=True
-      else Write(Txt($936))
+      else Write(Txt(2358))
     end else if Selection<>0 then DoInfoForm(Selection)
   until Done or hungupon
 end;
@@ -259,19 +259,19 @@ begin
     Exit
   end;
   if (Number[1]='+') and (Length(Number)>6) then begin
-    Write(Txt($942));
+    Write(Txt(2370));
     validphone:=True;
     Exit
   end;
   if Length(Number)<>12 then begin
-    Write(Txt($943));
+    Write(Txt(2371));
     Exit
   end;
   if (Number[2] in ['2'..'9']) or (Number[1] in ['0'..'1']) or
      (Number[5] in ['0'..'1']) or (Number[4]<>'-') or
      ((Number[6]='1') and (Number[7]='1')) or
      (Pos('555',Copy(Number,5,3))>0) then
-    Write(Txt($944))
+    Write(Txt(2372))
   else
     validphone:=True
 end;
@@ -315,7 +315,7 @@ begin
   until Found or (I>=FileSize(F));
   close(F);
   if not Found then Exit;
-  Write(Txt5($BCC,StrInt(NumVoters(Vote.VoteYes)),
+  Write(Txt5(3020,StrInt(NumVoters(Vote.VoteYes)),
       StrInt(NumVoters(Vote.VoteNo)),StrInt(Setup.YesVote),StrInt(Setup.NoVote),''))
 end;
 
@@ -358,18 +358,18 @@ begin
     if LocalCall then Exit;
     if exist(Setup.NUU_Dir+'UPL-'+strlong(CurrentUser.UserID)) then
       killfile(Setup.NUU_Dir+'UPL-'+strlong(CurrentUser.UserID));
-    Write(Txt($BCE));
+    Write(Txt(3022));
     if hungupon then Exit;
     repeat
-      writestr(Txt($BD0)+'*');
+      writestr(Txt(3024)+'*');
       Name:=LastInput
     until validfilename(Name) or hungupon;
-    writestr(Txt($BD2)+'*');
+    writestr(Txt(3026)+'*');
     if Length(LastInput)>5 then Description:=LastInput
     else Description:='<No Description>';
     Received:=UploadFile('?',Setup.Temp_Dir,Name);
     if not exist(Setup.Temp_Dir+Name) then begin
-      Write(Txt($BD4));
+      Write(Txt(3028));
       if GetYN(True) then Uploaded:=False
       else Exit
     end else Uploaded:=True;
@@ -404,7 +404,7 @@ end;
 function GetRealName: FormHandle;
 begin
   repeat
-    writestr(Txt($BD6)+'*')
+    writestr(Txt(3030)+'*')
   until ValidRealName(LastInput) or hungupon;
   GetRealName:=capitalize(LastInput)
 end;
@@ -418,7 +418,7 @@ function GetGender: Boolean;
 var Gender: Char;
 begin
   InputLimit:=1;
-  writestr(Txt($BDA)+'*');
+  writestr(Txt(3034)+'*');
   InputLimit:=80;
   Gender:=UpCase(LastInput[1]);
   if Gender='F' then GetGender:=True
@@ -429,9 +429,9 @@ function GetBirthDate: LongInt;
 var Date: LongInt;
 begin
   repeat
-    writestr(Txt1($BDC,datestr(now))+'*');
+    writestr(Txt1(3036,datestr(now))+'*');
     Date:=dateval(LastInput);
-    if now-$A000000<=Date then Write(Txt($BDD))
+    if now-$A000000<=Date then Write(Txt(3037))
   until (now-$A000000>Date) or hungupon;
   GetBirthDate:=Date
 end;
@@ -501,14 +501,14 @@ begin
   else if inblacklist(Handle) then begin
     if exist(Setup.Display_Dir+'Blacklst.BBS') then
       printfile(Setup.Display_Dir+'Blacklst.BBS')
-    else Write(Txt($BDE));
+    else Write(Txt(3038));
     validusername:=False;
     disconnect(True)
   end;
   if (Handle='?') or (Handle='#') or (Handle='/') or (Handle='*') or (Handle=':') or
      match(UpString(Handle),'NEW') or match(UpString(Handle),'Q') then begin
     validusername:=False;
-    Write(Txt($BE0));
+    Write(Txt(3040));
     Exit
   end else
     if (valu(Handle)=0) and (Length(Handle)>0) then validusername:=True
@@ -518,7 +518,7 @@ procedure RequiredFeedback;
 begin
   if exist(Setup.Display_Dir+'Feedback.BBS') then
     printfile(Setup.Display_Dir+'Feedback.BBS')
-  else Write(Txt($BE2));
+  else Write(Txt(3042));
   NewUserFeedback
 end;
 
@@ -526,7 +526,7 @@ procedure OfferDocs;
 var Sent: Boolean;
 begin
   if not exist(Setup.Main_Dir+Copy(Setup.Acronym+'____',1,4)+'DOCS.ZIP') then Exit;
-  Write(Txt($BE4));
+  Write(Txt(3044));
   if not GetYN(True) then Exit;
   Sent:=DownloadFile('?',Setup.Main_Dir,Copy(Setup.Acronym+'____',1,4)+'DOCS.ZIP')
 end;
@@ -551,8 +551,8 @@ begin
   repeat
     OnlineName:='';
     if Length(OnlineName)=0 then begin
-      if Setup.AllowHandles then writestr(Txt($BE6)+'*')
-      else writestr(Txt($BE8)+'*');
+      if Setup.AllowHandles then writestr(Txt(3046)+'*')
+      else writestr(Txt(3048)+'*');
       OnlineName:=LastInput;
       if not validusername(OnlineName) then Existing:=1
     end;
@@ -561,19 +561,19 @@ begin
     else if not validusername(OnlineName) then Existing:=1
     else begin
       Existing:=LookupUser(OnlineName);
-      if Existing<>0 then Write(Txt($BEA))
+      if Existing<>0 then Write(Txt(3050))
     end
   until Existing=0;
   if Length(OnlineName)=0 then begin
     UNum:=0;
-    Write(Txt($BEC));
+    Write(Txt(3052));
     OnlineName:='';
     CurrentUser.Level:=-1;
     Exit
   end;
   if OnlineName<>capitalize(OnlineName) then begin
     InputLimit:=1;
-    writestr(Txt2($BEE,OnlineName,capitalize(OnlineName))+'*');
+    writestr(Txt2(3054,OnlineName,capitalize(OnlineName))+'*');
     if LastInput[1]='2' then OnlineName:=capitalize(OnlineName)
   end;
   CurrentUser.Handle:=OnlineName;
@@ -581,7 +581,7 @@ begin
   setnodestatus(10);
   WriteSystemLog(21,12,OnlineName);
   InputLimit:=1;
-  writestr(Txt($BF0)+'*');
+  writestr(Txt(3056)+'*');
   case UpCase(LastInput[1]) of
     '1': CurrentUser.SavedTermEmul:=4;
     '2': CurrentUser.SavedTermEmul:=5;
@@ -637,7 +637,7 @@ begin
   CurrentUser.LastOn:=now;
   CurrentUser.DefProto:='Z';
   for I:=1 to 3 do CurrentUser.FileList[I]:=0;
-  CurrentUser.FileList[1]:=$236;
+  CurrentUser.FileList[1]:=566;
   CurrentUser.CurList:=1;
   if Length(Setup.NewUserNote)>0 then CurrentUser.Note:=Setup.NewUserNote
   else CurrentUser.Note:='New User';
@@ -693,22 +693,22 @@ begin
   for I:=1 to 8 do CurrentUser.SpareLongs[I]:=0;
   LastInput:='000';
   if not SysopApplication then repeat
-    Write(Txt($BF2));
-    writestr(Txt($BF4)+'*')
+    Write(Txt(3058));
+    writestr(Txt(3060)+'*')
   until validphone(LastInput) or hungupon;
   CurrentUser.PhoneNum:=LastInput;
   if not SysopApplication then repeat
-    Write(Txt($BF6));
-    writestr(Txt($BF8)+'*')
+    Write(Txt(3062));
+    writestr(Txt(3064)+'*')
   until (Length(LastInput)=0) or validphone(LastInput) or hungupon;
   CurrentUser.DataPhone:=LastInput;
   if not SysopApplication then repeat
-    Write(Txt($BFA));
-    writestr(Txt($BFC)+'*')
+    Write(Txt(3066));
+    writestr(Txt(3068)+'*')
   until (Length(LastInput)=0) or validphone(LastInput) or hungupon;
   CurrentUser.FaxPhone:=LastInput;
   repeat
-    Write(Txt($BFE))
+    Write(Txt(3070))
   until getpassword or hungupon;
   if SysopApplication then begin
     CurrentUser.RealName:='';
@@ -725,17 +725,17 @@ begin
   end;
   if not SysopApplication and Setup.UseAddress then repeat
     InputLimit:=30;
-    writestr(Txt($C00)+'*');
+    writestr(Txt(3072)+'*');
     InputLimit:=30;
     CurrentUser.Address[1]:=LastInput;
     InputLimit:=30;
-    writestr(Txt($C02)+'*');
+    writestr(Txt(3074)+'*');
     CurrentUser.Address[2]:=LastInput;
-    Write(Txt5($C04,CurrentUser.RealName,CurrentUser.Address[1],CurrentUser.Address[2],'',''))
+    Write(Txt5(3076,CurrentUser.RealName,CurrentUser.Address[1],CurrentUser.Address[2],'',''))
   until GetYN(False) or hungupon;
   if Setup.LocalLockout and (Pos(Copy(CurrentUser.PhoneNum,1,3),Setup.LocalCodes)>0) and
      (LocalUserPercent>=Setup.LocalPercent) and not SysopApplication then begin
-    Write(Txt($BE9));
+    Write(Txt(3049));
     CurrentUser.Handle:='';
     Exit
   end;
@@ -751,11 +751,11 @@ begin
   UNum:=AddUser(CurrentUser);
   GetNewUser:=True;
   if UNum<1 then begin
-    Write(Txt($C06));
+    Write(Txt(3078));
     if not SysopApplication then disconnect(False);
     Exit
   end;
-  Write(Txt5($C08,OnlineName,CurrentUser.Password,CurrentUser.RealName,
+  Write(Txt5(3080,OnlineName,CurrentUser.Password,CurrentUser.RealName,
     strlong(CurrentUser.UserID),CurrentUser.PhoneNum));
   settimeleft(CurrentUser.RemainingTimeCredit);
   if TimeLeft<5 then settimeleft(10);
@@ -782,11 +782,11 @@ begin
   WriteSystemLog(21,11,'');
   if Carrier and not baudallowed(StatusBaud,ApplicationSetup.LowSpeedMask,ApplicationSetup.HighSpeedMask) then begin
     CheckSysopPw:=True;
-    writestr(Txt($C0A)+'*');
+    writestr(Txt(3082)+'*');
     CheckSysopPw:=False;
-    if UpString(LastInput)=UpString(Setup.LowSpeedNewUserPass) then Write(Txt($C0C))
+    if UpString(LastInput)=UpString(Setup.LowSpeedNewUserPass) then Write(Txt(3084))
     else begin
-      Write(Txt($C0E));
+      Write(Txt(3086));
       WriteSystemLog(21,7,LastInput);
       Exit
     end
@@ -799,15 +799,15 @@ begin
   SysopApplication:=False;
   resettimeout;
   if NumUsers>NodeTimeout then begin
-    Write(Txt($C10));
+    Write(Txt(3088));
     WriteSystemLog(21,8,'');
     Exit
   end;
   if exist(Setup.Display_Dir+'Newuser') then printfile(Setup.Display_Dir+'Newuser')
-  else Write(Txt($C12));
+  else Write(Txt(3090));
   if Length(ApplicationSetup.ApplicationPassword)>0 then begin
     CheckSysopPw:=True;
-    writestr(Txt($C14)+'*');
+    writestr(Txt(3092)+'*');
     CheckSysopPw:=False;
     if not match(LastInput,ApplicationSetup.ApplicationPassword) then begin
       WriteSystemLog(21,9,LastInput);
@@ -836,19 +836,19 @@ begin
   WriteSystemLog(21,6,CurrentUser.Handle);
   LogNewUser(CurrentUser);
   killfile(Setup.Mail_Dir+strlong(CurrentUser.UserID)+'.not');
-  if Setup.NewUserVoting then Write(Txt($C16));
+  if Setup.NewUserVoting then Write(Txt(3094));
   if Setup.HangNewUsers then begin
     if exist(Setup.Display_Dir+'Newuser.Bye') then printfile(Setup.Display_Dir+'Newuser.Bye')
-    else Write(Txt($C18));
+    else Write(Txt(3096));
     disconnect(False)
   end;
-  if CurrentUser.Level>=Setup.LogonLvl then Write(Txt($C1A))
+  if CurrentUser.Level>=Setup.LogonLvl then Write(Txt(3098))
 end;
 
 procedure CreateUser;
 var SavedUser: Integer;
 begin
-  Write(Txt($C1C));
+  Write(Txt(3100));
   WriteURec;
   SavedUser:=UNum;
   SysopApplication:=True;
@@ -857,16 +857,16 @@ begin
     ReadURec;
     Exit
   end;
-  Write(Txt($C1E));
+  Write(Txt(3102));
   repeat
-    writestr(Txt($C20)+'*');
+    writestr(Txt(3104)+'*');
     CurrentUser.Level:=valu(LastInput)
   until ((CurrentUser.Level<101) and (CurrentUser.Level>-10)) or hungupon;
   repeat
-    writestr(Txt($C22)+'*');
+    writestr(Txt(3106)+'*');
     CurrentUser.UDLevel:=valu(LastInput)
   until ((CurrentUser.UDLevel<101) and (CurrentUser.UDLevel>-10)) or hungupon;
-  writestr(Txt($C24)+'*');
+  writestr(Txt(3108)+'*');
   CurrentUser.UDPoints:=valu(LastInput);
   CurrentUser.LastOn:=0;
   WriteURec;

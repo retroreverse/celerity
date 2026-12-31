@@ -166,7 +166,7 @@ begin
   Rows:=0;
   for Slot:=1 to Count do begin
     ansigotoxy(1,(Slot-1)*PaneHeight+1);
-    Write(Txt2($BB8,Room.Names[Slot],StrInt(Room.Nodes[Slot])));
+    Write(Txt2(3000,Room.Names[Slot],StrInt(Room.Nodes[Slot])));
     with Panes[Slot] do begin
       ansigotoxy(1,(Slot-1)*PaneHeight+2);
       ansicolor(Slot+1);
@@ -372,7 +372,7 @@ var Slot: Byte;
 begin
   close(F);
   CreateRoom:=False;
-  Write(Txt($BBA));
+  Write(Txt(3002));
   if not GetYN(False) then Exit
   else begin
     CreateRoom:=True;
@@ -391,7 +391,7 @@ begin
 end;
 
 begin
-  Write(Txt1($BBE,StrInt(RoomID)));
+  Write(Txt1(3006,StrInt(RoomID)));
   Assign(F,Setup.Multi_Dir+'Chatroom.'+StrInt(RoomID));
   Error:=OpenShared(File(F),SizeOf(RoomRecord),18);
   Attempts:=0;
@@ -404,7 +404,7 @@ begin
     until (Error<>5) or hungupon or (Attempts>250);
   if Error=5 then begin
     close(F);
-    Write(Txt($BC0));
+    Write(Txt(3008));
     Exit
   end;
   if (Error<>0) and (Error<>5) then begin
@@ -417,12 +417,12 @@ begin
   for Attempts:=1 to 10 do
     if Room.Nodes[Attempts]<>0 then Inc(Error);
   if Error>Setup.Ext204.MaxChatNodes then begin
-    Write(Txt1($BC2,StrInt(Setup.Ext204.MaxChatNodes)));
+    Write(Txt1(3010,StrInt(Setup.Ext204.MaxChatNodes)));
     close(F);
     Exit
   end;
   if Room.PrivateRoom and (Room.Owner<>OnlineName) and (Error>0) then begin
-    Write(Txt($BC4));
+    Write(Txt(3012));
     close(F);
     Exit
   end;

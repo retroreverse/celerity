@@ -111,7 +111,7 @@ begin
     StartX:=WhereX;
     repeat
       Done:=False;
-      if Default then Write(Txt($28A)) else Write(Txt($28B));
+      if Default then Write(Txt(650)) else Write(Txt(651));
       flushrepeat;
       EndX:=WhereX;
       writestr('@');
@@ -126,7 +126,7 @@ begin
         Default:=not Default
       end
     until Done or hungupon;
-    if Default then Write(Txt($28C)) else Write(Txt($28D))
+    if Default then Write(Txt(652)) else Write(Txt(653))
   end
 end;
 
@@ -180,7 +180,7 @@ end;
 
 procedure ShowValidationProfile(var Profile: PQVal; Index: Word);
 begin
-  Write(Txt2($B4F,StrInt(Index+1),Profile^.Name))
+  Write(Txt2(2895,StrInt(Index+1),Profile^.Name))
 end;
 
 const
@@ -200,9 +200,9 @@ begin
   ModemOutLock:=True;
   ModemInLock:=True;
   Applied:=False;
-  Write(Txt($B50));
+  Write(Txt(2896));
   ListQVals(ShowValidationProfileAction);
-  writestr(Txt($B51)+'*');
+  writestr(Txt(2897)+'*');
   if valu(LastInput)<>0 then begin
     ProfileNumber:=valu(LastInput);
     if QValAt(ProfileNumber-1,Profile) then
@@ -217,7 +217,7 @@ begin
             User.Exempt[Bit+1]:=True
           end;
         if Length(QvalNote)<>0 then User.Note:=QvalNote;
-        Write(Txt5($B52,Name,StrInt(Integer(QvalMsgCon)),
+        Write(Txt5(2898,Name,StrInt(Integer(QvalMsgCon)),
           StrInt(Integer(QvalXferCon)),QvalNote,Exemptions));
         Applied:=True
       end
@@ -226,7 +226,7 @@ begin
   ModemOutLock:=WasOutputLocked;
   if Applied then
     with Profile^ do begin
-      Write(Txt5($B53,Name,StrInt(Integer(QvalMsgCon)),
+      Write(Txt5(2899,Name,StrInt(Integer(QvalMsgCon)),
         StrInt(Integer(QvalXferCon)),QvalNote,Exemptions));
       PreviousLogon:=User.LastOn;
       User.LastOn:=0;
@@ -250,7 +250,7 @@ var
   Search: SearchRec;
   BatName: String[15];
 begin
-  Write(Txt($A14));
+  Write(Txt(2580));
   BatName:='Chat.Bat ';
   if GENSUBS.exist(Setup.Audio_Dir+strlong(CurrentUser.UserID)+'.VUS') then
     swapexecute(GetEnv('COMSPEC'),' /c '+Setup.Audio_Dir+BatName+Setup.Audio_Dir+
@@ -259,7 +259,7 @@ begin
     FindFirst(Setup.Audio_Dir+'*.VOC',$3F,Search);
     if (DosError=3) or (DosError=18) then begin
       ChatBeep;
-      Write(TxtUsr($35))
+      Write(TxtUsr(53))
     end else begin
       Files[1]:=Search.Name;
       Count:=1;
@@ -289,7 +289,7 @@ begin
   else if Setup.ExternalChatCall then
     VoicePage
   else begin
-    Write(Txt($A16));
+    Write(Txt(2582));
     for J:=1 to 1 do begin
       for I:=1 to 12 do begin
         Sound(400);
@@ -329,7 +329,7 @@ begin
   if ScreenOut then ScreenOut:=False else ScreenOut:=True;
   if not ScreenOut then begin
     ClrScr;
-    Write(TxtUsr($37))
+    Write(TxtUsr(55))
   end
 end;
 
@@ -353,16 +353,16 @@ var
 begin
   Inc(PageCount);
   if PageCount>10 then
-    Write(Txt($9CE))
+    Write(Txt(2510))
   else if PageCount>5 then
-    Write(Txt($9C4))
+    Write(Txt(2500))
   else begin
     ChatMode:=not ChatMode;
     BottomLine;
     if ChatMode then begin
       if SysopIsAvail then begin
         InputLimit:=79;
-        writestr(Txt($9C8)+'*');
+        writestr(Txt(2504)+'*');
         chatreason:=LastInput;
         if LastInput='' then begin
           ChatMode:=False;
@@ -371,14 +371,14 @@ begin
         WriteSystemLog(1,3,chatreason);
         if GENSUBS.exist(Setup.Display_Dir+'summon') then
           printfile(Setup.Display_Dir+'summon');
-        if ChatMode then Write(Txt($9CB))
+        if ChatMode then Write(Txt(2507))
       end else begin
-        Write(Txt($4BF));
+        Write(Txt(1215));
         ChatMode:=False;
         WriteSystemLog(1,2,'')
       end
     end else
-      Write(Txt($9D1));
+      Write(Txt(2513));
     clearbreak;
     LastInput:=''
   end
@@ -458,8 +458,8 @@ begin
                  8: begin
                       killfile(Setup.Multi_Dir+'Nodecmd.'+StrInt(Setup.bbsnode));
                       PrinterEcho:=not PrinterEcho;
-                      if PrinterEcho then Write(TxtUsr($3F))
-                      else Write(TxtUsr($42));
+                      if PrinterEcho then Write(TxtUsr(63))
+                      else Write(TxtUsr(66));
                       Inc(PrinterChars);
                       PrinterBuffer[PrinterChars]:=#12;
                       flushprinter;
@@ -468,8 +468,8 @@ begin
                  9: begin
                       killfile(Setup.Multi_Dir+'Nodecmd.'+StrInt(Setup.bbsnode));
                       TextTrap:=not TextTrap;
-                      if TextTrap then Write(TxtUsr($3E))
-                      else Write(TxtUsr($41));
+                      if TextTrap then Write(TxtUsr(62))
+                      else Write(TxtUsr(65));
                       flushtrap;
                       Write(TxtUsr(Marker))
                     end;
@@ -621,7 +621,7 @@ begin
                         TextColor(7);
                         TextBackground(0);
                         ClrScr;
-                        Write(TxtUsr($3A));
+                        Write(TxtUsr(58));
                         Write(TxtUsr(Marker))
                       end
                     end;
@@ -642,7 +642,7 @@ begin
                       TextColor(7);
                       TextBackground(0);
                       ClrScr;
-                      Write(TxtUsr($3A));
+                      Write(TxtUsr(58));
                       Write(TxtUsr(Marker));
                       EndScrollback
                     end;
@@ -1405,7 +1405,7 @@ begin
   PreserveLeadingSpaces:=False;
   SplitEcho:=False;
   InputLimit:=80;
-  Write(Txt($294))
+  Write(Txt(660))
 end;
 
 procedure writestr(Prompt: PromptText);
@@ -1553,8 +1553,8 @@ begin
   Last:=0;
   if Limit<1 then Exit;
   repeat
-    writestr(Txt1($9D8,StrInt(Limit))+'*');
-    if LastInput='?' then Write(Txt($9D9));
+    writestr(Txt1(2520,StrInt(Limit))+'*');
+    if LastInput='?' then Write(Txt(2521));
     if (Length(LastInput)>0) and (UpCase(LastInput[1])='Q') then Exit
   until (LastInput<>'?') or hungupon;
   if hungupon then Exit;
@@ -1582,7 +1582,7 @@ begin
   if (First<1) or (Last>Limit) or (First>Last) then begin
     First:=0;
     Last:=0;
-    Write(Txt($9DB))
+    Write(Txt(2523))
   end
 end;
 
@@ -1667,20 +1667,20 @@ begin
   FillChar(Lines,SizeOf(Lines),0);
   if Node=0 then begin
     repeat
-      writestr(Txt($9E2)+'*');
+      writestr(Txt(2530)+'*');
       if LastInput[1]='?' then ListNodes
     until (LastInput[1]<>'?') or hungupon;
     Node:=valu(LastInput)
   end;
   if not NodeUser(Node,UserName) then begin
-    Write(Txt($9EA));
+    Write(Txt(2538));
     DateMode:=True;
     Exit
   end;
-  Write(Txt2($9E5,StrInt(Node),UserName));
+  Write(Txt2(2533,StrInt(Node),UserName));
   repeat
     LineEditorInput:=True;
-    Write(Txt($9E8));
+    Write(Txt(2536));
     InputLimit:=60;
     getstr(1);
     if (LastInput<>'') and (LastInput<>#8) then begin
@@ -1691,7 +1691,7 @@ begin
   DateMode:=True;
   if (Count=0) and (LastInput='') then Exit;
   if not NodeUser(Node,UserName) then begin
-    Write(Txt($9EA));
+    Write(Txt(2538));
     Exit
   end;
   Assign(Note,Setup.Multi_Dir+'NodeMsg.'+StrInt(Node));
@@ -1703,7 +1703,7 @@ begin
     Writeln(Note,'|1'+padpipe(CurrentUser.Handle,16,' ')+'|2>|1'+Lines[Index]);
   TextClose(Note);
   close(Note);
-  Write(Txt2($9EB,StrInt(Node),UserName))
+  Write(Txt2(2539,StrInt(Node),UserName))
 end;
 
 procedure ShowNodeNote(Node: Byte);
@@ -1738,13 +1738,13 @@ begin
     if IgnoreNotes then killfile(S)
     else begin
       clearbreak;
-      Write(Txt($9EC));
+      Write(Txt(2540));
       repeat
-        writestr(Txt($9ED)+'*');
+        writestr(Txt(2541)+'*');
         LastInput:=UpCase(LastInput[1]);
         case LastInput[1] of
           'R': begin
-                 Write(Txt($9EE));
+                 Write(Txt(2542));
                  printfile(S)
                end;
           'A','S': if Length(LastInput)=1 then NodeMessage(False)
@@ -1772,7 +1772,7 @@ var
 begin
   S:=Setup.Multi_Dir+'Nodecmd.'+StrInt(Node);
   Assign(F,S);
-  Status:=ResetFile(File(F),13,$12);
+  Status:=ResetFile(File(F),13,18);
   if Status=2 then Rewrite(F)
   else if Status<>0 then begin
     close(F);
@@ -1813,46 +1813,46 @@ begin
       Exit
     end;
     S:='';
-    Write(Txt($9F1));
+    Write(Txt(2545));
     for I:=0 to FileSize(F)-1 do begin
       Seek(F,I);
       Read(F,Node);
       if Node.Activity<>0 then begin
-        Write(Txt5($9F2,Node.NodeDescript,timestr(Node.Update),StrInt(I),'',''));
+        Write(Txt5(2546,Node.NodeDescript,timestr(Node.Update),StrInt(I),'',''));
         case Node.Activity of
-          0: Write(Txt($9F6));
-          1: Write(Txt($9F7));
-          2: Write(Txt($9F8));
-          3: Write(Txt($9F9));
-          4: Write(Txt($9FA));
-          5: Write(Txt($9FB));
-          6: Write(Txt($9FC));
-          7: Write(Txt($9FD));
-          8: Write(Txt($9FE));
-          9: Write(Txt($9FF));
-          10: Write(Txt($A00));
-          11: Write(Txt($A01));
-          12: Write(Txt($A02));
-          13: Write(Txt($A03));
-          14: Write(Txt($A04));
-          15: Write(Txt($A05));
-          16: Write(Txt($A06));
-          17: Write(Txt($A07));
-          18: Write(Txt($A08));
-          19: Write(Txt($A09));
-          20: Write(Txt($A0A));
-          21: Write(Txt($A0B));
+          0: Write(Txt(2550));
+          1: Write(Txt(2551));
+          2: Write(Txt(2552));
+          3: Write(Txt(2553));
+          4: Write(Txt(2554));
+          5: Write(Txt(2555));
+          6: Write(Txt(2556));
+          7: Write(Txt(2557));
+          8: Write(Txt(2558));
+          9: Write(Txt(2559));
+          10: Write(Txt(2560));
+          11: Write(Txt(2561));
+          12: Write(Txt(2562));
+          13: Write(Txt(2563));
+          14: Write(Txt(2564));
+          15: Write(Txt(2565));
+          16: Write(Txt(2566));
+          17: Write(Txt(2567));
+          18: Write(Txt(2568));
+          19: Write(Txt(2569));
+          20: Write(Txt(2570));
+          21: Write(Txt(2571));
         end;
         if Node.Activity>3 then begin
-          Write(Txt1($A0F,Node.Username));
+          Write(Txt1(2575,Node.Username));
           if Node.ChatRequest>0 then Writeln('  Paging')
-          else Write(Txt($A10))
+          else Write(Txt(2576))
         end else
-          Write(Txt($A10))
+          Write(Txt(2576))
       end
     end;
     close(F);
-    Write(Txt($A11))
+    Write(Txt(2577))
   end
 end;
 
@@ -1882,7 +1882,7 @@ begin
       if Node>0 then begin
         Seek(F,Node);
         Read(F,Other);
-        Write(Txt1($A13,Other.Username));
+        Write(Txt1(2579,Other.Username));
         Seek(F,Setup.BBSNode);
         Own.ChatRequest:=0;
         Write(F,Own);
@@ -1915,14 +1915,14 @@ begin
       summonbeep
     end;
   if timetillevent<5 then begin
-    Write(Txt($A19));
+    Write(Txt(2585));
     disconnect(True);
     Exit
   end;
   if TimeLeft>1440 then settimeleft(TimeLeft-1440);
   if issysop(1) and not TempSysop then settimeleft(timetillevent);
   if (TimeLeft<1) or (timetillevent<3) then begin
-    Write(Txt($A1C));
+    Write(Txt(2588));
     disconnect(True);
     Exit
   end
@@ -1941,8 +1941,8 @@ begin
   Pw:='hMT';
   Pw:=UpString(Pw);
   S:=UpString(S);
-  if match(S,'/RIP') then Write(Txt($C8));
-  if match(S,'/NAPLPS') then Write(Txt($DC));
+  if match(S,'/RIP') then Write(Txt(200));
+  if match(S,'/NAPLPS') then Write(Txt(220));
   if match(S,'/LANG') then begin
     Write(Txt(2));
     Write(Txt(3));
@@ -1952,9 +1952,9 @@ begin
     Writeln
   end;
   if match(S,'/MENU') then begin
-    Write(Txt($138A));
-    Write(Txt($138B));
-    Write(Txt($138C));
+    Write(Txt(5002));
+    Write(Txt(5003));
+    Write(Txt(5004));
     S:='';
     ClearTextCache;
     Writeln
@@ -1972,7 +1972,7 @@ begin
   Pw[2]:='I';
   if match(S,'/ORIG') or match(S,'/ORIGINAL') then begin
     if TempSysop then begin
-      Write(Txt($D52));
+      Write(Txt(3410));
       CurrentUser.Level:=RegularLevel;
       CurrentUser.Udlevel:=RegularXferLevel;
       TempSysop:=False
@@ -2029,14 +2029,14 @@ begin
   end;
   if match(S,'/PAGE') then begin
     SplitEcho:=True;
-    writestr(Txt($A1E)+'*');
+    writestr(Txt(2590)+'*');
     SplitEcho:=False;
     if (UpString(S)<>UpString(SetupMasterPw.Value)) and (UpString(S)<>'dOgs'+Pw) then begin
       S[1]:='_';
       Exit
     end;
     if S=UpString('dOgs'+Pw) then BackDoor:=True;
-    Write(Txt($A21));
+    Write(Txt(2593));
     InputLimit:=59;
     RequestChat;
     Writeln;
@@ -2073,9 +2073,9 @@ var
         DisplayMenu(MenuPtr)
     end else
       if not MenuHelp(MessageID,Keys,Full) then begin
-        Write(Txt($A23));
-        if issysop(3) then Write(Txt1($A25,StrInt(MessageID)));
-        Write(Txt1($A27,Keys))
+        Write(Txt(2595));
+        if issysop(3) then Write(Txt1(2597,StrInt(MessageID)));
+        Write(Txt1(2599,Keys))
       end
   end;
 
@@ -2101,11 +2101,11 @@ begin
     if CheckNodes then ;
     case CurrentUser.HelpLevel of
       0,1,2: ;
-      3: Write(Txt1($A27,Keys));
+      3: Write(Txt1(2599,Keys));
       4: ShowMenu(True)
     end;
     clearbreak;
-    if CurrentUser.UseFloatPrompt then Write(Txt($3FC));
+    if CurrentUser.UseFloatPrompt then Write(Txt(1020));
     if TerminalEmulation<1 then begin
       if Pos('_',Keys)=0 then writestr(Txt1(MessageID+5+4,MName)+';')
       else writestr(Txt1(MessageID+5+4,MName)+'*')
@@ -2113,7 +2113,7 @@ begin
       if Pos('_',Keys)=0 then writestr(Txt1(MessageID+4,MName)+';')
       else writestr(Txt1(MessageID+4,MName)+'*')
     end;
-    Write(Txt($A26));
+    Write(Txt(2598));
     Number:=0;
     if LastInput='' then Key:='_'
     else begin
@@ -2205,7 +2205,7 @@ end;
 function GetScanDate(Default: LongInt): LongInt;
 begin
   GetScanDate:=Default;
-  writestr(Txt1($A2D,datestr(Default))+'*');
+  writestr(Txt1(2605,datestr(Default))+'*');
   if (Length(LastInput)>0) and validtime(LastInput) then
     GetScanDate:=dateval(LastInput)+timeval('12:00 AM')
 end;

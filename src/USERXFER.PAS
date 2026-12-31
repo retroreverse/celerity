@@ -44,18 +44,18 @@ var
   begin
     if (Item>0) and (Item<15) then Key:=Chr(Item+64) else Key:=' ';
     if Item<=12 then case Item of
-      1: Write(Txt2($11FD,Key,strlong(User.Uploads_All)));
-      2: Write(Txt2($11FF,Key,strlong(User.Uploads_All-User.Uploads_Month)));
-      3: Write(Txt2($1201,Key,strlong(User.UpBytes_All)));
-      4: Write(Txt2($1203,Key,strlong(User.UpBytes_All-User.UpBytes_Month)));
-      5: Write(Txt2($1205,Key,StrInt(User.Dnloads_All)));
-      6: Write(Txt2($1207,Key,StrInt(User.Dnloads_All-User.Dnloads_Month)));
-      7: Write(Txt2($1209,Key,strlong(User.DnBytes_All)));
-      8: Write(Txt2($120B,Key,strlong(User.DnBytes_All-User.DnBytes_Month)));
-      9: Write(Txt2($120D,Key,StrInt(User.LastCps)));
-      10: Write(Txt2($120F,Key,strlong(User.UDPoints)));
-      11: Write(Txt2($1211,Key,strlong(User.SpareLongs[16])));
-      12: Write(Txt2($1213,Key,strlong(User.SpareLongs[17])));
+      1: Write(Txt2(4605,Key,strlong(User.Uploads_All)));
+      2: Write(Txt2(4607,Key,strlong(User.Uploads_All-User.Uploads_Month)));
+      3: Write(Txt2(4609,Key,strlong(User.UpBytes_All)));
+      4: Write(Txt2(4611,Key,strlong(User.UpBytes_All-User.UpBytes_Month)));
+      5: Write(Txt2(4613,Key,StrInt(User.Dnloads_All)));
+      6: Write(Txt2(4615,Key,StrInt(User.Dnloads_All-User.Dnloads_Month)));
+      7: Write(Txt2(4617,Key,strlong(User.DnBytes_All)));
+      8: Write(Txt2(4619,Key,strlong(User.DnBytes_All-User.DnBytes_Month)));
+      9: Write(Txt2(4621,Key,StrInt(User.LastCps)));
+      10: Write(Txt2(4623,Key,strlong(User.UDPoints)));
+      11: Write(Txt2(4625,Key,strlong(User.SpareLongs[16])));
+      12: Write(Txt2(4627,Key,strlong(User.SpareLongs[17])));
     end
   end;
 
@@ -63,7 +63,7 @@ var
   var
     Item: Byte;
   begin
-    Write(Txt2($11F8,CurrentUser.RealName,CurrentUser.Handle));
+    Write(Txt2(4600,CurrentUser.RealName,CurrentUser.Handle));
     for Item:=1 to 12 do ShowTransferStat(User,Item)
   end;
 
@@ -72,51 +72,51 @@ var
     InputLimit:=12;
     case Item of
       1: begin
-        writestr(Txt($11FE)+'*');
+        writestr(Txt(4606)+'*');
         if Length(LastInput)<>0 then User.Uploads_All:=valu(LastInput)
       end;
       2: begin
-        writestr(Txt($1200)+'*');
+        writestr(Txt(4608)+'*');
         if Length(LastInput)<>0 then User.Uploads_Month:=User.Uploads_All-valu(LastInput)
       end;
       3: begin
-        writestr(Txt($1202)+'*');
+        writestr(Txt(4610)+'*');
         if Length(LastInput)<>0 then User.UpBytes_All:=longvalu(LastInput)
       end;
       4: begin
-        writestr(Txt($1204)+'*');
+        writestr(Txt(4612)+'*');
         if Length(LastInput)<>0 then User.UpBytes_Month:=User.UpBytes_All-longvalu(LastInput)
       end;
       5: begin
-        writestr(Txt($1206)+'*');
+        writestr(Txt(4614)+'*');
         if Length(LastInput)<>0 then User.Dnloads_All:=valu(LastInput)
       end;
       6: begin
-        writestr(Txt($1208)+'*');
+        writestr(Txt(4616)+'*');
         if Length(LastInput)<>0 then User.Dnloads_Month:=User.Dnloads_All-valu(LastInput)
       end;
       7: begin
-        writestr(Txt($120A)+'*');
+        writestr(Txt(4618)+'*');
         if Length(LastInput)<>0 then User.DnBytes_All:=longvalu(LastInput)
       end;
       8: begin
-        writestr(Txt($120C)+'*');
+        writestr(Txt(4620)+'*');
         if Length(LastInput)<>0 then User.DnBytes_Month:=User.DnBytes_All-longvalu(LastInput)
       end;
       9: begin
-        writestr(Txt($120E)+'*');
+        writestr(Txt(4622)+'*');
         if Length(LastInput)<>0 then User.LastCps:=valu(LastInput)
       end;
       10: begin
-        writestr(Txt($1210)+'*');
+        writestr(Txt(4624)+'*');
         if Length(LastInput)<>0 then User.UDPoints:=longvalu(LastInput)
       end;
       11: begin
-        writestr(Txt($1212)+'*');
+        writestr(Txt(4626)+'*');
         if Length(LastInput)<>0 then User.SpareLongs[16]:=longvalu(LastInput)
       end;
       12: begin
-        writestr(Txt($1214)+'*');
+        writestr(Txt(4628)+'*');
         if Length(LastInput)<>0 then User.SpareLongs[17]:=longvalu(LastInput)
       end;
     end
@@ -126,7 +126,7 @@ begin
   ShowTransferStats(User);
   Finished:=False;
   repeat
-    writestr(Txt($11FA)+'@');
+    writestr(Txt(4602)+'@');
     Choice:=UpCase(LastInput[1]);
     case Choice of
       'A'..'L': EditTransferStat(User,Ord(Choice)-64);
@@ -139,18 +139,18 @@ end;
 
 procedure EditRatios(var User: UserRec);
 begin
-  Write(Txt2($1216,CurrentUser.RealName,CurrentUser.Handle));
-  writestr(Txt2($1218,StrInt(Setup.UDRatio),StrInt(User.UserUDR))+'*');
+  Write(Txt2(4630,CurrentUser.RealName,CurrentUser.Handle));
+  writestr(Txt2(4632,StrInt(Setup.UDRatio),StrInt(User.UserUDR))+'*');
   if Length(LastInput)<>0 then User.UserUDR:=valu(LastInput);
-  writestr(Txt2($121A,StrInt(Setup.XferPcr),StrInt(User.UserPCR))+'*');
+  writestr(Txt2(4634,StrInt(Setup.XferPcr),StrInt(User.UserPCR))+'*');
   if Length(LastInput)<>0 then User.UserPCR:=valu(LastInput);
-  writestr(Txt2($121C,StrInt(Setup.GenRatio),StrInt(User.UserGenR))+'*');
+  writestr(Txt2(4636,StrInt(Setup.GenRatio),StrInt(User.UserGenR))+'*');
   if Length(LastInput)<>0 then User.UserGenR:=valu(LastInput);
-  writestr(Txt1($121E,strword(User.KPerDay))+'*');
+  writestr(Txt1(4638,strword(User.KPerDay))+'*');
   if Length(LastInput)<>0 then User.KPerDay:=longvalu(LastInput);
-  writestr(Txt1($1220,StrInt(User.TimePerDay))+'*');
+  writestr(Txt1(4640,StrInt(User.TimePerDay))+'*');
   if Length(LastInput)<>0 then User.TimePerDay:=valu(LastInput);
-  writestr(Txt1($1222,StrInt(User.RemainingTimeCredit))+'*');
+  writestr(Txt1(4642,StrInt(User.RemainingTimeCredit))+'*');
   if Length(LastInput)<>0 then User.RemainingTimeCredit:=valu(LastInput)
 end;
 
@@ -161,24 +161,24 @@ var
   procedure ShowExemption(Item: Byte);
   begin
     case Item of
-      1: if User.Exempt[1] then Write(Txt($1177))
-         else Write(Txt($1178));
-      2: if User.Exempt[2] then Write(Txt($1179))
-         else Write(Txt($117A));
-      3: if User.Exempt[3] then Write(Txt($117B))
-         else Write(Txt($117C));
-      4: if User.Exempt[4] then Write(Txt($117D))
-         else Write(Txt($117E));
-      5: if User.Exempt[5] then Write(Txt($117F))
-         else Write(Txt($1180));
+      1: if User.Exempt[1] then Write(Txt(4471))
+         else Write(Txt(4472));
+      2: if User.Exempt[2] then Write(Txt(4473))
+         else Write(Txt(4474));
+      3: if User.Exempt[3] then Write(Txt(4475))
+         else Write(Txt(4476));
+      4: if User.Exempt[4] then Write(Txt(4477))
+         else Write(Txt(4478));
+      5: if User.Exempt[5] then Write(Txt(4479))
+         else Write(Txt(4480));
     end
   end;
 
 begin
   repeat
-    Write(Txt($1176));
+    Write(Txt(4470));
     for Item:=1 to 5 do ShowExemption(Item);
-    writestr(Txt($1181)+'@');
+    writestr(Txt(4481)+'@');
     if (valu(LastInput)>0) and (valu(LastInput)<6) then
       User.Exempt[valu(LastInput)]:=not User.Exempt[valu(LastInput)]
   until (UpCase(LastInput[1])='Q') or (UpCase(LastInput[1])='S') or hungupon
@@ -186,10 +186,10 @@ end;
 
 procedure ShowLevels(var User: UserRec);
 begin
-  writestr(Txt2($1187,User.Handle,StrInt(User.Level))+'*');
+  writestr(Txt2(4487,User.Handle,StrInt(User.Level))+'*');
   if (Length(LastInput)<>0) and (valu(LastInput)<101) then
     User.Level:=valu(LastInput);
-  writestr(Txt2($1188,User.Handle,StrInt(User.UDLevel))+'*');
+  writestr(Txt2(4488,User.Handle,StrInt(User.UDLevel))+'*');
   if (Length(LastInput)<>0) and (valu(LastInput)<101) then
     User.UDLevel:=valu(LastInput)
 end;
@@ -200,19 +200,19 @@ var
   Form: Byte;
 begin
   repeat
-    Write(Txt($1197));
+    Write(Txt(4503));
     for Form:=1 to 5 do
       if (Length(Setup.InfoName[Form])<>0) and
         exist(Setup.Display_Dir+'Info'+StrInt(Form)+'.INF') then
         if InfAnswered(Form,User.Handle) then
-          Write(Txt2($1191,StrInt(Form),Setup.InfoName[Form]))
+          Write(Txt2(4497,StrInt(Form),Setup.InfoName[Form]))
         else
-          Write(Txt2($1192,StrInt(Form),Setup.InfoName[Form]));
-    writestr(Txt($1193)+'*');
+          Write(Txt2(4498,StrInt(Form),Setup.InfoName[Form]));
+    writestr(Txt(4499)+'*');
     if (valu(LastInput)>0) and (valu(LastInput)<6) and
       (User.InfoForms[valu(LastInput)]<>0) then begin
       ViewInfAnswers(valu(LastInput),User.Handle);
-      Write(Txt($1195))
+      Write(Txt(4501))
     end
   until hungupon or (valu(LastInput)=0) or (UpCase(LastInput[1])='Q')
 end;
@@ -230,98 +230,98 @@ var
   begin
     case Bit of
       1: if bitset(Mask,Bit) then
-        Write(Txt1($8DF,Setup.Ext204.AccessFlagNames[1]))
-      else Write(Txt1($8E0,Setup.Ext204.AccessFlagNames[1]));
+        Write(Txt1(2271,Setup.Ext204.AccessFlagNames[1]))
+      else Write(Txt1(2272,Setup.Ext204.AccessFlagNames[1]));
       2: if bitset(Mask,Bit) then
-        Write(Txt1($8E1,Setup.Ext204.AccessFlagNames[2]))
-      else Write(Txt1($8E2,Setup.Ext204.AccessFlagNames[2]));
+        Write(Txt1(2273,Setup.Ext204.AccessFlagNames[2]))
+      else Write(Txt1(2274,Setup.Ext204.AccessFlagNames[2]));
       3: if bitset(Mask,Bit) then
-        Write(Txt1($8E3,Setup.Ext204.AccessFlagNames[3]))
-      else Write(Txt1($8E4,Setup.Ext204.AccessFlagNames[3]));
+        Write(Txt1(2275,Setup.Ext204.AccessFlagNames[3]))
+      else Write(Txt1(2276,Setup.Ext204.AccessFlagNames[3]));
       4: if bitset(Mask,Bit) then
-        Write(Txt1($8E5,Setup.Ext204.AccessFlagNames[4]))
-      else Write(Txt1($8E6,Setup.Ext204.AccessFlagNames[4]));
+        Write(Txt1(2277,Setup.Ext204.AccessFlagNames[4]))
+      else Write(Txt1(2278,Setup.Ext204.AccessFlagNames[4]));
       5: if bitset(Mask,Bit) then
-        Write(Txt1($8E7,Setup.Ext204.AccessFlagNames[5]))
-      else Write(Txt1($8E8,Setup.Ext204.AccessFlagNames[5]));
+        Write(Txt1(2279,Setup.Ext204.AccessFlagNames[5]))
+      else Write(Txt1(2280,Setup.Ext204.AccessFlagNames[5]));
       6: if bitset(Mask,Bit) then
-        Write(Txt1($8E9,Setup.Ext204.AccessFlagNames[6]))
-      else Write(Txt1($8EA,Setup.Ext204.AccessFlagNames[6]));
+        Write(Txt1(2281,Setup.Ext204.AccessFlagNames[6]))
+      else Write(Txt1(2282,Setup.Ext204.AccessFlagNames[6]));
       7: if bitset(Mask,Bit) then
-        Write(Txt1($8EB,Setup.Ext204.AccessFlagNames[7]))
-      else Write(Txt1($8EC,Setup.Ext204.AccessFlagNames[7]));
+        Write(Txt1(2283,Setup.Ext204.AccessFlagNames[7]))
+      else Write(Txt1(2284,Setup.Ext204.AccessFlagNames[7]));
       8: if bitset(Mask,Bit) then
-        Write(Txt1($8ED,Setup.Ext204.AccessFlagNames[8]))
-      else Write(Txt1($8EE,Setup.Ext204.AccessFlagNames[8]));
+        Write(Txt1(2285,Setup.Ext204.AccessFlagNames[8]))
+      else Write(Txt1(2286,Setup.Ext204.AccessFlagNames[8]));
       9: if bitset(Mask,Bit) then
-        Write(Txt1($8EF,Setup.Ext204.AccessFlagNames[9]))
-      else Write(Txt1($8F0,Setup.Ext204.AccessFlagNames[9]));
+        Write(Txt1(2287,Setup.Ext204.AccessFlagNames[9]))
+      else Write(Txt1(2288,Setup.Ext204.AccessFlagNames[9]));
       10: if bitset(Mask,Bit) then
-        Write(Txt1($8F1,Setup.Ext204.AccessFlagNames[10]))
-      else Write(Txt1($8F2,Setup.Ext204.AccessFlagNames[10]));
+        Write(Txt1(2289,Setup.Ext204.AccessFlagNames[10]))
+      else Write(Txt1(2290,Setup.Ext204.AccessFlagNames[10]));
       11: if bitset(Mask,Bit) then
-        Write(Txt1($8F3,Setup.Ext204.AccessFlagNames[11]))
-      else Write(Txt1($8F4,Setup.Ext204.AccessFlagNames[11]));
+        Write(Txt1(2291,Setup.Ext204.AccessFlagNames[11]))
+      else Write(Txt1(2292,Setup.Ext204.AccessFlagNames[11]));
       12: if bitset(Mask,Bit) then
-        Write(Txt1($8F5,Setup.Ext204.AccessFlagNames[12]))
-      else Write(Txt1($8F6,Setup.Ext204.AccessFlagNames[12]));
+        Write(Txt1(2293,Setup.Ext204.AccessFlagNames[12]))
+      else Write(Txt1(2294,Setup.Ext204.AccessFlagNames[12]));
       13: if bitset(Mask,Bit) then
-        Write(Txt1($8F7,Setup.Ext204.AccessFlagNames[13]))
-      else Write(Txt1($8F8,Setup.Ext204.AccessFlagNames[13]));
+        Write(Txt1(2295,Setup.Ext204.AccessFlagNames[13]))
+      else Write(Txt1(2296,Setup.Ext204.AccessFlagNames[13]));
       14: if bitset(Mask,Bit) then
-        Write(Txt1($8F9,Setup.Ext204.AccessFlagNames[14]))
-      else Write(Txt1($8FA,Setup.Ext204.AccessFlagNames[14]));
+        Write(Txt1(2297,Setup.Ext204.AccessFlagNames[14]))
+      else Write(Txt1(2298,Setup.Ext204.AccessFlagNames[14]));
       15: if bitset(Mask,Bit) then
-        Write(Txt1($8FB,Setup.Ext204.AccessFlagNames[15]))
-      else Write(Txt1($8FC,Setup.Ext204.AccessFlagNames[15]));
+        Write(Txt1(2299,Setup.Ext204.AccessFlagNames[15]))
+      else Write(Txt1(2300,Setup.Ext204.AccessFlagNames[15]));
       16: if bitset(Mask,Bit) then
-        Write(Txt1($8FD,Setup.Ext204.AccessFlagNames[16]))
-      else Write(Txt1($8FE,Setup.Ext204.AccessFlagNames[16]));
+        Write(Txt1(2301,Setup.Ext204.AccessFlagNames[16]))
+      else Write(Txt1(2302,Setup.Ext204.AccessFlagNames[16]));
       17: if bitset(Mask,Bit) then
-        Write(Txt1($8FF,Setup.Ext204.AccessFlagNames[17]))
-      else Write(Txt1($900,Setup.Ext204.AccessFlagNames[17]));
+        Write(Txt1(2303,Setup.Ext204.AccessFlagNames[17]))
+      else Write(Txt1(2304,Setup.Ext204.AccessFlagNames[17]));
       18: if bitset(Mask,Bit) then
-        Write(Txt1($901,Setup.Ext204.AccessFlagNames[18]))
-      else Write(Txt1($902,Setup.Ext204.AccessFlagNames[18]));
+        Write(Txt1(2305,Setup.Ext204.AccessFlagNames[18]))
+      else Write(Txt1(2306,Setup.Ext204.AccessFlagNames[18]));
       19: if bitset(Mask,Bit) then
-        Write(Txt1($903,Setup.Ext204.AccessFlagNames[19]))
-      else Write(Txt1($904,Setup.Ext204.AccessFlagNames[19]));
+        Write(Txt1(2307,Setup.Ext204.AccessFlagNames[19]))
+      else Write(Txt1(2308,Setup.Ext204.AccessFlagNames[19]));
       20: if bitset(Mask,Bit) then
-        Write(Txt1($905,Setup.Ext204.AccessFlagNames[20]))
-      else Write(Txt1($906,Setup.Ext204.AccessFlagNames[20]));
+        Write(Txt1(2309,Setup.Ext204.AccessFlagNames[20]))
+      else Write(Txt1(2310,Setup.Ext204.AccessFlagNames[20]));
       21: if bitset(Mask,Bit) then
-        Write(Txt1($907,Setup.Ext204.AccessFlagNames[21]))
-      else Write(Txt1($908,Setup.Ext204.AccessFlagNames[21]));
+        Write(Txt1(2311,Setup.Ext204.AccessFlagNames[21]))
+      else Write(Txt1(2312,Setup.Ext204.AccessFlagNames[21]));
       22: if bitset(Mask,Bit) then
-        Write(Txt1($909,Setup.Ext204.AccessFlagNames[22]))
-      else Write(Txt1($90A,Setup.Ext204.AccessFlagNames[22]));
+        Write(Txt1(2313,Setup.Ext204.AccessFlagNames[22]))
+      else Write(Txt1(2314,Setup.Ext204.AccessFlagNames[22]));
       23: if bitset(Mask,Bit) then
-        Write(Txt1($90B,Setup.Ext204.AccessFlagNames[23]))
-      else Write(Txt1($90C,Setup.Ext204.AccessFlagNames[23]));
+        Write(Txt1(2315,Setup.Ext204.AccessFlagNames[23]))
+      else Write(Txt1(2316,Setup.Ext204.AccessFlagNames[23]));
       24: if bitset(Mask,Bit) then
-        Write(Txt1($90D,Setup.Ext204.AccessFlagNames[24]))
-      else Write(Txt1($90E,Setup.Ext204.AccessFlagNames[24]));
+        Write(Txt1(2317,Setup.Ext204.AccessFlagNames[24]))
+      else Write(Txt1(2318,Setup.Ext204.AccessFlagNames[24]));
       25: if bitset(Mask,Bit) then
-        Write(Txt1($90F,Setup.Ext204.AccessFlagNames[25]))
-      else Write(Txt1($910,Setup.Ext204.AccessFlagNames[25]));
+        Write(Txt1(2319,Setup.Ext204.AccessFlagNames[25]))
+      else Write(Txt1(2320,Setup.Ext204.AccessFlagNames[25]));
       26: if bitset(Mask,Bit) then
-        Write(Txt1($911,Setup.Ext204.AccessFlagNames[26]))
-      else Write(Txt1($912,Setup.Ext204.AccessFlagNames[26]));
+        Write(Txt1(2321,Setup.Ext204.AccessFlagNames[26]))
+      else Write(Txt1(2322,Setup.Ext204.AccessFlagNames[26]));
       27: if bitset(Mask,Bit) then
-        Write(Txt1($913,Setup.Ext204.AccessFlagNames[27]))
-      else Write(Txt1($914,Setup.Ext204.AccessFlagNames[27]));
+        Write(Txt1(2323,Setup.Ext204.AccessFlagNames[27]))
+      else Write(Txt1(2324,Setup.Ext204.AccessFlagNames[27]));
       28: if bitset(Mask,Bit) then
-        Write(Txt1($915,Setup.Ext204.AccessFlagNames[28]))
-      else Write(Txt1($916,Setup.Ext204.AccessFlagNames[28]));
+        Write(Txt1(2325,Setup.Ext204.AccessFlagNames[28]))
+      else Write(Txt1(2326,Setup.Ext204.AccessFlagNames[28]));
       29: if bitset(Mask,Bit) then
-        Write(Txt1($917,Setup.Ext204.AccessFlagNames[29]))
-      else Write(Txt1($918,Setup.Ext204.AccessFlagNames[29]));
+        Write(Txt1(2327,Setup.Ext204.AccessFlagNames[29]))
+      else Write(Txt1(2328,Setup.Ext204.AccessFlagNames[29]));
       30: if bitset(Mask,Bit) then
-        Write(Txt1($919,Setup.Ext204.AccessFlagNames[30]))
-      else Write(Txt1($91A,Setup.Ext204.AccessFlagNames[30]));
+        Write(Txt1(2329,Setup.Ext204.AccessFlagNames[30]))
+      else Write(Txt1(2330,Setup.Ext204.AccessFlagNames[30]));
       31: if bitset(Mask,Bit) then
-        Write(Txt1($91B,Setup.Ext204.AccessFlagNames[31]))
-      else Write(Txt1($91C,Setup.Ext204.AccessFlagNames[31]));
+        Write(Txt1(2331,Setup.Ext204.AccessFlagNames[31]))
+      else Write(Txt1(2332,Setup.Ext204.AccessFlagNames[31]));
     end
   end;
 
@@ -329,7 +329,7 @@ var
   var
     Bit: Byte;
   begin
-    Write(Txt($8DE));
+    Write(Txt(2270));
     for Bit:=1 to 30 do ShowFlag(Bit)
   end;
 
@@ -337,7 +337,7 @@ begin
   Mask:=Flags;
   ShowFlags;
   repeat
-    writestr(Txt($91F)+'*');
+    writestr(Txt(2335)+'*');
     if LastInput[1]='?' then ShowFlags;
     Item:=valu(LastInput);
     if (Item<32) and (Item>-1) then begin
@@ -357,98 +357,98 @@ var
   begin
     case Bit of
       1: if flagset(Bit,Mask) then
-        Write(Txt1($899,'1'))
-      else Write(Txt1($89A,'1'));
+        Write(Txt1(2201,'1'))
+      else Write(Txt1(2202,'1'));
       2: if flagset(Bit,Mask) then
-        Write(Txt1($89B,'2'))
-      else Write(Txt1($89C,'2'));
+        Write(Txt1(2203,'2'))
+      else Write(Txt1(2204,'2'));
       3: if flagset(Bit,Mask) then
-        Write(Txt1($89D,'3'))
-      else Write(Txt1($89E,'3'));
+        Write(Txt1(2205,'3'))
+      else Write(Txt1(2206,'3'));
       4: if flagset(Bit,Mask) then
-        Write(Txt1($89F,'4'))
-      else Write(Txt1($8A0,'4'));
+        Write(Txt1(2207,'4'))
+      else Write(Txt1(2208,'4'));
       5: if flagset(Bit,Mask) then
-        Write(Txt1($8A1,'5'))
-      else Write(Txt1($8A2,'5'));
+        Write(Txt1(2209,'5'))
+      else Write(Txt1(2210,'5'));
       6: if flagset(Bit,Mask) then
-        Write(Txt1($8A3,'6'))
-      else Write(Txt1($8A4,'6'));
+        Write(Txt1(2211,'6'))
+      else Write(Txt1(2212,'6'));
       7: if flagset(Bit,Mask) then
-        Write(Txt1($8A5,'7'))
-      else Write(Txt1($8A6,'7'));
+        Write(Txt1(2213,'7'))
+      else Write(Txt1(2214,'7'));
       8: if flagset(Bit,Mask) then
-        Write(Txt1($8A7,'8'))
-      else Write(Txt1($8A8,'8'));
+        Write(Txt1(2215,'8'))
+      else Write(Txt1(2216,'8'));
       9: if flagset(Bit,Mask) then
-        Write(Txt1($8A9,'9'))
-      else Write(Txt1($8AA,'9'));
+        Write(Txt1(2217,'9'))
+      else Write(Txt1(2218,'9'));
       10: if flagset(Bit,Mask) then
-        Write(Txt1($8AB,'10'))
-      else Write(Txt1($8AC,'10'));
+        Write(Txt1(2219,'10'))
+      else Write(Txt1(2220,'10'));
       11: if flagset(Bit,Mask) then
-        Write(Txt1($8AD,'11'))
-      else Write(Txt1($8AE,'11'));
+        Write(Txt1(2221,'11'))
+      else Write(Txt1(2222,'11'));
       12: if flagset(Bit,Mask) then
-        Write(Txt1($8AF,'12'))
-      else Write(Txt1($8B0,'12'));
+        Write(Txt1(2223,'12'))
+      else Write(Txt1(2224,'12'));
       13: if flagset(Bit,Mask) then
-        Write(Txt1($8B1,'13'))
-      else Write(Txt1($8B2,'13'));
+        Write(Txt1(2225,'13'))
+      else Write(Txt1(2226,'13'));
       14: if flagset(Bit,Mask) then
-        Write(Txt1($8B3,'14'))
-      else Write(Txt1($8B4,'14'));
+        Write(Txt1(2227,'14'))
+      else Write(Txt1(2228,'14'));
       15: if flagset(Bit,Mask) then
-        Write(Txt1($8B5,'15'))
-      else Write(Txt1($8B6,'15'));
+        Write(Txt1(2229,'15'))
+      else Write(Txt1(2230,'15'));
       16: if flagset(Bit,Mask) then
-        Write(Txt1($8B7,'16'))
-      else Write(Txt1($8B8,'16'));
+        Write(Txt1(2231,'16'))
+      else Write(Txt1(2232,'16'));
       17: if flagset(Bit,Mask) then
-        Write(Txt1($8B9,'17'))
-      else Write(Txt1($8BA,'17'));
+        Write(Txt1(2233,'17'))
+      else Write(Txt1(2234,'17'));
       18: if flagset(Bit,Mask) then
-        Write(Txt1($8BB,'18'))
-      else Write(Txt1($8BC,'18'));
+        Write(Txt1(2235,'18'))
+      else Write(Txt1(2236,'18'));
       19: if flagset(Bit,Mask) then
-        Write(Txt1($8BD,'19'))
-      else Write(Txt1($8BE,'19'));
+        Write(Txt1(2237,'19'))
+      else Write(Txt1(2238,'19'));
       20: if flagset(Bit,Mask) then
-        Write(Txt1($8BF,'20'))
-      else Write(Txt1($8C0,'20'));
+        Write(Txt1(2239,'20'))
+      else Write(Txt1(2240,'20'));
       21: if flagset(Bit,Mask) then
-        Write(Txt1($8C1,'21'))
-      else Write(Txt1($8C2,'21'));
+        Write(Txt1(2241,'21'))
+      else Write(Txt1(2242,'21'));
       22: if flagset(Bit,Mask) then
-        Write(Txt1($8C3,'22'))
-      else Write(Txt1($8C4,'22'));
+        Write(Txt1(2243,'22'))
+      else Write(Txt1(2244,'22'));
       23: if flagset(Bit,Mask) then
-        Write(Txt1($8C5,'23'))
-      else Write(Txt1($8C6,'23'));
+        Write(Txt1(2245,'23'))
+      else Write(Txt1(2246,'23'));
       24: if flagset(Bit,Mask) then
-        Write(Txt1($8C7,'24'))
-      else Write(Txt1($8C8,'24'));
+        Write(Txt1(2247,'24'))
+      else Write(Txt1(2248,'24'));
       25: if flagset(Bit,Mask) then
-        Write(Txt1($8C9,'25'))
-      else Write(Txt1($8CA,'25'));
+        Write(Txt1(2249,'25'))
+      else Write(Txt1(2250,'25'));
       26: if flagset(Bit,Mask) then
-        Write(Txt1($8CB,'26'))
-      else Write(Txt1($8CC,'26'));
+        Write(Txt1(2251,'26'))
+      else Write(Txt1(2252,'26'));
       27: if flagset(Bit,Mask) then
-        Write(Txt1($8CD,'27'))
-      else Write(Txt1($8CE,'27'));
+        Write(Txt1(2253,'27'))
+      else Write(Txt1(2254,'27'));
       28: if flagset(Bit,Mask) then
-        Write(Txt1($8CF,'28'))
-      else Write(Txt1($8D0,'28'));
+        Write(Txt1(2255,'28'))
+      else Write(Txt1(2256,'28'));
       29: if flagset(Bit,Mask) then
-        Write(Txt1($8D1,'29'))
-      else Write(Txt1($8D2,'29'));
+        Write(Txt1(2257,'29'))
+      else Write(Txt1(2258,'29'));
       30: if flagset(Bit,Mask) then
-        Write(Txt1($8D3,'30'))
-      else Write(Txt1($8D4,'30'));
+        Write(Txt1(2259,'30'))
+      else Write(Txt1(2260,'30'));
       31: if flagset(Bit,Mask) then
-        Write(Txt1($8D5,'31'))
-      else Write(Txt1($8D6,'31'));
+        Write(Txt1(2261,'31'))
+      else Write(Txt1(2262,'31'));
     end
   end;
 
@@ -456,7 +456,7 @@ var
   var
     Bit: Byte;
   begin
-    Write(Txt($898));
+    Write(Txt(2200));
     for Bit:=1 to 30 do ShowFlag(Bit)
   end;
 
@@ -464,7 +464,7 @@ begin
   Mask:=Flags;
   ShowFlags;
   repeat
-    writestr(Txt($8D9)+'*');
+    writestr(Txt(2265)+'*');
     if LastInput[1]='?' then ShowFlags;
     Item:=valu(LastInput);
     if (Item<32) and (Item>-1) then begin
@@ -481,34 +481,34 @@ begin
   if (Item>0) and (Item<13) then Key:=Chr(Item+64) else Key:=' ';
   if Item<=12 then case Item of
     0: begin
-      Write(Txt2($1130,Key,strlong(User.UserID)));
-      Write(Txt2($1132,Key,datestr(User.LastOn)));
-      Write(Txt1($113B,'1'));
-      Write(Txt1($113C,'2'));
-      Write(Txt1($113D,'3'));
-      Write(Txt1($113E,'4'));
-      Write(Txt1($113F,'5'));
-      Write(Txt1($1140,'6'));
-      Write(Txt1($1141,'7'));
-      Write(Txt1($1142,'8'));
-      Write(Txt1($1143,'9'));
-      Write(Txt1($1137,'V'));
-      Write(Txt1($113A,'R'));
-      Write(Txt1($1139,'S'));
-      Write(Txt1($1138,'Q'))
+      Write(Txt2(4400,Key,strlong(User.UserID)));
+      Write(Txt2(4402,Key,datestr(User.LastOn)));
+      Write(Txt1(4411,'1'));
+      Write(Txt1(4412,'2'));
+      Write(Txt1(4413,'3'));
+      Write(Txt1(4414,'4'));
+      Write(Txt1(4415,'5'));
+      Write(Txt1(4416,'6'));
+      Write(Txt1(4417,'7'));
+      Write(Txt1(4418,'8'));
+      Write(Txt1(4419,'9'));
+      Write(Txt1(4407,'V'));
+      Write(Txt1(4410,'R'));
+      Write(Txt1(4409,'S'));
+      Write(Txt1(4408,'Q'))
     end;
-    1: Write(Txt2($1144,Key,User.Handle));
-    2: Write(Txt2($1146,Key,User.RealName));
-    3: Write(Txt2($1148,Key,User.InternetName));
-    4: Write(Txt2($114A,Key,User.PhoneNum));
-    5: Write(Txt2($114C,Key,User.DataPhone));
-    6: Write(Txt2($114E,Key,User.FaxPhone));
-    7: Write(Txt2($1150,Key,User.Password));
-    8: Write(Txt2($1152,Key,datestr(User.Expiration)));
-    9: Write(Txt2($1154,Key,User.Note));
-    10: Write(Txt2($1156,Key,User.PrivNote));
-    11: Write(Txt2($1158,Key,User.Address[1]));
-    12: Write(Txt2($115A,Key,User.Address[2]));
+    1: Write(Txt2(4420,Key,User.Handle));
+    2: Write(Txt2(4422,Key,User.RealName));
+    3: Write(Txt2(4424,Key,User.InternetName));
+    4: Write(Txt2(4426,Key,User.PhoneNum));
+    5: Write(Txt2(4428,Key,User.DataPhone));
+    6: Write(Txt2(4430,Key,User.FaxPhone));
+    7: Write(Txt2(4432,Key,User.Password));
+    8: Write(Txt2(4434,Key,datestr(User.Expiration)));
+    9: Write(Txt2(4436,Key,User.Note));
+    10: Write(Txt2(4438,Key,User.PrivNote));
+    11: Write(Txt2(4440,Key,User.Address[1]));
+    12: Write(Txt2(4442,Key,User.Address[2]));
   end
 end;
 
@@ -516,7 +516,7 @@ procedure ShowUserScreen(User: UserRec);
 var
   Item: Byte;
 begin
-  Write(Txt2($1134,CurrentUser.RealName,CurrentUser.Handle));
+  Write(Txt2(4404,CurrentUser.RealName,CurrentUser.Handle));
   for Item:=1 to 12 do ShowUserItem(User,Item);
   ShowUserItem(User,0)
 end;
@@ -541,103 +541,103 @@ begin
   case Item of
     1: begin
       InputLimit:=30;
-      writestr(Txt($115E)+'*');
+      writestr(Txt(4446)+'*');
       if Length(LastInput)<>0 then User.Handle:=LastInput
     end;
     2: begin
       InputLimit:=30;
-      writestr(Txt($1160)+'*');
+      writestr(Txt(4448)+'*');
       if Length(LastInput)<>0 then User.RealName:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.RealName:=''
       end
     end;
     3: begin
       InputLimit:=30;
-      writestr(Txt($1162)+'*');
+      writestr(Txt(4450)+'*');
       if Length(LastInput)<>0 then User.InternetName:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.InternetName:=''
       end
     end;
     4: begin
       InputLimit:=12;
-      writestr(Txt($1164)+'*');
+      writestr(Txt(4452)+'*');
       if Length(LastInput)<>0 then User.PhoneNum:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.PhoneNum:=''
       end
     end;
     5: begin
       InputLimit:=12;
-      writestr(Txt($1166)+'*');
+      writestr(Txt(4454)+'*');
       if Length(LastInput)<>0 then User.DataPhone:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.DataPhone:=''
       end
     end;
     6: begin
       InputLimit:=12;
-      writestr(Txt($1168)+'*');
+      writestr(Txt(4456)+'*');
       if Length(LastInput)<>0 then User.FaxPhone:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.FaxPhone:=''
       end
     end;
     7: begin
       InputLimit:=15;
-      writestr(Txt($1169)+'*');
+      writestr(Txt(4457)+'*');
       if Length(LastInput)<>0 then User.Password:=LastInput
     end;
     8: begin
       InputLimit:=8;
-      writestr(Txt($116A)+'*');
+      writestr(Txt(4458)+'*');
       if (Length(LastInput)<>0) and validtime(LastInput) then
         User.Expiration:=dateval(LastInput)+timeval('12:00 AM')
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then
           User.Expiration:=dateval('12/31/99')+timeval('12:00 AM')
       end
     end;
     9: begin
       InputLimit:=30;
-      writestr(Txt($116C)+'*');
+      writestr(Txt(4460)+'*');
       if Length(LastInput)<>0 then User.Note:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.Note:=''
       end
     end;
     10: begin
       InputLimit:=60;
-      writestr(Txt($116E)+'*');
+      writestr(Txt(4462)+'*');
       if Length(LastInput)<>0 then User.PrivNote:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.PrivNote:=''
       end
     end;
     11: begin
       InputLimit:=30;
-      writestr(Txt($1170)+'*');
+      writestr(Txt(4464)+'*');
       if Length(LastInput)<>0 then User.Address[1]:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.Address[1]:=''
       end
     end;
     12: begin
       InputLimit:=30;
-      writestr(Txt($1172)+'*');
+      writestr(Txt(4466)+'*');
       if Length(LastInput)<>0 then User.Address[2]:=LastInput
       else begin
-        Write(Txt($1174));
+        Write(Txt(4468));
         if GetYN(False) then User.Address[2]:=''
       end
     end;
@@ -654,7 +654,7 @@ begin
   ShowUserScreen(Draft);
   Finished:=False;
   repeat
-    writestr(Txt($1136)+'@');
+    writestr(Txt(4406)+'@');
     Choice:=UpCase(LastInput[1]);
     case Choice of
       'A'..'L': EditUserItem(Draft,Ord(Choice)-64);
@@ -667,7 +667,7 @@ begin
         User:=Draft
       end;
       'Q': begin
-        Write(Txt($115C));
+        Write(Txt(4444));
         if GetYN(False) then Finished:=True
       end;
       'R': ShowUserScreen(Draft);
@@ -696,7 +696,7 @@ begin
       Digit:=StrInt(Form);
       Available[Form]:=Digit[1]
     end else Available[Form]:=' ';
-  Write(Txt10($1186,User.Handle,User.RealName,StrInt(User.Level),
+  Write(Txt10(4486,User.Handle,User.RealName,StrInt(User.Level),
     StrInt(User.UDLevel),strlong(User.UDPoints),Available[1],
     Available[2],Available[3],Available[4],Available[5]))
 end;
@@ -709,7 +709,7 @@ begin
   Finished:=False;
   repeat
     ShowFoundUser(User);
-    writestr(Txt($1189)+'@');
+    writestr(Txt(4489)+'@');
     Choice:=UpCase(LastInput[1]);
     case Choice of
       '1'..'5': writeprompt;
@@ -764,7 +764,7 @@ var
   procedure RestoreLevel;
   begin
     if TempSysop then begin
-      Write(Txt($D52));
+      Write(Txt(3410));
       CurrentUser.Level:=RegularLevel;
       CurrentUser.UDLevel:=RegularXferLevel;
       TempSysop:=False
@@ -779,7 +779,7 @@ var
 
 begin
   if TempSysop then RestoreLevel;
-  writestr(Txt($118E)+'*');
+  writestr(Txt(4494)+'*');
   if Length(LastInput)=0 then Exit;
   Search:=UpString(LastInput);
   Reset(UFile);
@@ -806,7 +806,7 @@ begin
       Minutes:=Setup.UserTime[LevelIndex]
     end;
     if Draft.RemainingTimeCredit<10 then begin
-      writestr(Txt1($1190,StrInt(Draft.RemainingTimeCredit))+'*');
+      writestr(Txt1(4496,StrInt(Draft.RemainingTimeCredit))+'*');
       Minutes:=valu(LastInput)
     end;
     UNum:=Number-1;
@@ -825,7 +825,7 @@ var
   Found: Boolean;
   Search: String;
 begin
-  writestr(Txt($1175)+'*');
+  writestr(Txt(4469)+'*');
   if Length(LastInput)=0 then Exit;
   Search:=UpString(LastInput);
   Reset(UFile);
@@ -835,13 +835,13 @@ begin
     Inc(Number);
     Read(UFile,Draft);
     if Pos(Search,UpString(Draft.Handle))>0 then begin
-      Write(Txt1($1173,Draft.Handle));
+      Write(Txt1(4467,Draft.Handle));
       if GetYN(Search=UpString(Draft.Handle)) then Found:=True
     end
   end;
   if not Found then begin
     close(UFile);
-    Write(Txt($1171))
+    Write(Txt(4465))
   end else begin
     WriteSystemLog(18,9,Draft.Handle);
     Seek(UFile,Number-1);

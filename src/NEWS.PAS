@@ -24,11 +24,11 @@ uses Dos, Vars, DirTTT5, MSGIO, PROTOCOL, CALLOG, SUBS1, ACS, GENSUBS, MAINCORE,
 
 procedure DisplayNewsEntry(Entry: NewsRecord);
 begin
-  Write(Txt5($11A8,Entry.Author,Entry.Origin,
+  Write(Txt5(4520,Entry.Author,Entry.Origin,
     datestr(Entry.When),timestr(Entry.When),Entry.Descript));
   AbortOutput:=True;
   showfile(Setup.Display_Dir+Entry.FileName);
-  Write(Txt($11AA));
+  Write(Txt(4522));
   WriteSystemLog(4,4,Entry.FileName)
 end;
 
@@ -45,7 +45,7 @@ begin
     Exit
   end;
   if Number<1 then begin
-    writestr(Txt($1194)+'*');
+    writestr(Txt(4500)+'*');
     Number:=valu(LastInput);
     if Number<1 then begin
       close(F);
@@ -53,7 +53,7 @@ begin
     end
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($1196));
+    Write(Txt(4502));
     close(F);
     Exit
   end;
@@ -103,7 +103,7 @@ begin
   if exist(PathPart+NamePart+'.BAL') then
     showfile(PathPart+NamePart+'.BAL')
   else begin
-    Write(Txt($119A));
+    Write(Txt(4506));
     AbortOutput:=False;
     Assign(F,FileName);
     Error:=ResetFile(File(F),SizeOf(NewsRecord),2);
@@ -117,10 +117,10 @@ begin
       Seek(F,I-1);
       Read(F,Entry);
       if check_ACS(CurrentUser,Integer(StatusBaud),Setup.BBSNode,TimeLeft,Entry.Access) then
-        Write(Txt2($119C,StrInt(I),Entry.Descript))
+        Write(Txt2(4508,StrInt(I),Entry.Descript))
     end;
     close(F);
-    Write(Txt($1198))
+    Write(Txt(4504))
   end
 end;
 
@@ -137,7 +137,7 @@ begin
     Exit
   end;
   repeat
-    writestr(Txt1($119E,StrInt(FileSize(F)))+'*');
+    writestr(Txt1(4510,StrInt(FileSize(F)))+'*');
     if LastInput[1]='?' then ListNews(FileName)
   until (LastInput<>'?') or hungupon;
   Number:=valu(LastInput);
@@ -147,21 +147,21 @@ begin
     Exit
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($1196));
+    Write(Txt(4502));
     close(F);
     Exit
   end;
   Seek(F,Number-1);
   Read(F,Entry);
   if not issysop(10) and (Entry.Author<>OnlineName) then begin
-    Write(Txt($11A2));
+    Write(Txt(4514));
     close(F);
     Exit
   end;
-  Write(Txt2($119C,StrInt(Number),Entry.Descript));
-  Write(Txt($11A4));
+  Write(Txt2(4508,StrInt(Number),Entry.Descript));
+  Write(Txt(4516));
   if GetYN(True) then begin
-    Write(Txt1($11A5,Entry.FileName));
+    Write(Txt1(4517,Entry.FileName));
     if GetYN(True) then killfile(Setup.Display_Dir+Entry.FileName);
     WriteSystemLog(4,3,Entry.FileName);
     for I:=Number to FileSize(F) do begin
@@ -172,7 +172,7 @@ begin
     end;
     Seek(F,FileSize(F)-1);
     Truncate(F);
-    Write(Txt($11A0))
+    Write(Txt(4512))
   end;
   close(F)
 end;
@@ -197,12 +197,12 @@ var
   PathPart, NamePart, ExtPart: String;
 begin
   if not LocalCall then begin
-    writestr(Txt($55A)+'*');
+    writestr(Txt(1370)+'*');
     Entry.FileName:=LastInput;
     if Entry.FileName='' then Exit;
-    writestr(Txt($11A6)+'*');
+    writestr(Txt(4518)+'*');
     Entry.Descript:=LastInput;
-    writestr(Txt($11AC)+'*');
+    writestr(Txt(4524)+'*');
     Entry.Access:=LastInput;
     if not UploadFile('?',Setup.Display_Dir,Entry.FileName) then Exit
   end else begin
@@ -213,18 +213,18 @@ begin
     FSplit(LastInput,PathPart,NamePart,ExtPart);
     if UpString(PathPart)<>UpString(Setup.Display_Dir) then
       if not copyfile(LastInput,Setup.Display_Dir+NamePart+ExtPart,False,False) then begin
-        Write(Txt($11B2));
+        Write(Txt(4530));
         Exit
       end;
     Entry.FileName:=NamePart+ExtPart;
-    writestr(Txt($11A6)+'*');
+    writestr(Txt(4518)+'*');
     Entry.Descript:=LastInput;
-    writestr(Txt($11AC)+'*');
+    writestr(Txt(4524)+'*');
     Entry.Access:=LastInput
   end;
   if (Entry.FileName='') or (Entry.Descript='') then Exit;
   if UpString(FileName)='NEWS.BUL' then begin
-    Write(Txt($11AE));
+    Write(Txt(4526));
     Entry.AlwaysShow:=GetYN(False)
   end else Entry.AlwaysShow:=False;
   Entry.Author:=OnlineName;
@@ -239,23 +239,23 @@ var
   Reserved: array[1..112] of Byte;
   EditedFile: String;
 begin
-  writestr(Txt($11B0)+'*');
+  writestr(Txt(4528)+'*');
   Entry.FileName:=LastInput;
   if Entry.FileName='' then Exit;
   if exist(Setup.Display_Dir+Entry.FileName) then Exit;
   EditedFile:=EditMessageFile(False,True,0,0,'','');
   if EditedFile='' then Exit;
   if not copyfile(EditedFile,Setup.Display_Dir+Entry.FileName,False,True) then begin
-    Write(Txt($11B2));
+    Write(Txt(4530));
     Exit
   end;
   if Entry.FileName='' then Exit;
-  writestr(Txt($11A6)+'*');
+  writestr(Txt(4518)+'*');
   Entry.Descript:=LastInput;
-  writestr(Txt($11AC)+'*');
+  writestr(Txt(4524)+'*');
   Entry.Access:=LastInput;
   if Entry.Descript='' then Exit;
-  Write(Txt($11AE));
+  Write(Txt(4526));
   Entry.AlwaysShow:=GetYN(False);
   Entry.Author:=OnlineName;
   Entry.When:=now;
@@ -276,27 +276,27 @@ begin
     close(F);
     Exit
   end;
-  writestr(Txt($1199)+'*');
+  writestr(Txt(4505)+'*');
   Number:=valu(LastInput);
   if Number<1 then begin
     close(F);
     Exit
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($1196));
+    Write(Txt(4502));
     close(F);
     Exit
   end;
   Seek(F,Number-1);
   Read(F,Entry);
   close(F);
-  writestr(Txt($11A6)+'*');
+  writestr(Txt(4518)+'*');
   if LastInput<>'' then Entry.Descript:=LastInput;
-  writestr(Txt($11AC)+'*');
+  writestr(Txt(4524)+'*');
   if LastInput<>'' then Entry.Access:=LastInput;
-  Write(Txt($11AE));
+  Write(Txt(4526));
   Entry.AlwaysShow:=GetYN(Entry.AlwaysShow);
-  Write(Txt($11AD));
+  Write(Txt(4525));
   if GetYN(True) then Entry.When:=now;
   Error:=ResetFile(File(F),SizeOf(NewsRecord),2);
   if Error<>0 then begin

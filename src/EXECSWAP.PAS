@@ -127,7 +127,7 @@ implementation
         DriveChar := Upcase(SwapFileName[1])
       else
         DriveChar := DefaultDrive;
-      BytesFree := DiskFree(Byte(DriveChar)-$40);
+      BytesFree := DiskFree(Byte(DriveChar)-64);
       FileAllocated := (BytesFree > BytesSwapped) and AllocateSwapFile;
       if FileAllocated then
         InitExecSwap := True;

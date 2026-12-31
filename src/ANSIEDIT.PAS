@@ -156,7 +156,7 @@ var
   Reserved: array[1..260] of Byte;
 begin
   MoveTo(1, -2);
-  Write(Txt($523))
+  Write(Txt(1315))
 end;
 
 procedure fullrefresh;
@@ -299,13 +299,13 @@ var
   Reserved: Word;
 begin
   Exit;
-  Write(Txt($517));
+  Write(Txt(1303));
   ReadLn(FileName);
   Assign(SourceFile, FileName);
   Reset(SourceFile);
   {$I+}
   if IOResult <> 0 then begin
-    Write(Txt($518));
+    Write(Txt(1304));
     Exit
   end;
   if M.NumLines < MaxMessageSize then
@@ -432,7 +432,7 @@ begin
     CommandDone := False;
     repeat
       ansigotoxy(1, Lines);
-      Write(Txt($515));
+      Write(Txt(1301));
       Command := getinputchar;
       if Command in ['A'..'Z', 'a'..'z'] then Command := UpCase(Command);
       case Command of
@@ -446,7 +446,7 @@ begin
           partrefresh
         end;
         'H': begin
-          Write(Txt($524));
+          Write(Txt(1316));
           CommandDone := True
         end;
         'Q': begin
@@ -454,7 +454,7 @@ begin
           CommandDone := True
         end;
         'R': begin
-          Write(Txt($516));
+          Write(Txt(1302));
           Confirmed := GetYN(False);
           if Confirmed then begin
             for ClearLine := 1 to Lines do M.Text[ClearLine] := '';
@@ -477,7 +477,7 @@ begin
         end;
         '?': begin
           ansigotoxy(1, Lines + 1);
-          Write(Txt($514));
+          Write(Txt(1300));
           CommandDone := False
         end
       end
@@ -688,7 +688,7 @@ procedure help;
 var
   Reserved: Word;
 begin
-  Write(Txt($524));
+  Write(Txt(1316));
   {$I-}
   fullrefresh
 end;
@@ -768,14 +768,14 @@ var
   Reserved: array[1..4] of Byte;
 begin
   if (Size < 0) or (Offset = 0) then begin
-    WriteLn(Txt($525));
+    WriteLn(Txt(1317));
     Exit
   end;
   if (Mode < 1) or (Mode > 3) then Mode := 1;
   LoadMsg(Size, Offset, Title, Quoted, Boolean(Mode));
   DisplayWidth := 80;
   if Quoted.NumLines = 0 then begin
-    WriteLn(Txt($525));
+    WriteLn(Txt(1317));
     Exit
   end;
   Source := Quoted;
@@ -787,14 +787,14 @@ begin
     else Count := Length(Preview);
     WriteLn(Copy(Preview, 1, Count))
   end;
-  Write(Txt($527));
-  writestr(Txt($528) + '*');
+  Write(Txt(1319));
+  writestr(Txt(1320) + '*');
   First := valu(LastInput);
   if (First < 1) or (First > Source.NumLines) then begin
     fullrefresh;
     Exit
   end;
-  writestr(Txt($529) + '*');
+  writestr(Txt(1321) + '*');
   Last := valu(LastInput);
   if Last > Source.NumLines then Last := Source.NumLines;
   if Last = 0 then Last := First;
@@ -863,7 +863,7 @@ begin
   clearbreak;
   AbortOutput := True;
   MoveTo(36, -1);
-  writestr(Txt($52B) + 'MacroCmd:');
+  writestr(Txt(1323) + 'MacroCmd:');
   clearbreak;
   AbortOutput := True;
   MoveTo(36, -1);
@@ -892,7 +892,7 @@ var
   begin
     youaresure := False;
     MoveTo(36, -1);
-    writestr(Txt($52D) + 'Abort?');
+    writestr(Txt(1325) + 'Abort?');
     MoveTo(44, -1);
     Write('               ');
     youaresure := yes;
@@ -904,7 +904,7 @@ var
   procedure ChangeStatus;
   begin
     MoveTo(36, -1);
-    writestr(Txt($52F) + 'Choose Stat:');
+    writestr(Txt(1327) + 'Choose Stat:');
     MoveTo(36, -1);
     Write('                      ');
     EditorStatus := valu(LastInput);
@@ -999,7 +999,7 @@ begin
   MoveTo(44, -1);
   for I := 1 to 35 do Write(' ');
   MoveTo(36, -1);
-  writestr(Txt($531) + 'FSE Cmd:');
+  writestr(Txt(1329) + 'FSE Cmd:');
   clearbreak;
   AbortOutput := True;
   MoveTo(36, -1);
@@ -1029,7 +1029,7 @@ var
   Extended: Boolean;
   ScanCode: Char;
 begin
-  ChatOutputMarker := $0A48;
+  ChatOutputMarker := 2632;
   clearbreak;
   AbortOutput := True;
   Extended := False;

@@ -99,19 +99,19 @@ begin
   if ReadBase(Base, CurrentAreaPath) then LastId := Base.CurMsgRefID
   else LastId := 0;
   if Index.MsgRefId > LastId then
-    Write(Txt10($125C, CurrentBase.Name, strlong(Index.MsgRefId),
+    Write(Txt10(4700, CurrentBase.Name, strlong(Index.MsgRefId),
               '??', Index.Title, Index.LeftTo, Index.LeftAddr, strword(Index.TimesRead),
               strlong(Index.Parent), strlong(Index.Child), ''))
   else
-    Write(Txt10($125C, CurrentBase.Name, strlong(Index.MsgRefId),
+    Write(Txt10(4700, CurrentBase.Name, strlong(Index.MsgRefId),
               strlong(LastId), Index.Title, Index.LeftTo, Index.LeftAddr,
               strword(Index.TimesRead), strlong(Index.Parent),
               strlong(Index.Child), ''));
   if issysop(5) or (CurrentUser.Level >= Setup.ReadAnonLvl) or not Index.Anon then
-    Write(Txt5($125D, datestr(Index.When), timestr(Index.When),
+    Write(Txt5(4701, datestr(Index.When), timestr(Index.When),
                          Index.Author, Index.AuthorAddr, Index.AuthorNote))
   else
-    Write(Txt5($125E, 'Unknown', 'Unknown', Setup.AnonymousStr, '', ''))
+    Write(Txt5(4702, 'Unknown', 'Unknown', Setup.AnonymousStr, '', ''))
 end;
 
 function FindMsg(RefId: LongInt; Base: MsgBaseRec): LongInt;
@@ -183,15 +183,15 @@ begin
       Error := ReadIndex(Start, Index, Base.IndexPath);
       if Error = 0 then begin
         if Heading then begin
-          Write(Txt($126C));
+          Write(Txt(4716));
           Heading := False
         end;
         if Index.Anon then
-          Write(Txt10($126E, StrInt(Index.MsgRefId), Index.Title,
+          Write(Txt10(4718, StrInt(Index.MsgRefId), Index.Title,
                     Setup.AnonymousStr, '??/??/??', '??:??', Index.LeftTo,
                     StrInt(Index.TimesRead), strlong(Index.Parent), '', ''))
         else if not Index.Deleted then
-          Write(Txt10($126E, StrInt(Index.MsgRefId), Index.Title,
+          Write(Txt10(4718, StrInt(Index.MsgRefId), Index.Title,
                     Index.Author, datestr(Index.When), timestr(Index.When),
                     Index.LeftTo, StrInt(Index.TimesRead), strlong(Index.Parent),
                     Index.AuthorNote, ''));
@@ -205,13 +205,13 @@ begin
       Heading := True;
       Key := LastInput[1];
       if (UpCase(Key) in ['Q', 'X']) or xpressed then begin
-        Write(Txt($126F));
+        Write(Txt(4719));
         Exit
       end;
       Lines := 0
     end
   end;
-  Write(Txt($126F))
+  Write(Txt(4719))
 end;
 
 procedure ListMessages(Base: MsgBaseRec);
@@ -221,14 +221,14 @@ var
   Error: Byte;
   UnusedScratch: array[1..7] of Byte;
 begin
-  Write(Txt($1266));
+  Write(Txt(4710));
   Count := Integer(NumMsgs(Base.IndexPath));
-  if Count = 0 then Write(Txt($1268))
+  if Count = 0 then Write(Txt(4712))
   else begin
     Position := 0;
-    writestr(Txt2($126A, strlong(LastMsgId(Base)),
+    writestr(Txt2(4714, strlong(LastMsgId(Base)),
                                 strlong(FirstMsgId(Base))) + '*');
-    Write(Txt($1269));
+    Write(Txt(4713));
     Position := 0;
     Error := ReadIndex(Position, Index, Base.IndexPath);
     while (valu(LastInput) > Index.MsgRefId) and (Position < Count) do begin
@@ -272,12 +272,12 @@ begin
     Write('|1');
     if CurrentUser.UseFloatPrompt then WriteLn(#13);
     if (Length(Index.FileName) > 0) and exist(CurrentBase.AttachedPath + Index.FileName) then begin
-      Write(Txt1($5FC, UpString(Index.FileName)));
+      Write(Txt1(1532, UpString(Index.FileName)));
       if GetYN(False) then begin
         if DownloadFile('?', CurrentBase.AttachedPath, Index.FileName) then begin
-          Write(Txt($5FF));
+          Write(Txt(1535));
           WriteSystemLog(12, 8, Index.FileName)
-        end else Write(Txt($600))
+        end else Write(Txt(1536))
       end
     end
   end
@@ -315,12 +315,12 @@ begin
     
     
     if (Length(Index.FileName) > 0) and exist(CurrentBase.AttachedPath + Index.FileName) then begin
-      Write(Txt1($5FC, UpString(Index.FileName)));
+      Write(Txt1(1532, UpString(Index.FileName)));
       if GetYN(False) then begin
         if DownloadFile('?', CurrentBase.AttachedPath, Index.FileName) then begin
-          Write(Txt($5FF));
+          Write(Txt(1535));
           WriteSystemLog(12, 8, Index.FileName)
-        end else Write(Txt($600))
+        end else Write(Txt(1536))
       end
     end
   end
@@ -338,17 +338,17 @@ var
   FileName: String;
 begin
   if not Base.AllowDnload then Exit;
-  Write(Txt($1270));
+  Write(Txt(4720));
   if ReadIndex(Position, Index, Base.IndexPath) = 0 then RefId := Index.MsgRefId;
   HaveId := False;
   repeat
-    writestr(Txt1($1272, strlong(RefId)) + '*');
+    writestr(Txt1(4722, strlong(RefId)) + '*');
     if UpCase(LastInput[1]) = 'Q' then Exit
     else if LastInput = '?' then ListMessages(Base)
     else if Length(LastInput) > 0 then begin
       RefId := longvalu(LastInput);
       if RefId < 0 then begin
-        Write(Txt($1273));
+        Write(Txt(4723));
         Exit
       end;
       HaveId := True
@@ -356,34 +356,34 @@ begin
   until HaveId or hungupon;
   Position := FindMsg(RefId, Base);
   if ReadIndex(Position, Index, Base.IndexPath) <> 0 then begin
-    Write(Txt($1274));
+    Write(Txt(4724));
     Exit
   end;
   InputLimit := 12;
   FileName := abbreviate(Index.Title, 8) + '.TXT';
   repeat
-    writestr(Txt1($1275, FileName) + '*');
+    writestr(Txt1(4725, FileName) + '*');
     if (LastInput <> '') and validfilename(LastInput) then FileName := UpString(LastInput)
   until hungupon or validfilename(FileName);
   if Online then FileName := Setup.Temp_Dir + FileName
   else begin
-    writestr(Txt1($1276, Setup.Temp_Dir) + '*');
+    writestr(Txt1(4726, Setup.Temp_Dir) + '*');
     if LastInput <> '' then begin
       if LastInput[Length(LastInput)] <> '\' then LastInput := LastInput + '\';
       FileName := LastInput + FileName
     end else FileName := Setup.Temp_Dir + FileName
   end;
-  Write(Txt($1282));
+  Write(Txt(4738));
   Append := GetYN(True);
-  Write(Txt($1277));
+  Write(Txt(4727));
   ExportText(Index.Size, Index.Offset, Base.DataPath, FileName, Append);
-  if LocalCall then Write(Txt1($1278, FileName))
+  if LocalCall then Write(Txt1(4728, FileName))
   else if not DownloadFile('?', FileName, '') then begin
     AbortOutput := True;
     clearbreak;
-    Write(Txt($1279))
+    Write(Txt(4729))
   end else begin
-    Write(Txt($127A));
+    Write(Txt(4730));
     WriteSystemLog(17, 27, Index.Title)
   end
 end;
@@ -397,17 +397,17 @@ var
   UnusedByte: Byte;
   UnusedFileName: String;
 begin
-  Write(Txt($1296));
+  Write(Txt(4758));
   if ReadIndex(Position, Index, Base.IndexPath) = 0 then RefId := Index.MsgRefId;
   HaveId := False;
   repeat
-    writestr(Txt1($1297, strlong(RefId)) + '*');
+    writestr(Txt1(4759, strlong(RefId)) + '*');
     if UpCase(LastInput[1]) = 'Q' then Exit
     else if LastInput = '?' then ListMessages(Base)
     else if Length(LastInput) > 0 then begin
       RefId := longvalu(LastInput);
       if RefId < 0 then begin
-        Write(Txt($1298));
+        Write(Txt(4760));
         Exit
       end;
       HaveId := True
@@ -415,11 +415,11 @@ begin
   until HaveId or hungupon;
   Position := FindMsg(RefId, Base);
   if ReadIndex(Position, Index, Base.IndexPath) <> 0 then begin
-    Write(Txt($1299));
+    Write(Txt(4761));
     Exit
   end;
   if (OnlineName <> Index.Author) and not issysop(20) then begin
-    Write(Txt($129A));
+    Write(Txt(4762));
     Exit
   end;
   EditIndexedMessage(Position);
@@ -436,19 +436,19 @@ var
   Count: LongInt;
 begin
   if not FromPurge then Write(Txt($127B))
-  else Write(Txt($127C));
+  else Write(Txt(4732));
   if ReadIndex(Position, Index, Base.IndexPath) = 0 then RefId := Index.MsgRefId;
   Count := NumMsgs(CurrentBase.IndexPath);
   Error := ReadIndex(Count - 1, RelatedIndex, CurrentBase.IndexPath);
   HaveId := False;
   if not FromPurge then repeat
-    writestr(Txt1($127D, strlong(RefId)) + '*');
+    writestr(Txt1(4733, strlong(RefId)) + '*');
     if UpCase(LastInput[1]) = 'Q' then Exit
     else if LastInput = '?' then ListMessages(Base)
     else if Length(LastInput) > 0 then begin
       RefId := longvalu(LastInput);
       if (RefId < 0) or (RefId > RelatedIndex.MsgRefId) then begin
-        Write(Txt($127E));
+        Write(Txt(4734));
         Exit
       end;
       HaveId := True
@@ -456,17 +456,17 @@ begin
   until HaveId or hungupon;
   Position := FindMsg(RefId, Base);
   if ReadIndex(Position, Index, Base.IndexPath) <> 0 then begin
-    Write(Txt($127F));
+    Write(Txt(4735));
     Exit
   end;
   if (OnlineName <> Index.Author) and not issysop(20) and not FromPurge then begin
-    Write(Txt($1280));
+    Write(Txt(4736));
     Exit
   end;
   if not FromPurge then begin
-    Write(Txt5($126E, StrInt(Index.MsgRefId), Index.Title, Index.Author,
+    Write(Txt5(4718, StrInt(Index.MsgRefId), Index.Title, Index.Author,
                          datestr(Index.When), timestr(Index.When)));
-    Write(Txt($1281));
+    Write(Txt(4737));
     if not GetYN(True) then Exit
   end;
   PreviousPosition := -1;
@@ -532,22 +532,22 @@ var
 begin
   if KeepSubject then DefaultText := Details.Subject else DefaultText := '';
   InputLimit := 30;
-  writestr(Txt1($1284, DefaultText) + '*');
+  writestr(Txt1(4740, DefaultText) + '*');
   if LastInput = '' then Details.Subject := DefaultText else Details.Subject := LastInput;
   if Details.Subject = '' then GetPostDetails := False
   else begin
     InputLimit := 30;
     if Details.Recipient <> '' then DefaultText := Details.Recipient else DefaultText := 'Everyone';
-    writestr(Txt1($1285, DefaultText) + '*');
+    writestr(Txt1(4741, DefaultText) + '*');
     if LastInput = '' then begin
       if Details.Recipient = '' then Details.Recipient := 'Everyone'
     end else Details.Recipient := LastInput;
     if Base.NetType <> 0 then begin
-      writestr(Txt1($1286, Details.Address) + '*');
+      writestr(Txt1(4742, Details.Address) + '*');
       if LastInput <> '' then Details.Address := LastInput
     end else Details.Address := Details.Address;
     if Base.AllowAnony then begin
-      Write(Txt($1287));
+      Write(Txt(4743));
       Details.Anonymous := GetYN(False)
     end else Details.Anonymous := False;
     GetPostDetails := True
@@ -589,26 +589,26 @@ var
   Credit: Integer;
 begin
   if not exist(Path) then begin
-    Write(Txt($1288));
+    Write(Txt(4744));
     Exit
   end;
   CurrentAreaPath := Path;
   if not ReadBase(CurrentBase, CurrentAreaPath) then begin
-    Write(Txt($1288));
+    Write(Txt(4744));
     Exit
   end;
   FillChar(Index, SizeOf(Index), 0);
   if CurrentUser.Level < Setup.PostLevel then Exit;
   if not check_ACS(CurrentUser, Integer(StatusBaud), Setup.BBSNode, TimeLeft,
                        CurrentConfEntry.PostAccess) then begin
-    Write(Txt1($965, CurrentConfEntry.Name));
+    Write(Txt1(2405, CurrentConfEntry.Name));
     Exit
   end;
   if ReadIndex(Position, Original, CurrentBase.IndexPath) <> 0 then begin
-    Write(Txt($1289));
+    Write(Txt(4745));
     Exit
   end;
-  Write(Txt($1290));
+  Write(Txt(4752));
   if GetYN(False) then begin
     copymail(Original.Author, Original.AuthorAddr, Original.Title,
                   CurrentBase.DataPath, Original.Size, Original.Offset, False);
@@ -635,7 +635,7 @@ begin
     Index.Deleted := False;
     Index.TimesRead := 0;
     Assign(F, FileName);
-    Error := ResetFile(F, 1, $22);
+    Error := ResetFile(F, 1, 34);
     Index.Size := FileSize(F);
     close(F);
     Index.MsgRefId := NextMsgId(CurrentBase, CurrentAreaPath);
@@ -654,7 +654,7 @@ begin
       PurgeMsgs(RemoveCount, CurrentBase, CurrentAreaPath)
     end;
     if CurrentBase.AllowFileAttach then begin
-      Write(Txt($128A));
+      Write(Txt(4746));
       if GetYN(False) then begin
         AttachFile(Index, CurrentBase.AttachedPath);
         if Index.FileName <> '' then WriteIndex(NewPosition, Index, CurrentBase.IndexPath)
@@ -665,7 +665,7 @@ begin
   if Setup.UseFPS and (CurrentBase.FileCredit <> 0) then begin
     if CurrentBase.FileCredit < 0 then Credit := Abs(CurrentBase.FileCredit)
     else Credit := Index.Size div CurrentBase.FileCredit;
-    Write(Txt1($129B, StrInt(Credit)));
+    Write(Txt1(4763, StrInt(Credit)));
     CurrentUser.udpoints := Credit + CurrentUser.udpoints
   end
 end;
@@ -686,16 +686,16 @@ begin
   if CurrentUser.Level < Setup.PostLevel then Exit;
   if not check_ACS(CurrentUser, Integer(StatusBaud), Setup.BBSNode, TimeLeft,
                        CurrentConfEntry.PostAccess) then begin
-    Write(Txt1($965, CurrentConfEntry.Name));
+    Write(Txt1(2405, CurrentConfEntry.Name));
     Exit
   end;
   if not exist(Path) then begin
-    Write(Txt($1288));
+    Write(Txt(4744));
     Exit
   end;
   CurrentAreaPath := Path;
   if not ReadBase(CurrentBase, CurrentAreaPath) then begin
-    Write(Txt($1288));
+    Write(Txt(4744));
     Exit
   end;
   FillChar(Index, SizeOf(Index), 0);
@@ -718,7 +718,7 @@ begin
     Index.Deleted := False;
     Index.TimesRead := 0;
     Assign(F, FileName);
-    Error := ResetFile(F, 1, $22);
+    Error := ResetFile(F, 1, 34);
     Index.Size := FileSize(F);
     close(F);
     NewPosition := -1;
@@ -736,7 +736,7 @@ begin
       PurgeMsgs(RemoveCount, CurrentBase, CurrentAreaPath)
     end;
     if CurrentBase.AllowFileAttach then begin
-      Write(Txt($128A));
+      Write(Txt(4746));
       if GetYN(False) then begin
         AttachFile(Index, CurrentBase.AttachedPath);
         if Index.FileName <> '' then WriteIndex(NewPosition, Index, CurrentBase.IndexPath)
@@ -747,7 +747,7 @@ begin
   if Setup.UseFPS and (CurrentBase.FileCredit <> 0) then begin
     if CurrentBase.FileCredit < 0 then Credit := Abs(CurrentBase.FileCredit)
     else Credit := Index.Size div CurrentBase.FileCredit;
-    Write(Txt1($129B, StrInt(Credit)));
+    Write(Txt1(4763, StrInt(Credit)));
     CurrentUser.udpoints := Credit + CurrentUser.udpoints
   end
 end;

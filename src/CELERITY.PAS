@@ -115,13 +115,13 @@ label WaitAgain, Restart, Done;
 
 type
   SetupView = packed record
-    Prefix: array[0..$1A3] of Byte;
+    Prefix: array[0..419] of Byte;
     HangupOnExit: Boolean;
-    Pad1: array[$1A5..$1A7] of Byte;
+    Pad1: array[421..423] of Byte;
     LoginMode: Integer;
-    Pad2: array[$1AA..$1254] of Byte;
+    Pad2: array[426..4692] of Byte;
     UseSysopMenu: Boolean;
-    Pad3: array[$1256..$1CBA] of Byte;
+    Pad3: array[4694..7354] of Byte;
     StartupError: Integer
   end;
   RegistrationView = packed record

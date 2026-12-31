@@ -62,7 +62,7 @@ var
   var Reserved: array[1..256] of Byte;
   begin
     MoveCursor(1,13);
-    Write(Txt5($5A2,systemname,'2.04',
+    Write(Txt5(1442,systemname,'2.04',
       timestr(now),OnlineName,RegisteredSysop))
   end;
 
@@ -231,7 +231,7 @@ begin
   TextAttr:=Setup.SysopToolColor;
   ClrEol;
   GotoXY(1,31);
-  Write(TxtUsr($5A0));
+  Write(TxtUsr(1440));
   TextColor(7);
   TextBackground(0);
   GotoXY(1,10);
@@ -239,7 +239,7 @@ begin
   ClearPanes;
   DrawDivider;
   MoveCursor(1,4);
-  Write(Txt1($5A8,Setup.Appear));
+  Write(Txt1(1448,Setup.Appear));
   MoveCursor(1,5);
   Quit:=False;
   repeat
@@ -321,7 +321,7 @@ begin
   until Quit or not Carrier;
   clearbreak;
   ansicls;
-  Write(Txt1($5A9,Setup.DisAppear));
+  Write(Txt1(1449,Setup.DisAppear));
   setnodestatus(SavedNodeActivity);
   settimeleft(SavedMinutes);
   ChatOutputMarker:=SavedOutputMarker;

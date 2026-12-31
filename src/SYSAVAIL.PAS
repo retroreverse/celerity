@@ -84,13 +84,13 @@ var
 begin
   Assign(F, Setup.Main_Dir + 'status.dat');
   Err := 5;
-  Err := ResetFile(File(F), SizeOf(Status), $12);
+  Err := ResetFile(File(F), SizeOf(Status), 18);
   Count := 0;
   if Err = 5 then repeat
     Inc(Count);
     Delay(10);
     Close(F);
-    Err := ResetFile(File(F), SizeOf(Status), $12)
+    Err := ResetFile(File(F), SizeOf(Status), 18)
   until (Err = 0) or (Count > 3000);
   if Err <> 0 then Close(F)
   else begin

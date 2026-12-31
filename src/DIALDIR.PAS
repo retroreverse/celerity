@@ -154,7 +154,7 @@ begin
     Speed2400:=False;
     Speed1200:=False
   end;
-  Write(Txt($561));
+  Write(Txt(1377));
   if not GetYN(True) then begin
     {The original creates a record scope before leaving this branch.}
     with Entry do begin end;
@@ -173,97 +173,97 @@ begin
     Speed240:=False;
     Speed216:=False;
     Speed192:=False;
-    Write(Txt($532));
+    Write(Txt(1330));
     ISDN:=GetYN(False);
     if not ISDN then begin
-      Write(Txt($564));
+      Write(Txt(1380));
       HST:=GetYN(False);
       if not HST then begin
-        Write(Txt($56A));
+        Write(Txt(1386));
         PEP:=GetYN(False);
         if not PEP then begin
-          Write(Txt($533));
+          Write(Txt(1331));
           ZYX:=GetYN(False)
         end
       end;
-      Write(Txt($535));
+      Write(Txt(1333));
       V34:=GetYN(False);
-      Write(Txt($534));
+      Write(Txt(1332));
       VFC:=GetYN(False);
-      Write(Txt($53F));
+      Write(Txt(1343));
       V32ter:=GetYN(False);
-      Write(Txt($568));
+      Write(Txt(1384));
       V32bis:=GetYN(False);
-      Write(Txt($565));
+      Write(Txt(1381));
       V32:=GetYN(False);
-      Write(Txt($566));
+      Write(Txt(1382));
       V42:=GetYN(False);
       if V42 then begin
-        Write(Txt($567));
+        Write(Txt(1383));
         V42bis:=GetYN(True)
       end else V42bis:=False;
       if HST or V42 then MNP:=True
       else begin
-        Write(Txt($569));
+        Write(Txt(1385));
         MNP:=GetYN(True)
       end
     end else begin
-      Write(Txt($53B));
+      Write(Txt(1339));
       ExtendedModemOptions[1]:=GetYN(False);
-      Write(Txt($53C));
+      Write(Txt(1340));
       ExtendedModemOptions[2]:=GetYN(False);
-      Write(Txt($53D));
+      Write(Txt(1341));
       ExtendedModemOptions[3]:=GetYN(False);
-      Write(Txt($53E));
+      Write(Txt(1342));
       ExtendedModemOptions[4]:=GetYN(False)
     end;
     if V34 then begin
-      Write(Txt($541));
+      Write(Txt(1345));
       Speed336:=GetYN(False)
     end else Speed336:=False;
     if V34 then begin
-      Write(Txt($540));
+      Write(Txt(1344));
       Speed312:=GetYN(False)
     end else Speed312:=False;
     if VFC or V34 then begin
-      Write(Txt($53A));
+      Write(Txt(1338));
       Speed288:=GetYN(False)
     end else Speed288:=False;
     if VFC or V34 then begin
-      Write(Txt($539));
+      Write(Txt(1337));
       Speed264:=GetYN(False)
     end else Speed264:=False;
     if VFC or V34 then begin
-      Write(Txt($538));
+      Write(Txt(1336));
       Speed240:=GetYN(False)
     end else Speed240:=False;
     if VFC or V34 or V32ter or PEP then begin
-      Write(Txt($537));
+      Write(Txt(1335));
       Speed216:=GetYN(False)
     end else Speed216:=False;
     if VFC or V34 or V32ter or PEP or ZYX then begin
-      Write(Txt($536));
+      Write(Txt(1334));
       Speed192:=GetYN(False)
     end else Speed192:=False;
     if HST or VFC or V34 or V32ter or PEP or ZYX then begin
-      Write(Txt($56C));
+      Write(Txt(1388));
       Speed168:=GetYN(False)
     end else Speed168:=False;
     if HST or V32bis or VFC or V34 or V32ter then begin
-      Write(Txt($56D));
+      Write(Txt(1389));
       Speed144:=GetYN(True)
     end else Speed144:=False;
     if HST or V32bis or V34 or V32ter then begin
-      Write(Txt($56E));
+      Write(Txt(1390));
       Speed9600:=GetYN(True)
     end else Speed9600:=False;
-    Write(Txt($56F));
+    Write(Txt(1391));
     Speed2400:=GetYN(True);
-    Write(Txt($570));
+    Write(Txt(1392));
     Speed1200:=GetYN(False);
-    Write(Txt($571));
+    Write(Txt(1393));
     ShowBBSEntry(Entry,False,True);
-    Write(Txt($572));
+    Write(Txt(1394));
     Accepted:=GetYN(True)
     end
   until (Accepted=True) or hungupon
@@ -273,9 +273,9 @@ procedure AddDialEntry(FileName: DisplayPath);
 var Entry: DialDirectoryRecord;
 begin
   ansicls;
-  Write(Txt($574));
+  Write(Txt(1396));
   if Setup.UseNuaVmb then begin
-    writestr(Txt($576)+'*');
+    writestr(Txt(1398)+'*');
     case UpCase(LastInput[1]) of
       'V': Entry.DialType:=1;
       'N': Entry.DialType:=2;
@@ -285,23 +285,23 @@ begin
     end
   end else Entry.DialType:=0;
   InputLimit:=24;
-  writestr(Txt($578)+'*');
+  writestr(Txt(1400)+'*');
   Entry.Name:=LastInput;
   if Length(Entry.Name)<2 then Exit;
   case Entry.DialType of
     0: begin
          repeat
-           writestr(Txt($57A)+'*');
+           writestr(Txt(1402)+'*');
            if UpCase(LastInput[1])='Q' then Exit
          until validphone(LastInput) or hungupon;
          Entry.Number:=LastInput;
          InputLimit:=8;
-         writestr(Txt($57B)+'*');
+         writestr(Txt(1403)+'*');
          Entry.Software:=LastInput;
-         writestr(Txt($57C)+'*');
+         writestr(Txt(1404)+'*');
          Entry.Area:=valu(LastInput);
          repeat
-           writestr(Txt($57D)+'*');
+           writestr(Txt(1405)+'*');
            Entry.Rating:=valu(LastInput)
          until ((valu(LastInput)>0) and
                  (valu(LastInput)<20000)) or hungupon;
@@ -309,21 +309,21 @@ begin
        end;
     1: begin
          repeat
-           writestr(Txt($57F)+'*');
+           writestr(Txt(1407)+'*');
            if UpCase(LastInput[1])='Q' then Exit
          until hungupon or ((LastInput[4]='-') and
                                 (LastInput[8]='-') and (LastInput[13]='x'));
          Entry.Number:=LastInput
        end;
     2: begin
-         writestr(Txt($581)+'*');
+         writestr(Txt(1409)+'*');
          if UpCase(LastInput[1])='Q' then Exit;
          Entry.Number:=LastInput;
          GetModemInfo(Entry)
        end
   end;
   InputLimit:=60;
-  writestr(Txt($583)+'*');
+  writestr(Txt(1411)+'*');
   Entry.Status:=LastInput;
   Entry.AddedBy:=OnlineName;
   Entry.AddedOn:=now;
@@ -332,7 +332,7 @@ begin
     1: ShowVMBEntry(Entry,True);
     2: ShowNUAEntry(Entry,True)
   end;
-  Write(Txt($584));
+  Write(Txt(1412));
   if not GetYN(True) then Exit;
   WriteDialEntry(Entry,60000,FileName);
   case Entry.DialType of
@@ -354,21 +354,21 @@ begin
     Exit
   end;
   repeat
-    writestr(Txt1($54D,StrInt(FileSize(F)))+'*');
+    writestr(Txt1(1357,StrInt(FileSize(F)))+'*');
     if LastInput[1]='?' then ListDialDir(FileName)
   until (LastInput<>'?') or hungupon;
   if (UpCase(LastInput[1])='Q') or (LastInput='') then Exit;
   Selected:=valu(LastInput)-1;
   if Selected<0 then Exit;
   if Selected>FileSize(F) then begin
-    Write(Txt($599));
+    Write(Txt(1433));
     close(F);
     Exit
   end;
   Seek(F,Selected);
   Read(F,Entry);
   if (not issysop(11)) and (Entry.AddedBy<>OnlineName) then begin
-    Write(Txt($550));
+    Write(Txt(1360));
     close(F);
     Exit
   end;
@@ -377,7 +377,7 @@ begin
     1: ShowVMBEntry(Entry,True);
     2: ShowNUAEntry(Entry,True)
   end;
-  Write(Txt($59A));
+  Write(Txt(1434));
   if GetYN(True) then begin
     WriteSystemLog(7,7,Entry.Name);
     if Selected<FileSize(F)-1 then
@@ -406,7 +406,7 @@ var
 begin
   InitDialDir(FileName);
   if Setup.UseNuaVmb then begin
-    writestr(Txt($586)+'*');
+    writestr(Txt(1414)+'*');
     DialType:=0;
     case UpCase(LastInput[1]) of
       'B': DialType:=0;
@@ -415,22 +415,22 @@ begin
     end
   end else DialType:=0;
   if DialType=0 then begin
-    Write(Txt($588));
+    Write(Txt(1416));
     ShowDetails:=GetYN(False)
   end else ShowDetails:=False;
-  Write(Txt($589));
+  Write(Txt(1417));
   ShowStatus:=GetYN(False);
   case DialType of
     0: begin
-         Write(Txt($58C));
+         Write(Txt(1420));
          WriteSystemLog(7,4,'')
        end;
     1: begin
-         Write(Txt($58E));
+         Write(Txt(1422));
          WriteSystemLog(7,5,'')
        end;
     2: begin
-         Write(Txt($590));
+         Write(Txt(1424));
          WriteSystemLog(7,6,'')
        end
   end;
@@ -450,7 +450,7 @@ begin
     ReadDialEntry(Entry,Index,FileName);
     if Lines*Index+1 mod (CurrentUser.DisplayLen-1)=0 then writeprompt;
     if Entry.DialType=DialType then begin
-      Write(Txt1($58A,StrInt(Index+1)));
+      Write(Txt1(1418,StrInt(Index+1)));
       case Entry.DialType of
         0: ShowBBSEntry(Entry,ShowStatus,ShowDetails);
         1: ShowVMBEntry(Entry,ShowStatus);
@@ -458,7 +458,7 @@ begin
       end
     end
   end;
-  Write(Txt($597))
+  Write(Txt(1431))
 end;
 
 procedure InitDialDir(FileName: DisplayPath);

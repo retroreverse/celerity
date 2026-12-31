@@ -47,7 +47,7 @@ begin
   I:=-1;
   Found:=False;
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
-    Write(Txt($0B4E));
+    Write(Txt(2894));
     Exit
   end;
   Assign(F,Setup.Data_Dir+'USERVOTE.DAT');
@@ -82,7 +82,7 @@ begin
   until (Error=0) or hungupon;
   Seek(UFile,Position);
   Read(UFile,User);
-  Write(Txt1($0B0E,User.Handle));
+  Write(Txt1(2830,User.Handle));
   if User.UdPoints<1 then User.UdPoints:=Setup.QvalXP;
   if FindQVal('New User Voting',Template) then
     with Template^ do begin
@@ -128,7 +128,7 @@ begin
   until (Error=0) or hungupon;
   Seek(UFile,Position);
   Read(UFile,User);
-  Write(Txt1($0B0F,User.Handle));
+  Write(Txt1(2831,User.Handle));
   DelMail(User.Handle);
   User.Level:=-5;
   User.VoteYes:=CountVotes(Vote.VoteYes);
@@ -146,9 +146,9 @@ var I: Integer;
     Vote: NewUserVoteRec;
     Error: Word;
 begin
-  Write(Txt($0B13));
+  Write(Txt(2835));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
-    Write(Txt($0B4E));
+    Write(Txt(2894));
     Exit
   end;
   Assign(F,Setup.Data_Dir+'USERVOTE.DAT');
@@ -160,15 +160,15 @@ begin
     Seek(F,I);
     Read(F,Vote);
     if Vote.Handle<>'' then begin
-      Write(Txt1($0B15,Vote.Handle));
+      Write(Txt1(2837,Vote.Handle));
       if LongInt(Setup.YesVote)<=LongInt(Word(CountVotes(Vote.VoteYes))) then
         NuvValidate(Vote)
       else if LongInt(Setup.NoVote)<=LongInt(Word(CountVotes(Vote.VoteNo))) then
         AutoDelete(Vote)
-      else Write(Txt($0B16))
+      else Write(Txt(2838))
     end
   end;
-  Write(Txt($0B17))
+  Write(Txt(2839))
 end;
 
 function AlreadyVoted(Vote: NewUserVoteRec): Boolean;
@@ -196,9 +196,9 @@ var I: Integer;
     Vote: NewUserVoteRec;
     Error: Word;
 begin
-  Write(Txt($0B18));
+  Write(Txt(2840));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
-    Write(Txt($0B4E));
+    Write(Txt(2894));
     Exit
   end;
   Assign(F,Setup.Data_Dir+'USERVOTE.DAT');
@@ -212,29 +212,29 @@ begin
     if Vote.Handle<>'' then begin
       tab(Vote.Handle,24);
       if AlreadyVoted(Vote) then begin
-        Write(Txt2($0B1B,strword(CountVotes(Vote.VoteYes)),
+        Write(Txt2(2843,strword(CountVotes(Vote.VoteYes)),
           strword(CountVotes(Vote.VoteNo))));
-        if VotedYes(Vote) then Write(Txt($0B1E))
-        else Write(Txt($0B1F))
-      end else Write(Txt($0B20))
+        if VotedYes(Vote) then Write(Txt(2846))
+        else Write(Txt(2847))
+      end else Write(Txt(2848))
     end
   end;
-  Write(Txt($0B21))
+  Write(Txt(2849))
 end;
 
 procedure NUVComment(var Vote: NewUserVoteRec);
 var I: Integer;
 begin
-  Write(Txt($0B22));
+  Write(Txt(2850));
   if not GetYN(True) then Exit;
   I:=1;
   while (Vote.Comment[I]<>'') and (Pos(OnlineName,Vote.Comment[I])=0) and (I<21) do Inc(I);
   if I=21 then begin
-    Write(Txt($0B25));
+    Write(Txt(2853));
     Exit
   end;
   InputLimit:=60;
-  writestr(Txt($0B28)+'*');
+  writestr(Txt(2856)+'*');
   if LastInput<>'' then
     Vote.Comment[I]:='|2'+Copy(OnlineName+blankline,1,17)+'|3:|4'+LastInput
 end;
@@ -248,9 +248,9 @@ var
   Vote: NewUserVoteRec;
   Error: Word;
 begin
-  Write(Txt($0B2C));
+  Write(Txt(2860));
   if not exist(Setup.Data_Dir+'USERVOTE.DAT') then begin
-    Write(Txt($0B4E));
+    Write(Txt(2894));
     Exit
   end;
   Assign(F,Setup.Data_Dir+'USERVOTE.DAT');
@@ -259,54 +259,54 @@ begin
     Error:=ResetFile(File(F),SizeOf(Vote),2)
   until (Error=0) or hungupon;
   Seek(F,0);
-  Write(Txt($0B2E));
+  Write(Txt(2862));
   if not GetYN(True) then SkipVoted:=True else SkipVoted:=False;
   for Index:=0 to FileSize(F)-1 do begin
     Read(F,Vote);
     VoteAgain:=False;
     if Vote.Handle<>'' then begin
-      Write(Txt1($0B30,Vote.Handle));
+      Write(Txt1(2864,Vote.Handle));
       if not AlreadyVoted(Vote) and not issysop(12) then
-        Write(Txt($0B32))
+        Write(Txt(2866))
       else begin
-        Write(Txt2($0B34,strword(CountVotes(Vote.VoteYes)),
+        Write(Txt2(2868,strword(CountVotes(Vote.VoteYes)),
           strword(CountVotes(Vote.VoteNo))));
         if Vote.Comment[1]<>'' then begin
-          Write(Txt($0B36));
+          Write(Txt(2870));
           if GetYN(False) then
             for I:=1 to 20 do
               if Vote.Comment[I]<>'' then Writeln(Vote.Comment[I])
         end;
         if SkipVoted then begin
-          Write(Txt($0B38));
+          Write(Txt(2872));
           if GetYN(False) then VoteAgain:=True else VoteAgain:=False
         end else VoteAgain:=False
       end;
       if VoteAgain or not AlreadyVoted(Vote) then begin
         if exist(Setup.Display_Dir+'info5.inf') then begin
-          Write(Txt1($0B3A,Vote.Handle));
+          Write(Txt1(2874,Vote.Handle));
           if GetYN(True) then ViewInfAnswers(5,Vote.Handle)
         end;
         if issysop(12) and exist(Setup.Display_Dir+'info1.inf') then begin
-          Write(Txt1($0B3C,Vote.Handle));
+          Write(Txt1(2876,Vote.Handle));
           if GetYN(False) then ViewInfAnswers(1,Vote.Handle)
         end;
         if Setup.RequireUpload then
           if exist(Setup.NUU_Dir+'UPL-'+strlong(Vote.UserID)) then begin
-            Write(Txt1($0B3E,Vote.Handle));
+            Write(Txt1(2878,Vote.Handle));
             if GetYN(True) then
               printfile(Setup.NUU_Dir+'UPL-'+strlong(Vote.UserID))
-          end else Write(Txt1($0B40,Vote.Handle));
+          end else Write(Txt1(2880,Vote.Handle));
         if Vote.Comment[1]<>'' then begin
-          Write(Txt($0B36));
+          Write(Txt(2870));
           if GetYN(True) then
             for I:=1 to 20 do
               if Vote.Comment[I]<>'' then Writeln(Vote.Comment[I])
         end;
         LastInput:='A';
-        Write(Txt1($0B42,Vote.Handle));
-        if issysop(12) then Write(Txt($0B44));
-        writestr(Txt($0B46)+'*');
+        Write(Txt1(2882,Vote.Handle));
+        if issysop(12) then Write(Txt(2884));
+        writestr(Txt(2886)+'*');
         Choice:=UpCase(LastInput[1]);
         case Choice of
           'Y': begin
@@ -349,7 +349,7 @@ begin
             WriteSystemLog(22,5,Vote.Handle)
           end;
           'V': if issysop(12) then begin
-            writestr(Txt1($0B48,Vote.Handle)+'*');
+            writestr(Txt1(2888,Vote.Handle)+'*');
             WriteSystemLog(22,6,Vote.Handle);
             case UpCase(LastInput[1]) of
               'V': NuvValidate(Vote);
@@ -370,7 +370,7 @@ begin
       end
     end
   end;
-  Write(Txt($0B4A))
+  Write(Txt(2890))
 end;
 
 procedure ListXfers(Uploads: Boolean);
@@ -383,21 +383,21 @@ begin
   else Assign(F,Setup.Data_Dir+'xferlist.dnl');
   Reset(F);
   if IOResult=0 then begin
-    Write(Txt($0B54));
+    Write(Txt(2900));
     UserBreak:=False;
-    Write(Txt($0B56));
+    Write(Txt(2902));
     AbortOutput:=False;
     UserBreak:=False;
     for I:=FileSize(F)-1 downto 0 do
       if not UserBreak then begin
         Seek(F,I);
         Read(F,T);
-        Write(Txt10($0B59,T.UserName,T.FileName,strlong(T.Size),
+        Write(Txt10(2905,T.UserName,T.FileName,strlong(T.Size),
           datestr(T.When),timestr(T.When),StrInt(T.CPS),'','','',''))
       end
   end;
   close(F);
-  Write(Txt($0B5B))
+  Write(Txt(2907))
 end;
 
 procedure ListCallers;
@@ -410,24 +410,24 @@ begin
   Assign(F,Setup.Data_Dir+'Caller.log');
   Error:=ResetFile(File(F),SizeOf(C),2);
   if Error<>0 then Exit;
-  Write(Txt($0A96));
+  Write(Txt(2710));
   UserBreak:=False;
   AbortOutput:=False;
-  Write(Txt($0A99));
+  Write(Txt(2713));
   for I:=0 to FileSize(F)-1 do
     if not UserBreak then begin
       Read(F,C);
       if C.Speed>0 then
-        Write(Txt10($0A9C,strlong(C.CallNumber),StrInt(C.NodeNumber),
+        Write(Txt10(2716,strlong(C.CallNumber),StrInt(C.NodeNumber),
           C.UserName,C.Location,datestr(C.TimeOfCall),timestr(C.TimeOfCall),
           strlong(C.Speed),'','',''))
       else
-        Write(Txt10($0A9C,strlong(C.CallNumber),StrInt(C.NodeNumber),
+        Write(Txt10(2716,strlong(C.CallNumber),StrInt(C.NodeNumber),
           C.UserName,C.Location,datestr(C.TimeOfCall),timestr(C.TimeOfCall),
           'Local','','',''))
     end;
   close(F);
-  Write(Txt($0A97))
+  Write(Txt(2711))
 end;
 
 begin

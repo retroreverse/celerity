@@ -180,7 +180,7 @@ var
     I, BlockNumber, Backspaces, Processed: Integer;
   begin
     Area:=Item;
-    Write(Txt1($766,Item.Name));
+    Write(Txt1(1894,Item.Name));
     Writeln(Listing,'');
     Writeln(Listing,'旼컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴커');
     Writeln(Listing,'� Area : '+Copy(Item.Name+blankline,1,41)+' �');
@@ -268,13 +268,13 @@ var
 begin
   if not Setup.AllowMasterFile then Exit;
   FileCount:=0;
-  Write(Txt($762));
-  writestr(Txt($763)+'*');
+  Write(Txt(1890));
+  writestr(Txt(1891)+'*');
   Mode:=UpCase(LastInput[1]);
   if (Length(LastInput)=0) or (Mode='Q') then Exit;
   case Mode of
     'C','M': begin
-      Write(Txt($764));
+      Write(Txt(1892));
       if not GetYN(True) then Exit
     end
   end;
@@ -301,7 +301,7 @@ begin
   Writeln(Listing,'<<<  '+Setup.LongName+' on '+datestr(now));
   Writeln(Listing);
   ListingStarted:=1;
-  Write(Txt($762));
+  Write(Txt(1890));
   case Mode of
     'A': WriteArea(ActiveArea);
     'F': WriteSection(CurrentFileConference.DataFile);
@@ -320,10 +320,10 @@ begin
   TextClose(Listing);
   close(Listing);
   setarea(1);
-  Write(Txt($768));
+  Write(Txt(1896));
   CreateZip(Setup.Temp_Dir+ArchiveName,Setup.Temp_Dir+ListName);
   if not exist(Setup.Temp_Dir+ArchiveName) then begin
-    Write(Txt1($76A,ActiveArea.XModemDir+ArchiveName));
+    Write(Txt1(1898,ActiveArea.XModemDir+ArchiveName));
     Sent:=DownloadFile('?',Setup.Temp_Dir,ListName)
   end else Sent:=DownloadFile('?',Setup.Temp_Dir,ArchiveName);
   Erase(Listing);
@@ -361,7 +361,7 @@ begin
     Seek(F,AreaIndex-1);
     Read(F,ActiveArea);
     if check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,ActiveArea.AccessCode) then begin
-      Write(Txt5($64B,ActiveArea.Name,StrInt(AreaIndex),Term,'',''));
+      Write(Txt5(1611,ActiveArea.Name,StrInt(AreaIndex),Term,'',''));
       I:=0;
       Assign(UploadData,ActiveArea.DataName+'.dir');
       Assign(Index,ActiveArea.DataName+'.dir');
@@ -389,7 +389,7 @@ begin
               DashLine;
               clearbreak;
               LastInput:=' ';
-              writestr(Txt($642)+'*');
+              writestr(Txt(1602)+'*');
               case UpCase(LastInput[1]) of
                 'Q': xpressed:=True;
                 'Y','+': AddToBatch(False)
@@ -410,7 +410,7 @@ begin
         clearbreak;
         LastInput:=' ';
         assignud;
-        writestr(Txt($642)+'*');
+        writestr(Txt(1602)+'*');
         case UpCase(LastInput[1]) of
           'Q': xpressed:=True;
           'Y','+': AddToBatch(False)
@@ -444,7 +444,7 @@ begin
       CurrentAreaPath:=SavedEntry.DataFile;
       SearchArea(SavedEntry.DataFile,Term,Mode)
     end else if (Entry.DataType=3) and check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,Entry.ReadAccess) then begin
-      Write(Txt1($643,Entry.Name));
+      Write(Txt1(1603,Entry.Name));
       if GetYN(True) then SearchConference(Entry.DataFile,Term,Mode)
     end;
     Inc(I);
@@ -531,7 +531,7 @@ var
             DashLine;
             clearbreak;
             LastInput:=' ';
-            writestr(Txt($642)+'*');
+            writestr(Txt(1602)+'*');
             case UpCase(LastInput[1]) of
               'Q': xpressed:=True;
               'Y','+': AddToBatch(False)
@@ -551,7 +551,7 @@ var
       DashLine;
       clearbreak;
       LastInput:=' ';
-      writestr(Txt($642)+'*');
+      writestr(Txt(1602)+'*');
       case UpCase(LastInput[1]) of
         'Q': xpressed:=True;
         'Y','+': AddToBatch(False)
@@ -562,27 +562,27 @@ var
 begin
   SearchMatches:=0;
   OldArea:=CurArea;
-  Write(Txt($644));
+  Write(Txt(1604));
   SearchConferences:=GetYN(True);
   if SearchConferences then begin
-    Write(Txt($641));
+    Write(Txt(1601));
     AllConferences:=GetYN(True)
   end else AllConferences:=False;
-  writestr(Txt($645)+'*');
+  writestr(Txt(1605)+'*');
   Mode:=UpCase(LastInput[1]);
   if Length(LastInput)=0 then Mode:='B';
   if Mode='Q' then Exit;
-  writestr(Txt($647)+'*');
+  writestr(Txt(1607)+'*');
   if Length(LastInput)=0 then Exit;
   Term:=LastInput;
   MasterSearchFlag:=False;
   xpressed:=False;
   if not SearchConferences then begin
-    Write(Txt1($649,Term));
+    Write(Txt1(1609,Term));
     SearchMaster(UpString(Term),Mode)
   end else begin
     SearchAll(UpString(Term),Mode,AllConferences);
-    Write(Txt($64C));
+    Write(Txt(1612));
     setarea(OldArea)
   end
 end;

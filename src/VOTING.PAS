@@ -73,11 +73,11 @@ end;
 
 procedure listtopic(Ballot: BallotRec; Number: Byte);
 begin
-  Write(Txt2($10CC,StrInt(Number),Ballot.Title));
+  Write(Txt2(4300,StrInt(Number),Ballot.Title));
   if uservote(CurrentUser,Number)>0 then
-    Write(Txt($10CE))
+    Write(Txt(4302))
   else
-    Write(Txt($10D0))
+    Write(Txt(4304))
 end;
 
 procedure listtopics(FileName: String);
@@ -88,8 +88,8 @@ begin
   Assign(F,FileName);
   if exist(FileName) then Reset(F)
   else Rewrite(F);
-  Write(Txt($10D2));
-  Write(Txt($10D4));
+  Write(Txt(4306));
+  Write(Txt(4308));
   for I:=0 to FileSize(F)-1 do begin
     Seek(F,I);
     Read(F,Ballot);
@@ -100,16 +100,16 @@ begin
       listtopic(Ballot,I+1)
   end;
   close(F);
-  Write(Txt($10D6))
+  Write(Txt(4310))
 end;
 
 procedure writecurtopic(Ballot: BallotRec);
 var I: Integer;
 begin
-  Write(Txt5($10EA,Ballot.Title,StrInt(Ballot.ReqBal),
+  Write(Txt5(4330,Ballot.Title,StrInt(Ballot.ReqBal),
     StrInt(Ballot.ReqChoice),yesno(Ballot.AllowAdd),''));
   for I:=1 to 15 do
-    Write(Txt2($10EC,StrInt(I),Ballot.Choices[I]))
+    Write(Txt2(4332,StrInt(I),Ballot.Choices[I]))
 end;
 
 procedure editballot(var Ballot: BallotRec);
@@ -119,28 +119,28 @@ begin
   Done:=False;
   repeat
     writecurtopic(Ballot);
-    writestr(Txt($10EF)+'*');
+    writestr(Txt(4335)+'*');
     case UpCase(LastInput[1]) of
       '1'..'9': begin
         InputLimit:=30;
         Choice:=valu(LastInput);
-        writestr(Txt1($10F0,Ballot.Choices[Choice])+'*');
+        writestr(Txt1(4336,Ballot.Choices[Choice])+'*');
         if LastInput<>'' then Ballot.Choices[Choice]:=LastInput
       end;
       'T': begin
-        writestr(Txt1($10F1,Ballot.Title)+'*');
+        writestr(Txt1(4337,Ballot.Title)+'*');
         if LastInput<>'' then Ballot.Title:=LastInput
       end;
       'R': begin
-        writestr(Txt1($10F2,StrInt(Ballot.ReqBal))+'*');
+        writestr(Txt1(4338,StrInt(Ballot.ReqBal))+'*');
         if LastInput<>'' then begin
           Ballot.ReqBal:=valu(LastInput);
-          writestr(Txt($10F3)+'*');
+          writestr(Txt(4339)+'*');
           if LastInput<>'' then Ballot.ReqChoice:=valu(LastInput)
         end
       end;
       'U': begin
-        Write(Txt($10F4));
+        Write(Txt(4340));
         Ballot.AllowAdd:=GetYN(False)
       end;
       else Done:=True
@@ -153,7 +153,7 @@ var Ballot, Existing: BallotRec;
     F: File of BallotRec;
     I: Byte;
 begin
-  Write(Txt($10D8));
+  Write(Txt(4312));
   if not GetYN(False) then Exit;
   Ballot.Title:='Do you like voting?';
   Ballot.ReqBal:=0;
@@ -180,7 +180,7 @@ begin
   close(F);
   clearvotes(I+1);
   WriteSystemLog(10,4,Ballot.Title);
-  Write(Txt($10DA))
+  Write(Txt(4314))
 end;
 
 procedure deltopic(FileName: String);
@@ -188,8 +188,8 @@ var Number, I: Byte;
     F: File of BallotRec;
     Ballot: BallotRec;
 begin
-  Write(Txt($10DC));
-  writestr(Txt1($10DE,StrInt(numtopics(FileName)))+'*');
+  Write(Txt(4316));
+  writestr(Txt1(4318,StrInt(numtopics(FileName)))+'*');
   Number:=valu(LastInput);
   if UpCase(LastInput[1])='L' then listtopics(FileName);
   if (Number>0) and (numtopics(FileName)>=Number) then begin
@@ -215,8 +215,8 @@ var Number, Unused: Byte;
     F: File of BallotRec;
     Ballot: BallotRec;
 begin
-  Write(Txt($10E0));
-  writestr(Txt1($10E2,StrInt(numtopics(FileName)))+'*');
+  Write(Txt(4320));
+  writestr(Txt1(4322,StrInt(numtopics(FileName)))+'*');
   Number:=valu(LastInput);
   if UpCase(LastInput[1])='L' then listtopics(FileName);
   if (Number>0) and (numtopics(FileName)>=Number) then begin
@@ -239,8 +239,8 @@ begin
   for I:=15 downto 1 do
     if Ballot.Choices[I]='' then Choice:=I;
   InputLimit:=30;
-  Write(Txt($10E4));
-  writestr(Txt($10E6)+'*');
+  Write(Txt(4324));
+  writestr(Txt(4326)+'*');
   if LastInput<>'' then Ballot.Choices[Choice]:=LastInput
   else Exit;
   Assign(F,FileName);
@@ -255,13 +255,13 @@ procedure getvote(Ballot: BallotRec; Number: Byte; FileName: String);
 var I: Integer;
 begin
   if Ballot.Title<>'' then begin
-    Write(Txt1($10E8,Ballot.Title));
+    Write(Txt1(4328,Ballot.Title));
     for I:=1 to 15 do
       if Ballot.Choices[I]<>'' then
-        Write(Txt2($10F9,StrInt(I),Ballot.Choices[I]));
+        Write(Txt2(4345,StrInt(I),Ballot.Choices[I]));
     if Ballot.AllowAdd and (Ballot.Choices[15]='') then
-      Write(Txt1($10FA,'A'));
-    writestr(Txt($10FC)+'*');
+      Write(Txt1(4346,'A'));
+    writestr(Txt(4348)+'*');
     if valu(LastInput)>0 then
       setuservote(CurrentUser,Number,valu(LastInput))
     else case UpCase(LastInput[1]) of
@@ -278,7 +278,7 @@ var Unused, Number: Word;
     F: File of BallotRec;
 begin
   repeat
-    writestr(Txt1($10FE,StrInt(numtopics(FileName)))+'*');
+    writestr(Txt1(4350,StrInt(numtopics(FileName)))+'*');
     Number:=valu(LastInput);
     if UpCase(LastInput[1])='L' then listtopics(FileName);
     if UpCase(LastInput[1])='Q' then Number:=0;
@@ -303,7 +303,7 @@ var Unused, Number: Word;
     Ballot: BallotRec;
     F: File of BallotRec;
 begin
-  Write(Txt($1100));
+  Write(Txt(4352));
   for Number:=1 to numtopics(FileName) do begin
     Assign(F,FileName);
     Reset(F);
@@ -331,7 +331,7 @@ var Number: Byte;
   begin
     Total:=0;
     for I:=0 to 15 do Counts[I]:=0;
-    Write(Txt($1102));
+    Write(Txt(4354));
     WriteURec;
     Reset(UFile);
     for I:=1 to FileSize(UFile)-1 do begin
@@ -340,25 +340,25 @@ var Number: Byte;
       Inc(Counts[uservote(User,Number)])
     end;
     close(UFile);
-    Write(Txt1($10E9,Ballot.Title));
+    Write(Txt1(4329,Ballot.Title));
     for I:=1 to 15 do Total:=Total+Counts[I];
     if Total<1 then
-      Write(Txt($1103))
+      Write(Txt(4355))
     else begin
-      Write(Txt2($1104,StrInt(Counts[0]),StrInt(Counts[0]*100 div (Total+Counts[0]))));
+      Write(Txt2(4356,StrInt(Counts[0]),StrInt(Counts[0]*100 div (Total+Counts[0]))));
       for I:=1 to 15 do
         if Ballot.Choices[I]<>'' then
           if uservote(CurrentUser,Number)=I then
-            Write(Txt5($1105,Ballot.Choices[I],StrInt(Counts[I]),
+            Write(Txt5(4357,Ballot.Choices[I],StrInt(Counts[I]),
               StrInt(Counts[I]*100 div Total),'*',''))
           else
-            Write(Txt5($1105,Ballot.Choices[I],StrInt(Counts[I]),
+            Write(Txt5(4357,Ballot.Choices[I],StrInt(Counts[I]),
               StrInt(Counts[I]*100 div Total),'',''))
     end
   end;
 
 begin
-  writestr(Txt1($1106,StrInt(numtopics(FileName)))+'*');
+  writestr(Txt1(4358,StrInt(numtopics(FileName)))+'*');
   Number:=valu(LastInput);
   if UpCase(LastInput[1])='L' then listtopics(FileName);
   if (Number>0) and (numtopics(FileName)>=Number) then begin

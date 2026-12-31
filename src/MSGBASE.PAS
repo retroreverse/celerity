@@ -189,10 +189,10 @@ begin
       BlockWrite(F, Buffer^, Entry.Size)
     end;
     2: begin
-      Error := ResetFile(F, 1, $12);
+      Error := ResetFile(F, 1, 18);
       Rewrite(F, 1);
       close(F);
-      Error := ResetFile(F, 1, $12);
+      Error := ResetFile(F, 1, 18);
       Start := FileSize(F);
       Seek(F, Start);
       Entry.Offset := Start;
@@ -222,12 +222,12 @@ begin
     Rewrite(Dest, 1);
     close(Dest)
   end;
-  Error := ResetFile(Dest, 1, $12);
+  Error := ResetFile(Dest, 1, 18);
   if Error = 5 then repeat
     close(Dest);
     TimeSlice;
     Delay(100);
-    Error := ResetFile(Dest, 1, $12)
+    Error := ResetFile(Dest, 1, 18)
   until hungupon or (Lo(Error) in [0, 2]);
   case Error of
     0, 2: begin
@@ -239,13 +239,13 @@ begin
         close(Dest);
         Rewrite(Dest, 1);
         close(Dest);
-        Error := ResetFile(Dest, 1, $12);
+        Error := ResetFile(Dest, 1, 18);
         Start := FileSize(Dest);
         Seek(Dest, Start);
         Index.Offset := Start
       end;
       Assign(Source, TextFile);
-      Error := ResetFile(Source, 1, $22);
+      Error := ResetFile(Source, 1, 34);
       if Error <> 0 then begin
         WriteLn('Source file locked: ', TextFile);
         close(Source);
@@ -869,7 +869,7 @@ var
   Error: Byte;
 begin
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(MsgBaseRec), $12);
+  Error := ResetFile(File(F), SizeOf(MsgBaseRec), 18);
   if Error <> 0 then NextMsgId := 0
   else begin
     Inc(Base.CurMsgRefID);
@@ -965,12 +965,12 @@ var
   Error: Byte;
 begin
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(MsgBaseRec), $12);
+  Error := ResetFile(File(F), SizeOf(MsgBaseRec), 18);
   if Error = 5 then repeat
     close(F);
     TimeSlice;
     Delay(100);
-    Error := ResetFile(File(F), SizeOf(MsgBaseRec), $12)
+    Error := ResetFile(File(F), SizeOf(MsgBaseRec), 18)
   until hungupon or (Error in [0, 2]);
   if Error <> 0 then begin
     if Error = 2 then begin
@@ -1021,12 +1021,12 @@ var
   Error: Byte;
 begin
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(ConferenceRec), $12);
+  Error := ResetFile(File(F), SizeOf(ConferenceRec), 18);
   if Error = 5 then repeat
     close(F);
     TimeSlice;
     Delay(100);
-    Error := ResetFile(File(F), SizeOf(ConferenceRec), $12)
+    Error := ResetFile(File(F), SizeOf(ConferenceRec), 18)
   until hungupon or (Error in [0, 2]);
   if Error <> 0 then begin
     case Error of
@@ -1061,7 +1061,7 @@ begin
   Scan.UserID := CurrentUser.UserID;
   for I := 0 to 9 do Scan.ScanMe[I] := 2;
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(QscanSlots), $12);
+  Error := ResetFile(File(F), SizeOf(QscanSlots), 18);
   case Error of
     0: begin
       Position := FileSize(F);
@@ -1072,10 +1072,10 @@ begin
     end;
     5: NewScanRec := -1
     else begin
-      Error := ResetFile(File(F), SizeOf(QscanSlots), $12);
+      Error := ResetFile(File(F), SizeOf(QscanSlots), 18);
       Rewrite(F);
       close(F);
-      Error := ResetFile(File(F), SizeOf(QscanSlots), $12);
+      Error := ResetFile(File(F), SizeOf(QscanSlots), 18);
       Position := FileSize(F);
       Seek(F, Position);
       Write(F, Scan);
@@ -1098,7 +1098,7 @@ begin
   if not exist(Path) then begin
     FindScanRec := -1;
     Assign(F, Path);
-    Error := ResetFile(File(F), SizeOf(QscanSlots), $12);
+    Error := ResetFile(File(F), SizeOf(QscanSlots), 18);
     Rewrite(F);
     close(F)
   end else begin
@@ -1135,7 +1135,7 @@ var
   Error: Word;
 begin
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(QscanSlots), $22);
+  Error := ResetFile(File(F), SizeOf(QscanSlots), 34);
   if Error = 0 then begin
     Seek(F, RecNo);
     if IOResult = 0 then begin
@@ -1157,7 +1157,7 @@ var
   Error: Word;
 begin
   Assign(F, Path);
-  Error := ResetFile(File(F), SizeOf(QscanSlots), $22);
+  Error := ResetFile(File(F), SizeOf(QscanSlots), 34);
   if Error = 0 then begin
     Seek(F, RecNo);
     Write(F, Scan)

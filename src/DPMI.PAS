@@ -65,7 +65,7 @@ type
       TotalPhysicalPages : LongInt;
       FreeLinearPages    : LongInt;
       PageSize           : LongInt;
-      Reserved           : Array[1..$C] of Byte;
+      Reserved           : Array[1..12] of Byte;
     end;
 
   DPMIInfoRec =

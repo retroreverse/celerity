@@ -250,7 +250,7 @@ var
   SpecsFile: File of UserSpecsRec;
   Setup: SetupType;
   SetupMasterPw: packed record
-    Pad: array[1..$136C] of Byte;
+    Pad: array[1..4972] of Byte;
     Value: String[30];
   end absolute Setup;
 

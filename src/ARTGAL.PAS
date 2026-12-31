@@ -34,7 +34,7 @@ begin
     Exit
   end;
   if Number<1 then begin
-    writestr(Txt($546)+'*');
+    writestr(Txt(1350)+'*');
     Number:=valu(LastInput);
     if Number<1 then begin
       close(F);
@@ -43,7 +43,7 @@ begin
   end;
   {$I+}
   if Number>FileSize(F) then begin
-    Write(Txt($548));
+    Write(Txt(1352));
     close(F);
     Exit
   end;
@@ -68,7 +68,7 @@ var
 begin
   WriteSystemLog(11,1,'');
   {$I+}
-  Write(Txt($54B));
+  Write(Txt(1355));
   {$I-}
   AbortOutput:=False;
   Assign(F,FileName);
@@ -83,16 +83,16 @@ begin
     Seek(F,I-1);
     Read(F,Entry);
     case Entry.ArtType of
-      0: Write(Txt2($54C,StrInt(I),Entry.Descript));
-      1: Write(Txt2($553,StrInt(I),Entry.Descript));
-      2: Write(Txt2($554,StrInt(I),Entry.Descript));
-      3: Write(Txt2($555,StrInt(I),Entry.Descript));
+      0: Write(Txt2(1356,StrInt(I),Entry.Descript));
+      1: Write(Txt2(1363,StrInt(I),Entry.Descript));
+      2: Write(Txt2(1364,StrInt(I),Entry.Descript));
+      3: Write(Txt2(1365,StrInt(I),Entry.Descript));
     else
-      Write(Txt2($54C,StrInt(I),Entry.Descript))
+      Write(Txt2(1356,StrInt(I),Entry.Descript))
     end
   end;
   close(F);
-  Write(Txt($549))
+  Write(Txt(1353))
 end;
 
 procedure DeleteArt(FileName: ArtPath);
@@ -108,7 +108,7 @@ begin
     Exit
   end;
   repeat
-    writestr(Txt1($54D,StrInt(FileSize(F)))+'*');
+    writestr(Txt1(1357,StrInt(FileSize(F)))+'*');
     Number:=valu(LastInput);
     if LastInput[1]='?' then ListArt(FileName)
   until (LastInput<>'?') or hungupon;
@@ -118,26 +118,26 @@ begin
     Exit
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($548));
+    Write(Txt(1352));
     close(F);
     Exit
   end;
   Seek(F,Number-1);
   Read(F,Entry);
   if not issysop(10) and (Entry.Author<>OnlineName) then begin
-    Write(Txt($550));
+    Write(Txt(1360));
     close(F);
     Exit
   end;
   case Entry.ArtType of
-    0: Write(Txt2($54C,StrInt(Number),Entry.Descript));
-    1: Write(Txt2($553,StrInt(Number),Entry.Descript));
-    2: Write(Txt2($554,StrInt(Number),Entry.Descript));
-    3: Write(Txt2($555,StrInt(Number),Entry.Descript));
+    0: Write(Txt2(1356,StrInt(Number),Entry.Descript));
+    1: Write(Txt2(1363,StrInt(Number),Entry.Descript));
+    2: Write(Txt2(1364,StrInt(Number),Entry.Descript));
+    3: Write(Txt2(1365,StrInt(Number),Entry.Descript));
   else
-    Write(Txt2($54C,StrInt(Number),Entry.Descript))
+    Write(Txt2(1356,StrInt(Number),Entry.Descript))
   end;
-  Write(Txt($552));
+  Write(Txt(1362));
   if GetYN(True) then begin
     WriteSystemLog(11,2,Entry.FileName);
     for I:=Number to FileSize(F) do begin
@@ -148,7 +148,7 @@ begin
     end;
     Seek(F,FileSize(F)-1);
     Truncate(F);
-    Write(Txt($54E))
+    Write(Txt(1358))
   end;
   close(F)
 end;
@@ -173,12 +173,12 @@ var
 begin
   if CurrentUser.Level<Setup.ArtGalleryLvl then Exit;
   if not LocalCall then begin
-    writestr(Txt($55A)+'*');
+    writestr(Txt(1370)+'*');
     Entry.FileName:=LastInput;
     if Entry.FileName='' then Exit;
-    writestr(Txt1($55C,Entry.FileName)+'*');
+    writestr(Txt1(1372,Entry.FileName)+'*');
     Entry.Descript:=LastInput;
-    writestr(Txt($55D)+'*');
+    writestr(Txt(1373)+'*');
     Entry.ArtType:=valu(LastInput);
     if not UploadFile('?',Setup.Art_Dir,Entry.FileName) then Exit
   end else begin
@@ -188,9 +188,9 @@ begin
     while Pos('\',LastInput)>0 do
       LastInput:=Copy(LastInput,Pos('\',LastInput)+1,Length(LastInput)-Pos('\',LastInput));
     Entry.FileName:=LastInput;
-    writestr(Txt1($55C,Entry.FileName)+'*');
+    writestr(Txt1(1372,Entry.FileName)+'*');
     Entry.Descript:=LastInput;
-    writestr(Txt($55D)+'*');
+    writestr(Txt(1373)+'*');
     Entry.ArtType:=valu(LastInput)
   end;
   if (Entry.FileName='') or (Entry.Descript='') then Exit;
@@ -218,7 +218,7 @@ begin
     Exit
   end;
   if Number<1 then begin
-    writestr(Txt($547)+'*');
+    writestr(Txt(1351)+'*');
     Number:=valu(LastInput);
     if Number<1 then begin
       close(F);
@@ -226,7 +226,7 @@ begin
     end
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($548));
+    Write(Txt(1352));
     close(F);
     Exit
   end;

@@ -33,13 +33,13 @@ uses Crt, Vars, GENSUBS, MAINCORE, TERMIO, SUBS1, USERRET, LANGTEXT, NEWUSER, CA
 
 type
   UserEditSettings = packed record
-    Prefix: array[0..$1A7] of Byte;
+    Prefix: array[0..423] of Byte;
     RatioMode: Word;
-    BeforeDefaults: array[$1AA..$10F3] of Byte;
+    BeforeDefaults: array[426..4339] of Byte;
     DefaultNewUserMax: Integer;
-    Reserved: array[$10F6..$1109] of Byte;
+    Reserved: array[4342..4361] of Byte;
     ReviewLevel: Integer;
-    BeforeRatios: array[$110C..$1123] of Byte;
+    BeforeRatios: array[4364..4387] of Byte;
     DefaultPCR, PCRExempt, DefaultUDR, UDRExempt, DefaultGenRatio: Integer
   end;
 
@@ -399,7 +399,7 @@ begin
   ansicls;
   Writeln(#18'Editing User '#22'- '#19 + User.Handle);
   repeat
-    Command := menu('User Editor', $13A6, 'ABFKLNPRSTUWX+Q');
+    Command := menu('User Editor', 5030, 'ABFKLNPRSTUWX+Q');
     ansicls;
     if Command > 99 then begin
       NextMenu := Command;
@@ -853,10 +853,10 @@ var
 
   procedure ReviewUser;
   begin
-    Write(Txt2($AF6, User.Handle, StrInt(User.Level)));
-    Write(Txt($AF8));
+    Write(Txt2(2806, User.Handle, StrInt(User.Level)));
+    Write(Txt(2808));
     if GetYN(False) then listflags(User);
-    Write(Txt($AF9));
+    Write(Txt(2809));
     if GetYN(False) then edituser(I)
   end;
 

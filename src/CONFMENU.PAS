@@ -63,9 +63,9 @@ begin
   while (I<Total) and not Done and not hungupon do begin
     Status:=ReadConfItem(Item,I,Path);
     if Item.Password<>'' then begin
-      writestr(Txt1($960,Item.Name)+'*');
-      if upstring(LastInput)<>upstring(Item.Password) then Write(Txt($962))
-      else Write(Txt($961))
+      writestr(Txt1(2400,Item.Name)+'*');
+      if upstring(LastInput)<>upstring(Item.Password) then Write(Txt(2402))
+      else Write(Txt(2401))
     end else LastInput:=Item.Password;
     if upstring(LastInput)=upstring(Item.Password) then
       if (Item.DataType=1) and
@@ -116,7 +116,7 @@ var
   Scan: QscanSlots;
   Position: LongInt;
 begin
-  Write(Txt($D90));
+  Write(Txt(3472));
   if GetYN(True) then begin
     ConferenceMenuCursor:=ConferenceMenu;
     while ConferenceMenuCursor<>nil do begin
@@ -299,39 +299,39 @@ var
     ansigotoxy(1,Index mod (PageSize+1)+5);
     if check_ACS(CurrentUser,Integer(StatusBaud),Setup.BBSNode,TimeLeft,Item.ReadAccess) then
       if Item.DataType>0 then begin
-        Write(Txt2($62B,StrInt(Index+1),Item.Name));
+        Write(Txt2(1579,StrInt(Index+1),Item.Name));
         case Item.DataType of
-          1: Write(Txt2($62C,'Msg','Message Base'));
-          2: Write(Txt2($62C,'Xfer','Transfer Section'));
-          3: Write(Txt2($62C,'Conf','Conference'));
+          1: Write(Txt2(1580,'Msg','Message Base'));
+          2: Write(Txt2(1580,'Xfer','Transfer Section'));
+          3: Write(Txt2(1580,'Conf','Conference'));
         end;
         case Item.DataType of
-          1: Write(Txt1($62D,MsgScanFlag(Item.DataFile)));
-          2: Write(Txt1($62D,XferScanFlag(Item.DataFile)));
-          3: Write(Txt1($62D,GfileScanFlag(Item.DataFile)));
+          1: Write(Txt1(1581,MsgScanFlag(Item.DataFile)));
+          2: Write(Txt1(1581,XferScanFlag(Item.DataFile)));
+          3: Write(Txt1(1581,GfileScanFlag(Item.DataFile)));
         end;
-        if Item.Password<>'' then Write(Txt($62E));
-        Write(Txt($62F))
+        if Item.Password<>'' then Write(Txt(1582));
+        Write(Txt(1583))
       end
   end;
 
   procedure ShowPage(Start: Integer);
   var I, LastItem, Stop: Integer;
   begin
-    Write(Txt($629));
+    Write(Txt(1577));
     LastItem:=NumConfItems(Path)-1;
     if Start<0 then Start:=0;
     Stop:=Start+PageSize;
     if Stop>LastItem then Stop:=LastItem;
     for I:=Start to Stop do ShowItem(I);
-    Write(Txt($630))
+    Write(Txt(1584))
   end;
 
   procedure SelectItem(Index, Mode: Integer);
   var Status: Integer;
   begin
     Status:=ReadConfItem(Item,Index,Path);
-    if Item.Password<>'' then writestr(Txt($632)+'*')
+    if Item.Password<>'' then writestr(Txt(1586)+'*')
     else LastInput:=Item.Password;
     if check_ACS(CurrentUser,Integer(StatusBaud),Setup.BBSNode,TimeLeft,Item.ReadAccess) then
       if upstring(LastInput)=upstring(Item.Password) then begin
@@ -383,7 +383,7 @@ begin
   Top:=0;
   ShowPage(Top);
   repeat
-    writestr(Txt($631)+'*');
+    writestr(Txt(1585)+'*');
     LastInput:=upstring(LastInput);
     if (valu(LastInput)>0) and (valu(LastInput)<=Count) then begin
       Choice:=valu(LastInput)-1;
@@ -396,19 +396,19 @@ begin
       if Top<0 then Top:=0;
       ShowPage(Top)
     end else if LastInput='S' then begin
-      Write(Txt($633));
+      Write(Txt(1587));
       if GetYN(True) then
         for I:=0 to Count-1 do SelectItem(I,1)
     end else if LastInput='C' then begin
-      Write(Txt($634));
+      Write(Txt(1588));
       if GetYN(True) then
         for I:=0 to Count-1 do SelectItem(I,0)
     end else if LastInput='A' then begin
-      Write(Txt($635));
+      Write(Txt(1589));
       if GetYN(True) then
         for I:=0 to Count-1 do SelectItem(I,2)
     end else if LastInput='P' then begin
-      Write(Txt($636));
+      Write(Txt(1590));
       if GetYN(True) then
         for I:=0 to Count-1 do SelectItem(I,3)
     end else if (Length(LastInput)>1) and (LastInput[1] in ['A','C','P','S']) then begin
@@ -448,7 +448,7 @@ var
   Position: LongInt;
   Count: Integer;
 begin
-  Write(Txt($D90));
+  Write(Txt(3472));
   if GetYN(True) then begin
     ConferenceMenu:=nil;
     ConferenceMenuCursor:=ConferenceMenu;

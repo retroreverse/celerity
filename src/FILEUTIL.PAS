@@ -94,18 +94,18 @@ var
   SourceDescription: EditorPath;
 begin
   setarea(CurArea);
-  Write(Txt($782));
-  Write(Txt($784));
-  First:=GetRangeNum($786);
+  Write(Txt(1922));
+  Write(Txt(1924));
+  First:=GetRangeNum(1926);
   if First<1 then Exit;
-  Last:=GetRangeNum($788);
+  Last:=GetRangeNum(1928);
   if (First=0) or (Last=0) then Exit;
   if Last<First then Exit;
   OriginalArea:=CurArea;
   SourceDescription:=ActiveArea.dataname+'.des';
   DestArea:=5001;
   repeat
-    writestr(Txt($78A)+'*');
+    writestr(Txt(1930)+'*');
     if LastInput='?' then listareas else DestArea:=valu(LastInput)
   until (DestArea<5001) or hungupon;
   if DestArea=0 then Exit;
@@ -114,7 +114,7 @@ begin
   for I:=First to Last do begin
     repeat
       close(UploadData);
-      Error:=ResetFile(UploadData,SizeOf(FileRec),$12)
+      Error:=ResetFile(UploadData,SizeOf(FileRec),18)
     until (Error=0) or hungupon;
     if hungupon then Exit;
     Seek(TFileEntries(UploadData),I-1);
@@ -127,19 +127,19 @@ begin
     Entry.Path:=ActiveArea.XmodemDir;
     if exist(SourceName) then begin
       if (UpCase(SourceName[1])=UpCase(DestName[1])) and Setup.AllowFat then begin
-        Write(Txt2($736,SourceName,DestName));
+        Write(Txt2(1846,SourceName,DestName));
         Assign(F,SourceName);
         Rename(F,DestName)
       end else begin
-        Write(Txt2($738,SourceName,DestName));
+        Write(Txt2(1848,SourceName,DestName));
         Copied:=copyfile(SourceName,DestName,True,True);
         if Copied then killfile(SourceName)
         else begin
           Entry.Path:=OriginalPath;
-          Write(Txt($73A))
+          Write(Txt(1850))
         end
       end
-    end else Write(Txt1($78C,SourceName));
+    end else Write(Txt1(1932,SourceName));
     if Entry.DescSize>0 then
       CopyMsgData(Entry.DescSize,Entry.DescOffset,SourceDescription,ActiveArea.dataname+'.des');
     if Entry.ExtDescSize>0 then
@@ -149,7 +149,7 @@ begin
     setarea(OriginalArea);
     WriteSystemLog(16,11,Entry.FileName)
   end;
-  Write(Txt($78E));
+  Write(Txt(1934));
   Reset(TFileEntries(UploadData));
   for I:=Last to FileSize(TFileEntries(UploadData)) do begin
     Seek(TFileEntries(UploadData),I);
@@ -168,26 +168,26 @@ var
   Entry: FileRec;
   Error: Word;
 begin
-  Write(Txt($794));
-  Write(Txt($796));
-  First:=GetRangeNum($798);
+  Write(Txt(1940));
+  Write(Txt(1942));
+  First:=GetRangeNum(1944);
   if First<1 then Exit;
-  Last:=GetRangeNum($79A);
+  Last:=GetRangeNum(1946);
   if (First=0) or (Last=0) then Exit;
   if Last<First then Exit;
   repeat
     close(UploadData);
-    Error:=ResetFile(UploadData,SizeOf(FileRec),$12)
+    Error:=ResetFile(UploadData,SizeOf(FileRec),18)
   until (Error=0) or hungupon;
   if hungupon then Exit;
-  Write(Txt($79D));
+  Write(Txt(1949));
   for I:=First to Last do begin
     Seek(TFileEntries(UploadData),I-1);
     Read(TFileEntries(UploadData),Entry);
-    Write(Txt1($79C,Entry.FileName))
+    Write(Txt1(1948,Entry.FileName))
   end;
   close(UploadData);
-  Write(Txt($79E));
+  Write(Txt(1950));
   if not GetYN(True) then Exit;
   Reset(TFileEntries(UploadData));
   for I:=Last downto First do begin
@@ -210,7 +210,7 @@ end;
 procedure RangeCommand;
 begin
   if not issysop(22) then Exit;
-  writestr(Txt($7A0)+'*');
+  writestr(Txt(1952)+'*');
   case UpCase(LastInput[1]) of
     'M': MoveRange;
     'D': DeleteRange
@@ -226,17 +226,17 @@ var
   First, Last: Byte;
   KilobytesPerPoint: LongInt;
 begin
-  Write(Txt($7A2));
-  writestr(Txt($7A4)+'*');
+  Write(Txt(1954));
+  writestr(Txt(1956)+'*');
   KilobytesPerPoint:=longvalu(LastInput);
   if KilobytesPerPoint<1 then Exit;
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   if KilobytesPerPoint=0 then Exit;
-  writestr(Txt5($7A6,StrInt(First),StrInt(Last),StrInt(KilobytesPerPoint),'','')+'*');
+  writestr(Txt5(1958,StrInt(First),StrInt(Last),StrInt(KilobytesPerPoint),'','')+'*');
   if UpCase(LastInput[1])<>'C' then Exit;
   for I:=First to Last do begin
-    Write(Txt1($7A8,StrInt(I)));
+    Write(Txt1(1960,StrInt(I)));
     setarea(I);
     for J:=numuds downto 1 do begin
       Reset(TFileEntries(UploadData));
@@ -244,7 +244,7 @@ begin
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       if Entry.Points<>Entry.FileSize div (KilobytesPerPoint*1024) then begin
-        Write(Txt5($7AA,Entry.FileName,strlong(Entry.FileSize),
+        Write(Txt5(1962,Entry.FileName,strlong(Entry.FileSize),
                 StrInt(Entry.Points),strlong(Entry.FileSize div (KilobytesPerPoint*1024)),''));
         Entry.Points:=Entry.FileSize div (KilobytesPerPoint*1024);
         Reset(TFileEntries(UploadData));
@@ -254,7 +254,7 @@ begin
       end
     end
   end;
-  Write(Txt($7AD))
+  Write(Txt(1965))
 end;
 
 procedure CleanOffline(AllAreas: Boolean);
@@ -267,8 +267,8 @@ var
   Last, First: Byte;
   Unused: Byte;
 begin
-  Write(Txt($7B2));
-  writestr(Txt($7B4)+'*');
+  Write(Txt(1970));
+  writestr(Txt(1972)+'*');
   Choice:=UpCase(LastInput[1]);
   if Choice='Q' then Exit;
   if Choice<>'A' then DeleteAll:=False else DeleteAll:=True;
@@ -276,19 +276,19 @@ begin
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($7B7,StrInt(I),AreaTitle));
+    Write(Txt2(1975,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       if not exist(MakePath(Entry.Path,Entry.FileName)) then begin
-        Write(Txt1($7BA,Entry.FileName));
+        Write(Txt1(1978,Entry.FileName));
         if DeleteAll then begin
-          Write(Txt($7BC));
+          Write(Txt(1980));
           DeleteFileRec(J)
         end else begin
-          Write(Txt($7BF));
+          Write(Txt(1983));
           if GetYN(True) then DeleteFileRec(J);
           if UpCase(LastInput[1])='X' then Exit
         end
@@ -310,8 +310,8 @@ begin
   Reset(TFileEntries(StartupFiles[2]));
   if IOResult<>0 then Rewrite(TFileEntries(StartupFiles[2]));
   close(StartupFiles[2]);
-  Write(Txt($7C6));
-  writestr(Txt($7C9)+'*');
+  Write(Txt(1990));
+  writestr(Txt(1993)+'*');
   Choice:=UpCase(LastInput[1]);
   if Choice='Q' then Exit;
   if Choice<>'A' then MoveAll:=False else MoveAll:=True;
@@ -319,23 +319,23 @@ begin
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($7CC,StrInt(I),AreaTitle));
+    Write(Txt2(1996,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       if not exist(MakePath(Entry.Path,Entry.FileName)) then begin
-        Write(Txt1($7CF,Entry.FileName));
+        Write(Txt1(1999,Entry.FileName));
         if MoveAll then begin
-          Write(Txt($7D2));
+          Write(Txt(2002));
           Reset(TFileEntries(StartupFiles[2]));
           Seek(TFileEntries(StartupFiles[2]),FileSize(TFileEntries(StartupFiles[2])));
           Write(TFileEntries(StartupFiles[2]),Entry);
           close(StartupFiles[2]);
           DeleteFileRec(J)
         end else begin
-          Write(Txt($7D4));
+          Write(Txt(2004));
           if GetYN(True) then begin
             Reset(TFileEntries(StartupFiles[2]));
             Seek(TFileEntries(StartupFiles[2]),FileSize(TFileEntries(StartupFiles[2])));
@@ -360,28 +360,28 @@ var
   F: File;
   Spare, First, Last, Tail: Byte;
 begin
-  Write(Txt($7DA));
-  writestr(Txt($7DD)+'*');
+  Write(Txt(2010));
+  writestr(Txt(2013)+'*');
   Choice:=UpCase(LastInput[1]);
   if Choice='Q' then Exit;
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($7E0,StrInt(I),AreaTitle));
+    Write(Txt2(2016,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       Assign(F,Entry.Path+Entry.FileName);
-      Error:=ResetFile(F,1,$20);
+      Error:=ResetFile(F,1,32);
       if Error=0 then ActualSize:=FileSize(F) else ActualSize:=0;
       close(F);
       if Error<>0 then begin
-        Write(Txt1($7E3,Entry.Path+Entry.FileName));
+        Write(Txt1(2019,Entry.Path+Entry.FileName));
         if exist(MakePath(ActiveArea.XmodemDir,Entry.FileName)) then begin
-          Write(Txt($7E6));
+          Write(Txt(2022));
           Entry.Path:=ActiveArea.XmodemDir;
           if Entry.Path[Length(Entry.Path)]<>'\' then Entry.Path:=Entry.Path+'\';
           Reset(TFileEntries(UploadData));
@@ -390,18 +390,18 @@ begin
           close(UploadData)
         end else if exist(MakePath(ActiveArea.XmodemDir,
                     Copy(Entry.FileName,1,Pos('.',Entry.FileName))+'ZIP')) then begin
-          Write(Txt($7E6));
+          Write(Txt(2022));
           Entry.FileName:=Copy(Entry.FileName,1,Pos('.',Entry.FileName))+'ZIP';
           if Entry.Path[Length(Entry.Path)]<>'\' then Entry.Path:=Entry.Path+'\';
           Reset(TFileEntries(UploadData));
           Seek(TFileEntries(UploadData),J-1);
           Write(TFileEntries(UploadData),Entry);
           close(UploadData)
-        end else Write(Txt($7E9))
+        end else Write(Txt(2025))
       end;
       if (ActualSize>0) and (ActualSize<>Entry.FileSize) then begin
-        Write(Txt1($7E3,Entry.Path+Entry.FileName));
-        Write(Txt2($7EC,strlong(Entry.FileSize),strlong(ActualSize)));
+        Write(Txt1(2019,Entry.Path+Entry.FileName));
+        Write(Txt2(2028,strlong(Entry.FileSize),strlong(ActualSize)));
         Entry.FileSize:=ActualSize;
         Reset(TFileEntries(UploadData));
         Seek(TFileEntries(UploadData),J-1);
@@ -423,9 +423,9 @@ var
   SpareByte: Byte;
   Cutoff: LongInt;
 begin
-  Write(Txt($7EE));
+  Write(Txt(2030));
   Cutoff:=GetScanDate(now-$A00000);
-  writestr(Txt1($7F1,datestr(Cutoff))+'*');
+  writestr(Txt1(2033,datestr(Cutoff))+'*');
   Choice:=UpCase(LastInput[1]);
   if Choice='Q' then Exit;
   if Choice<>'A' then DeleteAll:=False else DeleteAll:=True;
@@ -433,20 +433,20 @@ begin
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($7F4,StrInt(I),AreaTitle));
+    Write(Txt2(2036,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       if Cutoff>Entry.When then begin
-        Write(Txt2($7F7,Entry.FileName,datestr(Entry.When)));
+        Write(Txt2(2039,Entry.FileName,datestr(Entry.When)));
         if DeleteAll then begin
-          Write(Txt($7FA));
+          Write(Txt(2042));
           killfile(Entry.Path+Entry.FileName);
           DeleteFileRec(J)
         end else begin
-          Write(Txt($7FD));
+          Write(Txt(2045));
           if GetYN(True) then begin
             killfile(Entry.Path+Entry.FileName);
             DeleteFileRec(J)
@@ -471,8 +471,8 @@ var
   Suffix: String[80];
   SpareTail: Byte;
 begin
-  Write(Txt($802));
-  writestr(Txt($804)+'*');
+  Write(Txt(2050));
+  writestr(Txt(2052)+'*');
   if LastInput='' then Exit;
   Prefix:=Copy(LastInput,1,Pos('%1',LastInput)-1);
   Suffix:=Copy(LastInput,Pos('%1',LastInput)+2,Length(LastInput)-Pos('%1',LastInput)-1);
@@ -480,13 +480,13 @@ begin
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($807,StrInt(I),AreaTitle));
+    Write(Txt2(2055,StrInt(I),AreaTitle));
     for J:=1 to numuds do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
-      Write(Txt5($80A,Prefix,Entry.Path+Entry.FileName,Suffix,'',''));
+      Write(Txt5(2058,Prefix,Entry.Path+Entry.FileName,Suffix,'',''));
       swapexecute(GetEnv('COMSPEC'),' /c '+Prefix+Entry.Path+Entry.FileName+Suffix,0)
     end
   end
@@ -499,23 +499,23 @@ var
   F: File;
   First, Last: Byte;
 begin
-  Write(Txt($80C));
-  Write(Txt($80F));
+  Write(Txt(2060));
+  Write(Txt(2063));
   AllAreas:=GetYN(True);
-  Write(Txt($813));
+  Write(Txt(2067));
   if not GetYN(True) then Exit;
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($812,StrInt(I),AreaTitle));
+    Write(Txt2(2066,StrInt(I),AreaTitle));
     for J:=1 to numuds do begin
       Reset(TFileEntries(UploadData));
       Seek(TFileEntries(UploadData),J-1);
       Read(TFileEntries(UploadData),Entry);
       close(UploadData);
       Assign(F,Entry.Path+Entry.FileName);
-      Write(Txt5($815,Entry.Path,Entry.FileName,timestr(Entry.When),
+      Write(Txt5(2069,Entry.Path,Entry.FileName,timestr(Entry.When),
               datestr(Entry.When),''));
       Reset(F);
       SetFTime(F,Entry.When);
@@ -531,13 +531,13 @@ var
   Spare: String[127];
   First, Last: Byte;
 begin
-  Write(Txt($819));
-  Write(Txt($81B));
+  Write(Txt(2073));
+  Write(Txt(2075));
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($81D,StrInt(I),AreaTitle));
+    Write(Txt2(2077,StrInt(I),AreaTitle));
     for J:=numuds-1 downto 1 do begin
       if xpressed then Exit;
       Reset(TFileEntries(UploadData));
@@ -546,7 +546,7 @@ begin
       Read(TFileEntries(UploadData),NextEntry);
       close(UploadData);
       if UpString(trim(Entry.FileName))=UpString(trim(NextEntry.FileName)) then begin
-        Write(Txt1($81F,Entry.FileName));
+        Write(Txt1(2079,Entry.FileName));
         if Entry.When>NextEntry.When then begin
           SavedEntry:=NextEntry;
           NextEntry:=Entry;
@@ -572,18 +572,18 @@ var
   Directory, Name, Extension, SourceExtension: String;
   BytesSaved: LongInt;
 begin
-  Write(Txt($7FE));
-  Write(Txt($7FF));
+  Write(Txt(2046));
+  Write(Txt(2047));
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
-  writestr(Txt($800)+'*');
+  writestr(Txt(2048)+'*');
   SourceExtension:=UpString(LastInput);
   if (Length(SourceExtension)>3) or (SourceExtension='') or (Pos('.',SourceExtension)>0) then Exit;
   SourceExtension:='.'+SourceExtension;
   BytesSaved:=0;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($81D,StrInt(I),AreaTitle));
+    Write(Txt2(2077,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       if xpressed then Exit;
       Reset(TFileEntries(UploadData));
@@ -593,14 +593,14 @@ begin
       FSplit(Entry.Path+Entry.FileName,Directory,Name,Extension);
       if UpString(Extension)=SourceExtension then
         if exist(Entry.Path+Entry.FileName) then begin
-          Write(Txt2($801,SourceExtension,Entry.FileName));
+          Write(Txt2(2049,SourceExtension,Entry.FileName));
           if exist(Directory+Name+'.ZIP') then
-            Write(Txt1($803,Directory+Name))
+            Write(Txt1(2051,Directory+Name))
           else begin
             getfsize(Entry);
             BytesSaved:=BytesSaved+Entry.FileSize;
             if UpString(Extension)='.ARJ' then begin
-              Write(Txt($805));
+              Write(Txt(2053));
               SaveScreen(1);
               swapexecute(Setup.Arj_Path,' x -y '+Directory+Name+Extension+' '+Setup.Archive_Dir,0);
               swapexecute(Setup.PKZip_Path,' '+Directory+Name+' '+Setup.Archive_Dir+'*.* -r -p -ex',0);
@@ -608,7 +608,7 @@ begin
               RestoreScreen(1);
               DisposeScreen(1)
             end else if (UpString(Extension)='.LHA') or (UpString(Extension)='.LZH') then begin
-              Write(Txt($806));
+              Write(Txt(2054));
               SaveScreen(1);
               swapexecute(Setup.Lha_Path,' x '+Directory+Name+Extension+' '+Setup.Archive_Dir,0);
               killfile(Setup.Archive_Dir+'!');
@@ -629,7 +629,7 @@ begin
         end
     end
   end;
-  Write(Txt2($808,strlong(BytesSaved),SourceExtension))
+  Write(Txt2(2056,strlong(BytesSaved),SourceExtension))
 end;
 
 procedure ConvertISO;
@@ -643,15 +643,15 @@ var
   NewName: String;
   F: File;
 begin
-  Write(Txt($D98));
-  Write(Txt($D99));
+  Write(Txt(3480));
+  Write(Txt(3481));
   if not GetYN(True) then Exit;
   First:=CurArea;
   Last:=CurArea;
   Count:=0;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($81D,StrInt(I),AreaTitle));
+    Write(Txt2(2077,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       if xpressed then Exit;
       Reset(TFileEntries(UploadData));
@@ -663,13 +663,13 @@ begin
       if Length(Extension)>1 then
         NewName:=NewName+ISOName(Copy(Extension,2,Length(Extension)-1));
       if NewName<>Entry.FileName then begin
-        Write(Txt2($D9A,Entry.FileName,NewName));
+        Write(Txt2(3482,Entry.FileName,NewName));
         if not exist(Entry.Path+Entry.FileName) then
-          Write(Txt2($D9B,Entry.Path,Entry.FileName))
+          Write(Txt2(3483,Entry.Path,Entry.FileName))
         else if exist(Entry.Path+NewName) then
-          Write(Txt2($D9D,Entry.Path,NewName))
+          Write(Txt2(3485,Entry.Path,NewName))
         else begin
-          Write(Txt2($D9C,Entry.FileName,NewName));
+          Write(Txt2(3484,Entry.FileName,NewName));
           Assign(F,Entry.Path+Entry.FileName);
           Rename(F,Entry.Path+NewName);
           Entry.FileName:=NewName;
@@ -682,7 +682,7 @@ begin
       end
     end
   end;
-  Write(Txt1($D9E,strlong(Count)))
+  Write(Txt1(3486,strlong(Count)))
 end;
 
 procedure ExportDescs;
@@ -714,8 +714,8 @@ var
   end;
 
 begin
-  Write(Txt($DA2));
-  writestr(Txt($DA3)+'*');
+  Write(Txt(3490));
+  writestr(Txt(3491)+'*');
   case UpCase(LastInput[1]) of
     'F': Mode:=1;
     'D': Mode:=2;
@@ -729,8 +729,8 @@ begin
       1: ListName:=Setup.NUU_Dir+'files.bbs';
       2: ListName:=Setup.NUU_Dir+'descript.ion'
     end;
-    if Mode=1 then writestr(Txt1($DA4,ListName)+'*')
-    else writestr(Txt1($DA5,ListName)+'*');
+    if Mode=1 then writestr(Txt1(3492,ListName)+'*')
+    else writestr(Txt1(3493,ListName)+'*');
     if LastInput<>'' then ListName:=LastInput
   end;
   AllAreas:=Mode=5;
@@ -739,7 +739,7 @@ begin
   Count:=0;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($81D,StrInt(I),AreaTitle));
+    Write(Txt2(2077,StrInt(I),AreaTitle));
     for J:=numuds downto 1 do begin
       if xpressed then Exit;
       Reset(TFileEntries(UploadData));
@@ -760,7 +760,7 @@ begin
       Inc(Count)
     end
   end;
-  Write(Txt1($DA6,strlong(Count)))
+  Write(Txt1(3494,strlong(Count)))
 end;
 
 procedure sortarea(AllAreas: Boolean);
@@ -814,24 +814,24 @@ var
 
 begin
   OriginalArea:=CurArea;
-  Write(Txt($71C));
-  writestr(Txt($71E)+'*');
+  Write(Txt(1820));
+  writestr(Txt(1822)+'*');
   SortBy:=UpCase(LastInput[1]);
   if LastInput='' then SortBy:='N';
   if not (SortBy in ['C'..'E','G','N','Q'..'U','W']) then SortBy:='N';
   if SortBy='Q' then Exit;
-  Write(Txt($720));
-  Write(Txt($722));
+  Write(Txt(1824));
+  Write(Txt(1826));
   case SortBy of
-    'N': Write(Txt($852));
-    'D': Write(Txt($855));
-    'T': Write(Txt($858));
-    'S': Write(Txt($85B));
-    'G': Write(Txt($85E));
-    'C': Write(Txt($861));
-    'R': Write(Txt($864));
-    'E': Write(Txt($865));
-    'U': Write(Txt($862))
+    'N': Write(Txt(2130));
+    'D': Write(Txt(2133));
+    'T': Write(Txt(2136));
+    'S': Write(Txt(2139));
+    'G': Write(Txt(2142));
+    'C': Write(Txt(2145));
+    'R': Write(Txt(2148));
+    'E': Write(Txt(2149));
+    'U': Write(Txt(2146))
   end;
   WriteSystemLog(16,6,'');
   Randomize;
@@ -844,12 +844,12 @@ begin
       close(UploadData);
       Error:=ResetFile(UploadData,SizeOf(FileRec),2)
     until (Byte(Error) in [0,2]) or hungupon;
-    Write(Txt2($724,StrInt(Area),AreaTitle));
+    Write(Txt2(1828,StrInt(Area),AreaTitle));
     Count:=FileSize(TFileEntries(UploadData));
-    Write(Txt1($726,StrInt(Count)));
+    Write(Txt1(1830,StrInt(Count)));
     Gap:=Count div 2;
     while Gap>0 do begin
-      Write(Txt1($728,StrInt(Gap)));
+      Write(Txt1(1832,StrInt(Gap)));
       for I:=Gap+1 to Count do begin
         LeftIndex:=I-Gap;
         while LeftIndex>0 do begin
@@ -927,11 +927,11 @@ var
   Error: Word;
   Spare: array[1..164] of Byte;
 begin
-  Write(Txt2($6E0,StrInt(CurArea),AreaTitle));
+  Write(Txt2(1760,StrInt(CurArea),AreaTitle));
   if not GetYN(False) then Exit;
   WriteSystemLog(16,2,'');
   WriteURec;
-  Write(Txt1($6E2,ActiveArea.dataname));
+  Write(Txt1(1762,ActiveArea.dataname));
   if GetYN(True) then begin
     killfile(ActiveArea.dataname+'.dir');
     killfile(ActiveArea.dataname+'.des');
@@ -974,12 +974,12 @@ var
 begin
   SourceDescription:=ActiveArea.dataname+'.des';
   OriginalArea:=CurArea;
-  Index:=getfilenum($65E);
+  Index:=getfilenum(1630);
   if Index=0 then Exit;
   LastInput:='';
   DestArea:=getareanum;
   if DestArea=0 then Exit;
-  Write(Txt($6AB));
+  Write(Txt(1707));
   MoveDisk:=GetYN(True);
   Reset(TFileEntries(UploadData));
   Seek(TFileEntries(UploadData),Index-1);
@@ -996,23 +996,23 @@ begin
       Drive:=UpCase(DestName[1]);
       if not (systype in [3]) then
         if DiskFree(Ord(Drive)-64)<Entry.FileSize then begin
-          Write(Txt1($734,streal(Entry.FileSize-UnitSize)));
+          Write(Txt1(1844,streal(Entry.FileSize-UnitSize)));
           Exit
         end else if DiskFree(Ord(Drive)-64)=-1 then begin
-          Write(Txt($730));
+          Write(Txt(1840));
           Exit
         end;
       if UpCase(SourceName[1])=UpCase(DestName[1]) then begin
-        Write(Txt2($736,SourceName,DestName));
+        Write(Txt2(1846,SourceName,DestName));
         Assign(F,SourceName);
         Rename(F,DestName)
       end else begin
-        Write(Txt2($738,SourceName,DestName));
+        Write(Txt2(1848,SourceName,DestName));
         Copied:=copyfile(SourceName,DestName,True,True);
         if Copied then killfile(SourceName)
         else begin
           Entry.Path:=OriginalPath;
-          Write(Txt($73A));
+          Write(Txt(1850));
           Exit
         end
       end
@@ -1035,21 +1035,21 @@ var
   Entry: FileRec;
   Spare: array[1..1024] of Byte;
 begin
-  Index:=getfilenum($65D);
+  Index:=getfilenum(1629);
   if Index=0 then Exit;
   Reset(TFileEntries(UploadData));
   Seek(TFileEntries(UploadData),Index-1);
   Read(TFileEntries(UploadData),Entry);
   close(UploadData);
   FileName:=MakePath(Entry.Path,Entry.FileName);
-  Write(Txt($6D6));
+  Write(Txt(1750));
   FileDetails(Entry,False);
-  Write(Txt($6D8));
+  Write(Txt(1752));
   if not GetYN(True) then Exit;
   WriteSystemLog(16,7,FileName);
   DeleteFileRec(Index);
   WriteURec;
-  Write(Txt($6DA));
+  Write(Txt(1754));
   if GetYN(True) then begin
     NotifyUser(#9+Entry.FileName,Entry.SentBy);
     if not Entry.NewFile then begin
@@ -1057,7 +1057,7 @@ begin
       NotifyUser(#4+StrInt(Entry.PtsGiven),Entry.SentBy)
     end
   end;
-  Write(Txt($6DC));
+  Write(Txt(1756));
   if not GetYN(True) then Exit;
   killfile(FileName)
 end;
@@ -1070,10 +1070,10 @@ var
 begin
   WriteSystemLog(16,9,'');
   Count:=NumAreas;
-  Write(Txt1($74E,StrInt(Count)));
+  Write(Txt1(1870,StrInt(Count)));
   for I:=0 to Count-2 do begin
     repeat
-      writestr(Txt1($750,StrInt(I+1))+'*');
+      writestr(Txt1(1872,StrInt(I+1))+'*');
       if LastInput='' then begin
         setarea(1);
         Exit
@@ -1084,7 +1084,7 @@ begin
       end else begin
         Other:=valu(LastInput)-1;
         if (Other<0) or (Other>Count) then begin
-          Write(Txt($752));
+          Write(Txt(1874));
           Other:=-1
         end
       end
@@ -1116,7 +1116,7 @@ var
   Position: Integer;
 begin
   Failed:=False;
-  if Index=0 then Position:=getfilenum($656) else Position:=Index;
+  if Index=0 then Position:=getfilenum(1622) else Position:=Index;
   if Position=0 then Exit;
   Reset(TFileEntries(UploadData));
   Seek(TFileEntries(UploadData),Position-1);
@@ -1125,7 +1125,7 @@ begin
   SaveScreen(1);
   ArchiveName:=UpString(Entry.Path+Entry.FileName);
   FSplit(ArchiveName,Directory,Name,Extension);
-  Write(Txt5($FE0,Directory,Name,Copy(Extension,2,Length(Extension)-1),'',''));
+  Write(Txt5(4064,Directory,Name,Copy(Extension,2,Length(Extension)-1),'',''));
   if Extension='.ZIP' then
     Failed:=swapexecstatus(Setup.PKUnzip_Path,ArchiveName+' -t')<>0
   else if Extension='.ARJ' then
@@ -1133,11 +1133,11 @@ begin
   else if (Extension='.LHA') or (Extension='.LZH') then
     Failed:=swapexecstatus(Setup.Lha_Path,'t '+ArchiveName+' /m1')<>0
   else begin
-    Write(Txt1($66A,Entry.FileName));
+    Write(Txt1(1642,Entry.FileName));
     Exit
   end;
-  if Failed then Write(Txt1($669,Entry.FileName))
-  else Write(Txt1($668,Entry.FileName));
+  if Failed then Write(Txt1(1641,Entry.FileName))
+  else Write(Txt1(1640,Entry.FileName));
   RestoreScreen(1);
   DisposeScreen(1)
 end;

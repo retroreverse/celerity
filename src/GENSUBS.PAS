@@ -364,7 +364,7 @@ begin
   Reset(F);
   if IOResult<>0 then Exit;
   R.BX:=Handle;
-  R.AX:=$4400;
+  R.AX:=17408;
   Intr($21,R);
   devicename:=(R.DX and 128)=128;
   Close(F)

@@ -118,12 +118,12 @@ end;
 
 procedure ListDdd(FileName: ArchiveName);
 begin
-  Write(Txt($EC6))
+  Write(Txt(3782))
 end;
 
 procedure ListTd0(FileName: ArchiveName);
 begin
-  Write(Txt($EC8))
+  Write(Txt(3784))
 end;
 
 procedure ListZip(FileName: ArchiveName);
@@ -201,7 +201,7 @@ end;
 procedure ExtractZoo(Mask, FileName, Destination: UpStr);
 var Reserved: array[1..2] of Byte;
 begin
-  Write(Txt($ECA))
+  Write(Txt(3786))
 end;
 
 procedure ExtractArchive(Mask, FileName, Destination: UpStr);
@@ -211,7 +211,7 @@ var
 begin
   Position:=Pos('.',FileName);
   if (Pos('-',FileName)>Position) or (FileName[1]='-') or (FileName[1]='/') then begin
-    Write(Txt1($ECC,FileName));
+    Write(Txt1(3788,FileName));
     Exit
   end;
   Extension:=Copy(FileName,Position+1,3);

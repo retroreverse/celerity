@@ -734,11 +734,11 @@ begin
     Rewrite(Answers,128);
     close(Answers)
   end;
-  Status:=ResetFile(Answers,1,$12);
+  Status:=ResetFile(Answers,1,18);
   while (Status<>0) and not hungupon do begin
     close(Answers);
     Delay(100);
-    Status:=ResetFile(Answers,1,$12)
+    Status:=ResetFile(Answers,1,18)
   end;
   Seek(Answers,FileSize(Answers));
   repeat

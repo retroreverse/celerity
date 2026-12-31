@@ -113,36 +113,36 @@ var
 
   procedure EditBaseOptions;
   begin
-    Write(Txt($97E));
-    writestr(Txt1($97F,StrInt(Draft.BoardMsgLimit))+'*');
+    Write(Txt(2430));
+    writestr(Txt1(2431,StrInt(Draft.BoardMsgLimit))+'*');
     if LastInput<>'' then Draft.BoardMsgLimit:=valu(LastInput);
-    Write(Txt($980));
+    Write(Txt(2432));
     Draft.AllowAnony:=GetYN(Draft.AllowAnony);
-    Write(Txt($981));
+    Write(Txt(2433));
     Draft.AllowUpload:=GetYN(Draft.AllowUpload);
-    Write(Txt($982));
+    Write(Txt(2434));
     Draft.AllowDnload:=GetYN(Draft.AllowDnload);
-    Write(Txt($983));
+    Write(Txt(2435));
     Draft.AllowFileAttach:=GetYN(Draft.AllowFileAttach);
-    Write(Txt($984));
+    Write(Txt(2436));
     Draft.AllowAnsi:=GetYN(Draft.AllowAnsi);
-    Write(Txt($985));
+    Write(Txt(2437));
     Draft.AllowNaplps:=GetYN(Draft.AllowNaplps);
-    Write(Txt($986));
+    Write(Txt(2438));
     Draft.AllowPrivateMsg:=GetYN(Draft.AllowPrivateMsg);
-    Write(Txt($98A));
+    Write(Txt(2442));
     Draft.RealNames:=GetYN(Draft.RealNames);
-    Write(Txt($98B));
+    Write(Txt(2443));
     Draft.TimeStopped:=GetYN(Draft.TimeStopped);
     if Setup.UseFPS then begin
-      writestr(Txt1($98C,StrInt(Draft.FileCredit))+'*');
+      writestr(Txt1(2444,StrInt(Draft.FileCredit))+'*');
       if LastInput<>'' then Draft.FileCredit:=valu(LastInput)
     end;
     if Draft.AllowFileAttach then begin
-      writestr(Txt1($987,Draft.AttachedPath)+'*');
+      writestr(Txt1(2439,Draft.AttachedPath)+'*');
       if LastInput<>'' then Draft.AttachedPath:=LastInput;
       if not direxist(Draft.AttachedPath) then begin
-        Write(Txt1($988,Draft.AttachedPath));
+        Write(Txt1(2440,Draft.AttachedPath));
         if GetYN(True) then
           if not makedir(Draft.AttachedPath) then Write(Txt($989))
       end
@@ -274,7 +274,7 @@ var
   Saved: Boolean;
   Directory, Name, Extension: String;
 begin
-  Write(Txt($966));
+  Write(Txt(2406));
   if GetYN(True) then begin
     FillChar(Draft,SizeOf(Draft),0);
     FSplit(Entry.DataFile,Directory,Name,Extension);
@@ -316,7 +316,7 @@ begin
     while not Saved and EditBase(Draft) do begin
       if hungupon then Saved:=True;
       if WriteBase(Draft,CurrentAreaPath) then Saved:=True
-      else Write(Txt1($967,Draft.DataPath))
+      else Write(Txt1(2407,Draft.DataPath))
     end;
     if Saved then CreateBase:=True
     else CreateBase:=False
@@ -330,7 +330,7 @@ var
   Unused: array[1..8] of Byte;
   Edited: Boolean;
 begin
-  Write(Txt1($968,Base.Name));
+  Write(Txt1(2408,Base.Name));
   if GetYN(True) then begin
     Saved:=Base;
     Edited:=False;
@@ -499,7 +499,7 @@ begin
   WriteSystemLog(17,9,Draft.Name);
   repeat
     ansigotoxy(1,23);
-    writestr(Txt($979)+'*');
+    writestr(Txt(2425)+'*');
     Choice:=UpCase(LastInput[1]);
     if Choice in ['A'..'I'] then begin
       EditConferenceRow(Ord(Choice)-64);
@@ -558,7 +558,7 @@ var
   Reserved: array[1..142] of Byte;
   Vacant: Byte;
 begin
-  Write(Txt($969));
+  Write(Txt(2409));
   if GetYN(True) then begin
     FillChar(Draft,SizeOf(Draft),0);
     FillChar(Reserved,SizeOf(Reserved),0);
@@ -591,7 +591,7 @@ begin
           Status:=WriteConfItem(Draft,Draft.Index,Path);
           CurrentConfEntry:=Draft;
           Saved:=True
-        end else Write(Txt($96A))
+        end else Write(Txt(2410))
       end
     end;
     if Saved then AddConfItem:=True
@@ -610,10 +610,10 @@ begin
   Status:=ListConference(Path,False);
   Count:=NumConfItems(Path);
   if Count<1 then begin
-    Write(Txt1($96B,'modify'));
+    Write(Txt1(2411,'modify'));
     Exit
   end;
-  writestr(Txt($96D)+'*');
+  writestr(Txt(2413)+'*');
   if LastInput='' then Exit;
   Index:=0;
   Found:=False;
@@ -643,7 +643,7 @@ begin
         Status:=WriteConfItem(Draft,Selected,Path);
         CurrentConfEntry:=Draft;
         Saved:=True
-      end else Write(Txt($96A))
+      end else Write(Txt(2410))
     end;
   if Saved then EditConference:=True
   else EditConference:=False
@@ -661,7 +661,7 @@ begin
   if UseDisplay and exist(Directory+Name+'.CAL') then
     showfile(Directory+Name+'.CAL')
   else begin
-    Write(Txt($94C));
+    Write(Txt(2380));
     Count:=NumConfItems(Path);
     if Count<1 then ListConference:=-1
     else begin
@@ -669,27 +669,27 @@ begin
         Status:=Byte(ReadConfItem(Entry,Index,Path));
         if check_ACS(CurrentUser,Integer(StatusBaud),Setup.BBSNode,TimeLeft,Entry.ReadAccess) then
           if Entry.DataType>0 then begin
-            Write(Txt2($94D,Entry.AccessCode,Entry.Name));
+            Write(Txt2(2381,Entry.AccessCode,Entry.Name));
             case Entry.DataType of
-              1: Write(Txt($94E));
-              2: Write(Txt($94F));
-              3: Write(Txt($950));
-              4: Write(Txt($951));
-              5: Write(Txt($952));
-              6: Write(Txt($953));
-              7: Write(Txt($954));
-              8: Write(Txt($955));
-              9: Write(Txt($956))
+              1: Write(Txt(2382));
+              2: Write(Txt(2383));
+              3: Write(Txt(2384));
+              4: Write(Txt(2385));
+              5: Write(Txt(2386));
+              6: Write(Txt(2387));
+              7: Write(Txt(2388));
+              8: Write(Txt(2389));
+              9: Write(Txt(2390))
             end
           end
       end;
-      Write(Txt($957));
+      Write(Txt(2391));
       ListConference:=0
     end;
     if not PathStackEmpty(True) then Write(Txt($958));
-    Write(Txt($959));
-    if issysop(20) then Write(Txt($95A));
-    Write(Txt($95B))
+    Write(Txt(2393));
+    if issysop(20) then Write(Txt(2394));
+    Write(Txt(2395))
   end
 end;
 
@@ -706,7 +706,7 @@ begin
   if Status<>0 then begin
     if Status=5 then begin
       FirstConfItem:=-1;
-      Write(Txt($25C))
+      Write(Txt(604))
     end else FirstConfItem:=-2
   end else begin
     Index:=0;
@@ -738,10 +738,10 @@ begin
   Status:=ListConference(Path,False);
   Count:=NumConfItems(Path);
   if Count<1 then begin
-    Write(Txt1($96B,'delete'));
+    Write(Txt1(2411,'delete'));
     Exit
   end;
-  writestr(Txt($96C)+'*');
+  writestr(Txt(2412)+'*');
   if LastInput='' then Exit;
   Index:=0;
   Found:=False;
@@ -752,13 +752,13 @@ begin
     else Inc(Index)
   end;
   if Found then begin
-    Write(Txt1($96E,Draft.Name));
+    Write(Txt1(2414,Draft.Name));
     if GetYN(False) then begin
       DataType:=Draft.DataType;
       Draft.DataType:=0;
       Draft.Name:='';
       Status:=WriteConfItem(Draft,Index,Path);
-      Write(Txt($96F));
+      Write(Txt(2415));
       if GetYN(True) then begin
         killfile(Draft.DataFile);
         FSplit(Draft.DataFile,Directory,Name,Extension);
@@ -775,7 +775,7 @@ begin
       FillChar(Draft,SizeOf(Draft),0);
       Status:=WriteConfItem(Draft,Index,Path)
     end
-  end else Write(Txt($970))
+  end else Write(Txt(2416))
 end;
 
 function JoinConference(Code: TConferenceCode): Integer;
@@ -793,7 +793,7 @@ begin
   Index:=0;
   Count:=FileSize(Entries);
   close(Entries);
-  if Status<>0 then Write(Txt($971))
+  if Status<>0 then Write(Txt(2417))
   else begin
     if not PathStackEmpty(True) and (UpString(Code)='Q') then begin
       CurrentConferenceFile:=PopPath(True);
@@ -809,10 +809,10 @@ begin
       if (UpString(Entry.AccessCode)=Code) and
          check_ACS(CurrentUser,Integer(StatusBaud),Setup.BBSNode,TimeLeft,Entry.ReadAccess) then begin
         if Entry.Password<>'' then begin
-          writestr(Txt1($960,Entry.Name)+'*');
-          if UpString(LastInput)=UpString(Entry.Password) then Write(Txt($961))
+          writestr(Txt1(2400,Entry.Name)+'*');
+          if UpString(LastInput)=UpString(Entry.Password) then Write(Txt(2401))
           else begin
-            Write(Txt($962));
+            Write(Txt(2402));
             JoinConference:=-1;
             CurrentConfEntry:=Saved;
             Exit
@@ -911,11 +911,11 @@ begin
   Assign(Entries,Path);
   repeat
     close(Entries);
-    Status:=ResetFile(File(Entries),SizeOf(ConferenceRec),$12)
+    Status:=ResetFile(File(Entries),SizeOf(ConferenceRec),18)
   until (Byte(Status) in [0,2]) or hungupon;
   Count:=FileSize(Entries);
   Gap:=Count div 2;
-  Write(Txt($978));
+  Write(Txt(2424));
   WriteSystemLog(17,24,Path);
   while Gap>0 do begin
     for Index:=Gap+1 to Count do begin

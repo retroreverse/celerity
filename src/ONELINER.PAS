@@ -22,7 +22,7 @@ uses Vars, CALLOG, SUBS1, GENSUBS, MAINCORE, LANGTEXT;
 
 procedure ShowOneLinerAuthor(Entry: OneLinerRec);
 begin
-  Write(Txt5($C80,Entry.Author,Entry.Origin,
+  Write(Txt5(3200,Entry.Author,Entry.Origin,
     datestr(Entry.When),timestr(Entry.When),''))
 end;
 
@@ -40,7 +40,7 @@ begin
     Exit
   end;
   if Number<1 then begin
-    writestr(Txt($C82)+'*');
+    writestr(Txt(3202)+'*');
     Number:=valu(LastInput);
     if Number<1 then begin
       close(F);
@@ -48,7 +48,7 @@ begin
     end
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($C84));
+    Write(Txt(3204));
     close(F);
     Exit
   end;
@@ -56,7 +56,7 @@ begin
   Read(F,Entry);
   close(F);
   if ShowAuthor then ShowOneLinerAuthor(Entry);
-  Write(Txt1($C86,Entry.Line));
+  Write(Txt1(3206,Entry.Line));
   if not CurrentUser.UseFloatPrompt then Write(Txt($C88))
 end;
 
@@ -82,19 +82,19 @@ var
   Entry: OneLinerRec;
   F: File of OneLinerRec;
 begin
-  Write(Txt($C8A));
+  Write(Txt(3210));
   InputLimit:=78;
-  writestr(Txt($C8C)+'*');
+  writestr(Txt(3212)+'*');
   if Length(LastInput)<5 then Exit;
   if Pos('|9',LastInput)>0 then begin
-    Write(Txt($C90));
+    Write(Txt(3216));
     Exit
   end;
   Entry.Line:=LastInput;
   Entry.When:=now;
   Entry.Author:=OnlineName;
   Entry.Origin:=Setup.ShortName;
-  Write(Txt1($C92,Entry.Line));
+  Write(Txt1(3218,Entry.Line));
   if not GetYN(True) then Exit;
   WriteSystemLog(6,1,Entry.Line);
   Assign(F,Setup.Data_Dir+'Oneliner.dat');
@@ -112,7 +112,7 @@ var
   I, Number: Integer;
 begin
   repeat
-    writestr(Txt($C94)+'*');
+    writestr(Txt(3220)+'*');
     if LastInput[1]='?' then ListOneLiners
   until (LastInput<>'?') or hungupon;
   Number:=valu(LastInput);
@@ -125,19 +125,19 @@ begin
     Exit
   end;
   if Number>FileSize(F) then begin
-    Write(Txt($C84));
+    Write(Txt(3204));
     close(F);
     Exit
   end;
   Seek(F,Number-1);
   Read(F,Entry);
   if not issysop(13) and (Entry.Author<>OnlineName) then begin
-    Write(Txt($C96));
+    Write(Txt(3222));
     close(F);
     Exit
   end;
   ShowOneLinerAuthor(Entry);
-  Write(Txt1($C98,Entry.Line));
+  Write(Txt1(3224,Entry.Line));
   if GetYN(True) then begin
     WriteSystemLog(6,2,Entry.Line);
     for I:=Number to FileSize(F) do begin
@@ -148,7 +148,7 @@ begin
     end;
     Seek(F,FileSize(F)-1);
     Truncate(F);
-    Write(Txt($C9A))
+    Write(Txt(3226))
   end;
   close(F)
 end;
@@ -160,7 +160,7 @@ var
   ShowAuthor: Boolean;
 begin
   WriteSystemLog(6,3,'');
-  Write(Txt($C9C));
+  Write(Txt(3228));
   Assign(F,Setup.Data_Dir+'oneliner.dat');
   Reset(F);
   if IOResult<>0 then begin
@@ -174,11 +174,11 @@ begin
   if Last=0 then Exit;
   AbortOutput:=False;
   for I:=First to Last do begin
-    Write(Txt1($C9E,StrInt(I)));
+    Write(Txt1(3230,StrInt(I)));
     ShowOneLiner(I,ShowAuthor);
-    Write(Txt($CA0))
+    Write(Txt(3232))
   end;
-  Write(Txt($CA2))
+  Write(Txt(3234))
 end;
 
 procedure PurgeOneLiners;
@@ -189,9 +189,9 @@ var
   BeforeDate: LongInt;
 begin
   WriteSystemLog(6,4,'');
-  Write(Txt($CA4));
+  Write(Txt(3236));
   BeforeDate:=GetScanDate(now-$A00000);
-  Write(Txt1($CA6,datestr(BeforeDate)));
+  Write(Txt1(3238,datestr(BeforeDate)));
   if not GetYN(True) then Exit;
   Assign(F,Setup.Data_Dir+'oneliner.dat');
   Reset(F);
@@ -259,25 +259,25 @@ begin
   repeat
     Seek(F,I);
     Read(F,Entry);
-    Write(Txt2($DCC,Entry.Author,Entry.Line));
+    Write(Txt2(3532,Entry.Author,Entry.Line));
     Inc(I)
   until I=FileSize(F);
   close(F);
-  Write(Txt($DCD));
+  Write(Txt(3533));
   if not GetYN(False) then Exit;
-  Write(Txt($DCE));
+  Write(Txt(3534));
   InputLimit:=Hi(Setup.HeaderFormat);
-  writestr(Txt1($DCF,StrInt(Hi(Setup.HeaderFormat)))+'*');
+  writestr(Txt1(3535,StrInt(Hi(Setup.HeaderFormat)))+'*');
   if Length(LastInput)<5 then Exit;
   if Pos('|9',LastInput)>0 then begin
-    Write(Txt($C90));
+    Write(Txt(3216));
     Exit
   end;
   Entry.Line:=LastInput;
   Entry.When:=now;
   Entry.Author:=OnlineName;
   Entry.Origin:=Setup.ShortName;
-  Write(Txt1($DD0,Entry.Line));
+  Write(Txt1(3536,Entry.Line));
   if not GetYN(True) then Exit;
   WriteSystemLog(6,5,Entry.Line);
   Assign(F,Setup.Data_Dir+'Graffiti.dat');

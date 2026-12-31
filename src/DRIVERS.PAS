@@ -23,76 +23,76 @@ const
 
 { Event codes }
 
-  evMouseDown = $0001;
-  evMouseUp   = $0002;
-  evMouseMove = $0004;
-  evMouseAuto = $0008;
-  evKeyDown   = $0010;
-  evCommand   = $0100;
-  evBroadcast = $0200;
+  evMouseDown = 1;
+  evMouseUp   = 2;
+  evMouseMove = 4;
+  evMouseAuto = 8;
+  evKeyDown   = 16;
+  evCommand   = 256;
+  evBroadcast = 512;
 
 { Event masks }
 
-  evNothing   = $0000;
-  evMouse     = $000F;
-  evKeyboard  = $0010;
+  evNothing   = 0;
+  evMouse     = 15;
+  evKeyboard  = 16;
   evMessage   = $FF00;
 
 { Extended key codes }
 
-  kbEsc       = $011B;  kbAltSpace  = $0200;  kbCtrlIns   = $0400;
-  kbShiftIns  = $0500;  kbCtrlDel   = $0600;  kbShiftDel  = $0700;
-  kbBack      = $0E08;  kbCtrlBack  = $0E7F;  kbShiftTab  = $0F00;
-  kbTab       = $0F09;  kbAltQ      = $1000;  kbAltW      = $1100;
-  kbAltE      = $1200;  kbAltR      = $1300;  kbAltT      = $1400;
-  kbAltY      = $1500;  kbAltU      = $1600;  kbAltI      = $1700;
-  kbAltO      = $1800;  kbAltP      = $1900;  kbCtrlEnter = $1C0A;
-  kbEnter     = $1C0D;  kbAltA      = $1E00;  kbAltS      = $1F00;
-  kbAltD      = $2000;  kbAltF      = $2100;  kbAltG      = $2200;
-  kbAltH      = $2300;  kbAltJ      = $2400;  kbAltK      = $2500;
-  kbAltL      = $2600;  kbAltZ      = $2C00;  kbAltX      = $2D00;
-  kbAltC      = $2E00;  kbAltV      = $2F00;  kbAltB      = $3000;
-  kbAltN      = $3100;  kbAltM      = $3200;  kbF1        = $3B00;
-  kbF2        = $3C00;  kbF3        = $3D00;  kbF4        = $3E00;
-  kbF5        = $3F00;  kbF6        = $4000;  kbF7        = $4100;
-  kbF8        = $4200;  kbF9        = $4300;  kbF10       = $4400;
-  kbHome      = $4700;  kbUp        = $4800;  kbPgUp      = $4900;
-  kbGrayMinus = $4A2D;  kbLeft      = $4B00;  kbRight     = $4D00;
-  kbGrayPlus  = $4E2B;  kbEnd       = $4F00;  kbDown      = $5000;
-  kbPgDn      = $5100;  kbIns       = $5200;  kbDel       = $5300;
-  kbShiftF1   = $5400;  kbShiftF2   = $5500;  kbShiftF3   = $5600;
-  kbShiftF4   = $5700;  kbShiftF5   = $5800;  kbShiftF6   = $5900;
-  kbShiftF7   = $5A00;  kbShiftF8   = $5B00;  kbShiftF9   = $5C00;
-  kbShiftF10  = $5D00;  kbCtrlF1    = $5E00;  kbCtrlF2    = $5F00;
-  kbCtrlF3    = $6000;  kbCtrlF4    = $6100;  kbCtrlF5    = $6200;
-  kbCtrlF6    = $6300;  kbCtrlF7    = $6400;  kbCtrlF8    = $6500;
-  kbCtrlF9    = $6600;  kbCtrlF10   = $6700;  kbAltF1     = $6800;
-  kbAltF2     = $6900;  kbAltF3     = $6A00;  kbAltF4     = $6B00;
-  kbAltF5     = $6C00;  kbAltF6     = $6D00;  kbAltF7     = $6E00;
-  kbAltF8     = $6F00;  kbAltF9     = $7000;  kbAltF10    = $7100;
-  kbCtrlPrtSc = $7200;  kbCtrlLeft  = $7300;  kbCtrlRight = $7400;
-  kbCtrlEnd   = $7500;  kbCtrlPgDn  = $7600;  kbCtrlHome  = $7700;
-  kbAlt1      = $7800;  kbAlt2      = $7900;  kbAlt3      = $7A00;
-  kbAlt4      = $7B00;  kbAlt5      = $7C00;  kbAlt6      = $7D00;
-  kbAlt7      = $7E00;  kbAlt8      = $7F00;  kbAlt9      = $8000;
+  kbEsc       = 283;  kbAltSpace  = 512;  kbCtrlIns   = 1024;
+  kbShiftIns  = 1280;  kbCtrlDel   = 1536;  kbShiftDel  = 1792;
+  kbBack      = 3592;  kbCtrlBack  = 3711;  kbShiftTab  = 3840;
+  kbTab       = 3849;  kbAltQ      = 4096;  kbAltW      = 4352;
+  kbAltE      = 4608;  kbAltR      = 4864;  kbAltT      = 5120;
+  kbAltY      = 5376;  kbAltU      = 5632;  kbAltI      = 5888;
+  kbAltO      = 6144;  kbAltP      = 6400;  kbCtrlEnter = 7178;
+  kbEnter     = 7181;  kbAltA      = 7680;  kbAltS      = 7936;
+  kbAltD      = 8192;  kbAltF      = 8448;  kbAltG      = 8704;
+  kbAltH      = 8960;  kbAltJ      = 9216;  kbAltK      = 9472;
+  kbAltL      = 9728;  kbAltZ      = 11264;  kbAltX      = 11520;
+  kbAltC      = 11776;  kbAltV      = 12032;  kbAltB      = 12288;
+  kbAltN      = 12544;  kbAltM      = 12800;  kbF1        = 15104;
+  kbF2        = 15360;  kbF3        = 15616;  kbF4        = 15872;
+  kbF5        = 16128;  kbF6        = 16384;  kbF7        = 16640;
+  kbF8        = 16896;  kbF9        = 17152;  kbF10       = 17408;
+  kbHome      = 18176;  kbUp        = 18432;  kbPgUp      = 18688;
+  kbGrayMinus = 18989;  kbLeft      = 19200;  kbRight     = 19712;
+  kbGrayPlus  = 20011;  kbEnd       = 20224;  kbDown      = 20480;
+  kbPgDn      = 20736;  kbIns       = 20992;  kbDel       = 21248;
+  kbShiftF1   = 21504;  kbShiftF2   = 21760;  kbShiftF3   = 22016;
+  kbShiftF4   = 22272;  kbShiftF5   = 22528;  kbShiftF6   = 22784;
+  kbShiftF7   = 23040;  kbShiftF8   = 23296;  kbShiftF9   = 23552;
+  kbShiftF10  = 23808;  kbCtrlF1    = 24064;  kbCtrlF2    = 24320;
+  kbCtrlF3    = 24576;  kbCtrlF4    = 24832;  kbCtrlF5    = 25088;
+  kbCtrlF6    = 25344;  kbCtrlF7    = 25600;  kbCtrlF8    = 25856;
+  kbCtrlF9    = 26112;  kbCtrlF10   = 26368;  kbAltF1     = 26624;
+  kbAltF2     = 26880;  kbAltF3     = 27136;  kbAltF4     = 27392;
+  kbAltF5     = 27648;  kbAltF6     = 27904;  kbAltF7     = 28160;
+  kbAltF8     = 28416;  kbAltF9     = 28672;  kbAltF10    = 28928;
+  kbCtrlPrtSc = 29184;  kbCtrlLeft  = 29440;  kbCtrlRight = 29696;
+  kbCtrlEnd   = 29952;  kbCtrlPgDn  = 30208;  kbCtrlHome  = 30464;
+  kbAlt1      = 30720;  kbAlt2      = 30976;  kbAlt3      = 31232;
+  kbAlt4      = 31488;  kbAlt5      = 31744;  kbAlt6      = 32000;
+  kbAlt7      = 32256;  kbAlt8      = 32512;  kbAlt9      = $8000;
   kbAlt0      = $8100;  kbAltMinus  = $8200;  kbAltEqual  = $8300;
-  kbCtrlPgUp  = $8400;  kbAltBack   = $0800;  kbNoKey     = $0000;
+  kbCtrlPgUp  = $8400;  kbAltBack   = 2048;  kbNoKey     = 0;
 
 { Keyboard state and shift masks }
 
-  kbRightShift  = $0001;
-  kbLeftShift   = $0002;
-  kbCtrlShift   = $0004;
-  kbAltShift    = $0008;
-  kbScrollState = $0010;
-  kbNumState    = $0020;
-  kbCapsState   = $0040;
-  kbInsState    = $0080;
+  kbRightShift  = 1;
+  kbLeftShift   = 2;
+  kbCtrlShift   = 4;
+  kbAltShift    = 8;
+  kbScrollState = 16;
+  kbNumState    = 32;
+  kbCapsState   = 64;
+  kbInsState    = 128;
 
 { Mouse button state masks }
 
-  mbLeftButton  = $01;
-  mbRightButton = $02;
+  mbLeftButton  = 1;
+  mbRightButton = 2;
 
 type
 
@@ -157,10 +157,10 @@ const
 
 { Screen modes }
 
-  smBW80    = $0002;
-  smCO80    = $0003;
-  smMono    = $0007;
-  smFont8x8 = $0100;
+  smBW80    = 2;
+  smCO80    = 3;
+  smMono    = 7;
+  smFont8x8 = 256;
 
 const
 
@@ -205,8 +205,8 @@ const
 
   SaveInt09: Pointer = nil;
   SysErrorFunc: TSysErrorFunc = SystemError;
-  SysColorAttr: Word = $4E4F;
-  SysMonoAttr: Word = $7070;
+  SysColorAttr: Word = 20047;
+  SysMonoAttr: Word = 28784;
   CtrlBreakHit: Boolean = False;
   SaveCtrlBreak: Boolean = False;
   SysErrActive: Boolean = False;
@@ -315,8 +315,8 @@ var
   EventQLast: record end;
 
 var
-  ShiftState: Byte absolute $40:$17;
-  Ticks: Word absolute $40:$6C;
+  ShiftState: Byte absolute 64:23;
+  Ticks: Word absolute 64:108;
 
 { Detect mouse driver }
 
@@ -599,9 +599,9 @@ end;
 { ******** SCREEN MANAGER ******** }
 
 var
-  Equipment: Word absolute $40:$10;
-  CrtRows: Byte absolute $40:$84;
-  CrtInfo: Byte absolute $40:$87;
+  Equipment: Word absolute 64:16;
+  CrtRows: Byte absolute 64:132;
+  CrtInfo: Byte absolute 64:135;
 
 { Save registers and call video interrupt }
 
@@ -888,10 +888,10 @@ end;
 
 const
 
-  AltCodes1: array[$10..$32] of Char =
+  AltCodes1: array[16..50] of Char =
     'QWERTYUIOP'#0#0#0#0'ASDFGHJKL'#0#0#0#0#0'ZXCVBNM';
 
-  AltCodes2: array[$78..$83] of Char =
+  AltCodes2: array[120..131] of Char =
     '1234567890-=';
 
 function GetAltChar(KeyCode: Word): Char;
@@ -899,9 +899,9 @@ begin
   GetAltChar := #0;
   if Lo(KeyCode) = 0 then
     case Hi(KeyCode) of
-      $02: GetAltChar := #240;
-      $10..$32: GetAltChar := AltCodes1[Hi(KeyCode)];
-      $78..$83: GetAltChar := AltCodes2[Hi(KeyCode)];
+      2: GetAltChar := #240;
+      16..50: GetAltChar := AltCodes1[Hi(KeyCode)];
+      120..131: GetAltChar := AltCodes2[Hi(KeyCode)];
     end;
 end;
 
@@ -914,16 +914,16 @@ begin
   Ch := UpCase(Ch);
   if Ch = #240 then
   begin
-    GetAltCode := $0200;
+    GetAltCode := 512;
     Exit;
   end;
-  for I := $10 to $32 do
+  for I := 16 to 50 do
     if AltCodes1[I] = Ch then
     begin
       GetAltCode := I shl 8;
       Exit;
     end;
-  for I := $78 to $83 do
+  for I := 120 to 131 do
     if AltCodes2[I] = Ch then
     begin
       GetAltCode := I shl 8;

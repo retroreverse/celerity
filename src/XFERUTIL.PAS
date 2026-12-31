@@ -95,10 +95,10 @@ begin
   if (Rate>StatusBaud div 8) or (Rate<1) then Rate:=StatusBaud div 8;
   TooLong:=False;
   if (FileBytes/Rate)/60>TimeLeft then begin
-    Write(Txt($EF2));
+    Write(Txt(3826));
     TooLong:=True
   end else if timetillevent<Trunc((FileBytes/Rate)/60) then begin
-    Write(Txt($EF4));
+    Write(Txt(3828));
     TooLong:=True
   end;
   TimeAllowed:=TooLong
@@ -122,13 +122,13 @@ begin
   Denied:=False;
   if (Points>CurrentUser.UdPoints) and (Points>0) then begin
     Denied:=True;
-    Write(Txt($EF6));
+    Write(Txt(3830));
     if (CurrentUser.UdLevel>Setup.LoanLev-1) and
        (Setup.MaxLoan+CurrentUser.UdPoints>Points) then begin
-      Write(Txt1($EF8,StrInt(Setup.MaxLoan+CurrentUser.UdPoints)));
+      Write(Txt1(3832,StrInt(Setup.MaxLoan+CurrentUser.UdPoints)));
       Denied:=False
     end else begin
-      Write(Txt($EFA));
+      Write(Txt(3834));
       Denied:=True
     end
   end;
@@ -139,7 +139,7 @@ end;
 function KbAllowed(KBytes: LongInt): Boolean;
 begin
   if KBytes+CurrentUser.KToday>DailyDownloadLimit then begin
-    Write(Txt1($EFC,strlong(DailyDownloadLimit)));
+    Write(Txt1(3836,strlong(DailyDownloadLimit)));
     KbAllowed:=True
   end else KbAllowed:=False
 end;
@@ -163,10 +163,10 @@ var
   end;
 
 begin
-  Write(Txt2($FDC,Entry.Path,Entry.FileName));
+  Write(Txt2(4060,Entry.Path,Entry.FileName));
   if hungupon then begin
     SetOffHook(False);
-    Write(TxtUsr1($4B,Entry.Path+Entry.FileName))
+    Write(TxtUsr1(75,Entry.Path+Entry.FileName))
   end;
   SaveScreen(1);
   FSplit(Entry.Path+Entry.FileName,Directory,BaseName,Extension);
@@ -187,7 +187,7 @@ begin
   killfile(Setup.Temp_Dir+'filerec.dir');
   RestoreScreen(1);
   DisposeScreen(1);
-  Write(Txt($FDD))
+  Write(Txt(4061))
 end;
 
 function MakePath(Directory: TTransferPath; FileName: TUploadName): TTransferPath;
@@ -204,12 +204,12 @@ var Choice: Char;
 begin
   if Setup.PointVal<>0 then begin
     Entry.Points:=(Entry.FileSize div 1024) div Setup.PointVal;
-    Write(Txt5($FF0,StrInt(Entry.Points),StrInt(Entry.Points*2),
+    Write(Txt5(4080,StrInt(Entry.Points),StrInt(Entry.Points*2),
       StrInt(Entry.Points div 2),StrInt(Entry.Points div 4),''));
     if Entry.FileSize>$500000 then Choice:='Q'
     else if Entry.FileSize>$180000 then Choice:='H'
     else Choice:='N';
-    writestr(Txt1($FF2,Choice)+'*');
+    writestr(Txt1(4082,Choice)+'*');
     if LastInput='' then Choice:=Choice else Choice:=UpCase(LastInput[1]);
     case Choice of
       'N': Entry.Points:=Entry.Points;
@@ -234,7 +234,7 @@ begin
     Entry.Points:=(Entry.FileSize div 1024) div Setup.PointVal;
     Entry.PtsGiven:=Entry.Points*Setup.UploadFactor;
     CurrentUser.UdPoints:=Entry.PtsGiven+CurrentUser.UdPoints;
-    Write(Txt2($FF4,Entry.FileName,StrInt(Entry.PtsGiven)));
+    Write(Txt2(4084,Entry.FileName,StrInt(Entry.PtsGiven)));
     if Setup.UserDLcost then SetFileCost(Entry)
   end
 end;
@@ -249,7 +249,7 @@ var
   Error: Integer;
   Areas: file of AreaRec absolute FileAreaData;
 begin
-  Write(Txt($FF6));
+  Write(Txt(4086));
   Error:=ResetFile(FileAreaData,SizeOf(AreaRec),2);
   if Error<>0 then begin
     close(FileAreaData);
@@ -260,27 +260,27 @@ begin
     Seek(Areas,Index);
     Read(Areas,Area);
     if not exist(Area.DataName+'.dir') then begin
-      writestr(Txt2($FF8,Area.DataName,Area.Name)+'*');
+      writestr(Txt2(4088,Area.DataName,Area.Name)+'*');
       case UpCase(LastInput[1]) of
         'C': begin
                Assign(Created,Area.DataName+'.dir');
                Rewrite(Created);
-               if IOResult<>0 then Write(Txt1($FFA,StrInt(IOResult)));
+               if IOResult<>0 then Write(Txt1(4090,StrInt(IOResult)));
                close(Created)
              end;
         'R': begin
-               writestr(Txt($FFC)+'*');
+               writestr(Txt(4092)+'*');
                if LastInput<>'' then Area.DataName:=LastInput;
                Write(Areas,Area)
              end;
         'S': begin
-               writestr(Txt($FFE)+'*');
+               writestr(Txt(4094)+'*');
                if LastInput='' then Exit;
                FoundDir:='';
                FSplit(Area.DataName+'.DIR',SplitDir,BaseName,Extension);
                findfile(LastInput[1]+':\',BaseName+Extension,FoundDir);
                if FoundDir<>'' then begin
-                 Write(Txt2($1000,BaseName+Extension,FoundDir));
+                 Write(Txt2(4096,BaseName+Extension,FoundDir));
                  if GetYN(True) then Area.DataName:=FoundDir+SearchBase;
                  Write(Areas,Area)
                end
@@ -300,9 +300,9 @@ begin
   AbortOutput:=False;
   while KeyPressed do Key:=ReadKey;
   while NumChars>0 do Key:=GetChar;
-  Write(Txt($1002));
+  Write(Txt(4098));
   for Seconds:=9 downto 1 do begin
-    Write(Txt1($1003,StrInt(Seconds)));
+    Write(Txt1(4099,StrInt(Seconds)));
     Delay(1000);
     if KeyPressed or (NumChars>0) then Exit;
     if UserBreak or xpressed then Exit;
@@ -320,17 +320,17 @@ begin
   OptionLetter:=Chr(Choice+Ord('@'));
   case Choice of
     0: if Entry.FileSize>0 then
-         Write(Txt2($1036,Entry.FileName,strlong(Entry.FileSize)))
-       else Write(Txt2($1036,Entry.FileName,'Unknown'));
+         Write(Txt2(4150,Entry.FileName,strlong(Entry.FileSize)))
+       else Write(Txt2(4150,Entry.FileName,'Unknown'));
     1: if Setup.Files_Private then
-         if Entry.Private<>'' then Write(Txt2($103B,OptionLetter,Entry.Private))
-         else Write(Txt2($103B,OptionLetter,'No'));
+         if Entry.Private<>'' then Write(Txt2(4155,OptionLetter,Entry.Private))
+         else Write(Txt2(4155,OptionLetter,'No'));
     2: ;
     3: if Setup.Files_Password then
-         if Entry.DlPw<>'' then Write(Txt2($1041,OptionLetter,Entry.DlPw))
-         else Write(Txt2($1041,OptionLetter,'None'));
+         if Entry.DlPw<>'' then Write(Txt2(4161,OptionLetter,Entry.DlPw))
+         else Write(Txt2(4161,OptionLetter,'None'));
     4: if Setup.Files_Descript then begin
-         Write(Txt1($1044,OptionLetter));
+         Write(Txt1(4164,OptionLetter));
          Lines:=Entry.DescSize;
          if Lines>7 then Lines:=7;
          if Entry.DescSize>0 then
@@ -338,15 +338,15 @@ begin
                          WINTTT5.WhereX-1,0,Lines)
        end;
     5: if Setup.Files_ExtDesc then
-         if Entry.ExtDescSize>0 then Write(Txt2($1046,OptionLetter,'Yes'))
-         else Write(Txt2($1046,OptionLetter,'No'))
+         if Entry.ExtDescSize>0 then Write(Txt2(4166,OptionLetter,'Yes'))
+         else Write(Txt2(4166,OptionLetter,'No'))
   end
 end;
 
 procedure ShowUploadScreen(var Entry: Records.FileRec);
 var Choice: Byte;
 begin
-  Write(Txt($104A));
+  Write(Txt(4170));
   ShowUploadItem(Entry,0);
   for Choice:=1 to 5 do ShowUploadItem(Entry,Choice)
 end;
@@ -355,24 +355,24 @@ procedure EditUploadItem(var Entry: Records.FileRec; Choice: Byte);
 begin
   case Choice of
     1: if Setup.Files_Private then begin
-         Write(Txt($103C));
+         Write(Txt(4156));
          if GetYN(False) then begin
            InputLimit:=20;
-           writestr(Txt($103D)+'_');
+           writestr(Txt(4157)+'_');
            Entry.Private:=LastInput
          end
        end;
     3: if Setup.Files_Password then begin
-         Write(Txt($1042));
+         Write(Txt(4162));
          if GetYN(False) then begin
            InputLimit:=15;
-           writestr(Txt($1043)+'*');
+           writestr(Txt(4163)+'*');
            Entry.DlPw:=LastInput
          end
        end;
     4: if Setup.Files_Descript then GetDescription(Entry,False);
     5: if Setup.Files_ExtDesc then begin
-         Write(Txt($1047));
+         Write(Txt(4167));
          if GetYN(False) then ExtDescDummy(Entry)
        end
   end
@@ -394,7 +394,7 @@ begin
     else ShowUploadItem(Entry,Ord(Key)-Ord('@'))
   end;
   repeat
-    writestr(Txt($104C)+'@');
+    writestr(Txt(4172)+'@');
     Key:=UpCase(LastInput[1]);
     case Key of
       'A'..'E': EditUploadItem(Entry,Ord(Key)-Ord('@'));
@@ -409,10 +409,10 @@ end;
 procedure GetPrivateFor(var Entry: Records.FileRec);
 begin
   InputLimit:=1;
-  Write(Txt1($1061,Entry.FileName));
+  Write(Txt1(4193,Entry.FileName));
   if GetYN(False) then begin
     InputLimit:=30;
-    writestr(Txt1($1062,Entry.FileName)+'_');
+    writestr(Txt1(4194,Entry.FileName)+'_');
     Entry.Private:=LastInput
   end else Entry.Private:=''
 end;
@@ -421,7 +421,7 @@ procedure GetFilePassword(var Entry: Records.FileRec);
 begin
   if Setup.Files_Password then begin
     InputLimit:=15;
-    writestr(Txt1($1063,Entry.FileName)+'_');
+    writestr(Txt1(4195,Entry.FileName)+'_');
     Entry.DlPw:=LastInput;
     if Length(LastInput)<2 then Entry.DlPw:=''
   end else Entry.DlPw:=''
@@ -470,8 +470,8 @@ begin
   Lines:=0;
   Entry.DescLength:=0;
   OldOffset:=InitialOffset;
-  Write(Txt($1045));
-  Write(Txt2($1064,Entry.FileName,StrInt(47)));
+  Write(Txt(4165));
+  Write(Txt2(4196,Entry.FileName,StrInt(47)));
   FillChar(Description,SizeOf(Description),0);
   Description.NumLines:=0;
   Original:=Entry;
@@ -480,7 +480,7 @@ begin
   if Entry.DescSize>0 then
     LoadMsg(Entry.DescOffset,Entry.DescSize,ActiveArea.dataname+'.DES',Description,True);
   if Description.NumLines>=98 then begin
-    Write(Txt($1295));
+    Write(Txt(4757));
     Entry:=Original;
     Exit
   end;
@@ -591,8 +591,8 @@ begin
     Read(Areas,Area);
     if Area.ScanThisArea then begin
       if not (check_ACS(CurrentUser,StatusBaud,Setup.BbsNode,TimeLeft,Area.AccessCode) and Allowed) then
-        Write(Txt1($CE4,Name))
-      else Write(Txt2($CE6,Name,Area.Name));
+        Write(Txt1(3300,Name))
+      else Write(Txt2(3302,Name,Area.Name));
       EntryIndex:=0;
       Assign(DirFile,Area.DataName+'.dir');
       Error:=ResetFile(DirFile,1,2);
@@ -603,8 +603,8 @@ begin
           Entry:=Entries[EntryIndex+1];
           if SameName(Name,Entry.FileName) then begin
             if check_ACS(CurrentUser,StatusBaud,Setup.BbsNode,TimeLeft,Area.AccessCode) then
-              Write(Txt1($CE8,Area.Name))
-            else Write(Txt1($CE8,''));
+              Write(Txt1(3304,Area.Name))
+            else Write(Txt1(3304,''));
             Done:=True;
             Found:=True
           end;
@@ -612,7 +612,7 @@ begin
         until Done or (EntryIndex*SizeOf(Records.FileRec)>=BytesRead) or (EntryIndex=15)
       until (BytesRead=0) or Done;
       close(DirFile);
-      Write(Txt($CEA))
+      Write(Txt(3306))
     end
   end;
   DupeInArea:=Found;
@@ -625,7 +625,7 @@ var
   Count, Index, Error: Integer;
   Work: Word;
   Done: Boolean;
-  SearchWork: array[1..$33F] of Byte; {Unused space in the original stack frame}
+  SearchWork: array[1..831] of Byte; {Unused space in the original stack frame}
   SavedCurrent: ConferenceRec;
   WorkOffset: LongInt;
   Found: Boolean;
@@ -655,9 +655,9 @@ end;
 
 function DupeCheck(FileName: TTransferPath): Boolean;
 var
-  SearchState: array[1..$114] of Byte;
+  SearchState: array[1..276] of Byte;
   InitialFlag: Boolean;
-  SearchWork: array[1..$104F] of Byte; {Unused space in the original stack frame}
+  SearchWork: array[1..4175] of Byte; {Unused space in the original stack frame}
   Started: LongInt;
   Found: Boolean;
 begin
@@ -674,7 +674,7 @@ begin
     or DupeInConf(Setup.Conf_Dir+'gfile.cnf',FileName,True)
     or DupeInConf(Setup.Conf_Dir+'private.cnf',FileName,True);
   Started:=now-Started;
-  Write(Txt1($CEC,StrInt(Started)));
+  Write(Txt1(3308,StrInt(Started)));
   DupeCheck:=Found;
   if not Found then FileLookupFailed:=True
 end;
@@ -686,7 +686,7 @@ begin
   User.UpBytes_All:=User.UpBytes_All-Entry.FileSize div 1024;
   User.SpareLongs[16]:=User.SpareLongs[16]-Entry.FileSize div 1024;
   User.UdPoints:=User.UdPoints-Entry.PtsGiven;
-  Write(Txt2($746,strlong(Entry.FileSize),
+  Write(Txt2(1862,strlong(Entry.FileSize),
     strlong(Entry.Points*Setup.UploadFactor)))
 end;
 

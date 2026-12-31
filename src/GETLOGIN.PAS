@@ -66,17 +66,17 @@ uses Crt, Dos, Vars, GENSUBS, EMAIL, LANGTEXT, MAINCORE, SUBS1, USERRET,
 
 type
   LoginSettings = packed record
-    Prefix: array[0..$1A7] of Byte;
+    Prefix: array[0..423] of Byte;
     LoginMode: Integer;
-    Reserved: array[$1AA..$295] of Byte;
+    Reserved: array[426..661] of Byte;
     ShowConnectionNotice: Boolean;
-    PasswordPrefix: array[$297..$1360] of Byte;
+    PasswordPrefix: array[663..4960] of Byte;
     SysopLoginPassword: String[15];
-    PasswordPad: array[$1371..$1376] of Byte;
+    PasswordPad: array[4977..4982] of Byte;
     ShellPassword1, ShellPassword2, ShellPassword3: String[30];
-    RestrictedBaudPad: array[$13D4..$13F2] of Byte;
+    RestrictedBaudPad: array[5076..5106] of Byte;
     RestrictedBaudPassword: String[30];
-    SpeedMaskPrefix: array[$1412..$1CE5] of Byte;
+    SpeedMaskPrefix: array[5138..7397] of Byte;
     LowSpeedMask, HighSpeedMask: Word
   end;
 
@@ -91,36 +91,36 @@ begin
   for I:=1 to 5 do DeleteInfAnswers(I,CurrentUser.Handle);
   WriteSystemLog(21,Abs(CurrentUser.Level),CurrentUser.Handle);
   if (CurrentUser.Level=-2) or (CurrentUser.Level=-3) then begin
-    Write(Txt($451));
-    Write(Txt1($453,Setup.ShellCom[Abs(CurrentUser.Level)]));
-    Write(Txt1($454,Setup.ShellCom[Abs(CurrentUser.Level)]));
-    Write(Txt($DAC))
+    Write(Txt(1105));
+    Write(Txt1(1107,Setup.ShellCom[Abs(CurrentUser.Level)]));
+    Write(Txt1(1108,Setup.ShellCom[Abs(CurrentUser.Level)]));
+    Write(Txt(3500))
   end;
-  if CurrentUser.Level=-1 then Write(Txt($DAE));
-  if CurrentUser.Level=-4 then Write(Txt($456));
+  if CurrentUser.Level=-1 then Write(Txt(3502));
+  if CurrentUser.Level=-4 then Write(Txt(1110));
   if CurrentUser.Level=-5 then begin
-    Write(Txt($45B));
-    Write(Txt1($45D,StrInt(CurrentUser.VoteYes)),Txt1($45E,StrInt(CurrentUser.VoteNo)));
-    Write(Txt($459));
-    Write(Txt($DB0))
+    Write(Txt(1115));
+    Write(Txt1(1117,StrInt(CurrentUser.VoteYes)),Txt1(1118,StrInt(CurrentUser.VoteNo)));
+    Write(Txt(1113));
+    Write(Txt(3504))
   end
 end;
 
 procedure Holidays;
 begin
   if Copy(datestr(now),1,5)='10/31' then begin
-    writestr(Txt($465)+'*');
+    writestr(Txt(1125)+'*');
     if UpString(Copy(LastInput,1,14))='TRICK OR TREAT' then begin
-      Write(Txt($466));
+      Write(Txt(1126));
       CurrentUser.UDPoints:=CurrentUser.UDPoints+10;
-      Write(Txt($467))
-    end else Write(Txt($468));
+      Write(Txt(1127))
+    end else Write(Txt(1128));
     Delay(5000)
   end;
   if Copy(datestr(now),1,5)='12/25' then begin
-    writestr(Txt($46A)+'*');
+    writestr(Txt(1130)+'*');
     CurrentUser.UDPoints:=CurrentUser.UDPoints+10;
-    Write(Txt($46C));
+    Write(Txt(1132));
     Delay(5000)
   end
 end;
@@ -128,15 +128,15 @@ end;
 procedure SysopNotices;
 begin
   if issysop(3) and exist(Setup.Data_Dir+'System.Not') then begin
-    Write(Txt($47E));
+    Write(Txt(1150));
     printfile(Setup.Data_Dir+'System.Not');
-    writestr(Txt($47F));
+    writestr(Txt(1151));
     if GetYN(True) then killfile(Setup.Data_Dir+'system.not')
   end;
   if exist(Setup.Data_Dir+'Error.log') then begin
-    Write(Txt($482));
+    Write(Txt(1154));
     printfile(Setup.Data_Dir+'error.log');
-    Write(Txt($483));
+    Write(Txt(1155));
     if GetYN(True) then killfile(Setup.Data_Dir+'error.log')
   end
 end;
@@ -211,8 +211,8 @@ var
 begin
   if withintime(Setup.TimeRestStart,Setup.TimeRestEnd) and (CurrentUser.Level<Setup.TimeRestLvl) then begin
     settimeleft(CurrentUser.RemainingTimeCredit);
-    Write(Txt($488));
-    Write(Txt1($48B,Setup.TimeRestEnd));
+    Write(Txt(1160));
+    Write(Txt1(1163,Setup.TimeRestEnd));
     disconnect(False)
   end else begin
     if (Setup.BBSNode>0) and (Setup.Ext204.Unknown1=0) and not issysop(25) then begin
@@ -227,7 +227,7 @@ begin
         Seek(F,I);
         Read(F,Rec);
         if (I<>Setup.BBSNode) and (CurrentUser.Handle=Rec.Username) and (Rec.Activity>2) then begin
-          Write(Txt($49F));
+          Write(Txt(1183));
           disconnect(False)
         end
       end;
@@ -235,7 +235,7 @@ begin
     end;
     if CurrentUser.Level<0 then RejectUser;
     if CurrentUser.Level<Setup.LogonLvl then begin
-      Write(Txt($492));
+      Write(Txt(1170));
       if Setup.NewUserVoting then ShowNuvStatus(CurrentUser.Handle);
       UNum:=0;
       ReadURec;
@@ -249,7 +249,7 @@ begin
       CurrentUser.Age:=UserAge;
       if (Setup.StrictPhone and (Length(CurrentUser.PhoneNum)<>12)) or (CurrentUser.PhoneNum[1]=' ') then
         repeat
-          writestr(Txt($495)+'*');
+          writestr(Txt(1173)+'*');
           CurrentUser.PhoneNum:=LastInput
         until validphone(CurrentUser.PhoneNum) or hungupon;
       if (Copy(CurrentUser.Signature,1,2)='|1') and (CurrentUser.Signature[3] in ['0'..'9']) then
@@ -263,9 +263,9 @@ begin
       if CurrentUser.Color[2]=0 then CurrentUser.Color[2]:=Setup.Color2;
       if CurrentUser.Color[1]=0 then CurrentUser.Color[1]:=Setup.Color1;
       if CurrentUser.Password='HST' then begin
-        Write(Txt($497));
+        Write(Txt(1175));
         repeat
-          Write(Txt($499))
+          Write(Txt(1177))
         until getpassword or hungupon
       end;
       RequiredForms
@@ -313,7 +313,7 @@ var
     if SessionRIP then Ext:='WRP';
     FindFirst(Setup.Display_Dir+'*.'+Ext,$3F,SR);
     if (DosError=3) or (DosError=18) then
-      Write(Usr,TxtUsr1($1E,Ext))
+      Write(Usr,TxtUsr1(30,Ext))
     else begin
       Names[1]:=SR.Name;
       Count:=1;
@@ -345,9 +345,9 @@ var
         Days:=Access^.Access32
       end else NewLevel:=Setup.SLevExpired;
       CurrentUser.Expiration:=now+Days*65535;
-      Write(Txt($49C));
+      Write(Txt(1180));
       if CurrentUser.Level<>NewLevel then
-        Write(Txt2($49E,StrInt(NewLevel),StrInt(CurrentUser.Level)));
+        Write(Txt2(1182,StrInt(NewLevel),StrInt(CurrentUser.Level)));
       CurrentUser.Level:=NewLevel;
       CurrentUser.UDLevel:=NewLevel;
       writeprompt;
@@ -380,17 +380,17 @@ var
   procedure ShowAutoMessage;
   begin
     if exist(Setup.Data_Dir+'Auto.msg') then begin
-      Write(Txt($DB6));
+      Write(Txt(3510));
       printfile(Setup.Data_Dir+'Auto.msg');
-      Write(Txt($DB8))
+      Write(Txt(3512))
     end
   end;
 
   procedure ShowGraffiti;
   begin
-    Write(Txt($DCA));
+    Write(Txt(3530));
     GraffitiWall;
-    Write(Txt($DCB))
+    Write(Txt(3531))
   end;
 
   procedure ShowBallot;
@@ -420,7 +420,7 @@ var
       ListNodes;
       NodeStatus.ChatAvail:=True;
       killfile(Setup.Node_Dir+Copy(Setup.Acronym+'___',1,3)+'_chat.nd'+StrInt(Setup.BBSNode));
-      Write(Txt($4A3))
+      Write(Txt(1187))
     end
   end;
 
@@ -455,7 +455,7 @@ begin
               UserBreak:=False;
               if NewDay then writeprompt
               else begin
-                writestr(Txt($4A6)+'*');
+                writestr(Txt(1190)+'*');
                 Abort:=(UpCase(LastInput[1])='X') and not NewDay
               end
             end
@@ -492,7 +492,7 @@ begin
     else Status.TotalSystemIDs:=-1;
     Inc(Status.TotalSystemIDs);
     WriteStatus(Status,0);
-    Write(Txt2($2BC,strlong(CurrentUser.UserID),strlong(Status.TotalSystemIDs)));
+    Write(Txt2(700,strlong(CurrentUser.UserID),strlong(Status.TotalSystemIDs)));
     CurrentUser.UserID:=Status.TotalSystemIDs
   end;
   if Copy(datestr(CurrentUser.LastOn),1,2)<>Copy(datestr(now),1,2) then begin
@@ -507,22 +507,22 @@ begin
   NewDay:=False;
   if not Setup.UseTermDetect then TerminalEmulation:=CurrentUser.SavedTermEmul;
   if not LocalCall and (TerminalEmulation<>CurrentUser.SavedTermEmul) then begin
-    Write(Txt($262));
+    Write(Txt(610));
     if GetYN(TerminalEmulation=0) then begin
       TerminalEmulation:=CurrentUser.SavedTermEmul;
       SessionRIP:=CurrentUser.RIP;
       SessionNaplps:=CurrentUser.Naplps;
-      Write(Txt($26C))
-    end else Write(Txt($276))
+      Write(Txt(620))
+    end else Write(Txt(630))
   end;
   SysopFlagsEnabled:=False;
   if Length(LoginSetup.SysopLoginPassword)=0 then SysopFlagsEnabled:=True;
   if (CurrentUser.Level>=Setup.SysopLevel) and (Length(LoginSetup.SysopLoginPassword)>0) then begin
     CheckSysopPw:=True;
-    writestr(Txt($4AB)+'*');
+    writestr(Txt(1195)+'*');
     CheckSysopPw:=False;
     if UpString(LastInput)<>UpString(LoginSetup.SysopLoginPassword) then begin
-      Write(Txt($4AC));
+      Write(Txt(1196));
       writeprompt
     end else SysopFlagsEnabled:=True
   end;
@@ -560,7 +560,7 @@ begin
   CurrentUser.Hack:=0;
   Inc(CurrentUser.NumCalls);
   if timetillevent<TimeLeft-3 then begin
-    Write(Txt($4A8));
+    Write(Txt(1192));
     writeprompt
   end;
   if CurrentUser.Level>=Setup.SysopLevel then SysopNotices;
@@ -573,7 +573,7 @@ begin
   LogonScreens;
   WriteURec;
   if SysopIsAvail and CurrentUser.AutoChatCall then begin
-    Write(Txt($4AE));
+    Write(Txt(1198));
     for I:=1 to 5 do
       if not keyhit then SoundEffect(1);
     ChatMode:=True
@@ -642,12 +642,12 @@ begin
   getunum:=False;
   InputLimit:=50;
   case Setup.ShellType of
-    0: writestr(Txt($E10)+'*');
-    1: writestr(Txt($E12)+'*');
-    2: writestr(Txt($E14)+'*');
-    3: writestr(Txt($E16)+'*');
-    4: writestr(Txt($E18)+'*');
-    5,6: writestr(Txt($E1A)+'*')
+    0: writestr(Txt(3600)+'*');
+    1: writestr(Txt(3602)+'*');
+    2: writestr(Txt(3604)+'*');
+    3: writestr(Txt(3606)+'*');
+    4: writestr(Txt(3608)+'*');
+    5,6: writestr(Txt(3610)+'*')
   end;
   Name:=LastInput;
   if NetLogin(LastInput)>0 then Exit;
@@ -660,12 +660,12 @@ begin
       Exit
     end else begin
       case Setup.ShellType of
-        0: Write(Txt($E1C));
-        1: Write(Txt($E1E));
-        2: Write(Txt($E20));
-        3: Write(Txt($E22));
-        4: Write(Txt($E24));
-        5,6: Write(Txt($E26))
+        0: Write(Txt(3612));
+        1: Write(Txt(3614));
+        2: Write(Txt(3616));
+        3: Write(Txt(3618));
+        4: Write(Txt(3620));
+        5,6: Write(Txt(3622))
       end;
       CurrentUser:=SavedUser;
       Exit
@@ -678,12 +678,12 @@ begin
     CheckSysopPw:=True;
     InputLimit:=50;
     case Setup.ShellType of
-      0: writestr(Txt($E28)+'*');
-      1: writestr(Txt($E2A)+'*');
-      2: writestr(Txt($E2C)+'*');
-      3: writestr(Txt($E2E)+'*');
-      4: writestr(Txt($E30)+'*');
-      5,6: writestr(Txt($E32)+'*')
+      0: writestr(Txt(3624)+'*');
+      1: writestr(Txt(3626)+'*');
+      2: writestr(Txt(3628)+'*');
+      3: writestr(Txt(3630)+'*');
+      4: writestr(Txt(3632)+'*');
+      5,6: writestr(Txt(3634)+'*')
     end;
     CheckSysopPw:=False;
     Password:=LastInput;
@@ -693,12 +693,12 @@ begin
       WriteSystemLog(0,1,CurrentUser.Handle);
       WriteSystemLog(0,2,Password);
       case Setup.ShellType of
-        0: Write(Txt($E34));
-        1: Write(Txt($E36));
-        2: Write(Txt($E38));
-        3: Write(Txt($E3A));
-        4: Write(Txt($E3C));
-        5,6: Write(Txt($E3E))
+        0: Write(Txt(3636));
+        1: Write(Txt(3638));
+        2: Write(Txt(3640));
+        3: Write(Txt(3642));
+        4: Write(Txt(3644));
+        5,6: Write(Txt(3646))
       end;
     end
   until match(Password,CurrentUser.Password) or (Tries>2);
@@ -713,7 +713,7 @@ begin
     if CurrentUser.Level<0 then RejectUser;
     if CurrentUser.Level>=Setup.LogonLvl then getunum:=True
     else begin
-      Write(Txt($492));
+      Write(Txt(1170));
       if Setup.NewUserVoting then ShowNuvStatus(OnlineName);
       UNum:=0;
       ReadURec
@@ -741,25 +741,25 @@ var
       printfile(Setup.Display_Dir+'Shell.1')
     else begin
     ChainedInput:='';
-    Write(Txt($4B5));
-    Write(Txt5($E74,Setup.ShellCom[1],Setup.longname,Setup.shortname,'',''));
+    Write(Txt(1205));
+    Write(Txt5(3700,Setup.ShellCom[1],Setup.longname,Setup.shortname,'',''));
     if Length(Setup.ShellCom[2])>0 then
-      Write(Txt2($E76,Setup.ShellCom[2],Setup.sys2name));
+      Write(Txt2(3702,Setup.ShellCom[2],Setup.sys2name));
     if Length(Setup.ShellCom[3])>0 then
-      Write(Txt2($E78,Setup.ShellCom[3],Setup.sys3name));
+      Write(Txt2(3704,Setup.ShellCom[3],Setup.sys3name));
     if not Setup.private and (Length(Setup.ShellCom[4])>0) then
-      Write(Txt1($E7A,Setup.ShellCom[4]));
+      Write(Txt1(3706,Setup.ShellCom[4]));
     if Length(Setup.ShellCom[5])>0 then
-      Write(Txt1($E7C,Setup.ShellCom[5]));
+      Write(Txt1(3708,Setup.ShellCom[5]));
     if Length(Setup.ShellCom[6])>0 then
-      Write(Txt1($E7E,Setup.ShellCom[6]));
+      Write(Txt1(3710,Setup.ShellCom[6]));
     if Length(Setup.ShellCom[7])>0 then
-      Write(Txt1($E80,Setup.ShellCom[7]));
+      Write(Txt1(3712,Setup.ShellCom[7]));
     if Length(Setup.ShellCom[8])>0 then
-      Write(Txt1($E82,Setup.ShellCom[8]));
+      Write(Txt1(3714,Setup.ShellCom[8]));
     if Length(Setup.ShellCom[9])>0 then
-      Write(Txt1($E84,Setup.ShellCom[9]));
-    Write(Txt($E86))
+      Write(Txt1(3716,Setup.ShellCom[9]));
+    Write(Txt(3718))
     end
   end;
 
@@ -845,7 +845,7 @@ begin
   end;
   if (ShellPasswords[N]='') and (N>1) then Halt(N+120);
   CheckSysopPw:=True;
-  writestr(Txt($4BC)+'*');
+  writestr(Txt(1212)+'*');
   CheckSysopPw:=False;
   if match(LastInput,ShellPasswords[N]) then
     if N=1 then begin
@@ -880,17 +880,17 @@ begin
   if Setup.ShellCom[7]='' then Exit;
   WriteSystemLog(13,8,'');
   if not SysopIsAvail then begin
-    Write(Txt($4BF));
+    Write(Txt(1215));
     SetShellTerm;
     Exit
   end;
   if OnlineName='' then begin
-    writestr(Txt($4C1)+':');
+    writestr(Txt(1217)+':');
     OnlineName:=LastInput;
     WriteSystemLog(0,6,OnlineName)
   end;
   if OnlineName='' then Exit;
-  writestr(Txt($4C3)+'*');
+  writestr(Txt(1219)+'*');
   ChatPartner:=LastInput;
   if Length(ChatPartner)>0 then ChatMode:=True;
   WriteSystemLog(1,3,ChatPartner);
@@ -902,7 +902,7 @@ begin
   if Setup.ShellCom[6]='' then Exit;
   OnlineName:=CurrentUser.Handle;
   if OnlineName='' then begin
-    writestr(Txt($4C1)+'*');
+    writestr(Txt(1217)+'*');
     OnlineName:=LastInput;
     WriteSystemLog(0,6,OnlineName)
   end;
@@ -925,24 +925,24 @@ begin
   SavedUser:=CurrentUser;
   InputLimit:=50;
   case Setup.ShellType of
-    0: writestr(Txt($E10)+'*');
-    1: writestr(Txt($E12)+'*');
-    2: writestr(Txt($E14)+'*');
-    3: writestr(Txt($E16)+'*');
-    4: writestr(Txt($E18)+'*');
-    5,6: writestr(Txt($E1A)+'*')
+    0: writestr(Txt(3600)+'*');
+    1: writestr(Txt(3602)+'*');
+    2: writestr(Txt(3604)+'*');
+    3: writestr(Txt(3606)+'*');
+    4: writestr(Txt(3608)+'*');
+    5,6: writestr(Txt(3610)+'*')
   end;
   Name:=LastInput;
   WriteSystemLog(13,6,LastInput);
   UNum:=LookupUser(Name);
   if UNum<1 then begin
     case Setup.ShellType of
-      0: Write(Txt($E1C));
-      1: Write(Txt($E1E));
-      2: Write(Txt($E20));
-      3: Write(Txt($E22));
-      4: Write(Txt($E24));
-      5,6: Write(Txt($E26))
+      0: Write(Txt(3612));
+      1: Write(Txt(3614));
+      2: Write(Txt(3616));
+      3: Write(Txt(3618));
+      4: Write(Txt(3620));
+      5,6: Write(Txt(3622))
     end;
     CurrentUser:=SavedUser;
     SetShellTerm;
@@ -952,24 +952,24 @@ begin
   ShowTopInfo;
   CheckSysopPw:=True;
   case Setup.ShellType of
-    0: writestr(Txt($E28)+'*');
-    1: writestr(Txt($E2A)+'*');
-    2: writestr(Txt($E2C)+'*');
-    3: writestr(Txt($E2E)+'*');
-    4: writestr(Txt($E30)+'*');
-    5,6: writestr(Txt($E32)+'*')
+    0: writestr(Txt(3624)+'*');
+    1: writestr(Txt(3626)+'*');
+    2: writestr(Txt(3628)+'*');
+    3: writestr(Txt(3630)+'*');
+    4: writestr(Txt(3632)+'*');
+    5,6: writestr(Txt(3634)+'*')
   end;
   TopOff;
   CheckSysopPw:=False;
   Password:=LastInput;
   if not match(Password,CurrentUser.Password) then begin
     case Setup.ShellType of
-      0: Write(Txt($E34));
-      1: Write(Txt($E36));
-      2: Write(Txt($E38));
-      3: Write(Txt($E3A));
-      4: Write(Txt($E3C));
-      5,6: Write(Txt($E3E))
+      0: Write(Txt(3636));
+      1: Write(Txt(3638));
+      2: Write(Txt(3640));
+      3: Write(Txt(3642));
+      4: Write(Txt(3644));
+      5,6: Write(Txt(3646))
     end;
     UNum:=0;
     CurrentUser:=SavedUser;
@@ -978,11 +978,11 @@ begin
   end;
   if CurrentUser.Level<0 then RejectUser;
   if CurrentUser.Level>=Setup.LogonLvl then begin
-    Write(Txt($4CC));
-    if Length(ShellPasswords[1])>1 then Write(Txt1($4CF,ShellPasswords[1]));
-    Write(Txt1($4CE,Setup.ShellCom[1]))
+    Write(Txt(1228));
+    if Length(ShellPasswords[1])>1 then Write(Txt1(1231,ShellPasswords[1]));
+    Write(Txt1(1230,Setup.ShellCom[1]))
   end else begin
-    if CurrentUser.Level>-1 then Write(Txt($492));
+    if CurrentUser.Level>-1 then Write(Txt(1170));
     if Setup.NewUserVoting then begin
       ShowNuvStatus(OnlineName);
       if CurrentUser.Level<0 then RejectUser;
@@ -1011,7 +1011,7 @@ begin
   Attempts:=0;
   system1:=0;
   repeat
-    writestr(Txt1($E88,Setup.ShellPrompt)+'*');
+    writestr(Txt1(3720,Setup.ShellPrompt)+'*');
     if NetLogin(LastInput)>0 then Exit;
     Inc(Attempts);
     Command:=UpString(LastInput);
@@ -1030,7 +1030,7 @@ begin
   until (Attempts>9) or ShellDone or hungupon;
   Delay(500);
   if Attempts>9 then begin
-    Write(Txt($4D6));
+    Write(Txt(1238));
     disconnect(True)
   end;
   if ShellDone then system1:=1;
@@ -1045,7 +1045,7 @@ begin
   system2:=0;
   ShellDone:=False;
   Attempts:=0;
-  Write(Txt($4DA));
+  Write(Txt(1242));
   repeat
     writestr('C:\BBS>*');
     ansicolor(Setup.LightBarColor);
@@ -1065,20 +1065,20 @@ begin
       if Command=UpString(Setup.ShellCom[8]) then matrixlogoff;
       if Command=UpString(Setup.ShellCom[9]) then ShellEnter;
       if (Command='COMMAND') or (Command='COMMAND.COM') or (Command='VER') or (Command='VERSION') then begin
-        Write(Txt($4DA));
-        Write(Txt1($4DC,'2.04'));
-        Write(Txt1($4DE,RegisteredSysop));
+        Write(Txt(1242));
+        Write(Txt1(1244,'2.04'));
+        Write(Txt1(1246,RegisteredSysop));
         Write(Output)
       end;
       if Command='EXIT' then disconnect(False);
       if Command='CLS' then ansicls;
       if (Copy(Command,1,3)='DEL') or (Copy(Command,1,2)='CD') or
          (Copy(Command,1,2)='MD') or (Copy(Command,1,6)='FORMAT') then
-        Write(Txt($4E0))
-    end else Write(Txt($4E2))
+        Write(Txt(1248))
+    end else Write(Txt(1250))
   until (Attempts>=10) or ShellDone or hungupon;
   if Attempts>10 then begin
-    Write(Txt($4D6));
+    Write(Txt(1238));
     disconnect(True)
   end;
   if ShellDone then system2:=1;
@@ -1110,7 +1110,7 @@ var I, Files, Blocks: Word;
     end;
     case Kind of
       1: Write(Copy(UpString(S)+blankline,1,20));
-      2: Write(Copy(UpString(S)+blankline,1,22),Txt($4E4));
+      2: Write(Copy(UpString(S)+blankline,1,22),Txt(1252));
       3: Write(UpString(S));
       4: Write(Copy(UpString(S)+blankline,1,26),Size div 4096+1)
     end;
@@ -1120,7 +1120,7 @@ var I, Files, Blocks: Word;
 begin
   Files:=0;
   Blocks:=0;
-  Write(Txt($4E6));
+  Write(Txt(1254));
   for I:=1 to 9 do
     if Length(Setup.ShellCom[I])>0 then begin
       VaxEntry(Setup.ShellCom[I]);
@@ -1140,8 +1140,8 @@ begin
   ShellDone:=False;
   Attempts:=0;
   ansicls;
-  Write(Txt($4E8));
-  Write(Txt($4EA));
+  Write(Txt(1256));
+  Write(Txt(1258));
   repeat
     writestr('$ *');
     if NetLogin(LastInput)>0 then Exit;
@@ -1153,7 +1153,7 @@ begin
       if Command='DIR /SEC' then VaxDirectory(2);
       if Command='DIR /ACL' then VaxDirectory(3);
       if Command='DIR /SIZ' then VaxDirectory(4);
-      if Command='SHOW QUOTA' then Write(Txt($4EC));
+      if Command='SHOW QUOTA' then Write(Txt(1260));
       if Command='RUN '+UpString(Setup.ShellCom[1]) then getsystempassword(1);
       if Command='RUN '+UpString(Setup.ShellCom[2]) then getsystempassword(2);
       if Command='RUN '+UpString(Setup.ShellCom[3]) then getsystempassword(3);
@@ -1167,11 +1167,11 @@ begin
       if Command='CLS' then ansicls;
       if (Copy(Command,1,3)='DEL') or (Copy(Command,1,2)='CD') or
          (Copy(Command,1,2)='MD') or (Copy(Command,1,6)='FORMAT') then
-        Write(Txt($4EE))
-    end else Write(Txt($4F0),#13' \',Command,'\')
+        Write(Txt(1262))
+    end else Write(Txt(1264),#13' \',Command,'\')
   until (Attempts>=10) or ShellDone or hungupon;
   if Attempts>10 then begin
-    Write(Txt($4D6));
+    Write(Txt(1238));
     disconnect(True)
   end;
   if ShellDone then system3:=1;
@@ -1264,7 +1264,7 @@ var
       printfile(Setup.Display_Dir+'shell.4');
     ansigotoxy(1,1);
     ansicolor(Setup.LightBarColor);
-    Write(Txt($4F6));
+    Write(Txt(1270));
     Write(Output);
     for I:=1 to Count do DrawChoice(I,Choices[I].Name);
     Write(#27'[0m')
@@ -1357,7 +1357,7 @@ var
       end
     until (Attempts>10) or ShellDone or hungupon;
     if Attempts>10 then begin
-      Write(Txt($4D6));
+      Write(Txt(1238));
       disconnect(True)
     end
   end;
@@ -1404,45 +1404,45 @@ var
   procedure ItemOff(N: Byte);
   begin
     case Options[N] of
-      1: Write(Txt1($E8A,StrInt(N)));
-      2: Write(Txt1($E8D,StrInt(N)));
-      3: Write(Txt1($E90,StrInt(N)));
-      4: Write(Txt1($E93,StrInt(N)));
-      5: Write(Txt1($E96,StrInt(N)));
-      6: Write(Txt1($E99,StrInt(N)));
-      7: Write(Txt1($E9C,StrInt(N)));
-      8: Write(Txt1($E9F,StrInt(N)));
-      9: Write(Txt1($EA2,StrInt(N)))
+      1: Write(Txt1(3722,StrInt(N)));
+      2: Write(Txt1(3725,StrInt(N)));
+      3: Write(Txt1(3728,StrInt(N)));
+      4: Write(Txt1(3731,StrInt(N)));
+      5: Write(Txt1(3734,StrInt(N)));
+      6: Write(Txt1(3737,StrInt(N)));
+      7: Write(Txt1(3740,StrInt(N)));
+      8: Write(Txt1(3743,StrInt(N)));
+      9: Write(Txt1(3746,StrInt(N)))
     end
   end;
 
   procedure ItemOn(N: Byte);
   begin
     case Options[N] of
-      1: Write(Txt1($E8B,StrInt(N)));
-      2: Write(Txt1($E8E,StrInt(N)));
-      3: Write(Txt1($E91,StrInt(N)));
-      4: Write(Txt1($E94,StrInt(N)));
-      5: Write(Txt1($E97,StrInt(N)));
-      6: Write(Txt1($E9A,StrInt(N)));
-      7: Write(Txt1($E9D,StrInt(N)));
-      8: Write(Txt1($EA0,StrInt(N)));
-      9: Write(Txt1($EA3,StrInt(N)))
+      1: Write(Txt1(3723,StrInt(N)));
+      2: Write(Txt1(3726,StrInt(N)));
+      3: Write(Txt1(3729,StrInt(N)));
+      4: Write(Txt1(3732,StrInt(N)));
+      5: Write(Txt1(3735,StrInt(N)));
+      6: Write(Txt1(3738,StrInt(N)));
+      7: Write(Txt1(3741,StrInt(N)));
+      8: Write(Txt1(3744,StrInt(N)));
+      9: Write(Txt1(3747,StrInt(N)))
     end
   end;
 
   procedure Entering(N: Byte);
   begin
     case Options[N] of
-      1: Write(Txt1($E8C,StrInt(N)));
-      2: Write(Txt1($E8F,StrInt(N)));
-      3: Write(Txt1($E92,StrInt(N)));
-      4: Write(Txt1($E95,StrInt(N)));
-      5: Write(Txt1($E98,StrInt(N)));
-      6: Write(Txt1($E9B,StrInt(N)));
-      7: Write(Txt1($E9E,StrInt(N)));
-      8: Write(Txt1($EA1,StrInt(N)));
-      9: Write(Txt1($EA4,StrInt(N)))
+      1: Write(Txt1(3724,StrInt(N)));
+      2: Write(Txt1(3727,StrInt(N)));
+      3: Write(Txt1(3730,StrInt(N)));
+      4: Write(Txt1(3733,StrInt(N)));
+      5: Write(Txt1(3736,StrInt(N)));
+      6: Write(Txt1(3739,StrInt(N)));
+      7: Write(Txt1(3742,StrInt(N)));
+      8: Write(Txt1(3745,StrInt(N)));
+      9: Write(Txt1(3748,StrInt(N)))
     end
   end;
 
@@ -1451,7 +1451,7 @@ var
   begin
     if exist(Setup.Display_Dir+'shell.5') then
       printfile(Setup.Display_Dir+'shell.5');
-    Write(Txt($E89));
+    Write(Txt(3721));
     for N:=1 to Count do ItemOff(N);
     ItemOn(Selected)
   end;
@@ -1551,7 +1551,7 @@ begin
       end
     until (Attempts>10) or ShellDone or hungupon;
     if Attempts>10 then begin
-      Write(Txt($4D6));
+      Write(Txt(1238));
       disconnect(True)
     end;
     if hungupon then begin
@@ -1581,9 +1581,9 @@ var
     Empty:='';
     if Display then
       if LongListing then
-        Write(Txt5($41A,Name,Copy(StrInt(Ord(Name[3])*Ord(Name[1])*Ord(Name[2])),2,1),
+        Write(Txt5(1050,Name,Copy(StrInt(Ord(Name[3])*Ord(Name[1])*Ord(Name[2])),2,1),
               strword(Size),'',''))
-      else Write(Txt1($41B,Name));
+      else Write(Txt1(1051,Name));
     Blocks:=Blocks+Size div 1024+1
   end;
 
@@ -1602,7 +1602,7 @@ begin
         UnixList(Setup.ShellCom[I],False);
         Inc(Files)
       end;
-    Write(Txt1($41C,StrInt(Blocks)))
+    Write(Txt1(1052,StrInt(Blocks)))
   end;
   if ShowHidden then begin
     UnixList('.',True);
@@ -1696,20 +1696,20 @@ procedure CheckLockout;
 begin
   if not Carrier or LocalCall then Exit;
   if baudallowed(StatusBaud,LoginSetup.LowSpeedMask,LoginSetup.HighSpeedMask) then Exit;
-  if StatusBaud<>0 then Write(Txt1($4FB,strlong(StatusBaud)))
-  else Write(Txt($4FD));
+  if StatusBaud<>0 then Write(Txt1(1275,strlong(StatusBaud)))
+  else Write(Txt(1277));
   Write(Output);
   if LoginSetup.RestrictedBaudPassword='' then begin
     matrixlogoff;
     Exit
   end;
   CheckSysopPw:=True;
-  writestr(Txt($4FF)+'*');
+  writestr(Txt(1279)+'*');
   Write(Output);
   CheckSysopPw:=False;
-  if UpString(LastInput)=UpString(LoginSetup.RestrictedBaudPassword) then Write(Txt($501))
+  if UpString(LastInput)=UpString(LoginSetup.RestrictedBaudPassword) then Write(Txt(1281))
   else begin
-    Write(Txt($502));
+    Write(Txt(1282));
     matrixlogoff
   end
 end;
@@ -1753,7 +1753,7 @@ begin
     AnsiDetect:=True
   end else begin
     TextColor(10);
-    LastInput:=TxtUsr($190);
+    LastInput:=TxtUsr(400);
     TextColor(0);
     AnsiDetect:=False;
     AvtDetect:=False;
@@ -1836,7 +1836,7 @@ begin
   ansicls;
   Write(#0#0#0);
   if Setup.UseTermDetect then DetectTerm;
-  Write(Txt1($50A,Setup.LongName));
+  Write(Txt1(1290,Setup.LongName));
   WriteSystemLog(0,0,ConnectParams);
   CheckLockout;
   if exist(Setup.Display_Dir+'CAEIntro.bbs') then
@@ -1844,20 +1844,20 @@ begin
   Write(Output);
   if Length(Setup.ShellUploadPass)>0 then begin
     CheckSysopPw:=True;
-    writestr(Txt($4C5)+'*');
+    writestr(Txt(1221)+'*');
     CheckSysopPw:=False;
     if not match(Setup.ShellUploadPass,LastInput) then begin
-      Write(Txt($50C));
+      Write(Txt(1292));
       disconnect(False)
     end;
     ansicls
   end;
-  writestr(Txt($50D)+'*');
+  writestr(Txt(1293)+'*');
   CurrentUser.RealName:=LastInput;
-  writestr(Txt($50E)+'*');
+  writestr(Txt(1294)+'*');
   CurrentUser.PhoneNum:=LastInput;
   if (CurrentUser.RealName='') or (CurrentUser.PhoneNum='') then begin
-    Write(Txt($510));
+    Write(Txt(1296));
     Delay(4000);
     disconnect(False);
     Exit
@@ -1880,14 +1880,14 @@ begin
   end;
   ReadURec;
   if match(CurrentUser.RealName,RegisteredSysop) then begin
-    writestr(Txt($4AB)+'*');
+    writestr(Txt(1195)+'*');
     if not match(LoginSetup.SysopLoginPassword,LastInput) then begin
       disconnect(False);
       Exit
     end else begin
       CurrentUser.Level:=100;
       CurrentUser.UDLevel:=100;
-      Write(Txt($512));
+      Write(Txt(1298));
       CurrentUser.SysopFlags:=-1
     end
   end;
@@ -1903,7 +1903,7 @@ begin
   CurrentUser.FileList[1]:=setbitl(CurrentUser.FileList[1],5,True);
   CurrentUser.FileList[1]:=setbitl(CurrentUser.FileList[1],9,True);
   CurrentUser.FileList[1]:=setbitl(CurrentUser.FileList[1],10,True);
-  CurrentUser.FileList[1]:=$236;
+  CurrentUser.FileList[1]:=566;
   CurrentUser.CurList:=1;
   I:=(CurrentUser.Level+9) div 10;
   if I<1 then I:=1;
@@ -1953,7 +1953,7 @@ begin
   end;
   close(F);
   if Count=0 then begin
-    Writeln(Usr,TxtUsr1($28,RegisteredSysop));
+    Writeln(Usr,TxtUsr1(40,RegisteredSysop));
     UNum:=1;
     LogonUser
   end else begin
@@ -1980,7 +1980,7 @@ begin
   SavedUser:=CurrentUser;
   Attempts:=0;
   LastRemoteColor:=6;
-  Write(Txt($4C));
+  Write(Txt(76));
   if LocalCall then StatusView:=0 else StatusView:=1;
   if exist(Setup.Display_Dir+'prelogon.bbs') then
     printfile(Setup.Display_Dir+'Prelogon.BBS');
@@ -2022,9 +2022,9 @@ begin
   CurrentUser.Color[8]:=Setup.Color8;
   if Length(Setup.LoginString)>0 then Write(Setup.LoginString)
   else begin
-    Write(Txt($401));
-    Write(Txt($504),ConnectParams);
-    if LoginSetup.ShowConnectionNotice then Write(Txt($507))
+    Write(Txt(1025));
+    Write(Txt(1284),ConnectParams);
+    if LoginSetup.ShowConnectionNotice then Write(Txt(1287))
   end;
   WriteSystemLog(0,0,ConnectParams);
   if LocalLogin and LocalCall then getloginproc
@@ -2114,7 +2114,7 @@ procedure DoLogon;
 var Reserved: Word;
 begin
   if timetillevent<5 then begin
-    Write(Txt($A19));
+    Write(Txt(2585));
     disconnect(True)
   end else begin
     LogonTime:=BiosTicks^;
@@ -2124,7 +2124,7 @@ begin
     else CurrentUser.DisplayLen:=24;
     setscreen(10);
     TextColor(10);
-    Write(Usr,TxtUsr1($504,strlong(StatusBaud)),TxtUsr1($505,strlong(ConnectBaud)));
+    Write(Usr,TxtUsr1(1284,strlong(StatusBaud)),TxtUsr1(1285,strlong(ConnectBaud)));
     ResetLogon;
     case LoginSetup.LoginMode of
       0: WelcomeCaller;

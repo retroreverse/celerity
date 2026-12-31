@@ -161,7 +161,7 @@ begin
     ReplyNumber:='        ';
     Line:=strword(((Message.Size+127) div 128)+1)+'      ';
     for I:=1 to 6 do BlockCount[I]:=Line[I];
-    Active:=$E1;
+    Active:=225;
     AreaLow:=Lo(Conference);
     AreaHigh:=Hi(Conference);
     Reserved:='   '
@@ -237,7 +237,7 @@ begin
           SkipLine:=True;
           Dec(Column)
         end else if Buffer[Position]=#13 then begin
-          Block[Column]:=#$E3;
+          Block[Column]:=#227;
           StartOfLine:=True;
           SkipLine:=False
         end else if Buffer[Position]=#10 then Dec(Column)
@@ -258,7 +258,7 @@ begin
       BlockWrite(Packet,Block,1)
     end else if Column>0 then begin
       Inc(Column);
-      Block[Column]:=#$E3;
+      Block[Column]:=#227;
       for Position:=Column to 128 do Block[Position]:=#0;
       Inc(RecordNumber);
       Seek(Packet,RecordNumber);
@@ -323,10 +323,10 @@ begin
     end
   end;
   Position:=FindRefId(Start,0,CurrentBase.IndexPath);
-  Write(Txt1($D7C,Area^.Name));
+  Write(Txt1(3452,Area^.Name));
   if (Position=-1) or (Position=-2) or (Position>Limit) then begin
-    Write(Txt($D7B));
-    Write(Txt($D7E));
+    Write(Txt(3451));
+    Write(Txt(3454));
     Exit
   end;
   if Position=-3 then Position:=0;
@@ -345,11 +345,11 @@ begin
         AreaNumber:='';
         for Probe:=1 to Length(StrInt(Count)) do AreaNumber:=AreaNumber+#8;
         Inc(Count);
-        Write(Txt2($D7D,AreaNumber,StrInt(Count)))
+        Write(Txt2(3453,AreaNumber,StrInt(Count)))
       end;
     Inc(Position)
   until (Position>=Limit) or hungupon or xpressed;
-  Write(Txt($D7E));
+  Write(Txt(3454));
   close(IndexFile)
 end;
 
@@ -438,7 +438,7 @@ begin
             BodyIndex:=1;
             BodyLength:=BodyIndex
           end;
-          if Block[I]<>#$E3 then begin
+          if Block[I]<>#227 then begin
             Body[BodyIndex]:=Block[I];
             Inc(BodyIndex)
           end else begin
@@ -499,7 +499,7 @@ begin
         while (ConferenceMenuCursor<>nil) and not Found do begin
           if ConferenceMenuCursor^.MenuIndex=Conference then begin
             if not ConferenceMenuCursor^.Accessible then begin
-              Write(Txt1($965,CurrentConfEntry.Name));
+              Write(Txt1(2405,CurrentConfEntry.Name));
               Found:=True
             end;
             CurrentAreaPath:=ConferenceMenuCursor^.AreaPath;
@@ -581,7 +581,7 @@ var
   PacketName: String[80];
   Unused: array[1..16] of Byte;
 begin
-  Write(Txt($D80));
+  Write(Txt(3456));
   SaveScreen(1);
   PacketName:=Setup.Temp_Dir+Setup.Acronym+'.qwk ';
   SaveScreen(1);
@@ -606,8 +606,8 @@ begin
   QwkFlag:=False;
   QwkMessageCount:=0;
   killfiles(Setup.Temp_Dir);
-  Write(Txt($D84));
-  writestr(Txt($D88)+'*');
+  Write(Txt(3460));
+  writestr(Txt(3464)+'*');
   QwkCutoff:=PreviousLogon;
   case UpCase(LastInput[1]) of
     'Q': Exit;
@@ -618,7 +618,7 @@ begin
     '%': QwkScanMode:='%'
     else QwkScanMode:='N'
   end;
-  Write(Txt($D8A));
+  Write(Txt(3466));
   AbortOutput:=True;
   MakeControlDat(PacketID);
   if not MakeMessagesDat then Exit;
@@ -626,7 +626,7 @@ begin
   WriteSystemLog(19,1,'');
   QwkPending:=False;
   if LocalCall then begin
-    Write(Txt2($D8C,Setup.Temp_Dir,Setup.Acronym+'.QWK'));
+    Write(Txt2(3468,Setup.Temp_Dir,Setup.Acronym+'.QWK'));
     UpdateNewscan;
     FreeConfMenu
   end else begin
@@ -637,7 +637,7 @@ begin
           Delay(1000);
           AbortOutput:=True;
           clearbreak;
-          writestr(Txt($D8E)+'*');
+          writestr(Txt(3470)+'*');
           if (UpString(LastInput)='ABORT') or (UpCase(LastInput[1])='Q') then Cancelled:=True;
           if hungupon then Cancelled:=True
         until DownloadFile('?',Setup.Temp_Dir,Setup.Acronym+'.QWK') or (Cancelled=True);

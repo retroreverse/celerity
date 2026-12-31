@@ -41,11 +41,11 @@ var
 begin
   if (Setup.SystemType=1) or (Setup.SystemType=2) then
     if withintime(Setup.TimeRestStart,Setup.TimeRestEnd) then begin
-      Write(Txt2($652,Setup.TimeRestStart,Setup.TimeRestEnd));
+      Write(Txt2(1618,Setup.TimeRestStart,Setup.TimeRestEnd));
       Exit
     end;
   if RatioCheck then Exit;
-  if Area=0 then N:=getfilenum($654)
+  if Area=0 then N:=getfilenum(1620)
   else N:=Area;
   if N=0 then Exit;
   Reset(Uploads);
@@ -62,7 +62,7 @@ begin
         if UploadDownloadRatio>0 then
           if not CurrentUser.Exempt[2] then
             if UploadDownloadRatio>FileCost(Rec) then begin
-              Write(Txt1($CF4,strlong(
+              Write(Txt1(3316,strlong(
                 Trunc(CurrentUser.SpareLongs[17]+
                   ((BatchSize+Rec.FileSize) div 1024)*(UploadDownloadRatio/100))-
                 CurrentUser.SpareLongs[16])));
@@ -71,18 +71,18 @@ begin
     end;
   Full:=MakePath(Rec.Path,Rec.FileName);
   if TimeAllowed(sizeoffile(Full)) then Exit;
-  Write(Txt($CEE));
+  Write(Txt(3310));
   Flag:=GetYN(False);
   killfile(DszLogPath);
-  Write(Txt5($677,Rec.FileName,StrInt(Rec.Points),strlong(Rec.FileSize),
+  Write(Txt5(1655,Rec.FileName,StrInt(Rec.Points),strlong(Rec.FileSize),
     XferTime(Rec.FileSize),StrInt(CurrentUser.LastCps)));
   if ActiveArea.slowdrive then begin
-    Write(Txt($679));
+    Write(Txt(1657));
     if copyfile(Rec.Path+Rec.FileName,Setup.Buffer_Dir+Rec.FileName,False,False) then
       Rec.Path:=Setup.Buffer_Dir
   end;
-  Write(Txt($67A));
-  Write(Txt($67E));
+  Write(Txt(1658));
+  Write(Txt(1662));
   clearbreak;
   Entry.Rec:=Rec;
   Entry.Base:=ActiveArea.dataname;
@@ -90,12 +90,12 @@ begin
   Entry.Area:=CurArea;
   if DownloadFile('?',Rec.Path,Rec.FileName) then begin
     clearbreak;
-    Write(Txt($67F));
+    Write(Txt(1663));
     if ProcessResult(MakePath(Rec.Path,Rec.FileName),Entry) then begin
       WriteSystemLog(15,1,MakePath(Rec.Path,Rec.FileName));
       WriteURec
     end else begin
-      Write(Txt($681));
+      Write(Txt(1665));
       WriteSystemLog(15,6,MakePath(Rec.Path,Rec.FileName))
     end
   end;
@@ -116,28 +116,28 @@ var
 begin
   if not DownloadBaudAllowed then Exit;
   if timetillevent<30 then begin
-    Write(Txt($688));
+    Write(Txt(1672));
     Exit
   end;
   if not (ActiveArea.upload and
     check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,CurrentFileConference.PostAccess)) then begin
-    Write(Txt($68B));
+    Write(Txt(1675));
     Exit
   end;
-  Write(Txt($67B));
+  Write(Txt(1659));
   InputLimit:=12;
-  writestr(Txt($68E)+'*');
+  writestr(Txt(1678)+'*');
   if LastInput='' then Exit;
   if not CheckBadFiles(Rec.FileName) then begin
-    Write(Txt($D23));
+    Write(Txt(3363));
     Exit
   end;
   if not validfilename(LastInput) then begin
-    Write(Txt($690));
+    Write(Txt(1680));
     Exit
   end;
   if DupeScan(LastInput,ActiveArea.ScanAllAreas) then begin
-    Write(Txt($692));
+    Write(Txt(1682));
     Exit
   end;
   Rec.FileName:=LastInput;
@@ -161,7 +161,7 @@ begin
   FillChar(Rec.Unused,15,0);
   getfsize(Rec);
   GetUploadInfo(Rec);
-  Write(Txt($CEE));
+  Write(Txt(3310));
   Flag:=GetYN(False);
   StartTime:=timer;
   if TempSysop then begin
@@ -178,7 +178,7 @@ begin
       Credit:=Setup.ULpercent div 100*Rec.FileSize div 1024;
       if DailyDownloadLimit+Credit<65000 then begin
         DailyDownloadLimit:=DailyDownloadLimit+Credit;
-        Write(Txt2($6B0,StrInt(Credit),strlong(DailyDownloadLimit)))
+        Write(Txt2(1712,StrInt(Credit),strlong(DailyDownloadLimit)))
       end
     end
   end;
@@ -200,25 +200,25 @@ begin
     Exit
   end;
   getfsize(Rec);
-  Write(Txt5($69A,Rec.FileName,Rec.Path,strlong(Rec.FileSize),'',''));
+  Write(Txt5(1690,Rec.FileName,Rec.Path,strlong(Rec.FileSize),'',''));
   if LocalTransfer then begin
     repeat
       UserBreak:=False;
       LastInput:='N';
-      writestr(Txt($69C)+'*');
+      writestr(Txt(1692)+'*');
       Cmd:=UpCase(LastInput[1]);
       case Cmd of
-        '?': Write(Txt($69E));
+        '?': Write(Txt(1694));
         'T': printfile(Rec.Path+Rec.FileName);
         'D': if LocalCall then execcomcom
-             else Write(Txt($25B));
+             else Write(Txt(603));
         'V': swapexecute(Setup.GifView,Rec.Path+Rec.FileName,0);
         'N': begin
                addfile:=2;
                Exit
              end;
         'A': begin
-               Write(Txt($6A0));
+               Write(Txt(1696));
                if GetYN(False) then begin
                  addfile:=5;
                  Exit
@@ -238,7 +238,7 @@ begin
     until hungupon or (Cmd in ['A','Y']);
     getfsize(Rec);
     GetUploadInfo(Rec);
-    if LocalTransfer then writestr(Txt1($6A7,OnlineName)+'*')
+    if LocalTransfer then writestr(Txt1(1703,OnlineName)+'*')
     else LastInput:='';
     if LastInput='' then LastInput:=OnlineName;
     Rec.SentBy:=LastInput
@@ -264,11 +264,11 @@ begin
   if Setup.UseFPS then begin
     if Setup.PointVal>0 then begin
       if LocalTransfer then
-        writestr(Txt1($6A4,strlong(Rec.FileSize div 1024 div Setup.PointVal))+'*')
+        writestr(Txt1(1700,strlong(Rec.FileSize div 1024 div Setup.PointVal))+'*')
       else LastInput:='';
       if LastInput='' then
         LastInput:=strlong(Rec.FileSize div 1024 div Setup.PointVal)
-    end else writestr(Txt1($6A4,'---'));
+    end else writestr(Txt1(1700,'---'));
     Rec.Points:=valu(LastInput);
     if Rec.Points<0 then Rec.Points:=0
   end else Rec.Points:=0;
@@ -277,7 +277,7 @@ begin
   Rec.WhenRated:=Rec.When;
   Rec.Downloaded:=0;
   if LocalTransfer then begin
-    Write(Txt($6A9));
+    Write(Txt(1705));
     Rec.FreeFile:=GetYN(False)
   end else Rec.FreeFile:=False;
   Rec.NewFile:=False;
@@ -292,13 +292,13 @@ var
   Code: Integer;
 begin
   if not LocalCall then
-    Write(Txt($25B))
+    Write(Txt(603))
   else begin
     if TitleHeight>40 then DTTT.ZoomLine:=TitleHeight-1;
     FileName:=Display_Directory(ActiveArea.XmodemDir+'*.*',Code);
     if FileName='' then Exit;
     if exist(FileName) then begin
-      Write(Txt1($6B4,FileName));
+      Write(Txt1(1716,FileName));
       if GetYN(True) then Code:=addfile(FileName,True)
     end
   end
@@ -315,26 +315,26 @@ var
   SkipOwned, Ask, Flag: Boolean;
 begin
   if not issysop(6) then begin
-    Write(Txt($6B7));
+    Write(Txt(1719));
     Exit
   end;
-  Write(Txt($696));
-  Write(Txt($6BC));
+  Write(Txt(1686));
+  Write(Txt(1724));
   Flag:=False;
   SkipOwned:=GetYN(True);
   if SkipOwned then begin
-    Write(Txt($6BF));
+    Write(Txt(1727));
     Ask:=GetYN(False)
   end else Ask:=False;
-  writestr(Txt1($6C2,ActiveArea.XmodemDir)+'*');
+  writestr(Txt1(1730,ActiveArea.XmodemDir)+'*');
   if LastInput='' then Path:=ActiveArea.XmodemDir
   else Path:=LastInput;
   if Path[Length(Path)]='\' then Path:=Path+'*.*';
-  Write(Txt1($6C5,Path));
+  Write(Txt1(1733,Path));
   SplitArchivePath(Path,Directory,Name);
   FindFirst(Path,$3F,SR);
   if DosError<>0 then begin
-    Write(Txt($6C8));
+    Write(Txt(1736));
     Exit
   end;
   while DosError=0 do begin
@@ -364,17 +364,17 @@ var
   Dir, FName, Ext: String[13];
   Uploads: file of FileRec absolute UploadData;
 begin
-  N:=getfilenum($660);
+  N:=getfilenum(1632);
   if N=0 then Exit;
   Reset(Uploads);
   Seek(Uploads,N-1);
   Read(Uploads,Rec);
   close(UploadData);
   if not CanDownload(Rec) then Exit;
-  Write(Txt1($76C,Rec.FileName));
+  Write(Txt1(1900,Rec.FileName));
   Done:=False;
   repeat
-    writestr(Txt1($76E,Rec.FileName)+'*');
+    writestr(Txt1(1902,Rec.FileName)+'*');
     if LastInput='' then Exit;
     if LastInput='?' then ViewArchive(N)
     else Done:=True
@@ -382,19 +382,19 @@ begin
   Name:=UpString(LastInput);
   if (Pos('..',Name)>0) or (Pos('\',Name)>0) or
      (Pos(' ',Name)>0) or (Pos(':',Name)>0) or not validfilename(Name) then begin
-    Write(Txt($744));
+    Write(Txt(1860));
     WriteSystemLog(0,10,Name+' from '+Rec.FileName);
     Exit
   end;
   ExtractArchive(Name,MakePath(Rec.Path,Rec.FileName),Setup.Temp_Dir);
   Extracted:=MakePath(Setup.Temp_Dir,Name);
   if not exist(Extracted) then begin
-    if UpString(Name)<>'Q' then Write(Txt1($770,Name));
+    if UpString(Name)<>'Q' then Write(Txt1(1904,Name));
     Exit
   end;
   FSplit(Name,Dir,FName,Ext);
   ZipName:=FName+'.zip';
-  writestr(Txt($772)+'*');
+  writestr(Txt(1906)+'*');
   if UpCase(LastInput[1])='T' then begin
     printfile(Extracted);
     writeprompt;
@@ -402,14 +402,14 @@ begin
       Assign(F,Extracted);
       if Setup.PointVal>0 then N:=FileSize(F) div 1024 div Setup.PointVal
       else N:=0;
-      Write(Txt1($774,StrInt(N)));
+      Write(Txt1(1908,StrInt(N)));
       CurrentUser.UdPoints:=CurrentUser.UdPoints-N
     end
   end else begin
-    Write(Txt($776));
+    Write(Txt(1910));
     CreateZip(Setup.Temp_Dir+ZipName,Extracted);
     if not exist(Setup.Temp_Dir+ZipName) then begin
-      Write(Txt1($778,ZipName));
+      Write(Txt1(1912,ZipName));
       Exit
     end;
     Rec2.FileName:=ZipName;
@@ -445,16 +445,16 @@ var
   SR: SearchRec;
   Flag: Boolean;
 begin
-  Write(Txt($820));
+  Write(Txt(2080));
   Flag:=False;
   Cmd:='A';
   if AllAreas then First:=1 else First:=CurArea;
   if AllAreas then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($826,StrInt(I),AreaTitle));
+    Write(Txt2(2086,StrInt(I),AreaTitle));
     FindFirst(ActiveArea.XmodemDir+'*.*',$3F,SR);
-    if DosError<>0 then Write(Txt($829))
+    if DosError<>0 then Write(Txt(2089))
     else while DosError=0 do begin
       if not DupeScan(SR.Name,False) and (SR.Attr and $10=0) then begin
         displayfile(SR);
@@ -486,22 +486,22 @@ var
   First, Last: Byte;
   Uploads: file of FileRec absolute UploadData;
 begin
-  Write(Txt($D93));
-  Write(Txt($D94));
+  Write(Txt(3475));
+  Write(Txt(3476));
   All:=GetYN(True);
-  Write(Txt($D95));
+  Write(Txt(3477));
   if not GetYN(True) then Exit;
   if All then First:=1 else First:=CurArea;
   if All then Last:=NumAreas else Last:=CurArea;
   for I:=First to Last do begin
     setarea(I);
-    Write(Txt2($D96,StrInt(I),AreaTitle));
+    Write(Txt2(3478,StrInt(I),AreaTitle));
     for J:=1 to numuds do begin
       Reset(Uploads);
       Seek(Uploads,J-1);
       Read(Uploads,Rec);
       close(UploadData);
-      Write(Txt2($D97,Rec.Path,Rec.FileName));
+      Write(Txt2(3479,Rec.Path,Rec.FileName));
       if GetDiz(Rec,1) then begin
         Reset(Uploads);
         Seek(Uploads,J-1);
@@ -519,18 +519,18 @@ var
   FileName: String[79];
   Dir, Name, Ext: String[129];
 begin
-  Write(Txt($82A));
-  writestr(Txt($82D)+'*');
+  Write(Txt(2090));
+  writestr(Txt(2093)+'*');
   FileName:=LastInput;
   FSplit(LastInput,Dir,Name,Ext);
   if not DirAllowed(Dir) then Exit;
   if not exist(FileName) then begin
-    Write(Txt1($82F,FileName))
+    Write(Txt1(2095,FileName))
   end else if DownloadFile('?','',FileName) then begin
-    Write(Txt($831));
+    Write(Txt(2097));
     WriteSystemLog(16,15,FileName)
   end else begin
-    Write(Txt($833));
+    Write(Txt(2099));
     WriteSystemLog(16,16,FileName)
   end
 end;
@@ -538,7 +538,7 @@ end;
 procedure yourudstatus;
 begin
   ApplyUserNotices(CurrentUser);
-  Write(Txt($834));
+  Write(Txt(2100));
   if exist(Setup.Display_Dir+'xferstat') then
     ShowStatFile('xferstat')
   else begin
@@ -555,17 +555,17 @@ var
   Uploads: file of FileRec absolute UploadData;
 begin
   if not Setup.AllowRequest then Exit;
-  N:=getfilenum($661);
+  N:=getfilenum(1633);
   if N=0 then Exit;
   FileInfo(N);
-  Write(Txt($837));
+  Write(Txt(2103));
   if not GetYN(True) then Exit;
   Reset(Uploads);
   Seek(Uploads,N-1);
   Read(Uploads,Rec);
   close(UploadData);
   if exist(Rec.Path+Rec.FileName) then begin
-    Write(Txt($839));
+    Write(Txt(2105));
     Exit
   end;
   Msg.LeftTo:=Recipient;
@@ -579,14 +579,14 @@ begin
   Msg.Text[4]:=Rec.FileName+' is in '+FileConfName+':'+StrInt(CurArea)+':'+StrInt(N)+'.';
   Msg.Text[5]:=Rec.FileName+' was uploaded on '+datestr(Rec.When)+' and resides in the '+Rec.Path+' directory.';
   SystemMail(Recipient,Msg);
-  Write(Txt($83B))
+  Write(Txt(2107))
 end;
 
 procedure ShowXferStats;
 var Status: SystemCallsRec;
 begin
   if not ReadStatus(Status,0) then Exit;
-  Write(Txt5($840,
+  Write(Txt5(2112,
     strlong(GetTotalCalls),
     strlong(Status.TotalUps),
     strlong(Status.TotalUpK),
@@ -604,7 +604,7 @@ begin
     UpdateTopTen(5);
     UpdateTopTen(6);
     if QuietXfer and not SysopScan then begin
-      Write(Txt($843));
+      Write(Txt(2115));
       QuietXfer:=not GetYN(False)
     end;
     if not QuietXfer and Setup.UseTopTen and

@@ -331,7 +331,7 @@ begin
         Intr($10,Reg);
         with Reg do
         begin
-          Ax := $0200;
+          Ax := 512;
           Dx := ((Y-1) shl 8) or ((X-1) and $00FF);
         end;
         Intr($10,Reg);

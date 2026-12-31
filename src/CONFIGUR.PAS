@@ -225,7 +225,7 @@ var
     EditList:=True;
     ansigotoxy(1,22);
     LastInput:='';
-    writestr(Txt($5B6)+'@');
+    writestr(Txt(1462)+'@');
     Choice:=UpCase(LastInput[1]);
     Previous:=Selected;
     case Choice of
@@ -304,7 +304,7 @@ var
     end;
 
   begin
-    WriteLn(Txt($5C8));
+    WriteLn(Txt(1480));
     repeat
       LastInput:='';
       Choice:='-';
@@ -754,20 +754,20 @@ end;
 
 procedure configurenewscan;
 begin
-  Write(Txt($62A));
-  if GetYN(False) then Write(Txt($621));
-  writestr(Txt1($628,StrInt(CurrentUser.Dummy2))+'*');
+  Write(Txt(1578));
+  if GetYN(False) then Write(Txt(1569));
+  writestr(Txt1(1576,StrInt(CurrentUser.Dummy2))+'*');
   if (valu(LastInput)>0) and (valu(LastInput)<11) then
     CurrentUser.Dummy2:=valu(LastInput)
   else if LastInput='0' then CurrentUser.Dummy2:=0
   else LastInput:=StrInt(CurrentUser.Dummy2);
   repeat
-    Write(Txt1($622,StrInt(CurrentUser.Dummy2)));
-    if exist(Setup.Conf_Dir+'MAIN.CNF') then Write(Txt1($623,'B'));
-    if exist(Setup.Conf_Dir+'GFILE.CNF') then Write(Txt1($624,'G'));
-    if exist(Setup.Conf_Dir+'PRIVATE.CNF') then Write(Txt1($625,'P'));
-    if exist(Setup.Conf_Dir+'XFER.CNF') then Write(Txt1($626,'X'));
-    writestr(Txt($627)+'*');
+    Write(Txt1(1570,StrInt(CurrentUser.Dummy2)));
+    if exist(Setup.Conf_Dir+'MAIN.CNF') then Write(Txt1(1571,'B'));
+    if exist(Setup.Conf_Dir+'GFILE.CNF') then Write(Txt1(1572,'G'));
+    if exist(Setup.Conf_Dir+'PRIVATE.CNF') then Write(Txt1(1573,'P'));
+    if exist(Setup.Conf_Dir+'XFER.CNF') then Write(Txt1(1574,'X'));
+    writestr(Txt(1575)+'*');
     case UpCase(LastInput[1]) of
       '1','B': EditNewscan(Setup.Conf_Dir+'MAIN.CNF');
       '2','G': EditNewscan(Setup.Conf_Dir+'GFILE.CNF');

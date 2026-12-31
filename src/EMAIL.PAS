@@ -44,36 +44,36 @@ type
 
 procedure ExportMail(Entry: MsgIndexRec);
 var
-  Reserved: array[1..$302] of Byte;
+  Reserved: array[1..770] of Byte;
   FileName: String;
   StripControlLines: Boolean;
 begin
-  Write(Txt($1270));
+  Write(Txt(4720));
   InputLimit := 12;
   FileName := abbreviate(Entry.Title, 8) + '.TXT';
   repeat
-    writestr(Txt1($1275, FileName) + '*');
+    writestr(Txt1(4725, FileName) + '*');
     if (LastInput <> '') and validfilename(LastInput) then
       FileName := UpString(LastInput)
   until hungupon or validfilename(FileName);
   if Online then FileName := Setup.Temp_Dir + FileName
   else begin
-    writestr(Txt1($1276, Setup.Temp_Dir) + '*');
+    writestr(Txt1(4726, Setup.Temp_Dir) + '*');
     if LastInput <> '' then FileName := LastInput + FileName
     else FileName := Setup.Temp_Dir + FileName
   end;
-  Write(Txt($1282));
+  Write(Txt(4738));
   StripControlLines := GetYN(True);
-  Write(Txt($1277));
+  Write(Txt(4727));
   ExportText(Entry.Size, Entry.Offset, Setup.Mail_Dir + 'mail.dat', FileName, StripControlLines);
   if LocalCall then
-    Write(Txt1($1278, FileName))
+    Write(Txt1(4728, FileName))
   else if not DownloadFile('?', FileName, '') then begin
     AbortOutput := True;
     clearbreak;
-    Write(Txt($1279))
+    Write(Txt(4729))
   end else
-    Write(Txt($127A))
+    Write(Txt(4730))
 end;
 
 procedure MailHeader(Entry: MsgIndexRec);
@@ -866,7 +866,7 @@ end;
 {$I-}
 procedure NewUserFeedback;
 var
-  Reserved: array[1..$382] of Byte;
+  Reserved: array[1..898] of Byte;
 begin
   setnodestatus(21);
   if Setup.SendNUFeedBackTo <> '' then begin

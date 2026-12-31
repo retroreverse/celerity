@@ -71,123 +71,123 @@ begin
   if Modifier>0 then KeyName:=Copy(KeyName,2,Length(KeyName)-1);
   if KeyName[1]='F' then begin
     FunctionNumber:=valu(Copy(KeyName,2,Length(KeyName)-1));
-    ScanCode:=FunctionNumber+$3A;
+    ScanCode:=FunctionNumber+58;
     case Modifier of
-      1: ScanCode:=ScanCode+$2D;
-      2: ScanCode:=ScanCode+$23;
-      3: ScanCode:=ScanCode+$19
+      1: ScanCode:=ScanCode+45;
+      2: ScanCode:=ScanCode+35;
+      3: ScanCode:=ScanCode+25
     end
   end
   else if KeyName='HOME' then
     case Modifier of
-      0,3: ScanCode:=$47;
+      0,3: ScanCode:=71;
       1: ScanCode:=$FF;
-      2: ScanCode:=$77
+      2: ScanCode:=119
     end
   else if KeyName='END' then
     case Modifier of
-      0,3: ScanCode:=$4F;
+      0,3: ScanCode:=79;
       1: ScanCode:=$FF;
-      2: ScanCode:=$75
+      2: ScanCode:=117
     end
   else if KeyName='INS' then
     case Modifier of
-      0,3: ScanCode:=$52;
+      0,3: ScanCode:=82;
       1,2: ScanCode:=$FF
     end
   else if KeyName='DEL' then
     case Modifier of
-      0,3: ScanCode:=$53;
+      0,3: ScanCode:=83;
       1,2: ScanCode:=$FF
     end
   else if KeyName='PGUP' then
     case Modifier of
-      0,3: ScanCode:=$49;
+      0,3: ScanCode:=73;
       1: ScanCode:=$FF;
-      2: ScanCode:=$84
+      2: ScanCode:=132
     end
   else if KeyName='PGDN' then
     case Modifier of
-      0,3: ScanCode:=$51;
+      0,3: ScanCode:=81;
       1: ScanCode:=$FF;
-      2: ScanCode:=$76
+      2: ScanCode:=118
     end
   else if KeyName='PSCR' then
     case Modifier of
       0,1,3: ScanCode:=$FF;
-      2: ScanCode:=$72
+      2: ScanCode:=114
     end
   else if KeyName='->' then
     case Modifier of
-      0,3: ScanCode:=$4D;
+      0,3: ScanCode:=77;
       1: ScanCode:=$FF;
-      2: ScanCode:=$74
+      2: ScanCode:=116
     end
   else if KeyName='<-' then
     case Modifier of
-      0,3: ScanCode:=$4B;
+      0,3: ScanCode:=75;
       1: ScanCode:=$FF;
-      2: ScanCode:=$73
+      2: ScanCode:=115
     end
   else if KeyName='UP' then
     case Modifier of
-      0,3: ScanCode:=$48;
+      0,3: ScanCode:=72;
       1,2: ScanCode:=$FF
     end
   else if KeyName='DN' then
     case Modifier of
-      0,3: ScanCode:=$50;
+      0,3: ScanCode:=80;
       1,2: ScanCode:=$FF
     end
   else if (KeyName[1] in ['0'..'9']) then
     case Modifier of
       0,2,3: ScanCode:=$FF;
-      1: if KeyName[1]='0' then ScanCode:=$81
-         else ScanCode:=valu(KeyName)+$77
+      1: if KeyName[1]='0' then ScanCode:=129
+         else ScanCode:=valu(KeyName)+119
     end
   else if KeyName='EQU' then
     case Modifier of
       0,2,3: ScanCode:=$FF;
-      1: ScanCode:=$83
+      1: ScanCode:=131
     end
   else if KeyName='MIN' then
     case Modifier of
       0,2,3: ScanCode:=$FF;
-      1: ScanCode:=$82
+      1: ScanCode:=130
     end
   else if KeyName='BRK' then
     case Modifier of
       0,1,3: ScanCode:=$FF;
-      2: ScanCode:=$00
+      2: ScanCode:=0
     end
   else if (KeyName[1] in ['A'..'Z']) and (Modifier=1) then
     case KeyName[1] of
-      'Q': ScanCode:=$10;
-      'W': ScanCode:=$11;
-      'E': ScanCode:=$12;
-      'R': ScanCode:=$13;
-      'T': ScanCode:=$14;
-      'Y': ScanCode:=$15;
-      'U': ScanCode:=$16;
-      'I': ScanCode:=$17;
-      'O': ScanCode:=$18;
-      'P': ScanCode:=$19;
-      'A': ScanCode:=$1E;
-      'S': ScanCode:=$1F;
-      'D': ScanCode:=$20;
-      'F': ScanCode:=$21;
-      'G': ScanCode:=$22;
-      'H': ScanCode:=$23;
-      'J': ScanCode:=$24;
-      'K': ScanCode:=$25;
-      'L': ScanCode:=$26;
-      'Z': ScanCode:=$2C;
-      'X': ScanCode:=$2D;
-      'C': ScanCode:=$2E;
-      'V': ScanCode:=$2F;
-      'B': ScanCode:=$30;
-      'N': ScanCode:=$31;
-      'M': ScanCode:=$32
+      'Q': ScanCode:=16;
+      'W': ScanCode:=17;
+      'E': ScanCode:=18;
+      'R': ScanCode:=19;
+      'T': ScanCode:=20;
+      'Y': ScanCode:=21;
+      'U': ScanCode:=22;
+      'I': ScanCode:=23;
+      'O': ScanCode:=24;
+      'P': ScanCode:=25;
+      'A': ScanCode:=30;
+      'S': ScanCode:=31;
+      'D': ScanCode:=32;
+      'F': ScanCode:=33;
+      'G': ScanCode:=34;
+      'H': ScanCode:=35;
+      'J': ScanCode:=36;
+      'K': ScanCode:=37;
+      'L': ScanCode:=38;
+      'Z': ScanCode:=44;
+      'X': ScanCode:=45;
+      'C': ScanCode:=46;
+      'V': ScanCode:=47;
+      'B': ScanCode:=48;
+      'N': ScanCode:=49;
+      'M': ScanCode:=50
     end;
   Code.Extended:=1;
   Code.ScanCode:=ScanCode

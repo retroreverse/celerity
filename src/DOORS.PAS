@@ -41,7 +41,7 @@ begin
   case DosError of
     0: ;
     8: ;
-    $A2: Write(Txt($5E1))
+    162: Write(Txt(1505))
   end;
   ReadURec;
   settimeleft(Integer(CurrentUser.RemainingTimeCredit));
@@ -51,7 +51,7 @@ end;
 
 procedure PrintDoorEntry(Door: DoorRecord; Number: Byte);
 begin
-  Write(Txt5($5E3,StrInt(Number),Door.Name,'',StrInt(Door.NumUsed),''))
+  Write(Txt5(1507,StrInt(Number),Door.Name,'',StrInt(Door.NumUsed),''))
 end;
 
 function DoorCount(FileName: DoorPath): Byte;
@@ -82,7 +82,7 @@ begin
       Exit
     end;
     ansicls;
-    Write(Txt($5CA));
+    Write(Txt(1482));
     for I:=1 to FileSize(F) do begin
       Seek(F,I-1);
       Read(F,Door);
@@ -90,7 +90,7 @@ begin
       if I+1 mod (CurrentUser.DisplayLen-1)=0 then writeprompt
     end;
     close(F);
-    Write(Txt($5CB))
+    Write(Txt(1483))
   end
 end;
 
@@ -104,7 +104,7 @@ begin
   Number:=SelectedDoor;
   if SelectedDoor=0 then begin
     repeat
-      writestr(Txt1($5CC,StrInt(DoorCount(FileName)))+'*');
+      writestr(Txt1(1484,StrInt(DoorCount(FileName)))+'*');
       Number:=valu(LastInput);
       if UpCase(LastInput[1])='L' then ListDoors(FileName);
       if UpCase(LastInput[1])='Q' then Exit
@@ -143,18 +143,18 @@ end;
 procedure ShowDoorOptions(Door: DoorRecord);
 begin
   ansicls;
-  Write(Txt1($5CF,Door.Name));
-  Write(Txt1($5D0,Door.Access));
+  Write(Txt1(1487,Door.Name));
+  Write(Txt1(1488,Door.Access));
   case Door.DoorType of
-    0: Write(Txt1($5D1,'None'));
-    1: Write(Txt1($5D1,'DOOR.SYS / GAP'));
-    2: Write(Txt1($5D1,'DORINFO1.DEF / RBBS / QuickBBS'));
-    3: Write(Txt1($5D1,'CHAIN.TXT / WWIV'))
+    0: Write(Txt1(1489,'None'));
+    1: Write(Txt1(1489,'DOOR.SYS / GAP'));
+    2: Write(Txt1(1489,'DORINFO1.DEF / RBBS / QuickBBS'));
+    3: Write(Txt1(1489,'CHAIN.TXT / WWIV'))
   end;
-  Write(Txt1($5D2,Door.CommandLine));
-  if Door.BatchDoor then Write(Txt1($5D3,'Yes'))
-  else Write(Txt1($5D3,'No'));
-  Write(Txt1($5D4,StrInt(Door.NumUsed)))
+  Write(Txt1(1490,Door.CommandLine));
+  if Door.BatchDoor then Write(Txt1(1491,'Yes'))
+  else Write(Txt1(1491,'No'));
+  Write(Txt1(1492,StrInt(Door.NumUsed)))
 end;
 
 procedure EditDoor(var Door: DoorRecord);
@@ -164,31 +164,31 @@ begin
   repeat
     ShowDoorOptions(Door);
     Writeln;
-    writestr(Txt($5B4)+'*');
+    writestr(Txt(1460)+'*');
     case valu(LastInput) of
       1: begin
-        writestr(Txt($5D8)+'*');
+        writestr(Txt(1496)+'*');
         if LastInput<>'' then Door.Name:=LastInput
       end;
       2: begin
-        writestr(Txt($5D9)+'*');
+        writestr(Txt(1497)+'*');
         if LastInput<>'' then Door.Access:=LastInput
       end;
       3: begin
-        writestr(Txt($5DA)+'*');
+        writestr(Txt(1498)+'*');
         if LastInput<>'' then Door.DoorType:=valu(LastInput)
       end;
       4: begin
-        writestr(Txt($5DB)+'*');
+        writestr(Txt(1499)+'*');
         if LastInput<>'' then Door.CommandLine:=LastInput
       end;
       5: begin
-        Write(Txt($5DC));
+        Write(Txt(1500));
         if GetYN(False) then Door.BatchDoor:=True
         else Door.BatchDoor:=False
       end;
       6: begin
-        writestr(Txt($5DD)+'*');
+        writestr(Txt(1501)+'*');
         if LastInput<>'' then Door.NumUsed:=valu(LastInput)
       end
       else Done:=True
@@ -202,7 +202,7 @@ var
   F: File of DoorRecord;
   Door: DoorRecord;
 begin
-  writestr(Txt1($5B8,StrInt(DoorCount(FileName)))+'*');
+  writestr(Txt1(1464,StrInt(DoorCount(FileName)))+'*');
   Number:=valu(LastInput);
   if UpCase(LastInput[1])='L' then ListDoors(FileName);
   if Number<=0 then Exit;
@@ -224,7 +224,7 @@ var
   F: File of DoorRecord;
   Reserved, Error: Word;
 begin
-  Write(Txt($5DF));
+  Write(Txt(1503));
   if not GetYN(False) then Exit;
   Door.Name:='New Door';
   Door.Access:='';
@@ -252,7 +252,7 @@ var
   Door: DoorRecord;
 begin
   repeat
-    writestr(Txt1($54D,StrInt(DoorCount(FileName)))+'*');
+    writestr(Txt1(1357,StrInt(DoorCount(FileName)))+'*');
     Number:=valu(LastInput);
     if LastInput[1]='?' then ListDoors(FileName)
   until (LastInput<>'?') or hungupon;
@@ -264,7 +264,7 @@ begin
     Seek(F,Number-1);
     Read(F,Door);
     PrintDoorEntry(Door,Number);
-    Write(Txt($5E4));
+    Write(Txt(1508));
     if GetYN(False) then begin
       WriteSystemLog(9,3,Door.Name);
       for I:=Number to FileSize(F)-1 do begin

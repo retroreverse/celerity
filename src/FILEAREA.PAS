@@ -82,7 +82,7 @@ function EmptyArea: Boolean;
 begin
   if numuds=0 then begin
     EmptyArea:=True;
-    Write(Txt($6C8))
+    Write(Txt(1736))
   end else EmptyArea:=False
 end;
 
@@ -145,22 +145,22 @@ var
   Spare: array[1..768] of Byte;
   Lines: Byte;
 begin
-  Write(Txt10($6CC,Entry.FileName,'',StrInt(Entry.OfWhat1),StrInt(Entry.OfWhat2),
+  Write(Txt10(1740,Entry.FileName,'',StrInt(Entry.OfWhat1),StrInt(Entry.OfWhat2),
           strlong(Entry.FileSize),StrInt(Entry.Points),StrInt(Entry.Downloaded),
           Entry.SentBy,datestr(Entry.When),timestr(Entry.When)));
   if ShowDescription then
-    Write(Txt5($6CE,Entry.Path,yesno(Entry.NewFile),yesno(Entry.FreeFile),'',''));
-  if Length(Entry.Private)>0 then Write(Txt1($6D0,Entry.Private));
+    Write(Txt5(1742,Entry.Path,yesno(Entry.NewFile),yesno(Entry.FreeFile),'',''));
+  if Length(Entry.Private)>0 then Write(Txt1(1744,Entry.Private));
   if Setup.Files_Password and (Length(Entry.DlPw)>0) then Write(Txt1($6D1,Entry.DlPw));
   if IsImage(Entry.FileName) then
-    Write(Txt1($6D3,ImageRes(Entry.Path+Entry.FileName)));
+    Write(Txt1(1747,ImageRes(Entry.Path+Entry.FileName)));
   if Setup.Files_Descript then begin
-    Write(Txt($6D4));
+    Write(Txt(1748));
     Lines:=Entry.DescSize;
     if Entry.DescSize>0 then
       ShowDesc(Entry.DescSize,Entry.DescOffset,ActiveArea.dataname+'.des',Crt.WhereX-1,0,Lines)
   end;
-  Write(Txt($6D5))
+  Write(Txt(1749))
 end;
 
 function listfile(Index: Word; Entry: FileRec): Byte;
@@ -178,70 +178,70 @@ begin
   Marked:=False;
   for I:=1 to Byte(Ovl16Flag) do
     if (Entry.FileName=BatchFiles[I].Name) and (Entry.Path=BatchFiles[I].Path) then Marked:=True;
-  if Marked then Write(Txt1($F15,StrInt(Index)))
-  else Write(Txt1($F14,StrInt(Index)));
+  if Marked then Write(Txt1(3861,StrInt(Index)))
+  else Write(Txt1(3860,StrInt(Index)));
   Dot:=Pos('.',Entry.FileName);
   if bitset(CurrentUser.FileList[CurrentUser.CurList],1) then begin
     if Dot>0 then Value:=Copy(Entry.FileName,1,Dot-1) else Value:=Entry.FileName;
-    if Marked then Write(Txt5($F19,Value,UpString(Value),lowcase(Value),'',''))
-    else Write(Txt5($F16,Value,UpString(Value),lowcase(Value),'',''))
+    if Marked then Write(Txt5(3865,Value,UpString(Value),lowcase(Value),'',''))
+    else Write(Txt5(3862,Value,UpString(Value),lowcase(Value),'',''))
   end;
   if bitset(CurrentUser.FileList[CurrentUser.CurList],2) then begin
     if Pos('.',Entry.FileName)>0 then Value:=UpString(Copy(Entry.FileName,Pos('.',Entry.FileName)+1,3))
     else Value:='   ';
     Value:=padpipe(Value,3,' ');
-    if Value='ZIP' then Write(Txt5($F18,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='GIF' then Write(Txt5($F1A,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='ARJ' then Write(Txt5($F1C,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='LZH' then Write(Txt5($F1E,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='LHA' then Write(Txt5($F20,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='TXT' then Write(Txt5($F22,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='DOC' then Write(Txt5($F24,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='ARC' then Write(Txt5($F26,Value,UpString(Value),lowcase(Value),'',''))
-    else if Value='NFO' then Write(Txt5($F28,Value,UpString(Value),lowcase(Value),'',''))
-    else Write(Txt5($F2A,Value,UpString(Value),lowcase(Value),'',''))
+    if Value='ZIP' then Write(Txt5(3864,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='GIF' then Write(Txt5(3866,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='ARJ' then Write(Txt5(3868,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='LZH' then Write(Txt5(3870,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='LHA' then Write(Txt5(3872,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='TXT' then Write(Txt5(3874,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='DOC' then Write(Txt5(3876,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='ARC' then Write(Txt5(3878,Value,UpString(Value),lowcase(Value),'',''))
+    else if Value='NFO' then Write(Txt5(3880,Value,UpString(Value),lowcase(Value),'',''))
+    else Write(Txt5(3882,Value,UpString(Value),lowcase(Value),'',''))
   end;
-  Write(Txt($F17));
+  Write(Txt(3863));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],4) then begin
     Marked:=True;
     if not ActiveArea.slowdrive then begin
       if exist(Entry.Path+Entry.FileName) then begin
         KBytes:=Entry.FileSize div 1024;
-        Write(Txt2($F38,strlong(KBytes),strlong(Entry.FileSize)))
-      end else Write(Txt($F3A))
-    end else Write(Txt2($F38,strlong(Entry.FileSize div 1024),strlong(Entry.FileSize)))
+        Write(Txt2(3896,strlong(KBytes),strlong(Entry.FileSize)))
+      end else Write(Txt(3898))
+    end else Write(Txt2(3896,strlong(Entry.FileSize div 1024),strlong(Entry.FileSize)))
   end;
   if bitset(CurrentUser.FileList[CurrentUser.CurList],5) then begin
     if Length(Entry.Private)>0 then
-      if match(Entry.Private,OnlineName) then Write(Txt($F3C))
-      else Write(Txt($F3E))
-    else if Entry.NewFile then Write(Txt($F40))
+      if match(Entry.Private,OnlineName) then Write(Txt(3900))
+      else Write(Txt(3902))
+    else if Entry.NewFile then Write(Txt(3904))
     else if (Setup.UseFPS and (Entry.Points=0)) or CurrentUser.Exempt[5]
       or Setup.FreeDownloads or ActiveArea.FreeArea or Entry.FreeFile then Write(Txt($F44))
     else if not Setup.UseFPS then Write(Txt($F45))
-    else Write(Txt1($F46,StrInt(Entry.Points)))
+    else Write(Txt1(3910,StrInt(Entry.Points)))
   end;
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],6) then Write(Txt1($F4A,Entry.SentBy));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],6) then Write(Txt1(3914,Entry.SentBy));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],7) then
-    Write(Txt1($F48,datestr(Entry.When)));
+    Write(Txt1(3912,datestr(Entry.When)));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],8) then
-    Write(Txt1($F4C,StrInt(Entry.Downloaded)));
+    Write(Txt1(3916,StrInt(Entry.Downloaded)));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],9) then begin
-    if Entry.ExtDescSize>0 then Write(Txt($F4E))
-    else Write(Txt($F50));
+    if Entry.ExtDescSize>0 then Write(Txt(3918))
+    else Write(Txt(3920));
     Lines:=Entry.DescSize;
     if Entry.DescSize>0 then
       ShowDesc(Entry.DescSize,Entry.DescOffset,ActiveArea.dataname+'.des',Crt.WhereX-1,0,Lines)
     else begin
       Lines:=1;
       if UpString(Entry.SentBy)=UpString(CurrentUser.Handle) then
-        Write(Txt2($F53,Entry.SentBy,datestr(Entry.When)))
-      else Write(Txt2($F55,Entry.SentBy,datestr(Entry.When)))
+        Write(Txt2(3923,Entry.SentBy,datestr(Entry.When)))
+      else Write(Txt2(3925,Entry.SentBy,datestr(Entry.When)))
     end
   end else Lines:=1;
-  Write(Txt($F52));
+  Write(Txt(3922));
   if bitset(CurrentUser.FileList[CurrentUser.CurList],0) then begin
-    Write(Txt($F54));
+    Write(Txt(3924));
     Inc(Lines)
   end;
   listfile:=Lines
@@ -249,23 +249,23 @@ end;
 
 procedure DashLine;
 begin
-  Write(Txt($F56))
+  Write(Txt(3926))
 end;
 
 procedure ListHeader;
 var Spare: array[1..82] of Byte;
 begin
-  Write(Txt1($F58,ActiveArea.Name));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],1) then Write(Txt($F5A));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],2) then Write(Txt($F5C));
-  Write(Txt($F5D));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],4) then Write(Txt($F62));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],5) then Write(Txt($F64));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],6) then Write(Txt($F68));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],7) then Write(Txt($F66));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],8) then Write(Txt($F6A));
-  if bitset(CurrentUser.FileList[CurrentUser.CurList],9) then Write(Txt($F6C));
-  Write(Txt1($F6E,ActiveArea.Name))
+  Write(Txt1(3928,ActiveArea.Name));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],1) then Write(Txt(3930));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],2) then Write(Txt(3932));
+  Write(Txt(3933));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],4) then Write(Txt(3938));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],5) then Write(Txt(3940));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],6) then Write(Txt(3944));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],7) then Write(Txt(3942));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],8) then Write(Txt(3946));
+  if bitset(CurrentUser.FileList[CurrentUser.CurList],9) then Write(Txt(3948));
+  Write(Txt1(3950,ActiveArea.Name))
 end;
 
 procedure listfiles(First, Last: Integer; var Position: LongInt; Continuous: Boolean);
@@ -329,7 +329,7 @@ begin
   Spare:=0;
   Continuous:=False;
   Limit:=Count;
-  Write(Txt1($F78,StrInt(Limit)));
+  Write(Txt1(3960,StrInt(Limit)));
   parserange(Limit,First,Last);
   if First=0 then Exit;
   Position:=0;
@@ -338,7 +338,7 @@ begin
     listfiles(First+1,Last,Position,Continuous);
     First:=Position;
     if (Last>Position) and not Continuous then begin
-      writestr(Txt($F7A)+'*');
+      writestr(Txt(3962)+'*');
       if UpCase(LastInput[1])='Q' then Exit;
       if UpCase(LastInput[1])='N' then Continuous:=True
     end
@@ -354,7 +354,7 @@ begin
   NewscanAborted:=xpressed or hungupon;
   if xpressed then begin
     MasterSearchFlag:=True;
-    Write(Txt($EFE))
+    Write(Txt(3838))
   end
 end;
 
@@ -398,7 +398,7 @@ begin
   if Index=0 then begin
     Index:=FindFileName(LastInput);
     if Index=0 then begin
-      Write(Txt($752));
+      Write(Txt(1874));
       Exit
     end
   end;
@@ -425,7 +425,7 @@ begin
   if Index=0 then begin
     Index:=FindFileName(LastInput);
     if Index=0 then begin
-      Write(Txt($752));
+      Write(Txt(1874));
       Exit
     end
   end;
@@ -439,14 +439,14 @@ var
   Entry: FileRec;
   Spare: Word;
 begin
-  Write(Txt($FAA));
+  Write(Txt(4010));
   Reset(TFileEntries(UploadData));
   Count:=FileSize(TFileEntries(UploadData));
   close(UploadData);
   if Count=0 then Exit;
   Index:=Area;
   if Index<1 then begin
-    Index:=getfilenum($65A);
+    Index:=getfilenum(1626);
     if Index=0 then Exit
   end;
   Reset(TFileEntries(UploadData));
@@ -454,7 +454,7 @@ begin
   Read(TFileEntries(UploadData),Entry);
   close(UploadData);
   FileDetails(Entry,True);
-  Write(Txt($FAC))
+  Write(Txt(4012))
 end;
 
 function IsValidator: Boolean;
@@ -478,7 +478,7 @@ begin
   Index:=FileSize(TFileEntries(UploadData));
   close(UploadData);
   if Index=0 then Exit;
-  Index:=getfilenum($65C);
+  Index:=getfilenum(1628);
   if Index=0 then Exit;
   Reset(TFileEntries(UploadData));
   Seek(TFileEntries(UploadData),Index-1);
@@ -498,11 +498,11 @@ begin
     LogFileError('Typefile',FileName);
     Exit
   end;
-  Write(Txt5($FAE,Entry.FileName,Entry.SentBy,StrInt(Entry.Points),
+  Write(Txt5(4014,Entry.FileName,Entry.SentBy,StrInt(Entry.Points),
           datestr(Entry.When),strlong(Entry.FileSize)));
   if IsImage(Entry.FileName) then
-    Write(Txt1($FB0,ImageRes(Entry.Path+Entry.FileName)));
-  Write(Txt($FB2));
+    Write(Txt1(4016,ImageRes(Entry.Path+Entry.FileName)));
+  Write(Txt(4018));
   if not GetYN(True) then Exit;
   if IsImage(Entry.FileName) and LocalCall then swapexecute(Setup.GifView,FileName,0)
   else begin
@@ -520,7 +520,7 @@ begin
   if (Entry.Points>0) and not IsValidator and Setup.UseFPS then
     CurrentUser.UdPoints:=CurrentUser.UdPoints-Entry.Points;
   WriteURec;
-  Write(Txt($FB4))
+  Write(Txt(4020))
 end;
 
 function CanDownload(Rec: FileRec): Boolean;
@@ -528,7 +528,7 @@ var Spare: array[1..258] of Byte;
 begin
   CanDownload:=True;
   if not exist(Rec.Path+Rec.FileName) then begin
-    Write(Txt($F0A));
+    Write(Txt(3850));
     CanDownload:=False;
     Exit
   end;
@@ -537,18 +537,18 @@ begin
     Exit
   end;
   if Rec.NewFile and not IsValidator and not issysop(27) then begin
-    Write(Txt($F0C));
+    Write(Txt(3852));
     CanDownload:=False;
     Exit
   end;
   if (Length(Rec.Private)>0) and not match(Rec.Private,CurrentUser.Handle) and not issysop(19) then begin
-    Write(Txt($F12));
+    Write(Txt(3858));
     CanDownload:=False;
     Exit
   end;
   if (Length(Rec.DlPw)>0) and Setup.Files_Password then begin
     CheckSysopPw:=True;
-    writestr(Txt1($F10,Rec.FileName)+'*');
+    writestr(Txt1(3856,Rec.FileName)+'*');
     CheckSysopPw:=False;
     CanDownload:=False;
     if LastInput='' then Exit
@@ -563,7 +563,7 @@ var
   Index: Integer;
 begin
   Index:=FindUserNumber(Entry.SentBy);
-  if Index<1 then Write(Txt($D22))
+  if Index<1 then Write(Txt(3362))
   else begin
     Reset(UFile);
     Seek(UFile,Index);
@@ -572,7 +572,7 @@ begin
     Seek(UFile,Index);
     Write(UFile,User);
     close(UFile);
-    Write(Txt2($D24,StrInt(Points),User.Handle));
+    Write(Txt2(3364,StrInt(Points),User.Handle));
     NotifyUserID(#6+OnlineName+';'+Entry.FileName+';'+datestr(now),User.UserID);
     NotifyUserID(#5+StrInt(Points),User.UserID)
   end
@@ -593,7 +593,7 @@ begin
   close(UploadData);
   if Index=0 then Exit;
   if Area<1 then begin
-    Index:=getfilenum($659);
+    Index:=getfilenum(1625);
     if Index=0 then Exit
   end else Index:=Area;
   Reset(TFileEntries(UploadData));
@@ -601,12 +601,12 @@ begin
   Read(TFileEntries(UploadData),Entry);
   close(UploadData);
   if not IsValidator and (Length(Entry.Private)>1) and not match(Entry.Private,CurrentUser.Handle) then begin
-    Write(Txt($FA0));
+    Write(Txt(4000));
     Exit
   end;
   FileName:=Entry.Path+Entry.FileName;
   FSplit(UpString(FileName),Directory,Stem,Extension);
-  Write(Txt($FA2));
+  Write(Txt(4002));
   if Extension='.ZIP' then Format:='1'
   else if Extension='.LZH' then Format:='2'
   else if Extension='.LHA' then Format:='2'
@@ -617,9 +617,9 @@ begin
   else if Extension='.PAK' then Format:='7'
   else if Extension='.ZOO' then Format:='8'
   else begin
-    Write(Txt($FA4));
+    Write(Txt(4004));
     if GetYN(True) then begin
-      writestr(Txt($FA6)+'*');
+      writestr(Txt(4006)+'*');
       Format:=UpCase(LastInput[1])
     end
   end;
@@ -633,7 +633,7 @@ begin
     '7': ListPak(FileName);
     '8': ListZoo(FileName)
   end;
-  Write(Txt($FA8))
+  Write(Txt(4008))
 end;
 
 function DirAllowed(Dir: TImagePath): Boolean;
@@ -659,11 +659,11 @@ begin
       if MatchSubdirectory then begin
         if Pos(Line,Dir)>0 then begin
           Found:=True;
-          Write(Txt($F00))
+          Write(Txt(3840))
         end
       end else if Line=Dir then begin
         Found:=True;
-        Write(Txt($F00))
+        Write(Txt(3840))
       end
     until Eof(F) or Found;
     close(F);
@@ -715,7 +715,7 @@ var
     FSplit(CurrentFileConference.DataFile,Directory,Stem,Extension);
     if exist(Directory+Stem+'XAU') then printfile(Directory+Stem+'XAU')
     else begin
-      Write(Txt($102C));
+      Write(Txt(4140));
       Error:=ResetFile(FileAreaData,SizeOf(AreaRec),2);
       if Error<>0 then begin
         close(FileAreaData);
@@ -731,7 +731,7 @@ var
           if check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,Area.AccessCode) and
              check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,CurrentFileConference.PostAccess)
              and Area.Upload then begin
-            Write(Txt5($102E,StrInt(I),Area.Name,StrInt(FileCount),'',''));
+            Write(Txt5(4142,StrInt(I),Area.Name,StrInt(FileCount),'',''));
             if UserBreak then begin
               close(FileAreaData);
               Exit
@@ -782,7 +782,7 @@ begin
   end;
   Done:=False;
   repeat
-    writestr(Txt2($1031,Entry.Rec.FileName,StrInt(UploadArea))+'*');
+    writestr(Txt2(4145,Entry.Rec.FileName,StrInt(UploadArea))+'*');
     if LastInput[1]='?' then ListUploadAreas
     else if LastInput='' then Done:=True
     else if (valu(LastInput)>0) and AreaAllowed(valu(LastInput)) then begin
@@ -819,21 +819,21 @@ var
 
   procedure ListHeading;
   begin
-    if Detailed then Write(Txt($FBC))
-    else Write(Txt($FBA))
+    if Detailed then Write(Txt(4028))
+    else Write(Txt(4026))
   end;
 
   procedure ListSeparator;
   begin
-    Write(Txt($FBE))
+    Write(Txt(4030))
   end;
 
 begin
   FSplit(CurrentFileConference.DataFile,Directory,Stem,Extension);
   if exist(Directory+Stem+'.XAL') then printfile(Directory+Stem+'.XAL')
   else begin
-    Write(Txt($FB6));
-    Write(Txt($FB8));
+    Write(Txt(4022));
+    Write(Txt(4024));
     Detailed:=GetYN(False);
     Error:=ResetFile(FileAreaData,SizeOf(AreaRec),2);
     if Error<>0 then begin
@@ -854,23 +854,23 @@ begin
       if check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,Area.AccessCode) then begin
         Inc(Listed);
         if Detailed then begin
-          Write(Txt5($100E,StrInt(I),Area.Name,StrInt(FileCount),'',''));
-          if Area.Upload then Write(Txt($1010)) else Write(Txt($1011));
-          if Area.Download then Write(Txt($1012)) else Write(Txt($1013));
-          if Area.NoRatio then Write(Txt($1014)) else Write(Txt($1015));
-          if Area.FreeArea then Write(Txt($1016)) else Write(Txt($1017));
+          Write(Txt5(4110,StrInt(I),Area.Name,StrInt(FileCount),'',''));
+          if Area.Upload then Write(Txt(4112)) else Write(Txt(4113));
+          if Area.Download then Write(Txt(4114)) else Write(Txt(4115));
+          if Area.NoRatio then Write(Txt(4116)) else Write(Txt(4117));
+          if Area.FreeArea then Write(Txt(4118)) else Write(Txt(4119));
           if IsValidator then begin
-            if Area.SlowDrive then Write(Txt($1018)) else Write(Txt($1019));
-            if Area.ScanThisArea then Write(Txt($101A)) else Write(Txt($101B));
-            if Area.ScanAllAreas then Write(Txt($101C)) else Write(Txt($101D));
-            if Area.ImportDiz then Write(Txt($101E)) else Write(Txt($101F));
-            if Area.AskAboutDiz then Write(Txt($1020)) else Write(Txt($1021))
+            if Area.SlowDrive then Write(Txt(4120)) else Write(Txt(4121));
+            if Area.ScanThisArea then Write(Txt(4122)) else Write(Txt(4123));
+            if Area.ScanAllAreas then Write(Txt(4124)) else Write(Txt(4125));
+            if Area.ImportDiz then Write(Txt(4126)) else Write(Txt(4127));
+            if Area.AskAboutDiz then Write(Txt(4128)) else Write(Txt(4129))
           end;
-          Write(Txt($1022))
+          Write(Txt(4130))
         end else begin
-          Write(Txt5($1024,StrInt(I),Area.Name,StrInt(FileCount),'',''));
-          if Listed mod 2=0 then Write(Txt($1025))
-          else Write(Txt($1026))
+          Write(Txt5(4132,StrInt(I),Area.Name,StrInt(FileCount),'',''));
+          if Listed mod 2=0 then Write(Txt(4133))
+          else Write(Txt(4134))
         end;
         if UserBreak then begin
           close(FileAreaData);
@@ -899,7 +899,7 @@ begin
     end;
     if CurrentUser.HelpLevel>=2 then listareas;
     repeat
-      writestr(Txt1($FC0,StrInt(NumAreas))+'*');
+      writestr(Txt1(4032,StrInt(NumAreas))+'*');
       if LastInput='?' then begin
         listareas;
         LastInput:='?'
@@ -910,7 +910,7 @@ begin
   Index:=valu(Response);
   if (Index>0) and (NumAreas>=Index) then getareanum:=Index
   else begin
-    Write(Txt($FC2));
+    Write(Txt(4034));
     if issysop(20) and makearea then getareanum:=NumAreas
   end
 end;
@@ -921,7 +921,7 @@ var
 begin
   Index:=getareanum;
   if Index<>0 then setarea(Index);
-  Write(Txt2($FC4,StrInt(CurArea),ActiveArea.Name))
+  Write(Txt2(4036,StrInt(CurArea),ActiveArea.Name))
 end;
 
 procedure EditArea(var Area: AreaRec);
@@ -941,22 +941,22 @@ var
     ansiclreol;
     Letter:=Chr(Field+64);
     case Field of
-      1: Write(Txt2($6EA,Letter,Draft.Name));
-      2: if issysop(6) then Write(Txt2($6EC,Letter,Draft.XmodemDir))
-         else Write(Txt2($6EC,Letter,'< Classified >'));
-      3: Write(Txt2($6EE,Letter,Draft.DataName));
-      4: Write(Txt2($6F2,Letter,Draft.AccessCode));
+      1: Write(Txt2(1770,Letter,Draft.Name));
+      2: if issysop(6) then Write(Txt2(1772,Letter,Draft.XmodemDir))
+         else Write(Txt2(1772,Letter,'< Classified >'));
+      3: Write(Txt2(1774,Letter,Draft.DataName));
+      4: Write(Txt2(1778,Letter,Draft.AccessCode));
       5: begin
-        Write(Txt1($6F6,Letter));
-        if Draft.SlowDrive then Write(Txt($866));
-        if Draft.Upload then Write(Txt($869));
-        if Draft.Download then Write(Txt($86B));
-        if Draft.NoRatio then Write(Txt($86E));
-        if Draft.FreeArea then Write(Txt($871));
-        if Draft.ScanThisArea then Write(Txt($874));
-        if Draft.ScanAllAreas then Write(Txt($877));
-        if Draft.ImportDiz then Write(Txt($87A));
-        if Draft.AskAboutDiz then Write(Txt($87D))
+        Write(Txt1(1782,Letter));
+        if Draft.SlowDrive then Write(Txt(2150));
+        if Draft.Upload then Write(Txt(2153));
+        if Draft.Download then Write(Txt(2155));
+        if Draft.NoRatio then Write(Txt(2158));
+        if Draft.FreeArea then Write(Txt(2161));
+        if Draft.ScanThisArea then Write(Txt(2164));
+        if Draft.ScanAllAreas then Write(Txt(2167));
+        if Draft.ImportDiz then Write(Txt(2170));
+        if Draft.AskAboutDiz then Write(Txt(2173))
       end
     end;
     Writeln
@@ -966,10 +966,10 @@ var
   var
     I: Byte;
   begin
-    Write(Txt($6FE));
+    Write(Txt(1790));
     for I:=1 to 7 do ShowField(I);
-    Write(Txt1($6F8,'S'));
-    Write(Txt1($6FA,'Q'))
+    Write(Txt1(1784,'S'));
+    Write(Txt1(1786,'Q'))
   end;
 
   procedure EditField(Field: Byte);
@@ -997,7 +997,7 @@ var
             if (LastInput<>'') and DirAllowed(LastInput) then Draft.XmodemDir:=LastInput;
             if Draft.XmodemDir[Length(Draft.XmodemDir)]<>'\' then Draft.XmodemDir:=Draft.XmodemDir+'\';
             if not direxist(Draft.XmodemDir) then begin
-              Write(Txt1($ED0,Draft.XmodemDir));
+              Write(Txt1(3792,Draft.XmodemDir));
               if GetYN(True) then
                 if not makedir(Draft.XmodemDir) then Write(Txt1($ED2,Draft.XmodemDir))
             end
@@ -1014,24 +1014,24 @@ var
       5: begin
         ansigotoxy(1,Field+12);
         ansiclreol;
-        Write(Txt($700));
+        Write(Txt(1792));
         Draft.SlowDrive:=GetYN(Draft.SlowDrive);
         ansigotoxy(1,Field+12);
         ansiclreol;
-        Write(Txt($702));
+        Write(Txt(1794));
         Draft.Upload:=GetYN(Draft.Upload);
         ansigotoxy(1,Field+12);
         ansiclreol;
-        Write(Txt($704));
+        Write(Txt(1796));
         Draft.Download:=GetYN(Draft.Download);
         if Draft.Download then begin
           ansigotoxy(1,Field+12);
           ansiclreol;
-          Write(Txt($706));
+          Write(Txt(1798));
           Draft.NoRatio:=GetYN(Draft.NoRatio);
           ansigotoxy(1,Field+12);
           ansiclreol;
-          Write(Txt($708));
+          Write(Txt(1800));
           Draft.FreeArea:=GetYN(Draft.FreeArea)
         end else begin
           Draft.FreeArea:=False;
@@ -1039,12 +1039,12 @@ var
         end;
         ansigotoxy(1,Field+12);
         ansiclreol;
-        Write(Txt($70A));
+        Write(Txt(1802));
         Draft.ScanThisArea:=GetYN(Draft.ScanThisArea);
         if Draft.Upload then begin
           ansigotoxy(1,Field+12);
           ansiclreol;
-          Write(Txt($70C));
+          Write(Txt(1804));
           Draft.ScanAllAreas:=GetYN(Draft.ScanAllAreas)
         end else begin
           Draft.ScanAllAreas:=False;
@@ -1053,12 +1053,12 @@ var
         end;
         ansigotoxy(1,Field+12);
         ansiclreol;
-        Write(Txt($70E));
+        Write(Txt(1806));
         Draft.ImportDiz:=GetYN(Draft.ImportDiz);
         if Draft.ImportDiz then begin
           ansigotoxy(1,Field+12);
           ansiclreol;
-          Write(Txt($710));
+          Write(Txt(1808));
           Draft.AskAboutDiz:=GetYN(Draft.AskAboutDiz)
         end else Draft.AskAboutDiz:=False;
         ShowEditor
@@ -1071,7 +1071,7 @@ begin
   ShowEditor;
   Done:=False;
   repeat
-    writestr(Txt($712)+'*');
+    writestr(Txt(1810)+'*');
     Choice:=UpCase(LastInput[1]);
     if Choice<>#13 then begin
       EditField(Ord(Choice)-64);
@@ -1083,7 +1083,7 @@ begin
         Done:=True
       end;
       'Q': begin
-        Write(Txt($714));
+        Write(Txt(1812));
         if GetYN(False) then Done:=True
       end
     end
@@ -1110,13 +1110,13 @@ var
   OriginalArea: Integer;
 begin
   makearea:=False;
-  Write(Txt($F02));
+  Write(Txt(3842));
   if GetYN(False) then begin
     Index:=NumAreas+1;
     Count:=NumAreas;
     OriginalArea:=CurArea;
     CurArea:=Index;
-    writestr(Txt($F04)+'*');
+    writestr(Txt(3844)+'*');
     Area.Name:=LastInput;
     Area.Upload:=True;
     Area.Download:=True;
@@ -1130,7 +1130,7 @@ begin
       Exit
     end;
     if not direxist(Area.XmodemDir) then begin
-      Write(Txt1($ED0,Area.XmodemDir));
+      Write(Txt1(3792,Area.XmodemDir));
       if GetYN(True) then
         if not makedir(Area.XmodemDir) then Write(Txt1($ED2,Area.XmodemDir))
     end;
@@ -1147,7 +1147,7 @@ begin
     CurArea:=Index;
     assignud;
     Reset(TFileEntries(UploadData));
-    if IOResult=0 then Write(Txt($F06))
+    if IOResult=0 then Write(Txt(3846))
     else Rewrite(TFileEntries(UploadData));
     Reset(TFileEntries(StartupFiles[2]));
     if IOResult<>0 then Rewrite(TFileEntries(StartupFiles[2]));
@@ -1165,7 +1165,7 @@ var
   Area: AreaRec;
 begin
   if (NumAreas<Mode) or (Mode<1) then begin
-    Write(Txt($F08));
+    Write(Txt(3848));
     if issysop(20) then begin
       if not makearea then Exit
     end else Exit
@@ -1179,7 +1179,7 @@ begin
     Read(TAreaEntries(FileAreaData),Area);
     close(FileAreaData);
     if not check_ACS(CurrentUser,StatusBaud,Setup.BBSNode,TimeLeft,Area.AccessCode) then
-      Write(Txt($F08))
+      Write(Txt(3848))
     else begin
       ActiveArea:=Area;
       assignud;
