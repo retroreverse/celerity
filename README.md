@@ -45,6 +45,12 @@ Outputs are written to `BUILD\CELERITY.EXE` and `BUILD\CELERITY.OVR` (or pass a 
 
 The original DOS distribution archive (`CEL204R.ZIP`, 1,977,223 B) is attached to this repository's **GitHub Releases** so you have all default menus, data files, ANSI screens, and documentation needed to run the BBS. Extract `CEL204R.ZIP` into a DOS / DOSBox directory and replace `CELERITY.EXE` and `CELERITY.OVR` with the freshly compiled binaries from `BUILD\`.
 
+## Lineage & Source Provenance
+
+- **BBS Lineage:** Forum-PC lineage (`Forum-PC -> Celerity BBS`)
+- **Surviving Original / Donor Source:** Partial surviving sibling/lineage source (`777`, `FAQ`, `Cyanide`, `TCS`, `ViSiON/2`, `Pipeline`) — no full official Celerity v2.04r source was released
+- **Original vs. Reconstructed Coverage:** 36 / 103 units (**35.0%**) match surviving lineage donor source; the remaining 67 / 103 units (**65.0%**) were reconstructed directly from the v2.04r binary (see [`docs/LINEAGE_MAP.md`](docs/LINEAGE_MAP.md) for the full unit-by-unit breakdown).
+
 ## Preservation & Rights Disclaimer
 
 I claim **no ownership, copyright, or rights of any kind** over this software or this reconstructed source code. All rights remain with the original author(s) and rights holder(s).
